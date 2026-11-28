@@ -4,7 +4,7 @@
  *
  * Identitasnya dibedakan dari Arunika (kartu bertumpuk ungu) dan Samudra
  * (gelap total): kanvas terang keabu-abuan, kartu putih beradius 20px dengan
- * bayangan halus, aksen bata bergradasi ke hijau botol dari token tenant,
+ * bayangan halus, aksen emerald bergradasi ke hijau hutan dengan sentuhan emas fajar dari token tenant,
  * dan tipografi sans modern untuk semua tajuk. Komponen native memakai
  * kelas paket ini; halaman lain memakai cakrawala-publik.css.
  */
@@ -13,13 +13,13 @@
  * karena halaman Profil merender komponen native tanpa pembungkus layout. */
 .tema,
 :global([data-native="cakrawala"]) {
-  --ck-ink: var(--public-text, #17202b);
-  --ck-muted: color-mix(in srgb, var(--public-text, #17202b) 64%, transparent);
-  --ck-accent: var(--public-accent, #a93526);
-  --ck-accent-2: var(--public-secondary, #1f4c38);
+  --ck-ink: var(--public-text, #15241f);
+  --ck-muted: color-mix(in srgb, var(--public-text, #15241f) 64%, transparent);
+  --ck-accent: var(--public-accent, #0b7a5f);
+  --ck-accent-2: var(--public-secondary, #063d31);
   --ck-surface: var(--public-surface, #ffffff);
-  --ck-bg: var(--public-background, #f5f6f8);
-  --ck-line: color-mix(in srgb, var(--public-text, #17202b) 10%, transparent);
+  --ck-bg: var(--public-background, #f6f4ec);
+  --ck-line: color-mix(in srgb, var(--public-text, #15241f) 10%, transparent);
   --ck-shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 16px 40px -16px rgb(16 24 40 / 0.16);
   --ck-radius: 20px;
   --ck-gaya-kepala: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -147,7 +147,7 @@
       color-mix(in srgb, var(--ck-accent-2) 60%, transparent),
       transparent 60%
     ),
-    linear-gradient(135deg, #16222f 0%, color-mix(in srgb, var(--ck-accent) 42%, #16222f) 100%);
+    linear-gradient(135deg, #063d31 0%, color-mix(in srgb, var(--ck-accent) 55%, #063d31) 100%);
   color: #fff;
   box-shadow: 0 32px 70px -28px rgb(16 24 40 / 0.45);
 }
@@ -223,7 +223,7 @@
 }
 
 .heroJudul em {
-  background: linear-gradient(92deg, #ffd9c2 0%, #ff9d7a 55%, #ffc24d 100%);
+  background: linear-gradient(92deg, #ffe9a8 0%, #f0c75e 55%, #e9b44c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -269,7 +269,7 @@
 
 .tombolUtama:hover {
   transform: translateY(-2px);
-  background: #ffe9dd;
+  background: #e6f3ec;
 }
 
 .tombolGaris {
@@ -861,7 +861,7 @@
   margin-top: 3rem;
   padding: 0 clamp(1.2rem, 4vw, 3rem) 1.4rem;
   border-radius: 28px 28px 0 0;
-  background: linear-gradient(160deg, #101a26 0%, #0b121c 100%);
+  background: linear-gradient(160deg, #074434 0%, #052e26 100%);
   color: #e8edf4;
 }
 
@@ -935,7 +935,7 @@
 
 .kolofonKolom > strong {
   margin-bottom: 0.8rem;
-  color: #ffab8a;
+  color: #efc65f;
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -956,7 +956,7 @@
 }
 
 .kolofonKolom a b {
-  color: rgb(255 171 138 / 0.85);
+  color: rgb(239 198 95 / 0.85);
   font-size: 0.68rem;
 }
 
@@ -1331,7 +1331,7 @@
 }
 
 .widget > strong > a {
-  color: #ffab8a;
+  color: #efc65f;
   font-weight: 800;
 }
 

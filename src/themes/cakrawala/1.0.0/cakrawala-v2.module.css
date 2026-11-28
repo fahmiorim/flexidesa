@@ -3,10 +3,10 @@
   --ck-green: var(--public-primary, #087f68);
   --ck-deep: #064b40;
   --ck-teal: #0e9b83;
-  --ck-ink: var(--public-text, #17342f);
-  --ck-muted: #657b74;
-  --ck-paper: #f5f8f5;
-  --ck-line: #e1ebe5;
+  --ck-ink: var(--public-text, #15241f);
+  --ck-muted: #68796f;
+  --ck-paper: #f6f4ec;
+  --ck-line: #e6e2d4;
   color: var(--ck-ink);
   display: block;
   width: 100%;
@@ -40,19 +40,19 @@
 /* Hero is rendered before the layout wrapper, so scope it to the active tenant marker. */
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"]) {
   position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: end;
-  width: 100%; min-height: clamp(430px, 48vw, 590px); margin: 0; padding: clamp(44px,7vw,96px) max(28px,calc((100% - 1280px)/2));
-  border-radius: 0; color: white; background: #155b46 url("./assets/cakrawala-landscape.svg") center 53%/cover no-repeat;
+  width: 100%; min-height: clamp(430px, 48vw, 590px); margin: 0 auto; padding: clamp(44px,7vw,96px) clamp(28px,6vw,80px);
+  border-radius: 24px; color: white; background: #063d31 url("./assets/cakrawala-landscape.svg") center 55%/cover no-repeat;
 }
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroTirai"]) {
   position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg,rgba(3,39,31,.78) 0%,rgba(3,55,41,.42) 54%,rgba(3,55,41,.08) 100%),linear-gradient(0deg,rgba(3,39,31,.5),transparent 60%);
+  background: linear-gradient(90deg,rgba(4,38,30,.68) 0%,rgba(4,55,41,.34) 54%,rgba(4,55,41,.06) 100%),linear-gradient(0deg,rgba(4,38,30,.45),transparent 60%);
 }
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroIsi"]) { width: min(1280px,100%); margin: 0 auto; align-items: end; }
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroTeks"]) { max-width: 720px; gap: 18px; }
-:global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroChip"]) { background: #fff3d8; color: #315444; border: 0; backdrop-filter: none; padding: 9px 16px; font-size: 12px; }
-:global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroChip"]:before) { background: #0c9b70; box-shadow: 0 0 0 4px #0c9b7030; }
+:global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroChip"]) { background: rgb(255 255 255 / .14); color: #fff; border: 1px solid rgb(255 255 255 / .3); backdrop-filter: blur(10px); padding: 9px 16px; font-size: 12px; }
+:global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroChip"]:before) { background: #f0c75e; box-shadow: 0 0 0 4px rgb(240 198 94 / .25); }
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroJudul"]) { max-width: 760px; font-size: clamp(42px,6vw,76px); line-height: .98; font-weight: 850; text-shadow: 0 3px 24px #002c2266; }
-:global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroJudul"] em) { color: #d6edaa; background: none; }
+:global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroJudul"] em) { color: #f0c75e; background: none; }
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroSub"]) { max-width: 590px; color: #f0f8f2; font-size: clamp(15px,1.5vw,18px); }
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="tombolUtama"]) { color: #fff; background: #0c9b70; border-radius: 999px; min-height: 48px; padding: 0 24px; }
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="tombolGaris"]) { border-radius: 999px; min-height: 48px; padding: 0 24px; }
