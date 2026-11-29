@@ -83,6 +83,12 @@ export const MENU_PLATFORM: readonly MenuPlatformItem[] = [
   },
   { href: "/super-admin/audit", label: "Audit Trail", icon: "≡", grup: "Akses & Audit" },
   {
+    href: "/super-admin/keamanan",
+    label: "Keamanan Akun",
+    icon: "⚿",
+    grup: "Akses & Audit",
+  },
+  {
     href: "/super-admin/kesehatan",
     label: "Kesehatan Sistem",
     icon: "✚",

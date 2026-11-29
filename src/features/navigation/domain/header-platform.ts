@@ -63,6 +63,12 @@ export const HEADER_PLATFORM: Readonly<Record<string, HeaderPlatform>> = {
     description:
       "Direktori akun pengguna desa lintas tenant: cari akun, nonaktifkan, reset sandi, dan cabut sesi dengan jejak audit.",
   },
+  "/super-admin/keamanan": {
+    eyebrow: "Akses & Audit",
+    title: "Keamanan Akun",
+    description:
+      "Ubah password akun platform Anda dan atur autentikasi dua faktor untuk melindungi akses konsol.",
+  },
   "/super-admin/kesehatan": {
     eyebrow: "Operasional",
     title: "Kesehatan Sistem",
