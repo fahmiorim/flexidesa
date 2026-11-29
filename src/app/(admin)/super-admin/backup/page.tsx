@@ -4,7 +4,12 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
 import { FormField } from "@/components/ui/form-field";
-import { PlatformCard, PlatformPageHeader } from "@/features/multi-desa/presentation/platform-ui";
+import { daftarBackupTerjadwal } from "@/features/multi-desa/application/backup-jadwal-use-cases";
+import {
+  PlatformCard,
+  PlatformEmpty,
+  PlatformPageHeader,
+} from "@/features/multi-desa/presentation/platform-ui";
 import { MAX_RESTORE_BYTES } from "@/features/pengaturan/database/domain/database";
 
 import { pastikanSuperAdmin } from "../guard";
@@ -35,6 +40,7 @@ export default async function SuperAdminBackupPage({
 }) {
   await pastikanSuperAdmin();
   const { restored } = await searchParams;
+  const backupTerjadwal = await daftarBackupTerjadwal();
 
   return (
     <>
@@ -59,13 +65,9 @@ export default async function SuperAdminBackupPage({
           <ButtonLink variant="secondary" href="/api/database/backup">
             Unduh SQL.GZ
           </ButtonLink>
-          <ButtonLink variant="secondary" href="/api/database/backup?format=sql">
-            Unduh SQL
-          </ButtonLink>
         </div>
         <p className="form-help">
-          Format SQL.GZ lebih kecil dan lebih cepat diunggah; format SQL dipakai bila perlu dibaca
-          manual.
+          Format SQL.GZ paling kecil dan paling cepat diunggah ke halaman restore di bawah.
         </p>
       </PlatformCard>
 
@@ -118,11 +120,28 @@ export default async function SuperAdminBackupPage({
         </p>
       </PlatformCard>
 
-      <PlatformCard description="Belum termasuk pada rilis ini." title="Penjadwalan dan retensi">
-        <p>
-          Backup terjadwal, penyimpanan berkas di server, dan riwayat pekerjaan belum tersedia. Saat
-          ini backup diunduh manual oleh operator platform.
-        </p>
+      <PlatformCard
+        description="Backup otomatis harian ke storage/backups/ melalui systemd timer flexidesa-backup.timer; berkas lebih tua dari 7 hari dihapus otomatis."
+        title="Backup terjadwal"
+      >
+        {backupTerjadwal.length > 0 ? (
+          <ul className="ui-catatan">
+            {backupTerjadwal.map((item) => (
+              <li key={item.nama}>
+                <code>{item.nama}</code> — {(item.ukuranByte / (1024 * 1024)).toFixed(1)} MB ·{" "}
+                {new Intl.DateTimeFormat("id-ID", {
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                }).format(new Date(item.dibuatPada))}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <PlatformEmpty
+            description="Belum ada berkas backup terjadwal. Pastikan timer flexidesa-backup.timer aktif di server (lihat deploy/systemd/)."
+            title="Belum ada backup terjadwal"
+          />
+        )}
       </PlatformCard>
     </>
   );

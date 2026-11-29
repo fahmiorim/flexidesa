@@ -117,10 +117,11 @@ describe("SuperAdminPage", () => {
 
     expect(html).not.toContain("desa tanpa domain");
     expect(html).toContain("Tidak ada tindakan tertunda");
-    expect(html).toContain("Tema paling populer");
+    expect(html).toContain("Ringkasan tema publik");
+    expect(html).not.toContain("Tema paling populer");
     expect(html).toContain("Distribusi tenant per kecamatan");
-    expect(html).toContain("Tegar");
     expect(html).toContain("Cibadak");
+    expect(html).toContain("Desa Sukamaju");
   });
 
   it("memuat ringkasan tenant, domain, dan pengguna platform setelah guard lolos", async () => {

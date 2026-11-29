@@ -27,6 +27,7 @@
     "db:backfill-wilayah": "node scripts/wilayah/backfill-kode-wilayah.mjs",
     "db:sinkron-kepala-dusun": "node scripts/pemerintahan/sinkron-kepala-dusun.mjs",
     "platform:bootstrap": "node scripts/platform/bootstrap.mjs",
+    "platform:backup-terjadwal": "node scripts/platform/backup-terjadwal.mjs",
     "prepare": "husky"
   },
   "dependencies": {

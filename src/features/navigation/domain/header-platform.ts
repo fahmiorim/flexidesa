@@ -100,12 +100,6 @@ export const HEADER_PLATFORM: Readonly<Record<string, HeaderPlatform>> = {
     description:
       "Lihat tenant yang memakai setiap tema dan kirim versi terbaru hanya kepada tenant yang memakai slug template tersebut.",
   },
-  "/super-admin/template/fondasi": {
-    eyebrow: "Template Website",
-    title: "Fondasi tenant baru",
-    description:
-      "Bacaan template fondasi yang disalin ke desa baru: role, modul, matriks akses, tema, dan menu publik. Diperbarui lewat rilis aplikasi.",
-  },
   "/super-admin/paket": {
     eyebrow: "Desa & Tenant",
     title: "Paket Langganan",
@@ -130,12 +124,6 @@ export const HEADER_PLATFORM: Readonly<Record<string, HeaderPlatform>> = {
     description:
       "Unduh salinan basis data platform atau pulihkan dari berkas SQL. Restore mengganti seluruh basis data dan memengaruhi semua desa.",
     remah: [{ label: "Operasional" }],
-  },
-  "/super-admin/pengaturan": {
-    eyebrow: "Operasional",
-    title: "Pengaturan",
-    description:
-      "Ringkasan konfigurasi aktif yang dibaca aplikasi. Nilai rahasia tidak pernah dibaca maupun ditampilkan di halaman ini.",
   },
 };
 

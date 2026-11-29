@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 
 import { createIdleActionState } from "@/lib/action-state";
@@ -44,7 +45,8 @@ export function KelolaDomain({
         Domain utama dipakai untuk mengenali tenant dari host dan tidak dapat dihapus langsung.
         Untuk menggantinya: tambahkan domain baru, klik <strong>Ganti domain utama</strong> pada
         domain tersebut, lalu hapus domain lama yang sudah menjadi alias. Alias lain hanya mengarah
-        ke desa yang sama.
+        ke desa yang sama. Status DNS/SSL domain dipantau di{" "}
+        <Link href="/super-admin/domain">halaman Domain</Link>.
       </p>
 
       {daftar.length === 0 ? (

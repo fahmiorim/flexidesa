@@ -66,7 +66,6 @@ export const MENU_PLATFORM: readonly MenuPlatformItem[] = [
     submenu: [
       { href: "/super-admin/template", label: "Katalog template" },
       { href: "/super-admin/template/penggunaan", label: "Penggunaan & pembaruan" },
-      { href: "/super-admin/template/fondasi", label: "Fondasi tenant baru" },
     ],
   },
   {
@@ -100,7 +99,6 @@ export const MENU_PLATFORM: readonly MenuPlatformItem[] = [
     icon: "⤓",
     grup: "Operasional",
   },
-  { href: "/super-admin/pengaturan", label: "Pengaturan", icon: "⚙", grup: "Operasional" },
 ] as const;
 
 /**

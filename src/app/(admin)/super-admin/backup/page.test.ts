@@ -3,9 +3,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { forbidden } from "@/lib/errors";
 
-const state = vi.hoisted(() => ({ pastikanSuperAdmin: vi.fn() }));
+const state = vi.hoisted(() => ({
+  pastikanSuperAdmin: vi.fn(),
+  daftarBackupTerjadwal: vi.fn(),
+}));
 
 vi.mock("../guard", () => ({ pastikanSuperAdmin: state.pastikanSuperAdmin }));
+
+vi.mock("@/features/multi-desa/application/backup-jadwal-use-cases", () => ({
+  daftarBackupTerjadwal: state.daftarBackupTerjadwal,
+}));
 
 async function render(restored?: string) {
   const { default: Page } = await import("./page");
@@ -17,6 +24,7 @@ async function render(restored?: string) {
 describe("SuperAdminBackupPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    state.daftarBackupTerjadwal.mockResolvedValue([]);
   });
 
   it("menolak pengguna yang bukan pengelola platform", async () => {
@@ -34,7 +42,8 @@ describe("SuperAdminBackupPage", () => {
     const html = await render();
 
     expect(html).toContain('href="/api/database/backup"');
-    expect(html).toContain('href="/api/database/backup?format=sql"');
+    expect(html).not.toContain('href="/api/database/backup?format=sql"');
+    expect(html).toContain("Backup terjadwal");
   });
 
   it("mengirim restore ke API dengan konfirmasi dan batas ukuran", async () => {

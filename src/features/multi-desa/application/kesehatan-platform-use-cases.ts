@@ -1,5 +1,6 @@
 import "server-only";
 
+import { hitungUkuranMedia } from "@/features/media/infrastructure/media-storage";
 import { daftarSemuaDomain } from "@/features/multi-desa/application/kelola-desa-use-cases";
 import { daftarPemeriksaanDomain } from "@/features/multi-desa/application/pemantauan-domain-use-cases";
 import { getKonfigurasiPlatform } from "@/features/multi-desa/application/platform-info-use-cases";
@@ -12,8 +13,8 @@ import { cekKoneksiBasisData } from "@/features/multi-desa/infrastructure/keseha
  *
  * Hanya membaca data yang memang tersedia: koneksi basis data, sebaran
  * domain/DNS/SSL dari cache pemeriksaan nyata, kondisi tenant yang perlu
- * tindakan, dan konfigurasi integrasi. Pemakaian media per tenant sengaja tidak
- * dilaporkan karena belum pernah diukur (kuota ada, pemakaian tidak dicatat).
+ * tindakan, pemakaian media per tenant (hasil pindai berkas), dan konfigurasi
+ * integrasi.
  */
 
 interface PerhatianKesehatan {
@@ -55,6 +56,14 @@ interface KesehatanPlatform {
     tteAktif: boolean;
   };
   perhatian: PerhatianKesehatan[];
+  kuota: {
+    villageId: number;
+    nama: string;
+    quotaMb: number | null;
+    usedBytes: number;
+    /** Persentase terhadap kuota; `null` bila kuota tanpa batas. */
+    persen: number | null;
+  }[];
 }
 
 export async function ambilKesehatanPlatform(): Promise<KesehatanPlatform> {
@@ -132,45 +141,42 @@ export async function ambilKesehatanPlatform(): Promise<KesehatanPlatform> {
       aksi: "Tinjau DNS",
     });
   }
-  if (tanpaDomain > 0) {
-    perhatian.push({
-      kunci: "tanpa-domain",
-      judul: `${tanpaDomain} desa tanpa domain`,
-      keterangan: "Tenant hanya dapat diakses lewat alamat bawaan.",
-      href: "/super-admin/tenant",
-      aksi: "Atur domain",
-    });
-  }
-  if (tanpaTema > 0) {
-    perhatian.push({
-      kunci: "tanpa-tema",
-      judul: `${tanpaTema} desa belum memilih tema`,
-      keterangan: "Website desa memakai tema bawaan aplikasi.",
-      href: "/super-admin/template/penggunaan",
-      aksi: "Tinjau tema",
-    });
-  }
-  if (siapPurge > 0) {
-    perhatian.push({
-      kunci: "purge",
-      judul: `${siapPurge} desa siap purge`,
-      keterangan: `Masa tenggang selesai; purge permanen menghapus data desa.`,
-      href: "/super-admin/tenant?status=siap-purge",
-      aksi: "Buka tenant",
-    });
-  }
+  // Kondisi tenant (tanpa domain/tema, siap purge) sengaja tidak diulang di
+  // sini: halaman Ringkasan sudah menampilkan panel "Perlu perhatian" untuk
+  // hal itu. Halaman ini fokus pada kesehatan teknis: basis data, SSL, DNS.
   if (!terhubung) {
     perhatian.push({
       kunci: "basis-data",
       judul: "Koneksi basis data gagal",
       keterangan: error ?? "Query pemeriksaan tidak dapat dijalankan.",
-      href: "/super-admin/pengaturan",
+      href: "/super-admin/kesehatan",
       aksi: "Periksa konfigurasi",
     });
   }
 
+  const kuota = await Promise.all(
+    rows
+      .filter((item) => item.status !== "sudah-purge")
+      .map(async (item) => {
+        const usedBytes = await hitungUkuranMedia(item.id);
+        const quotaMb = item.kuotaMediaMb;
+        return {
+          villageId: item.id,
+          nama: item.name ?? `Desa #${item.id}`,
+          quotaMb,
+          usedBytes,
+          persen:
+            quotaMb && quotaMb > 0
+              ? Math.round((usedBytes / (quotaMb * 1024 * 1024)) * 1000) / 10
+              : null,
+        };
+      }),
+  );
+  kuota.sort((a, b) => (b.persen ?? -1) - (a.persen ?? -1));
+
   return {
     basisData,
+    kuota,
     tenant: { total: rows.length, aktif, nonaktif, siapPurge, tanpaDomain, tanpaTema },
     domain: {
       total: domain.length,

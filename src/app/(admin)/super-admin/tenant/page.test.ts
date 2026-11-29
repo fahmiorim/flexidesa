@@ -148,10 +148,7 @@ describe("SuperAdminTenantPage", () => {
     expect(html).toContain("Kuota media");
     expect(html).toContain("Tegar");
     expect(html).toContain("v1.0.0");
-    expect(html).toContain("Total tenant");
-    expect(html).toContain("Total pengguna desa");
-    expect(html).toContain("Total penduduk");
-    expect(html).toContain("Domain terdaftar");
+    expect(html).not.toContain("Total tenant");
     expect(html).toContain("ui-table");
     expect(html).toContain("ui-toolbar-search");
     expect(html).toContain("Semua tenant");

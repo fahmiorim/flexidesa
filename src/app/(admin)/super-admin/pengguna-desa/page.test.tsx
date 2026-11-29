@@ -150,13 +150,13 @@ describe("SuperAdminPenggunaDesaPage", () => {
     });
   });
 
-  it("menampilkan ringkasan, tabel akun, dan aksi per akun", async () => {
+  it("menampilkan tabel akun dan aksi per akun", async () => {
     const { default: Page } = await import("./page");
 
     const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({}) }));
 
     expect(html).toContain("Direktori pengguna desa");
-    expect(html).toContain("Akun desa");
+    expect(html).not.toContain("Akun desa");
     expect(html).toContain("admin.sukamaju");
     expect(html).toContain("Desa Sukamaju");
     expect(html).toContain("Nonaktifkan");

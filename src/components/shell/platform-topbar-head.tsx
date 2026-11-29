@@ -16,6 +16,27 @@ export function PlatformTopbarHead() {
       <div className="platform-topbar-heading" id={PAGE_HEADING_SLOT_ID} />
 
       <div className="platform-topbar-tools">
+        <form
+          action="/super-admin/tenant"
+          className="platform-topbar-search"
+          method="get"
+          role="search"
+        >
+          <label className="sr-only" htmlFor="cari-platform">
+            Cari tenant
+          </label>
+          <input
+            defaultValue=""
+            id="cari-platform"
+            maxLength={120}
+            name="q"
+            placeholder="Cari desa, kode, atau slug..."
+            type="search"
+          />
+          <button className="button button-secondary" type="submit">
+            Cari
+          </button>
+        </form>
         <Link
           aria-label="Buka audit trail"
           className="platform-topbar-icon"

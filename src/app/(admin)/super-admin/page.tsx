@@ -16,7 +16,6 @@ import { hitungTrenTenant } from "@/features/multi-desa/domain/tren-tenant";
 import {
   PlatformBarList,
   PlatformCard,
-  PlatformDonut,
   PlatformEmpty,
   PlatformPageHeader,
   PlatformStat,
@@ -57,17 +56,6 @@ export default async function SuperAdminPage() {
   const totalPenggunaDesa = rows.reduce((total, item) => total + item.pengguna, 0);
   const totalPengguna = totalPenggunaDesa + penggunaPlatform.length;
   const tema = distribusiTema(rows, 5);
-  const temaDonut =
-    tema.tanpaTema > 0
-      ? [
-          ...tema.items,
-          {
-            label: "Belum bertema",
-            value: tema.tanpaTema,
-            persentase: tema.total > 0 ? Math.round((tema.tanpaTema / tema.total) * 100) : 0,
-          },
-        ]
-      : tema.items;
   const kecamatan = distribusiKecamatan(rows, 5);
   const desaBerdomain = new Set(domain.map((item) => item.villageId)).size;
   const desaTanpaDomain = rows.length - desaBerdomain;
@@ -242,28 +230,6 @@ export default async function SuperAdminPage() {
               <small>perlu memilih tema</small>
             </div>
           </div>
-        </PlatformCard>
-
-        <PlatformCard
-          actions={
-            <ButtonLink variant="secondary" href="/super-admin/template">
-              Lihat tema
-            </ButtonLink>
-          }
-          description="Lima tema teratas berdasarkan jumlah tenant yang memakainya."
-          title="Tema paling populer"
-        >
-          <PlatformDonut
-            centerLabel="desa bertema"
-            centerValue={angka.format(tema.bertema)}
-            items={temaDonut}
-            total={tema.total}
-          />
-          {tema.tanpaTema > 0 && tema.items.length > 0 ? (
-            <p className="platform-distribution-note">
-              {angka.format(tema.tanpaTema)} desa belum memilih tema dan ditandai abu-abu.
-            </p>
-          ) : null}
         </PlatformCard>
       </div>
 

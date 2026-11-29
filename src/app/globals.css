@@ -2593,6 +2593,21 @@ select.form-input {
   gap: 9px;
   margin-left: auto;
 }
+.platform-topbar-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.platform-topbar-search input {
+  width: min(240px, 40vw);
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #ece7f7;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
 .platform-topbar-icon {
   display: grid;
   width: 36px;

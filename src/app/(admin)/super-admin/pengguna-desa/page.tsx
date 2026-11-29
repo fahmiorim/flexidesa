@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { SearchToolbar } from "@/components/ui/search-toolbar";
-import { StatCard, StatGrid } from "@/components/ui/stat-card";
 import { daftarPenggunaDesa } from "@/features/multi-desa/application/pengguna-desa-use-cases";
 import { daftarDesaSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
 import { PenggunaDesaConsole } from "@/features/multi-desa/presentation/pengguna-desa-console";
@@ -19,8 +18,6 @@ export const metadata: Metadata = {
   title: "Pengguna Desa",
   robots: { index: false, follow: false },
 };
-
-const angka = new Intl.NumberFormat("id-ID");
 
 type Props = {
   searchParams: Promise<{
@@ -50,41 +47,11 @@ export default async function SuperAdminPenggunaDesaPage({ searchParams }: Props
     daftarDesaSuperAdmin(),
   ]);
 
-  const totalAktif = pengguna.filter((item) => item.active).length;
-  const totalSesi = pengguna.reduce((total, item) => total + item.sesiAktif, 0);
-  const tanpaRole = pengguna.filter((item) => item.roleSlug === null).length;
   const adaFilter = Boolean(kataKunci || villageId || aktif !== "semua");
 
   return (
     <>
       <PlatformPageHeader path="/super-admin/pengguna-desa" />
-
-      <StatGrid ariaLabel="Ringkasan pengguna desa" columns={4}>
-        <StatCard
-          label="Akun desa"
-          note="Lintas tenant sesuai filter"
-          tone="ungu"
-          value={angka.format(pengguna.length)}
-        />
-        <StatCard
-          label="Akun aktif"
-          note={`${angka.format(pengguna.length - totalAktif)} nonaktif`}
-          tone="hijau"
-          value={angka.format(totalAktif)}
-        />
-        <StatCard
-          label="Sesi aktif"
-          note="Sesi yang belum kedaluwarsa"
-          tone="biru"
-          value={angka.format(totalSesi)}
-        />
-        <StatCard
-          label="Tanpa role"
-          note="Akun tanpa role tidak dapat membuka konsol desa"
-          tone="merah"
-          value={angka.format(tanpaRole)}
-        />
-      </StatGrid>
 
       <PlatformCard
         description="Cari akun desa mana pun, lalu nonaktifkan, reset sandi, atau cabut sesinya tanpa membuka konsol desa."

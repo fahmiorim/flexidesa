@@ -53,8 +53,8 @@ describe("submenuPlatformAktif", () => {
 
 describe("MENU_PLATFORM", () => {
   it("memuat menu konsol lengkap dengan tautan unik", () => {
-    expect(MENU_PLATFORM).toHaveLength(12);
-    expect(new Set(MENU_PLATFORM.map((item) => item.href)).size).toBe(12);
+    expect(MENU_PLATFORM).toHaveLength(11);
+    expect(new Set(MENU_PLATFORM.map((item) => item.href)).size).toBe(11);
     expect(MENU_PLATFORM[0]?.href).toBe("/super-admin");
     expect(MENU_PLATFORM.every((item) => item.href.startsWith("/super-admin"))).toBe(true);
   });
@@ -93,12 +93,11 @@ describe("MENU_PLATFORM", () => {
     expect(backup?.grup).toBe("Operasional");
   });
 
-  it("menautkan katalog, penggunaan, dan fondasi template pada submenu", () => {
+  it("menautkan katalog dan penggunaan template pada submenu", () => {
     const template = MENU_PLATFORM.find((item) => item.href === "/super-admin/template");
     expect(template?.submenu?.map((item) => item.href)).toEqual([
       "/super-admin/template",
       "/super-admin/template/penggunaan",
-      "/super-admin/template/fondasi",
     ]);
   });
 });

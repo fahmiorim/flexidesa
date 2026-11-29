@@ -36,12 +36,7 @@ import { successState, toErrorState, type ActionState } from "@/lib/action-state
  * memeriksa desa sebelum mengubah data.
  */
 
-const HALAMAN = [
-  "/super-admin",
-  "/super-admin/tenant",
-  "/super-admin/domain",
-  "/super-admin/domain/tambah",
-] as const;
+const HALAMAN = ["/super-admin", "/super-admin/tenant", "/super-admin/domain"] as const;
 
 /** Ringkasan, konsol tenant, dan daftar domain memuat data yang sama. */
 function segarkanHalaman(): void {

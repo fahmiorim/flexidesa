@@ -169,14 +169,7 @@ describe("SuperAdminDomainPage", () => {
     expect(html).toContain("Cek DNS massal");
     expect(html).toContain("Kelola tenant");
     expect(html).toContain('href="/super-admin/tenant"');
-    expect(html).toContain("Total Domain");
-    expect(html).toContain("(Desa/Tenant)");
-    expect(html).toContain("Subdomain Aktif");
-    expect(html).toContain("Custom Domain");
-    expect(html).toContain("SSL Aktif");
-    expect(html).toContain("SSL Segera Expired");
-    expect(html).toContain("SSL Bermasalah");
-    expect(html).toContain("100,0% dari total");
+    expect(html).not.toContain("Total Domain");
     expect(html).toContain("Semua Kecamatan");
     expect(html).toContain("Semua Jenis Domain");
     expect(html).toContain("Semua Status");
