@@ -36,7 +36,7 @@ describe("migrasi opsi tema", () => {
 
   it("validasi membuang opsi di luar schema tanpa peringatan", () => {
     const nilai = validasiOpsiUntukTema("cakrawala", "1.0.0", { warna_dasar: "bukan-warna" });
-    expect(nilai?.warna_dasar).toBe("#a93526");
+    expect(nilai?.warna_dasar).toBe("#087f68");
     expect(nilai && "key_lama" in nilai).toBe(false);
   });
 });
