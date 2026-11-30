@@ -81,6 +81,10 @@ Jika tenant kembali ke slug tema yang pernah dipakai, opsi khusus pada baris
 tema tujuan diprioritaskan atas hasil migrasi dari tema yang sedang aktif.
 Penyimpanan opsi juga mengirim ID tema yang divalidasi; repository mengunci
 tenant dan menolak penulisan jika tema aktif sudah berubah sejak validasi.
+Distribusi versi memakai lock tenant yang sama, memproses ID desa dalam urutan
+deterministik, lalu memeriksa ulang slug dan status aktif sebelum memperbarui
+snapshot paket. Dengan begitu, distribusi yang beradu dengan pergantian tema
+tidak memperbarui versi pada baris tema yang sudah menjadi nonaktif.
 
 ## 7. Paket yang terdaftar
 
