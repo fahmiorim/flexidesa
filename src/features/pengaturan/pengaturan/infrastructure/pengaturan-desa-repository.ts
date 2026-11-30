@@ -136,8 +136,10 @@ export async function terapkanTemaDesa(
   };
   if (templateOptions) options.templateOptions = templateOptions;
   await db.transaction(async (tx) => {
+    // Serialisasi pergantian tema untuk tenant ini, termasuk jalur pengaturan desa.
+    await tx.select({ id: villages.id }).from(villages).where(eq(villages.id, villageId)).for("update");
     const [currentActive] = await tx
-      .select({ opsi: theme.opsi })
+      .select({ slug: theme.slug, opsi: theme.opsi })
       .from(theme)
       .where(and(eq(theme.villageId, villageId), eq(theme.aktif, true)))
       .limit(1);
@@ -148,18 +150,45 @@ export async function terapkanTemaDesa(
       .where(and(eq(theme.villageId, villageId), eq(theme.slug, template.slug)))
       .limit(1);
     if (same) {
-      const previous = bacaObjek(currentActive?.opsi ?? same.opsi);
+      // Pulihkan konfigurasi yang memang tersimpan untuk tema tujuan.
+      const previous = bacaObjek(same.opsi);
+      const tersimpan =
+        previous.templateOptions &&
+        typeof previous.templateOptions === "object" &&
+        !Array.isArray(previous.templateOptions)
+          ? (previous.templateOptions as Record<string, unknown>)
+          : {};
+      const migrasi =
+        options.templateOptions &&
+        typeof options.templateOptions === "object" &&
+        !Array.isArray(options.templateOptions)
+          ? (options.templateOptions as Record<string, unknown>)
+          : {};
+      const optionsTarget = {
+        ...options,
+        templateOptions: { ...migrasi, ...tersimpan },
+      };
       await tx
         .update(theme)
         .set({
           nama: template.nama,
           versi: template.versi,
           aktif: true,
-          opsi: JSON.stringify({ ...previous, ...options }),
+          opsi: JSON.stringify({ ...previous, ...optionsTarget }),
         })
         .where(and(eq(theme.villageId, villageId), eq(theme.id, same.id)));
     } else {
       const previous = bacaObjek(currentActive?.opsi ?? null);
+      if (currentActive && currentActive.slug !== template.slug) {
+        const branding =
+          previous.branding && typeof previous.branding === "object" && !Array.isArray(previous.branding)
+            ? { ...(previous.branding as Record<string, unknown>) }
+            : null;
+        if (branding) {
+          delete branding.warnaUtama;
+          previous.branding = branding;
+        }
+      }
       await tx.insert(theme).values({
         villageId,
         slug: template.slug,
