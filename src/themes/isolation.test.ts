@@ -71,6 +71,13 @@ describe("isolasi aset tema", () => {
     expect(galeri).toContain("background: var(--public-secondary");
   });
 
+  it("tema aktif dengan opsi NULL tetap memakai token/default tema", () => {
+    const loader = source("src/features/info-desa/publik/application/website-admin.ts");
+    expect(loader).toContain("if (!active) return null");
+    expect(loader).toContain('JSON.parse(active.opsi ?? "{}")');
+    expect(loader).not.toContain("if (!active?.opsi) return null");
+  });
+
   it("renderer meneruskan token tenant yang sudah diselesaikan ke layout paket", () => {
     const renderer = source("src/themes/renderer.tsx");
     expect(renderer).toContain("primary: warnaDasarDari(opsi) ?? tema.primary");
