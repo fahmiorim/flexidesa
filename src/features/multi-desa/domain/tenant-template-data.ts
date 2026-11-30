@@ -1660,8 +1660,8 @@ export const TENANT_TEMPLATE = {
     { roleSlug: "administrator", moduleSlug: "log-aktivitas", access: "manage" },
   ],
   tema: {
-    slug: "esensi",
-    nama: "Esensi",
+    slug: "arunika",
+    nama: "Arunika",
     versi: "1.0.0",
     opsi: null,
   },
