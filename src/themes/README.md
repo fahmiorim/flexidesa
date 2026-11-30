@@ -115,6 +115,7 @@ opsi tidak menulis ke baris yang salah atau memakai hasil migrasi kedaluwarsa.
 - `cakrawala@1.0.0`
 - `samudra@1.0.0`
 - `songket@1.0.0`
+- `senja@1.0.0`
 
 Tes `registry.test.ts` memeriksa identitas manifest, surface, widget, dan konfigurasi. Tes `isolation.test.ts` menjaga agar stylesheet tema tidak bocor ke root layout. Tes `route-coverage.test.ts` memastikan route publik memakai adapter tema yang disetujui.
 
@@ -163,6 +164,17 @@ bukan hanya memasang atribut `data-surface`.
   (`ThemeDefinition.profil/berita/statistik`); route tetap menyiapkan data
   dari use case yang sama, sehingga filter, paginasi, tabel, peta, dan aksi
   halaman seperti tombol cetak tidak hilang.
+- **Senja** memakai kanvas krem hangat dengan panel senja bergradasi
+  (sienna pekat ke amber), cakram matahari terbenam pada hero dan footer,
+  kartu kaca, serta bento layanan. Setiap surface diberi latar dan ritme
+  berbeda: profil bergaya dossier hangat, konten bergaya editorial
+  berkartu, data berkanvas krem dengan tabel bernuansa oranye, media
+  berkanvas gradasi senja muda, dan layanan berkanvas formulir dengan
+  kontrol bertoken. Senja juga menyediakan renderer native per route untuk
+  `profil`, `berita`, `statistik`, `galeri`, `detail album galeri`, dan
+  `layanan surat` (`ThemeDefinition.profil/berita/statistik`); route tetap
+  menyiapkan data dari use case yang sama, sehingga filter, paginasi,
+  tabel, peta, dan aksi halaman seperti tombol cetak tidak hilang.
 
 Kontrak ini dijaga oleh `surface-visuals.test.ts`. Pemetaan route ke surface
 dijaga oleh `route-coverage.test.ts`. Perubahan tampilan visual tetap perlu

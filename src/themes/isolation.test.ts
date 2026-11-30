@@ -28,7 +28,7 @@ describe("isolasi aset tema", () => {
   it("root layout hanya memuat fondasi global, bukan stylesheet paket tema", () => {
     const rootLayout = source("src/app/layout.tsx");
     expect(rootLayout).toContain('import "./globals.css";');
-    expect(rootLayout).not.toMatch(/themes\/(arunika|cakrawala|samudra|songket)\/.*\.css/);
+    expect(rootLayout).not.toMatch(/themes\/(arunika|cakrawala|samudra|songket|senja)\/.*\.css/);
   });
 
   it.each([
@@ -36,6 +36,7 @@ describe("isolasi aset tema", () => {
     ["cakrawala", "src/themes/cakrawala/1.0.0/layout.tsx", "./cakrawala-v2.module.css"],
     ["samudra", "src/themes/samudra/1.0.0/layout.tsx", "./theme.module.css"],
     ["songket", "src/themes/songket/1.0.0/layout.tsx", "./theme.module.css"],
+    ["senja", "src/themes/senja/1.0.0/layout.tsx", "./theme.module.css"],
   ])("%s memuat stylesheet modul dari paketnya sendiri", (_slug, layoutPath, importPath) => {
     const layout = source(layoutPath);
     expect(layout).toContain(`from "${importPath}"`);
@@ -250,6 +251,11 @@ describe("isolasi aset tema", () => {
     const songket = source("src/themes/songket/1.0.0/theme.module.css");
     expect(songket).toContain("--sk-radius: var(--public-radius");
     expect(songket).toContain("--sk-kepala: var(--public-heading-font");
+    const senja = source("src/themes/senja/1.0.0/theme.module.css");
+    expect(senja).toContain("--sj-radius: var(--public-radius");
+    expect(senja).toContain("--sj-kepala: var(--public-heading-font");
+    expect(senja).toContain("--sj-kanvas: var(--public-background");
+    expect(senja).toContain("background: var(--sj-kanvas)");
   });
 
   it("surface khusus Cakrawala dan Samudra tetap mengikuti warna latar tenant", () => {
@@ -343,7 +349,7 @@ describe("isolasi aset tema", () => {
   });
 
   it("aset preview katalog tetap berada di public/themes per tema", () => {
-    for (const slug of ["arunika", "cakrawala", "samudra", "songket"]) {
+    for (const slug of ["arunika", "cakrawala", "samudra", "songket", "senja"]) {
       expect(existsSync(join(ROOT, "public", "themes", slug, "preview.svg"))).toBe(true);
     }
   });

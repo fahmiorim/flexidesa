@@ -30,6 +30,12 @@ const paket = [
     pages: "src/themes/songket/1.0.0/pages.tsx",
     css: "src/themes/songket/1.0.0/theme.module.css",
   },
+  {
+    slug: "senja",
+    prefix: "surface",
+    pages: "src/themes/senja/1.0.0/pages.tsx",
+    css: "src/themes/senja/1.0.0/theme.module.css",
+  },
 ] as const;
 
 function source(path: string) {
@@ -64,6 +70,7 @@ describe("visual surface paket tema", () => {
       cakrawala: ["@media (max-width: 900px)", "@media (max-width: 620px)"],
       samudra: ["@media (max-width: 900px)", "@media (max-width: 620px)"],
       songket: ["@media (max-width: 900px)", "@media (max-width: 620px)"],
+      senja: ["@media (max-width: 900px)", "@media (max-width: 620px)"],
     } as const;
     for (const tema of paket) {
       const css = source(tema.css);

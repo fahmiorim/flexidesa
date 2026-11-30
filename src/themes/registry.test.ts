@@ -15,6 +15,7 @@ import {
   validasiRegistry,
 } from "./registry";
 import configSamudra from "./samudra/1.0.0/config.json";
+import configSenja from "./senja/1.0.0/config.json";
 import { migrasiOpsiVersi, parseConfigOpsi, SURFACE_WAJIB, validasiOpsiTenant } from "./types";
 
 describe("registry tema", () => {
@@ -203,6 +204,24 @@ describe("registry tema", () => {
     expect(typeof paket?.galeriAlbum, "songket detail album").toBe("function");
     expect(typeof paket?.surat, "songket surat").toBe("function");
     expect(typeof paket?.footer, "songket footer").toBe("function");
+  });
+
+  it("senja menyediakan renderer native untuk profil, berita, statistik, galeri, dan surat", () => {
+    const paket = TEMA_REGISTRY["senja@1.0.0"];
+    expect(typeof paket?.profil, "senja profil").toBe("function");
+    expect(typeof paket?.berita, "senja berita").toBe("function");
+    expect(typeof paket?.statistik, "senja statistik").toBe("function");
+    expect(typeof paket?.galeri, "senja galeri").toBe("function");
+    expect(typeof paket?.galeriAlbum, "senja detail album").toBe("function");
+    expect(typeof paket?.surat, "senja surat").toBe("function");
+    expect(typeof paket?.footer, "senja footer").toBe("function");
+  });
+
+  it("paket senja memakai tujuh opsi dengan default oranye senja", () => {
+    const senja = parseConfigOpsi(configSenja);
+    expect(senja).toHaveLength(7);
+    expect(senja.map((o) => o.key)).toEqual(parseConfigOpsi(configCakrawala).map((o) => o.key));
+    expect(senja.find((o) => o.key === "warna_dasar")?.default).toBe("#c2410c");
   });
 
   it("setiap preview manifest menunjuk aset statis yang tersedia", () => {

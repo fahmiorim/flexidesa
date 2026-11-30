@@ -21,6 +21,20 @@ import manifestSamudra from "./samudra/1.0.0/manifest.json";
 import { halamanSamudra } from "./samudra/1.0.0/pages";
 import { ProfilSamudra } from "./samudra/1.0.0/profil-samudra";
 import { widgetSamudra } from "./samudra/1.0.0/widgets";
+import { BerandaSenja } from "./senja/1.0.0/beranda";
+import { BeritaSenja } from "./senja/1.0.0/berita-senja";
+import configSenja from "./senja/1.0.0/config.json";
+import { FooterSenja } from "./senja/1.0.0/footer";
+import { AlbumGaleriSenja } from "./senja/1.0.0/galeri-album-senja";
+import { GaleriSenja } from "./senja/1.0.0/galeri-senja";
+import { HeroSenja } from "./senja/1.0.0/hero";
+import LayoutSenja from "./senja/1.0.0/layout";
+import manifestSenja from "./senja/1.0.0/manifest.json";
+import { halamanSenja } from "./senja/1.0.0/pages";
+import { ProfilSenja } from "./senja/1.0.0/profil-senja";
+import { StatistikSenja } from "./senja/1.0.0/statistik-senja";
+import { SuratSenja } from "./senja/1.0.0/surat-senja";
+import { widgetSenja } from "./senja/1.0.0/widgets";
 import { BerandaSongket } from "./songket/1.0.0/beranda";
 import { BeritaSongket } from "./songket/1.0.0/berita-songket";
 import configSongket from "./songket/1.0.0/config.json";
@@ -134,12 +148,30 @@ const SONGKET: ThemeDefinition = definisi(
   SuratSongket,
 );
 
+const SENJA: ThemeDefinition = definisi(
+  manifestSenja as ThemeManifest,
+  configSenja,
+  LayoutSenja,
+  halamanSenja,
+  widgetSenja,
+  HeroSenja,
+  BerandaSenja,
+  FooterSenja,
+  ProfilSenja,
+  BeritaSenja,
+  StatistikSenja,
+  GaleriSenja,
+  AlbumGaleriSenja,
+  SuratSenja,
+);
+
 /** Pasangan `slug@version` → definisi paket. */
 export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   "arunika@1.0.0": ARUNIKA,
   "cakrawala@1.0.0": CAKRAWALA,
   "samudra@1.0.0": SAMUDRA,
   "songket@1.0.0": SONGKET,
+  "senja@1.0.0": SENJA,
 };
 
 /**

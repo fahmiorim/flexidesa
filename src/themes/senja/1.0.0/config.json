@@ -1,0 +1,75 @@
+[
+  {
+    "default": "#c2410c",
+    "description": "Warna utama Senja; oranye senja pekat direkomendasikan",
+    "group": "Umum",
+    "key": "warna_dasar",
+    "label": "Warna Dasar Tema",
+    "readonly": false,
+    "type": "color-picker"
+  },
+  {
+    "attributes": { "class": "select2" },
+    "default": "1",
+    "description": "Tampilkan ringkasan statistik desa pada website",
+    "group": "Umum",
+    "key": "statistik_desa",
+    "label": "Statistik Desa",
+    "options": { "0": "Tidak", "1": "Ya" },
+    "readonly": false,
+    "type": "select"
+  },
+  {
+    "attributes": { "class": "select2" },
+    "default": "1",
+    "description": "Tampilkan jam pada website",
+    "group": "Umum",
+    "key": "jam",
+    "label": "Jam",
+    "options": { "0": "Tidak", "1": "Ya" },
+    "readonly": false,
+    "type": "select"
+  },
+  {
+    "attributes": { "class": "select2" },
+    "default": "1",
+    "description": "Tampilkan pintasan masuk admin dan layanan mandiri",
+    "group": "Umum",
+    "key": "pintasan_masuk",
+    "label": "Pintasan Masuk",
+    "options": { "0": "Tidak", "1": "Ya" },
+    "readonly": false,
+    "type": "select"
+  },
+  {
+    "default": null,
+    "description": "Foto fallback saat tenant belum mengunggah gambar",
+    "group": "Umum",
+    "key": "foto_tidak_tersedia",
+    "label": "Foto Tidak Tersedia",
+    "readonly": false,
+    "type": "unggah"
+  },
+  {
+    "attributes": { "max": 50, "min": 1, "step": 1 },
+    "default": 10,
+    "description": "Jumlah pembangunan dalam satu halaman",
+    "group": "Pembangunan",
+    "key": "jumlah_pembangunan_perhalaman",
+    "label": "Jumlah Pembangunan Perhalaman",
+    "options": null,
+    "readonly": false,
+    "type": "input-number"
+  },
+  {
+    "attributes": { "max": 50, "min": 1, "step": 1 },
+    "default": 10,
+    "description": "Jumlah pengaduan dalam satu halaman",
+    "group": "Pengaduan",
+    "key": "jumlah_pengaduan_perhalaman",
+    "label": "Jumlah Pengaduan Perhalaman",
+    "options": null,
+    "readonly": false,
+    "type": "input-number"
+  }
+]
