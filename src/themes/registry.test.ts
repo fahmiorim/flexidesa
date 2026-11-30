@@ -63,6 +63,46 @@ describe("registry tema", () => {
     ).toThrow(/di luar rentang/);
   });
 
+
+  it("tidak menerima properti bawaan object sebagai opsi select", () => {
+    expect(() =>
+      parseConfigOpsi([
+        {
+          key: "pilihan",
+          label: "Pilihan",
+          type: "select",
+          default: "toString",
+          options: { valid: "Valid" },
+        },
+      ]),
+    ).toThrow(/Default opsi select/);
+
+    const definisi = parseConfigOpsi([
+      {
+        key: "pilihan",
+        label: "Pilihan",
+        type: "select",
+        default: "valid",
+        options: { valid: "Valid" },
+      },
+    ]);
+    expect(validasiOpsiTenant(definisi, { pilihan: "constructor" }).pilihan).toBe("valid");
+  });
+
+  it("menolak batas angka non-finite", () => {
+    expect(() =>
+      parseConfigOpsi([
+        {
+          key: "jumlah",
+          label: "Jumlah",
+          type: "input-number",
+          default: 2,
+          attributes: { min: Number.NEGATIVE_INFINITY, max: 10 },
+        },
+      ]),
+    ).toThrow(/config.json tema tidak valid/);
+  });
+
   it("menolak slug/versi asing (tidak terdaftar)", async () => {
     const { resolveTema } = await import("./registry");
     expect(resolveTema("kejahatan", "9.9.9")).toBeNull();
