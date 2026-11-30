@@ -18,6 +18,7 @@ import {
   listTemplateWebsite,
   listVersiTemplateWebsite,
   opsiTemaTenant,
+  opsiTemaTenantUntukSlug,
   setStatusTemplateWebsite,
   slugTemplateDipakai,
   terapkanTemplateKeDesaRepo,
@@ -208,11 +209,16 @@ export async function gantiTemplateDesa(input: {
   // Opsi tenant lama dimigrasikan ke schema paket tujuan agar ganti template
   // dari Super Admin tidak menghapus opsi yang masih berlaku.
   const [sebelum] = await opsiTemaTenant([villageId]);
-  const opsiLama = opsiTersimpan(sebelum?.opsi) ?? {};
-  // Warna dasar adalah identitas paket: saat pindah paket, warna lama
-  // (mis. merah Cakrawala) tidak boleh terbawa ke tema baru (mis. teal Samudra).
-  // Opsi lain yang netral (page-size, foto) tetap dipertahankan.
-  if (sebelum && sebelum.slug !== template.slug) delete opsiLama.warna_dasar;
+  const temaTujuanTersimpan = await opsiTemaTenantUntukSlug(villageId, template.slug);
+  // Jika tema tujuan pernah dipakai, migrasikan preferensinya sendiri. Jika
+  // belum, gunakan opsi tema aktif sebagai sumber migrasi lintas paket.
+  const sumberOpsi = temaTujuanTersimpan ?? sebelum;
+  const opsiLama = opsiTersimpan(sumberOpsi?.opsi) ?? {};
+  // Warna dasar hanya dibuang saat opsi yang dimigrasikan berasal dari tema
+  // aktif berbeda; preferensi warna tema tujuan harus tetap dipertahankan.
+  if (!temaTujuanTersimpan && sebelum && sebelum.slug !== template.slug) {
+    delete opsiLama.warna_dasar;
+  }
   const migrasi = migrasiOpsiUntukTema(template.slug, template.version, opsiLama);
   if (!migrasi) {
     throw conflict("Template ini belum memiliki paket tema berkode di registry aplikasi.");
