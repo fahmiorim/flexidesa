@@ -81,6 +81,12 @@ Jika tenant kembali ke slug tema yang pernah dipakai, opsi khusus pada baris
 tema tujuan diprioritaskan atas hasil migrasi dari tema yang sedang aktif.
 Penyimpanan opsi juga mengirim ID tema yang divalidasi; repository mengunci
 tenant dan menolak penulisan jika tema aktif sudah berubah sejak validasi.
+Restore backup desa juga mengunci baris induk tenant sebelum memulihkan tema.
+Slug dan versi tema dari backup harus tersedia pada registry yang dikompilasi;
+opsi paket dimigrasikan ke schema versi tersebut sebelum disimpan. Backup lama
+yang menunjuk paket yang sudah tidak tersedia ditolak agar tidak mengaktifkan
+tema yang tidak dapat dirender.
+
 Distribusi versi memakai lock tenant yang sama, memproses ID desa dalam urutan
 deterministik, lalu memeriksa ulang slug dan status aktif sebelum memperbarui
 snapshot paket. Snapshot opsi yang dipakai untuk migrasi juga dibandingkan
