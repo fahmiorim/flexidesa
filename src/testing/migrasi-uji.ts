@@ -1,23 +1,21 @@
 import { migrate } from "drizzle-orm/mysql2/migrator";
-import mysql, { type RowDataPacket } from "mysql2/promise";
+import mysql from "mysql2/promise";
 
 import { validasiDatabaseUji } from "./db-test-guard";
 
 /**
- * Menjalankan migrasi basis data uji di bawah kunci MySQL.
+ * Menjalankan migrasi basis data uji setelah memvalidasi ulang target.
  *
- * Beberapa berkas `*.integration.test.ts` berjalan paralel dan masing-masing
- * memanggil `migrate()` pada basis data yang sama. Tanpa kunci, dua proses dapat
- * mengeksekusi migrasi yang sama dan salah satunya gagal dengan
- * `ER_TABLE_EXISTS_ERROR`. Kunci dilepas di blok `finally` dan juga otomatis
- * bila koneksi tertutup.
+ * Serialisasi antar-file integration test dikonfigurasi pada
+ * `vitest.integration.config.mts`. Lock MySQL dari koneksi terpisah tidak
+ * melindungi migrator Drizzle yang memakai koneksi pool lain, sehingga
+ * sinkronisasi dilakukan oleh runner test, bukan lock yang memberi rasa aman
+ * palsu.
  *
- * Guard environment lengkap dijalankan ulang di sini **sebelum** koneksi
- * dibuka: `NODE_ENV=test`, `TEST_DATABASE_ACK=1`, dan `TEST_DATABASE_URL` yang
- * valid. Pemanggil langsung tidak dapat memigrasi database hanya dengan DSN
- * yang lolos pemeriksaan host/nama. `DATABASE_URL` (yang dipakai pool Drizzle)
- * juga wajib sama dengan DSN tervalidasi agar migrasi tidak menulis ke database
- * lain. Koneksi lock memakai opsi eksplisit dari guard, bukan string URL.
+ * Guard environment lengkap dijalankan ulang di sini **sebelum** migrasi:
+ * `NODE_ENV=test`, `TEST_DATABASE_ACK=1`, dan `TEST_DATABASE_URL` valid.
+ * `DATABASE_URL` yang dipakai pool Drizzle juga wajib sama dengan DSN
+ * tervalidasi agar migrasi tidak menulis ke database lain.
  */
 export async function jalankanMigrasiUji(
   db: Parameters<typeof migrate>[0],
@@ -37,21 +35,7 @@ export async function jalankanMigrasiUji(
     );
   }
 
-  const koneksi = await mysql.createConnection(konfigurasi.opsiKoneksi);
-  const kunci = "sid_desa_migrasi_uji";
-  try {
-    const [baris] = await koneksi.query<(RowDataPacket & { ok: number })[]>(
-      "SELECT GET_LOCK(?, 120) AS ok",
-      [kunci],
-    );
-    if (Number(baris[0]?.ok) !== 1) {
-      throw new Error("Gagal memperoleh kunci migrasi basis data uji (timeout).");
-    }
-    await migrate(db, { migrationsFolder: opsi.migrationsFolder });
-  } finally {
-    await koneksi.query("SELECT RELEASE_LOCK(?)", [kunci]);
-    await koneksi.end();
-  }
+  await migrate(db, { migrationsFolder: opsi.migrationsFolder });
 }
 
 /**
