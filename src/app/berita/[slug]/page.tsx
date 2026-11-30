@@ -17,6 +17,7 @@ import { mediaUrl } from "@/lib/media-url";
 import { sanitasiHtml, teksPolos } from "@/lib/sanitize";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
+import { PublicThemeSurface } from "../../public-theme-surface";
 import styles from "../berita.module.css";
 import { KomentarBerita } from "./komentar-berita";
 
@@ -99,6 +100,7 @@ export default async function DetailBeritaPage({ params }: Props) {
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/berita" />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/berita" surface="konten">
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <nav aria-label="Breadcrumb">
@@ -359,6 +361,7 @@ export default async function DetailBeritaPage({ params }: Props) {
           </aside>
         </div>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
