@@ -51,6 +51,7 @@ const ROUTE_PUBLIK = [
 
 const ADAPTER = [
   "TemaRenderer",
+  "PublicThemeSurface",
   "PublicShell",
   "GalleryShell",
   "PublicSiteHeader",
