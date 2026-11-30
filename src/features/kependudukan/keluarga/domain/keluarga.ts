@@ -301,8 +301,7 @@ export function keluargaLabel(keluarga: Pick<KeluargaDTO, "number">): string {
 // --- Riwayat perubahan anggota ---------------------------------------------
 
 /** Jenis perubahan keanggotaan yang dicatat. */
-const AKSI_LOG_ANGGOTA = ["added", "removed", "role_changed"] as const;
-type AksiLogAnggota = (typeof AKSI_LOG_ANGGOTA)[number];
+type AksiLogAnggota = "added" | "removed" | "role_changed";
 
 export const AKSI_LOG_LABELS: Readonly<Record<AksiLogAnggota, string>> = {
   added: "Ditambahkan",
