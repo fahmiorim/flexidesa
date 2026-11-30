@@ -165,6 +165,19 @@ export async function listVersiTemplateWebsite(
     .orderBy(desc(websiteTemplateVersions.createdAt), desc(websiteTemplateVersions.id));
 }
 
+/** Preferensi tema tertentu milik tenant, termasuk baris tema nonaktif. */
+export async function opsiTemaTenantUntukSlug(
+  villageId: number,
+  slug: string,
+): Promise<{ id: number; slug: string; versi: string; opsi: string | null } | null> {
+  const [row] = await db
+    .select({ id: theme.id, slug: theme.slug, versi: theme.versi, opsi: theme.opsi })
+    .from(theme)
+    .where(and(eq(theme.villageId, villageId), eq(theme.slug, slug)))
+    .limit(1);
+  return row ?? null;
+}
+
 /** Tenant yang memakai template ini sebagai tema aktif. */
 export async function listPenggunaanTemplateWebsite(
   template: Pick<TemplateWebsiteRow, "slug">,
@@ -281,7 +294,9 @@ export async function terapkanTemplateKeDesaRepo(
           : {};
       const optionsTarget = {
         ...options,
-        templateOptions: { ...opsiMigrasi, ...opsiTemaTersimpan },
+        // Opsi migrasi berasal dari preferensi tema tujuan (jika sudah ada),
+        // sehingga hasil migrasi/default schema harus menjadi nilai final.
+        templateOptions: { ...opsiTemaTersimpan, ...opsiMigrasi },
       };
       await tx
         .update(theme)
