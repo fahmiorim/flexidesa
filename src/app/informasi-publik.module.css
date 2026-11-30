@@ -1,15 +1,15 @@
 .site {
   min-height: 100vh;
-  background: #f7f9fd;
-  color: #17213b;
+  background: var(--public-background, #f7f9fd);
+  color: var(--public-text, #17213b);
 }
 .container {
   width: min(1120px, calc(100% - 48px));
   margin-inline: auto;
 }
 .header {
-  background: #fff;
-  border-bottom: 1px solid #e8edf5;
+  background: var(--public-surface, #fff);
+  border-bottom: 1px solid color-mix(in srgb, var(--public-text, #17213b) 12%, transparent);
 }
 .headerInner {
   min-height: 82px;
@@ -36,23 +36,23 @@
   font-weight: 800;
 }
 .brand small {
-  color: #7d8aa0;
+  color: color-mix(in srgb, var(--public-text, #17213b) 58%, transparent);
   font-size: 10px;
 }
 .nav {
   display: flex;
   gap: 24px;
-  color: #5a6680;
+  color: var(--public-text, #5a6680);
   font-size: 12px;
   font-weight: 700;
 }
 .nav a:hover {
-  color: #0b65f5;
+  color: var(--public-primary, #0b65f5);
 }
 .login {
   padding: 11px 17px;
   border-radius: 9px;
-  background: #0b65f5;
+  background: var(--public-primary, #0b65f5);
   color: white;
   font-size: 11px;
   font-weight: 800;
@@ -254,7 +254,7 @@
   font-size: 12px;
 }
 .footer {
-  background: #0d2136;
+  background: var(--public-secondary, #0d2136);
   color: #fff;
 }
 .footerInner {
