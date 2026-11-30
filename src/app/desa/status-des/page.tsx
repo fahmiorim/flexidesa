@@ -15,6 +15,7 @@ import {
 } from "@/features/program-data-desa/idm/domain/idm";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
+import { PublicThemeSurface } from "../../public-theme-surface";
 import styles from "./status-des.module.css";
 
 export const metadata: Metadata = {
@@ -70,6 +71,7 @@ export default async function StatusDesaPublikPage({
         logoUrl={logoUrl}
       />
 
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={alamat} activePath="/desa/status-des" surface="data">
       <section className={styles.hero}>
         <div className={styles.container}>
           <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
@@ -246,6 +248,7 @@ export default async function StatusDesaPublikPage({
         </div>
       </div>
 
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={alamat} logoUrl={logoUrl} />
     </main>
   );
