@@ -11,6 +11,7 @@ import { muatTemaPublik } from "@/features/info-desa/publik/application/website-
 import { plainText } from "@/lib/plain-text";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
+import { PublicThemeSurface } from "../../public-theme-surface";
 import styles from "./detail-agenda.module.css";
 
 export const dynamic = "force-dynamic";
@@ -62,6 +63,7 @@ export default async function DetailAgendaPage({ params }: Props) {
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/agenda" />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/agenda" surface="konten">
       <section className={styles.hero}>
         <div>
           <nav>
@@ -172,6 +174,7 @@ export default async function DetailAgendaPage({ params }: Props) {
           </aside>
         </div>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
