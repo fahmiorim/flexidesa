@@ -74,7 +74,7 @@ describe("isolasi aset tema", () => {
   it("pergantian template mempertahankan opsi khusus milik paket tujuan", () => {
     const repository = source("src/features/multi-desa/infrastructure/template-website-repository.ts");
     expect(repository).toContain("const previous = bacaObjek(same.opsi)");
-    expect(repository).toContain("...opsiMigrasi, ...opsiTemaTersimpan");
+    expect(repository).toContain("...opsiTemaTersimpan, ...opsiMigrasi");
     expect(repository).toContain('.for("update")');
   });
 
@@ -89,7 +89,7 @@ describe("isolasi aset tema", () => {
     const repository = source("src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts");
     expect(repository).toContain('.for("update")');
     expect(repository).toContain("const previous = bacaObjek(same.opsi)");
-    expect(repository).toContain("...migrasi, ...tersimpan");
+    expect(repository).toContain("...tersimpan, ...migrasi");
     expect(repository).toContain("delete branding.warnaUtama");
   });
 
@@ -118,6 +118,19 @@ describe("isolasi aset tema", () => {
     expect(useCase).toContain("Versi tema baru belum tersedia di registry aplikasi");
     expect(useCase).toContain("Versi paket tema tidak tersedia di registry aplikasi");
     expect(distribusi).toContain("opsiAsal && !opsiAsal.has(villageId)");
+  });
+
+  it("tema nonaktif dimigrasikan dari preferensi slug tujuan saat dipakai kembali", () => {
+    const superAdminRepo = source("src/features/multi-desa/infrastructure/template-website-repository.ts");
+    const superAdminUseCase = source("src/features/multi-desa/application/template-website-use-cases.ts");
+    const settingsRepo = source("src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts");
+    const settingsUseCase = source("src/features/pengaturan/pengaturan/application/pengaturan-desa-use-cases.ts");
+    expect(superAdminRepo).toContain("opsiTemaTenantUntukSlug");
+    expect(superAdminRepo).toContain("...opsiTemaTersimpan, ...opsiMigrasi");
+    expect(superAdminUseCase).toContain("const sumberOpsi = temaTujuanTersimpan ?? sebelum");
+    expect(settingsRepo).toContain("export async function bacaTemaDesa(villageId: number, slug: string)");
+    expect(settingsRepo).toContain("...tersimpan, ...migrasi");
+    expect(settingsUseCase).toContain("const sumberOpsi = temaTujuanTersimpan ?? lama");
   });
 
   it("pergantian tema menolak snapshot tema aktif yang sudah kedaluwarsa", () => {
