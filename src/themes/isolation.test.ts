@@ -85,6 +85,23 @@ describe("isolasi aset tema", () => {
     expect(repository).toContain("delete branding.warnaUtama");
   });
 
+  it("jalur Pengaturan Desa memakai isolasi dan penyimpanan opsi per tema yang sama", () => {
+    const repository = source("src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts");
+    expect(repository).toContain('.for("update")');
+    expect(repository).toContain("const previous = bacaObjek(same.opsi)");
+    expect(repository).toContain("...migrasi, ...tersimpan");
+    expect(repository).toContain("delete branding.warnaUtama");
+  });
+
+  it("penyimpanan opsi mengunci tenant dan memeriksa ulang id tema aktif", () => {
+    const repository = source("src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts");
+    const useCase = source("src/features/pengaturan/pengaturan/application/pengaturan-desa-use-cases.ts");
+    expect(repository).toContain("expectedThemeId: number");
+    expect(repository).toContain("aktif.id !== expectedThemeId");
+    expect(useCase).toContain("simpanOpsiTemaDesaRepo(villageId, nilai, aktif.id)");
+    expect(useCase).toContain("Tema website berubah saat opsi disimpan");
+  });
+
   it("tema aktif dengan opsi NULL tetap memakai token/default tema", () => {
     const loader = source("src/features/info-desa/publik/application/website-admin.ts");
     expect(loader).toContain("if (!active) return null");
