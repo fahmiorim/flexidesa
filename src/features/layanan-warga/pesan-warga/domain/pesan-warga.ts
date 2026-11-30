@@ -12,8 +12,7 @@ export const pesanWargaSchema = z.object({
     .max(PANJANG_MAKS_PESAN, `Pesan maksimal ${PANJANG_MAKS_PESAN} karakter.`),
 });
 
-const PENGIRIM_PESAN = ["warga", "operator"] as const;
-type PengirimPesan = (typeof PENGIRIM_PESAN)[number];
+type PengirimPesan = "warga" | "operator";
 
 /** Nilai `pengirim` dari DB; nilai asing dianggap pesan warga. */
 export function pengirimPesan(value: string): PengirimPesan {
