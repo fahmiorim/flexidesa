@@ -59,7 +59,7 @@ export async function PublicShell({
       <header className={styles.header} data-varian={tema?.layout ?? "klasik"}>
         <div className={styles.container + " " + styles.headerInner}>
           <Link href="/" className={styles.brand}>
-            {showMark ? <Image src="/images/logo.png" alt="" width={42} height={42} /> : null}
+            {showMark && tema?.logoTampil !== false ? <Image src="/images/logo.png" alt="" width={42} height={42} /> : null}
             <span>
               <strong>{tema?.judulHero || villageName}</strong>
               <small>{brandLabel}</small>
