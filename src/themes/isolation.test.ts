@@ -165,6 +165,12 @@ describe("isolasi aset tema", () => {
     expect(arunika).toContain("color: var(--public-text");
   });
 
+
+  it("aturan token global tidak memaksa warna tombol semua kelas primary", () => {
+    const layout = source("src/app/public-site-layout.tsx");
+    expect(layout).not.toContain('[class*="primary"]{background-color:var(--public-primary)');
+  });
+
   it("navigasi Galeri tetap dapat diakses pada layar kecil", () => {
     const gallery = source("src/app/galeri/galeri.module.css");
     expect(gallery).toContain("overflow-x: auto");
