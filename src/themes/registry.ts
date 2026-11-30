@@ -177,6 +177,11 @@ export function validasiRegistry(): string[] {
     if (!Array.isArray(surfaceRaw)) errors.push(`${key} manifest.surfaces harus berupa array`);
     const surfaceUnik = new Set(surfaces);
     if (surfaceUnik.size !== surfaces.length) errors.push(`${key} memiliki surface duplikat`);
+    for (const surface of surfaces) {
+      if (!(SURFACE_WAJIB as readonly string[]).includes(surface)) {
+        errors.push(`${key} memiliki surface tidak dikenal: ${surface}`);
+      }
+    }
     for (const surface of SURFACE_WAJIB) {
       if (!surfaceUnik.has(surface)) errors.push(`${key} kehilangan surface wajib ${surface}`);
     }
