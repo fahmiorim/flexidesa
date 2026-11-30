@@ -3,8 +3,7 @@ import { z } from "zod";
 const STATUS_PAKET = ["active", "archived"] as const;
 export type StatusPaket = (typeof STATUS_PAKET)[number];
 
-const STATUS_VERSI_PAKET = ["draft", "published", "archived"] as const;
-export type StatusVersiPaket = (typeof STATUS_VERSI_PAKET)[number];
+export type StatusVersiPaket = "draft" | "published" | "archived";
 
 const slugSchema = z
   .string()
