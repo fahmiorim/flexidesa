@@ -77,3 +77,25 @@ Jangan mengubah isi versi yang sudah pernah didistribusikan. Perubahan desain ya
 - `samudra@1.0.0`
 
 Tes `registry.test.ts` memeriksa identitas manifest, surface, widget, dan konfigurasi. Tes `isolation.test.ts` menjaga agar stylesheet tema tidak bocor ke root layout. Tes `route-coverage.test.ts` memastikan route publik memakai adapter tema yang disetujui.
+
+## Integrasi surface pada route publik
+
+Route publik yang memakai header/footer bersama membungkus konten halaman dengan
+`PublicThemeSurface` dari `src/app/public-theme-surface.tsx`. Boundary ini
+memuat tema tenant melalui `TemaRenderer`, lalu meneruskan salah satu dari enam
+surface wajib: `beranda`, `profil`, `konten`, `data`, `media`, atau
+`layanan`. Header dan footer tetap dirender satu kali oleh layout publik;
+paket tema mengendalikan layout dan komposisi konten di antaranya.
+
+Gunakan pemetaan berikut saat menambah route:
+- `profil`: identitas, sejarah, visi-misi, wilayah, pemerintahan, potensi.
+- `konten`: berita, pengumuman, agenda, informasi, dokumen publik.
+- `data`: statistik, pembangunan, APBDes, transparansi, IDM.
+- `media`: galeri foto, album, dan video.
+- `layanan`: katalog layanan, layanan surat, kontak, dan pengaduan.
+
+Halaman profil yang memiliki renderer native paket tetap menyiapkan
+`ThemeProfilData` dari use case tenant, lalu ditempatkan di dalam surface
+`profil`. Route yang memakai `PublicShell` atau `GalleryShell` tetap dapat
+menggunakan boundary tema bawaan shell; pastikan nilai surface-nya eksplisit
+dan sesuai jenis halaman.
