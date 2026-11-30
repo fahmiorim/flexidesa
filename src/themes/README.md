@@ -7,7 +7,7 @@ Theme Engine memisahkan **paket kode tema**, **katalog distribusi**, dan **konfi
 - **Paket kode** berada di `src/themes/<slug>/<version>/`: komponen React, CSS, aset, `manifest.json`, dan `config.json`. Paket dikompilasi bersama aplikasi.
 - **Registry** berada di `src/themes/registry.ts`: satu-satunya allowlist yang memetakan pasangan `slug@version` ke komponen yang sudah dikompilasi. Jangan membuat dynamic import dari slug/versi database.
 - **Katalog platform** berada di `website_templates`: metadata, status publikasi, token tampilan, tag, dan riwayat versi. Katalog tidak menyimpan atau mengeksekusi kode React.
-- **Pilihan tenant** berada di baris tema aktif milik tenant: slug, versi, token, dan subtree `templateOptions`. Data ini tidak boleh dibaca lintas tenant.
+- **Pilihan tenant** disimpan pada baris `theme` per pasangan `villageId + slug`: versi, token, branding, dan subtree `templateOptions`. Satu baris aktif dipilih untuk rendering, sedangkan baris tema nonaktif menyimpan preferensi agar tenant dapat kembali ke tema sebelumnya tanpa kehilangan pengaturan. Data ini tidak boleh dibaca lintas tenant.
 - **Renderer** berada di `src/themes/renderer.tsx`: menyelesaikan tema melalui registry, memvalidasi opsi terhadap konfigurasi paket, lalu merender layout dan surface.
 
 ## 2. Struktur paket
@@ -69,6 +69,18 @@ Renderer boleh menggunakan primitive bersama, tetapi susunan dan presentasi visu
 8. Distribusikan versi ke tenant yang dipilih setelah memeriksa kompatibilitas dan hasil migrasi opsi.
 
 Jangan mengubah isi versi yang sudah pernah didistribusikan. Perubahan desain yang kompatibel tetap diterbitkan sebagai versi baru agar tenant dapat ditelusuri dan diperbarui secara terkendali.
+
+## Pergantian tema dan penyimpanan opsi
+
+Semua jalur pergantian tema (Super Admin maupun Pengaturan Desa) mengunci baris
+induk desa di dalam transaksi sebelum membaca dan mengganti tema aktif. Ini
+menserialisasi perubahan untuk satu tenant dan mencegah dua pergantian bersamaan
+meninggalkan lebih dari satu tema aktif.
+
+Jika tenant kembali ke slug tema yang pernah dipakai, opsi khusus pada baris
+tema tujuan diprioritaskan atas hasil migrasi dari tema yang sedang aktif.
+Penyimpanan opsi juga mengirim ID tema yang divalidasi; repository mengunci
+tenant dan menolak penulisan jika tema aktif sudah berubah sejak validasi.
 
 ## 7. Paket yang terdaftar
 
