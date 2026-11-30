@@ -195,3 +195,12 @@ Token mempunyai fallback ke fondasi warna aplikasi sehingga halaman yang
 belum menyediakan branding tenant tetap memiliki tampilan yang stabil.
 Jangan memakai token publik `--public-*` di halaman admin dan jangan
 menaruh selector tema tenant pada `:root`.
+
+
+## Preview katalog dan aset paket
+
+Preview katalog memakai komponen layout, hero, beranda, serta footer paket yang benar-benar terdaftar di registry. Data preview bersifat ilustratif dan tidak mengakses atau menampilkan data tenant. Header preview mengikuti token layout (klasik/modern/ringkas) dan mode terang/gelap; shell browser preview tetap merupakan representasi, bukan screenshot situs tenant yang sedang berjalan.
+
+Aset yang hanya dipakai satu tema harus berada di dalam direktori versi paket dan dirujuk dengan path relatif dari stylesheet/komponen paket. Jangan menaruh aset dekoratif tema di `public/images` atau stylesheet global bersama. Gambar preview katalog yang dibaca manifest tetap berada di `public/themes/<slug>/` agar dapat ditampilkan sebelum komponen paket dirender.
+
+Setiap paket harus mempertahankan breakpoint responsif untuk tablet dan/atau ponsel pada stylesheet-nya. Kontrak responsive diperiksa bersama kontrak keenam surface; hasil visual tetap perlu diperiksa di browser pada ukuran desktop dan mobile sebelum tema dipublikasikan.
