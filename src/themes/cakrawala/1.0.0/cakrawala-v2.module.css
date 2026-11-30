@@ -20,22 +20,22 @@
 .themeRoot :global(a:focus-visible), :global(body:has(main[data-tema="cakrawala"]) a:focus-visible) { outline: 3px solid #e5b94d; outline-offset: 3px; }
 
 /* Shared government strip and navigation */
-:global(body:has(main[data-tema="cakrawala"]) .header) {
+:global(main[data-tema="cakrawala"] > header) {
   position: relative; z-index: 30; background: #fff; border: 0; box-shadow: 0 5px 24px #123d2b0d;
 }
-:global(body:has(main[data-tema="cakrawala"]) [class*="headerInner"]) { min-height: 76px; width: min(1280px,calc(100% - 56px)); }
-:global(body:has(main[data-tema="cakrawala"]) [class*="brand"]) { color: #123b31; gap: 12px; }
-:global(body:has(main[data-tema="cakrawala"]) [class*="brandText"] strong),
+:global(main[data-tema="cakrawala"] > header [class*="headerInner"]) { min-height: 76px; width: min(1280px,calc(100% - 56px)); }
+:global(main[data-tema="cakrawala"] > header [class*="brand"]) { color: #123b31; gap: 12px; }
+:global(main[data-tema="cakrawala"] > header [class*="brandText"] strong),
 :global(body:has(main[data-tema="cakrawala"]) [class*="brand"] strong) { color: #45645a; font-size: 10px; letter-spacing: .07em; }
 :global(body:has(main[data-tema="cakrawala"]) [class*="brandText"] b),
 :global(body:has(main[data-tema="cakrawala"]) [class*="brand"] b) { color: #103c31; font-size: 16px; }
-:global(body:has(main[data-tema="cakrawala"]) [class*="nav"]) { color: #31564b; font-size: 12px; gap: 8px; }
+:global(main[data-tema="cakrawala"] > header [class*="nav"]) { color: #31564b; font-size: 12px; gap: 8px; }
 :global(body:has(main[data-tema="cakrawala"]) [class*="nav"] .active),
 :global(body:has(main[data-tema="cakrawala"]) [class*="nav"] a:hover) { color: var(--ck-green); }
 :global(body:has(main[data-tema="cakrawala"]) [class*="nav"] .active:after) { height: 3px; bottom: 14px; background: var(--ck-green); }
-:global(body:has(main[data-tema="cakrawala"]) [class*="login"]) { background: var(--ck-green); color: white; border-radius: 999px; padding: 0 22px; min-height: 42px; }
-:global(body:has(main[data-tema="cakrawala"]) [class*="footer"]) { background: #063f36; color: #f4fbf7; border: 0; }
-:global(body:has(main[data-tema="cakrawala"]) [class*="footerInner"]) { width: min(1280px,calc(100% - 56px)); min-height: 76px; }
+:global(main[data-tema="cakrawala"] > header [class*="login"]) { background: var(--ck-green); color: white; border-radius: 999px; padding: 0 22px; min-height: 42px; }
+:global(main[data-tema="cakrawala"] > footer) { background: #063f36; color: #f4fbf7; border: 0; }
+:global(main[data-tema="cakrawala"] > footer [class*="footerInner"]) { width: min(1280px,calc(100% - 56px)); min-height: 76px; }
 
 /* Hero is rendered before the layout wrapper, so scope it to the active tenant marker. */
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"]) {
@@ -81,20 +81,20 @@
 .themeRoot :global([class*="kolofon"] small), .themeRoot :global([class*="kolofon"] p), .themeRoot :global([class*="kolofon"] span) { color: #c2ded0; }
 
 /* Other public page surfaces: editorial white panels, green controls, consistent rhythm. */
-:global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"]) { background: #f5f8f5 !important; color: #17342f !important; }
+:global(main[data-tema="cakrawala"]) { background: var(--public-background, #f5f8f5) !important; color: var(--public-text, #17342f) !important; }
 :global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] h1),
 :global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] h2),
-:global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] h3) { color: #173d32; letter-spacing: -.03em; }
+:global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] h3) { color: var(--public-text, #173d32); letter-spacing: -.03em; }
 :global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] a) { color: var(--public-primary,#087f68); }
 :global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] button) { border-radius: 999px; }
 :global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] input),
 :global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] select),
-:global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] textarea) { border-color: #d9e7de; border-radius: 12px; }
+:global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] textarea) { border-color: color-mix(in srgb, var(--public-text, #173d32) 18%, transparent); border-radius: calc(var(--public-radius, 18px) * .65); background: var(--public-surface, #fff); color: var(--public-text, #173d32); }
 :global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] [class*="Card"]),
 :global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] [class*="card"]),
 :global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] [class*="Panel"]),
 :global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] [class*="panel"]) {
-  border-color: #e2ece5; border-radius: 18px; box-shadow: 0 8px 28px #174b350c;
+  border-color: color-mix(in srgb, var(--public-text, #173d32) 10%, transparent); border-radius: var(--public-radius, 18px); box-shadow: 0 8px 28px #174b350c;
 }
 @media(max-width:900px) {
   .content { width: min(100% - 32px, 680px); }
