@@ -11,6 +11,7 @@ import { muatTemaPublik } from "@/features/info-desa/publik/application/website-
 import { mediaUrl } from "@/lib/media-url";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import { KontakFaq } from "./kontak-faq";
 import styles from "./kontak.module.css";
 
@@ -68,6 +69,7 @@ export default async function KontakPage() {
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/kontak" />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/kontak" surface="layanan">
       <section className={styles.hero}>
         <div className={styles.container}>
           <nav className={styles.breadcrumb}>
@@ -323,6 +325,7 @@ export default async function KontakPage() {
           </a>
         </section>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
