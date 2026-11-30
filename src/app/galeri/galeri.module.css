@@ -44,6 +44,12 @@
   font-size: 12px;
   font-weight: 750;
 }
+
+.headerInner a:focus-visible {
+  outline: 2px solid var(--public-accent, var(--public-primary, #0759aa));
+  outline-offset: 3px;
+}
+
 .headerInner nav a {
   color: inherit;
   text-decoration: none;
