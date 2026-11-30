@@ -14,6 +14,7 @@ import { mediaUrl } from "@/lib/media-url";
 import { plainText } from "@/lib/plain-text";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import styles from "./sejarah.module.css";
 
 export const metadata: Metadata = {
@@ -71,6 +72,7 @@ export default async function SejarahPage() {
         logoUrl={mediaUrl(desa.logo, desa.id)}
         activePath="/sejarah"
       />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/sejarah" surface="profil">
       <section
         className={styles.hero}
         style={
@@ -291,6 +293,7 @@ export default async function SejarahPage() {
           <Link href="/galeri">Galeri Dokumentasi Sejarah　→</Link>
         </section>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={mediaUrl(desa.logo, desa.id)} />
     </main>
   );
