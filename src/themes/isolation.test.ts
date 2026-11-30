@@ -153,6 +153,29 @@ describe("isolasi aset tema", () => {
     expect(cakrawala).not.toContain("color: #15241f !important");
   });
 
+
+  it("navigasi Galeri tetap dapat diakses pada layar kecil", () => {
+    const gallery = source("src/app/galeri/galeri.module.css");
+    expect(gallery).toContain("overflow-x: auto");
+    expect(gallery).toContain(".headerInner nav a {");
+    expect(gallery).not.toMatch(/@media \(max-width: 680px\)[\s\S]*?\.headerInner nav \{[\s\S]*?display: none/);
+  });
+
+  it("gaya header Cakrawala dibatasi ke header situs tenant", () => {
+    const cakrawala = source("src/themes/cakrawala/1.0.0/cakrawala-v2.module.css");
+    expect(cakrawala).toContain(':global(main[data-tema="cakrawala"] > header)');
+    expect(cakrawala).toContain(':global(main[data-tema="cakrawala"] > footer)');
+    expect(cakrawala).not.toMatch(/body:has\(main\[data-tema="cakrawala"\]\) \[class\*="(?:header|nav|brand|footer)/);
+    expect(cakrawala).toContain("background: var(--public-background, #f5f8f5)");
+    expect(cakrawala).toContain("border-radius: var(--public-radius, 18px)");
+  });
+
+  it("header bersama mode gelap memakai permukaan dan teks dari tenant", () => {
+    const header = source("src/app/public-site-layout.module.css");
+    expect(header).toContain("background: var(--public-surface, #0b1220)");
+    expect(header).toContain("color: var(--public-text, #f1f5fb)");
+  });
+
   it("aset preview katalog tetap berada di public/themes per tema", () => {
     for (const slug of ["arunika", "cakrawala", "samudra"]) {
       expect(existsSync(join(ROOT, "public", "themes", slug, "preview.svg"))).toBe(true);
