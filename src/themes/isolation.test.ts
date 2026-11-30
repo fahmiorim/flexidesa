@@ -59,6 +59,18 @@ describe("isolasi aset tema", () => {
     }
   });
 
+  it("shell informasi dan galeri menggunakan token untuk header dan footer", () => {
+    const informasi = source("src/app/informasi-publik.module.css");
+    expect(informasi).toContain("background: var(--public-surface");
+    expect(informasi).toContain("background: var(--public-primary");
+    expect(informasi).toContain("background: var(--public-secondary");
+    const galeri = source("src/app/galeri/galeri.module.css");
+    expect(galeri).toContain(".header {");
+    expect(galeri).toContain("background: var(--public-surface");
+    expect(galeri).toContain("background: var(--public-primary");
+    expect(galeri).toContain("background: var(--public-secondary");
+  });
+
   it("renderer meneruskan token tenant yang sudah diselesaikan ke layout paket", () => {
     const renderer = source("src/themes/renderer.tsx");
     expect(renderer).toContain("primary: warnaDasarDari(opsi) ?? tema.primary");
