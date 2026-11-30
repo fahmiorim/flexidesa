@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import configArunika from "./arunika/1.0.0/config.json";
 import configCakrawala from "./cakrawala/1.0.0/config.json";
-import { ALIAS_SLUG_TEMA, daftarKunciRegistry, slugTerdaftar, TEMA_REGISTRY, validasiRegistry } from "./registry";
+import {
+  ALIAS_SLUG_TEMA,
+  daftarKunciRegistry,
+  slugTerdaftar,
+  TEMA_REGISTRY,
+  validasiRegistry,
+} from "./registry";
 import configSamudra from "./samudra/1.0.0/config.json";
 import { migrasiOpsiVersi, parseConfigOpsi, SURFACE_WAJIB, validasiOpsiTenant } from "./types";
 
@@ -12,7 +18,9 @@ describe("registry tema", () => {
   });
 
   it("mengandung arunika dan cakrawala", () => {
-    expect(daftarKunciRegistry()).toEqual(expect.arrayContaining(["arunika@1.0.0", "cakrawala@1.0.0"]));
+    expect(daftarKunciRegistry()).toEqual(
+      expect.arrayContaining(["arunika@1.0.0", "cakrawala@1.0.0"]),
+    );
     expect(slugTerdaftar().has("arunika")).toBe(true);
     expect(slugTerdaftar().has("cakrawala")).toBe(true);
   });
