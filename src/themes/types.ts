@@ -234,7 +234,11 @@ export const opsiDefinisiSchema = z.object({
   default: z.unknown(),
   group: z.string().default("Umum"),
   readonly: z.boolean().optional(),
-  options: z.record(z.string(), z.string()).nullable().optional(),
+  options: z
+    .record(z.string(), z.string())
+    .nullable()
+    .optional()
+    .transform((value) => value ?? undefined),
   attributes: z
     .object({
       min: z.number().optional(),
@@ -244,7 +248,8 @@ export const opsiDefinisiSchema = z.object({
       accept: z.string().optional(),
     })
     .nullable()
-    .optional(),
+    .optional()
+    .transform((value) => value ?? undefined),
 });
 
 /**
