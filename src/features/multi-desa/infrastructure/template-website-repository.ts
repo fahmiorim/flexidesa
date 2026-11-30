@@ -225,7 +225,8 @@ function hapusOverrideWarnaBrandingLama(options: Record<string, unknown>) {
 export async function terapkanTemplateKeDesaRepo(
   villageId: number,
   template: { slug: string; nama: string; versi: string; tokens: TokenTemplate },
-  templateOptions?: Record<string, unknown>,
+  templateOptions: Record<string, unknown> | undefined,
+  expectedActiveThemeId: number | null,
 ): Promise<void> {
   const options: Record<string, unknown> = {
     templateSlug: template.slug,
@@ -248,10 +249,13 @@ export async function terapkanTemplateKeDesaRepo(
     // meninggalkan dua baris aktif.
     await tx.select({ id: villages.id }).from(villages).where(eq(villages.id, villageId)).for("update");
     const [currentActive] = await tx
-      .select({ slug: theme.slug, opsi: theme.opsi })
+      .select({ id: theme.id, slug: theme.slug, opsi: theme.opsi })
       .from(theme)
       .where(and(eq(theme.villageId, villageId), eq(theme.aktif, true)))
       .limit(1);
+    if ((currentActive?.id ?? null) !== expectedActiveThemeId) {
+      throw conflict("Tema desa berubah sebelum template diterapkan. Muat ulang halaman lalu coba lagi.");
+    }
     await tx.update(theme).set({ aktif: false }).where(eq(theme.villageId, villageId));
     const [same] = await tx
       .select({ id: theme.id, opsi: theme.opsi })
@@ -419,7 +423,7 @@ export async function opsiTemaTenant(
 ): Promise<{ villageId: number; slug: string; versi: string; opsi: string | null }[]> {
   if (villageIds.length === 0) return [];
   return db
-    .select({ villageId: theme.villageId, slug: theme.slug, versi: theme.versi, opsi: theme.opsi })
+    .select({ id: theme.id, villageId: theme.villageId, slug: theme.slug, versi: theme.versi, opsi: theme.opsi })
     .from(theme)
     .where(and(eq(theme.aktif, true), inArray(theme.villageId, villageIds)));
 }
