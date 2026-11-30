@@ -114,6 +114,12 @@
   font-weight: 800;
 }
 
+ .site {
+  min-height: 100%;
+  background: var(--public-background);
+  color: var(--public-text);
+}
+
 .page {
   min-height: 0;
   overflow: auto;
