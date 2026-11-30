@@ -14,6 +14,7 @@ import { resolveTema } from "@/themes/registry";
 import { validasiOpsiTenant } from "@/themes/types";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import styles from "./galeri.module.css";
 
 export const metadata: Metadata = {
@@ -87,6 +88,7 @@ export default async function GaleriPage({ searchParams }: Props) {
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/galeri" />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/galeri" surface="media">
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <nav aria-label="Breadcrumb">
@@ -334,6 +336,7 @@ export default async function GaleriPage({ searchParams }: Props) {
           <Link href="/galeri">▧　Lihat Semua Galeri　→</Link>
         </section>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
