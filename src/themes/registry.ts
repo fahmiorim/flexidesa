@@ -153,10 +153,21 @@ export function validasiRegistry(): string[] {
   for (const [key, d] of Object.entries(TEMA_REGISTRY)) {
     if (seen.has(key)) errors.push(`Duplikat registry: ${key}`);
     seen.add(key);
-    if (!d.manifest.slug || !d.manifest.version) errors.push(`Manifest tidak lengkap pada ${key}`);
+    if (!d.manifest.slug || !d.manifest.version || !d.manifest.kompatibilitas.trim()) {
+      errors.push(`Manifest tidak lengkap pada ${key}`);
+    }
+    const [slugRegistry, versiRegistry] = key.split("@");
+    if (d.manifest.slug !== slugRegistry || d.manifest.version !== versiRegistry) {
+      errors.push(`${key} tidak cocok dengan identitas manifest ${d.manifest.slug}@${d.manifest.version}`);
+    }
+    if (d.manifest.preview && !d.manifest.preview.startsWith(`/themes/${d.manifest.slug}/`)) {
+      errors.push(`${key} preview harus berada di direktori public/themes/${d.manifest.slug}/`);
+    }
     const surfaces: SurfaceKey[] = d.manifest.surfaces ?? [];
+    const surfaceUnik = new Set(surfaces);
+    if (surfaceUnik.size !== surfaces.length) errors.push(`${key} memiliki surface duplikat`);
     for (const surface of SURFACE_WAJIB) {
-      if (!surfaces.includes(surface)) errors.push(`${key} kehilangan surface wajib ${surface}`);
+      if (!surfaceUnik.has(surface)) errors.push(`${key} kehilangan surface wajib ${surface}`);
     }
     if (d.opsi.length === 0) errors.push(`${key} config.json tidak ada opsi terbaca`);
     if (typeof d.layout !== "function") errors.push(`${key} layout tidak ada`);
