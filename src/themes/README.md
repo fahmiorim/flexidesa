@@ -117,3 +117,13 @@ Kontrak ini dijaga oleh `surface-visuals.test.ts`. Pemetaan route ke surface
 dijaga oleh `route-coverage.test.ts`. Perubahan tampilan visual tetap perlu
 diverifikasi di browser pada desktop dan mobile karena tes tersebut memeriksa
 kontrak source/CSS, bukan screenshot atau pixel rendering.
+
+## Token tenant dan isolasi CSS
+
+Token branding tenant (warna utama/sekunder/aksen, latar, surface, teks,
+font heading, radius, dan varian layout) diterapkan pada boundary situs publik
+`main[class*="site"]`, bukan pada `:root`. Dengan begitu, pilihan visual
+satu tenant tidak mengubah halaman admin atau situs tenant lain yang dirender
+dalam konteks yang sama. `PublicShell` dan `GalleryShell` juga menyelesaikan opsi melalui
+`resolveTema` + `validasiOpsiTenant` sebelum membaca opsi tampilan, sama seperti
+header dan renderer tema utama.
