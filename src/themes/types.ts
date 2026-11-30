@@ -103,11 +103,6 @@ export type ThemeBerandaSlots = Partial<Record<SlotBerandaKey, ReactNode>>;
 
 type ThemePageComponent = (props: ThemePageProps) => ReactNode;
 
-/**
- * Data hero beranda untuk paket tema yang menyediakan hero sendiri.
- * Semua nilai berasal dari use case yang sama dengan hero bersama, sehingga
- * identitas desa, kepala desa, judul, subjudul, dan aksi tidak hilang.
- */
 export interface ThemeHeroProps {
   villageId: number;
   villageName: string | null;
@@ -124,12 +119,6 @@ export interface ThemeHeroProps {
 
 type ThemeHeroComponent = (props: ThemeHeroProps) => ReactNode;
 
-/**
- * Data beranda terstruktur untuk paket yang merender isi beranda sendiri.
- * Nilainya dihitung halaman dari use case publik yang sama dengan komponen
- * bersama (statistik, berita, pengumuman, sambutan, IDM, galeri), sehingga
- * paket dapat mengubah bentuk tanpa kehilangan field.
- */
 export interface ThemeBerandaData {
   villageId: number;
   villageName: string | null;
@@ -162,13 +151,6 @@ export interface ThemeBerandaData {
 
 type ThemeBerandaComponent = (props: ThemeBerandaData) => ReactNode;
 
-/**
- * Data footer untuk paket tema yang menyediakan footer sendiri.
- * Identitas, tagline, dan kontak berasal dari use case yang sama dengan
- * footer bersama, sehingga tidak ada field yang hilang; hanya susunan dan
- * gayanya yang berbeda. `widget` berisi node jam/statistik yang sudah
- * dirender footer bersama sesuai opsi paket aktif.
- */
 export interface ThemeFooterProps {
   villageName: string | null;
   location: string;
@@ -183,12 +165,6 @@ export interface ThemeFooterProps {
 
 type ThemeFooterComponent = (props: ThemeFooterProps) => ReactNode;
 
-/**
- * Data halaman Profil Desa untuk paket yang merender profil sendiri.
- * Seluruh nilai berasal dari use case yang sama dengan halaman bersama
- * (profil desa, statistik, perangkat, potensi, sarana), sehingga tidak ada
- * field yang hilang; hanya susunan dan gayanya yang berbeda.
- */
 export interface ThemeProfilData {
   villageName: string | null;
   location: string;
@@ -251,8 +227,8 @@ export interface ThemeDefinition {
 const opsiTypeSchema = z.enum(JENIS_OPSI_TEMA);
 
 export const opsiDefinisiSchema = z.object({
-  key: z.string().min(1, "key opsi kosong."),
-  label: z.string().min(1, "label opsi kosong."),
+  key: z.string().trim().min(1, "key opsi kosong."),
+  label: z.string().trim().min(1, "label opsi kosong."),
   description: z.string().default(""),
   type: opsiTypeSchema,
   default: z.unknown(),
@@ -263,7 +239,7 @@ export const opsiDefinisiSchema = z.object({
     .object({
       min: z.number().optional(),
       max: z.number().optional(),
-      step: z.number().optional(),
+      step: z.number().positive().optional(),
       class: z.string().optional(),
       accept: z.string().optional(),
     })
@@ -271,13 +247,50 @@ export const opsiDefinisiSchema = z.object({
     .optional(),
 });
 
-/** Parses a theme `config.json` array into option definitions. */
+/**
+ * Parse konfigurasi secara fail-fast. Config yang rusak tidak boleh diam-diam
+ * dibuang sebagian karena tenant dapat kehilangan opsi tanpa diketahui.
+ */
 export function parseConfigOpsi(value: unknown): ThemeOptionDefinition[] {
-  if (!Array.isArray(value)) return [];
-  return value
-    .map((item) => opsiDefinisiSchema.safeParse(item))
-    .filter((parsed) => parsed.success)
-    .map((parsed) => parsed.data as ThemeOptionDefinition);
+  const parsed = z.array(opsiDefinisiSchema).safeParse(value);
+  if (!parsed.success) {
+    const detail = parsed.error.issues
+      .map((issue) => `${issue.path.join(".") || "config"}: ${issue.message}`)
+      .join("; ");
+    throw new Error(`config.json tema tidak valid: ${detail}`);
+  }
+
+  const keys = new Set<string>();
+  for (const [index, option] of parsed.data.entries()) {
+    if (keys.has(option.key)) {
+      throw new Error(`config.json tema memiliki key opsi duplikat "${option.key}" pada indeks ${index}.`);
+    }
+    keys.add(option.key);
+
+    if (option.type === "select") {
+      const options = option.options ?? {};
+      if (!(String(option.default) in options)) {
+        throw new Error(`Default opsi select "${option.key}" tidak tersedia pada daftar options.`);
+      }
+    }
+
+    if (option.type === "input-number") {
+      const { min, max } = option.attributes ?? {};
+      const defaultValue = Number(option.default);
+      if (!Number.isFinite(defaultValue) || (min !== undefined && max !== undefined && min > max)) {
+        throw new Error(`Rentang atau default opsi angka "${option.key}" tidak valid.`);
+      }
+      if ((min !== undefined && defaultValue < min) || (max !== undefined && defaultValue > max)) {
+        throw new Error(`Default opsi angka "${option.key}" berada di luar rentang.`);
+      }
+    }
+
+    if (option.type === "color-picker" && !/^#[0-9a-fA-F]{6}$/.test(String(option.default))) {
+      throw new Error(`Default opsi warna "${option.key}" harus berupa HEX 6 digit.`);
+    }
+  }
+
+  return parsed.data;
 }
 
 const warnaSchema = z.string().regex(/^#[0-9a-fA-F]{6}$/);
@@ -309,10 +322,6 @@ function validasiNilai(item: ThemeOptionDefinition, value: unknown): unknown {
   }
 }
 
-/**
- * Validasi + normalisasi nilai opsi tenant terhadap definisi paket.
- * Nilai asing yang tidak terdefinisi dibuang; yang tak valid jatuh ke default.
- */
 export function validasiOpsiTenant(
   definisi: ThemeOptionDefinition[],
   nilai: Record<string, unknown> | null | undefined,
@@ -326,12 +335,6 @@ export function validasiOpsiTenant(
   return out;
 }
 
-/**
- * Catatan: migrasi opsi versi lama ke schema versi baru.
- * Nilai lama yang masih valid dipertahankan, key lama dipetakan bila ada,
- * sisanya memakai default terdokumentasi. Nilai yang tak dapat dipetakan
- * dikumpulkan agar admin bisa ditampilkan sebagai peringatan.
- */
 export function migrasiOpsiVersi(
   lama: Record<string, unknown> | null | undefined,
   definisiBaru: ThemeOptionDefinition[],
@@ -348,29 +351,21 @@ export function migrasiOpsiVersi(
   return { opsi: validasiOpsiTenant(definisiBaru, dipetakan), peringatan };
 }
 
-/** Helper baca opsi bertipe angka (page-size); dijepit ke rentang valid. */
 export function opsiAngka(opsi: Record<string, unknown>, key: string, fallback: number): number {
   const n = Number(opsi[key]);
   return Number.isFinite(n) && n > 0 ? Math.min(50, Math.max(1, Math.floor(n))) : fallback;
 }
 
-/** Warna dasar tervalidasi dari opsi `warna_dasar`, null bila tidak ada/tidak valid. */
 export function warnaDasarDari(opsi: Record<string, unknown>): string | null {
   const v = String(opsi.warna_dasar ?? "").trim();
   return /^#[0-9a-fA-F]{6}$/.test(v) ? v : null;
 }
 
-/** Opsi ya/tidak bertipe select (`"1"`/`"0"`); default `true` bila kunci tak ada (Arunika). */
 export function opsiYa(opsi: Record<string, unknown>, key: string, defaultYa = true): boolean {
   if (!(key in opsi)) return defaultYa;
   return String(opsi[key]) === "1";
 }
 
-/**
- * URL publik untuk opsi `foto_tidak_tersedia` (path media tenant).
- * Hanya path relatif tanpa `..` dan tanpa URL absolut yang diterima;
- * nilai lain (termasuk binari JSON) ditolak -> null.
- */
 export function fotoFallbackUrl(opsi: Record<string, unknown>, villageId: number): string | null {
   const raw = opsi.foto_tidak_tersedia;
   if (typeof raw !== "string" || !raw.trim()) return null;
@@ -381,7 +376,6 @@ export function fotoFallbackUrl(opsi: Record<string, unknown>, villageId: number
   return "/api/publik/media/" + safe.map(encodeURIComponent).join("/");
 }
 
-/** Apakah (slug, version) terdaftar pada registry. */
 export function terdaftar(
   registry: Record<string, ThemeDefinition>,
   slug: string,
