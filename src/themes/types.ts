@@ -263,7 +263,9 @@ export function parseConfigOpsi(value: unknown): ThemeOptionDefinition[] {
   const keys = new Set<string>();
   for (const [index, option] of parsed.data.entries()) {
     if (keys.has(option.key)) {
-      throw new Error(`config.json tema memiliki key opsi duplikat "${option.key}" pada indeks ${index}.`);
+      throw new Error(
+        `config.json tema memiliki key opsi duplikat "${option.key}" pada indeks ${index}.`,
+      );
     }
     keys.add(option.key);
 
