@@ -40,7 +40,7 @@ describe("isolasi aset tema", () => {
       expect(source("src/app/layout.tsx")).not.toContain(`themes/${slug}/`);
       const stylesheet = source(stylesheetPath);
       expect(stylesheet).toContain(`main[data-tema="${slug}"]`);
-      expect(stylesheet).not.toMatch(/(^|\\n)\\s*(?:html|body|:root)\\s*\\{/);
+      expect(stylesheet).not.toMatch(/(^|\n)\s*(?:html|body|:root)\s*\{/);
     },
   );
 
