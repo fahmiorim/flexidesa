@@ -420,7 +420,7 @@ export async function setStatusTemplateWebsite(id: number, status: StatusTemplat
 /** Baris `theme.opsi` tenant terpilih; dipakai migrasi opsi saat distribusi versi. */
 export async function opsiTemaTenant(
   villageIds: number[],
-): Promise<{ villageId: number; slug: string; versi: string; opsi: string | null }[]> {
+): Promise<{ id: number; villageId: number; slug: string; versi: string; opsi: string | null }[]> {
   if (villageIds.length === 0) return [];
   return db
     .select({ id: theme.id, villageId: theme.villageId, slug: theme.slug, versi: theme.versi, opsi: theme.opsi })
