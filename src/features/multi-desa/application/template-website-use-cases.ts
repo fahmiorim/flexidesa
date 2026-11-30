@@ -207,19 +207,7 @@ export async function gantiTemplateDesa(input: {
   // Warna dasar adalah identitas paket: saat pindah paket, warna lama
   // (mis. merah Cakrawala) tidak boleh terbawa ke tema baru (mis. teal Samudra).
   // Opsi lain yang netral (page-size, foto) tetap dipertahankan.
-  if (sebelum && sebelum.slug !== template.slug) {
-    delete opsiLama.warna_dasar;
-    // Warna utama di branding memiliki prioritas atas token template.
-    // Hapus override warna dari paket lama agar warna identitasnya tidak bocor.
-    const branding =
-      opsiLama.branding && typeof opsiLama.branding === "object" && !Array.isArray(opsiLama.branding)
-        ? { ...(opsiLama.branding as Record<string, unknown>) }
-        : null;
-    if (branding) {
-      delete branding.warnaUtama;
-      opsiLama.branding = branding;
-    }
-  }
+  if (sebelum && sebelum.slug !== template.slug) delete opsiLama.warna_dasar;
   const migrasi = migrasiOpsiUntukTema(template.slug, template.version, opsiLama);
   if (!migrasi) {
     throw conflict("Template ini belum memiliki paket tema berkode di registry aplikasi.");
