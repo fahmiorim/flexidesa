@@ -421,6 +421,25 @@ export async function pulihkanBackupDesa(
     throw validationError(parsed.error.issues[0]?.message ?? "Format backup tidak sesuai.");
   }
   const backup = parsed.data;
+  if (backup.tema) {
+    // Backup bisa berasal dari instalasi lama. Jangan aktifkan slug/versi yang
+    // tidak lagi dikompilasi; normalisasi opsi terhadap schema paket terdaftar.
+    const root = parseOpsiTema(backup.tema.opsi);
+    const opsiLama =
+      root.templateOptions &&
+      typeof root.templateOptions === "object" &&
+      !Array.isArray(root.templateOptions)
+        ? (root.templateOptions as Record<string, unknown>)
+        : {};
+    const migrasi = migrasiOpsiUntukTema(backup.tema.slug, backup.tema.versi, opsiLama);
+    if (!migrasi) {
+      throw conflict("Tema dalam backup tidak tersedia pada versi Theme Registry aplikasi.");
+    }
+    backup.tema = {
+      ...backup.tema,
+      opsi: JSON.stringify({ ...root, templateOptions: migrasi.opsi }),
+    };
+  }
   if (!mediaBackupValid(backup.desa.logo, villageId, ["jpg", "png", "svg"]))
     return { status: "media-logo-tidak-valid" };
   if (!mediaBackupValid(backup.favicon, villageId, ["png"]))
