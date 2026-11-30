@@ -163,7 +163,9 @@ export function validasiRegistry(): string[] {
     }
     const [slugRegistry, versiRegistry] = key.split("@");
     if (manifestSlug !== slugRegistry || manifestVersion !== versiRegistry) {
-      errors.push(`${key} tidak cocok dengan identitas manifest ${manifestSlug}@${manifestVersion}`);
+      errors.push(
+        `${key} tidak cocok dengan identitas manifest ${manifestSlug}@${manifestVersion}`,
+      );
     }
     const preview = manifest.preview;
     if (preview !== undefined &&
