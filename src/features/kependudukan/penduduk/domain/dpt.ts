@@ -51,9 +51,7 @@ export const listDptParamsSchema = z.object({
 export type ListDptParams = z.infer<typeof listDptParamsSchema>;
 
 /** Filter DPT tanpa pagination (dipakai rekapitulasi & ekspor). */
-const dptFilterSchema = listDptParamsSchema.omit({ page: true, perPage: true });
-
-export type DptFilter = z.infer<typeof dptFilterSchema>;
+export type DptFilter = Omit<ListDptParams, "page" | "perPage">;
 
 export const DEFAULT_DPT_PAGE = 1;
 export const DEFAULT_DPT_PER_PAGE = 20;
