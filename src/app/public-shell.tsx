@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { TemaRenderer } from "@/themes/renderer";
-import { opsiYa, warnaDasarDari, type SurfaceKey } from "@/themes/types";
+import { resolveTema } from "@/themes/registry";
+import { opsiYa, validasiOpsiTenant, warnaDasarDari, type SurfaceKey } from "@/themes/types";
 
 import styles from "./informasi-publik.module.css";
 
@@ -37,7 +38,8 @@ export async function PublicShell({
   children,
 }: PublicShellProps) {
   const tema = typeof villageId === "number" ? await muatTemaPublik(villageId) : null;
-  const opsiTema = tema?.templateOptions ?? {};
+  const definisiTema = tema ? resolveTema(tema.slug, tema.versi) : null;
+  const opsiTema = definisiTema ? validasiOpsiTenant(definisiTema.opsi, tema?.templateOptions) : {};
   const warnaDasar = warnaDasarDari(opsiTema) ?? tema?.primary;
   const tampilkanMasuk = opsiYa(opsiTema, "pintasan_masuk");
   return (
