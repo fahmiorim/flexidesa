@@ -5,6 +5,7 @@ import configCakrawala from "./cakrawala/1.0.0/config.json";
 import {
   ALIAS_SLUG_TEMA,
   daftarKunciRegistry,
+  resolveTema,
   slugTerdaftar,
   TEMA_REGISTRY,
   validasiRegistry,
