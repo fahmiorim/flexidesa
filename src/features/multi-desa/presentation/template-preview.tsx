@@ -72,11 +72,28 @@ export function TemplatePreview({
   name,
   tokens,
   compact = false,
+  preview,
 }: {
   name: string;
   tokens: TokenTemplate;
   compact?: boolean;
+  preview?: string | null;
 }) {
+  if (preview) {
+    return (
+      <div className={`template-preview template-preview--image${compact ? " is-compact" : ""}`}>
+        <Image
+          alt={`Pratinjau desain template ${name}`}
+          height={800}
+          src={preview}
+          style={{ display: "block", height: "auto", width: "100%" }}
+          unoptimized
+          width={1200}
+        />
+      </div>
+    );
+  }
+
   const gaya = {
     "--template-primary": tokens.primary,
     "--template-secondary": tokens.secondary,
