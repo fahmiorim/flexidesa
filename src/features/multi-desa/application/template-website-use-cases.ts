@@ -267,12 +267,14 @@ export async function distribusikanVersiTemplateWebsite(
   // Distribusi versi juga memigrasikan opsi tenant ke schema versi baru.
   // Nilai yang tidak dikenal schema baru dipertahankan agar tidak hilang.
   const opsiBaru = new Map<number, Record<string, unknown>>();
+  const opsiAsal = new Map<number, string | null>();
   for (const row of await opsiTemaTenant(target)) {
+    opsiAsal.set(row.villageId, row.opsi);
     const lama = opsiTersimpan(row.opsi) ?? {};
     const migrasi = migrasiOpsiUntukTema(template.slug, template.version, lama);
     if (migrasi) opsiBaru.set(row.villageId, { ...lama, ...migrasi.opsi });
   }
-  const jumlah = await distribusikanVersiTemplate(template, target, opsiBaru);
+  const jumlah = await distribusikanVersiTemplate(template, target, opsiBaru, opsiAsal);
 
   await recordAuditEvent({
     villageId: null,
