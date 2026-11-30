@@ -17,7 +17,7 @@
 .content { width: min(1280px, calc(100% - 56px)); margin: 0 auto; }
 .themeRoot :global(h1), .themeRoot :global(h2), .themeRoot :global(h3) { color: var(--ck-ink); letter-spacing: -.035em; }
 .themeRoot :global(a) { transition: color .18s ease, background-color .18s ease, transform .18s ease; }
-.themeRoot :global(a:focus-visible), :global(body:has(main[data-tema="cakrawala"]) a:focus-visible) { outline: 3px solid #e5b94d; outline-offset: 3px; }
+.themeRoot :global(a:focus-visible), :global(main[data-tema="cakrawala"] a:focus-visible) { outline: 3px solid #e5b94d; outline-offset: 3px; }
 
 /* Shared government strip and navigation */
 :global(main[data-tema="cakrawala"] > header) {
