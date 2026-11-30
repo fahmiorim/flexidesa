@@ -60,7 +60,7 @@ main[data-tema="cakrawala"] > section[class*="hero"]:not([data-hero]) {
   margin: 1.25rem auto 0 !important;
   padding: clamp(2.2rem, 5vw, 3.6rem) clamp(1.4rem, 4vw, 3rem) !important;
   border: 0 !important;
-  border-radius: 28px !important;
+  border-radius: var(--public-radius, 28px) !important;
   background:
     radial-gradient(
       circle at 82% 8%,
@@ -75,7 +75,7 @@ main[data-tema="cakrawala"] > section[class*="hero"]:not([data-hero]) {
   background-position: center !important;
   background-size: cover !important;
   box-shadow: 0 24px 55px -24px rgb(16 24 40 / 0.28) !important;
-  color: #15241f !important;
+  color: var(--public-text, #15241f) !important;
 }
 
 /* Dekorasi kertas, art, dan gelombang ungu/biru Arunika tidak dipakai. */
@@ -89,15 +89,15 @@ main[data-tema="cakrawala"] > section[class*="hero"]:not([data-hero]) h1,
 main[data-tema="cakrawala"] > section[class*="hero"]:not([data-hero]) p,
 main[data-tema="cakrawala"] > section[class*="hero"]:not([data-hero]) span,
 main[data-tema="cakrawala"] > section[class*="hero"]:not([data-hero]) a {
-  color: #15241f;
+  color: var(--public-text, #15241f);
 }
 
 main[data-tema="cakrawala"] > section[class*="hero"]:not([data-hero]) p {
-  color: color-mix(in srgb, #15241f 78%, transparent);
+  color: color-mix(in srgb, var(--public-text, #15241f) 78%, transparent);
 }
 
 main[data-tema="cakrawala"] [class*="breadcrumb"] {
-  color: color-mix(in srgb, #15241f 66%, transparent);
+  color: color-mix(in srgb, var(--public-text, #15241f) 66%, transparent);
 }
 
 /* ---------- Bagian editorial menggantikan kotak kartu ---------- */
@@ -147,7 +147,7 @@ main[data-tema="cakrawala"]
   ) {
   background: var(--public-surface, #ffffff) !important;
   border: 1px solid color-mix(in srgb, var(--public-text, #15241f) 7%, transparent) !important;
-  border-radius: 20px !important;
+  border-radius: var(--public-radius, 20px) !important;
   box-shadow:
     0 1px 2px rgb(16 24 40 / 0.05),
     0 16px 40px -16px rgb(16 24 40 / 0.14) !important;
