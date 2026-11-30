@@ -12,6 +12,8 @@ import {
 } from "@/features/info-desa/publik/application/konten-publik";
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { mediaUrl } from "@/lib/media-url";
+import { resolveTema } from "@/themes/registry";
+import type { ThemeBeritaData } from "@/themes/types";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
@@ -39,6 +41,22 @@ function tanggal(value: Date | string): string {
 
 function angka(value: number) {
   return new Intl.NumberFormat("id-ID").format(value);
+}
+
+type BarisBerita = Awaited<ReturnType<typeof daftarBerita>>[number];
+
+/** Satu bentuk data berita untuk renderer tema, tanpa mengubah sumbernya. */
+function itemBerita(item: BarisBerita, villageId: number) {
+  return {
+    id: item.id,
+    slug: item.slug,
+    judul: item.judul,
+    ringkasan: item.ringkasan ?? null,
+    kategori: item.kategori ?? null,
+    tanggal: tanggal(item.terbitPada ?? item.createdAt),
+    gambarUrl: mediaUrl(item.gambar, villageId),
+    dibaca: item.hit,
+  };
 }
 
 function urlBerita(page: number, q: string, kategori: string) {
@@ -104,285 +122,337 @@ export default async function BeritaPage({ searchParams }: Props) {
     })),
   ];
 
+  // Paket tema boleh merender halaman berita sendiri; data tetap dari use case
+  // yang sama sehingga pencarian, filter kategori, paginasi, dan agenda tetap ada.
+  const definisiTema = tema ? resolveTema(tema.slug, tema.versi) : null;
+  const BeritaTema = definisiTema?.berita ?? null;
+  const dataBerita: ThemeBeritaData | null = BeritaTema
+    ? {
+        villageName: desa.namaDesa ?? null,
+        location,
+        query: q,
+        kategori,
+        total,
+        halaman: safePage,
+        jumlahHalaman: pageCount,
+        unggulan: featured ? itemBerita(featured, desa.id) : null,
+        daftar: pageItems.map((item) => itemBerita(item, desa.id)),
+        kategoriDaftar: visibleCategories.map(({ nama, slug, jumlah }) => ({ nama, slug, jumlah })),
+        populer: popular.map((item) => itemBerita(item, desa.id)),
+        agenda: agenda.map((item) => ({
+          id: item.id,
+          judul: item.judul,
+          keterangan: item.deskripsi ?? item.kategori ?? null,
+          tanggal: tanggal(item.mulai),
+          jam: item.jamMulai ?? null,
+          lokasi: item.lokasi ?? null,
+        })),
+      }
+    : null;
+
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/berita" />
-      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/berita" surface="konten">
-      <section className={styles.hero}>
-        <div className={styles.heroInner}>
-          <nav aria-label="Breadcrumb">
-            <Link href="/">Beranda</Link>
-            <span>›</span>
-            <Link href="/berita">Informasi</Link>
-            <span>›</span>
-            <span>Berita Desa</span>
-          </nav>
-          <h1>Berita Desa</h1>
-          <p>
-            Informasi terbaru seputar kegiatan, program, dan pembangunan di{" "}
-            {desa.namaDesa ?? "desa"}.
-          </p>
-          <div className={styles.heroPaper} aria-hidden="true">
-            <strong>BERITA DESA</strong>
-            <span />
-            <i />
-            <i />
-          </div>
-        </div>
-      </section>
+      <PublicThemeSurface
+        villageId={desa.id}
+        villageName={desa.namaDesa}
+        location={location}
+        activePath="/berita"
+        surface="konten"
+      >
+        {BeritaTema && dataBerita ? (
+          <BeritaTema {...dataBerita} />
+        ) : (
+          <>
+            <section className={styles.hero}>
+              <div className={styles.heroInner}>
+                <nav aria-label="Breadcrumb">
+                  <Link href="/">Beranda</Link>
+                  <span>›</span>
+                  <Link href="/berita">Informasi</Link>
+                  <span>›</span>
+                  <span>Berita Desa</span>
+                </nav>
+                <h1>Berita Desa</h1>
+                <p>
+                  Informasi terbaru seputar kegiatan, program, dan pembangunan di{" "}
+                  {desa.namaDesa ?? "desa"}.
+                </p>
+                <div className={styles.heroPaper} aria-hidden="true">
+                  <strong>BERITA DESA</strong>
+                  <span />
+                  <i />
+                  <i />
+                </div>
+              </div>
+            </section>
 
-      <div className={styles.container}>
-        <div className={styles.layout}>
-          <div className={styles.mainColumn}>
-            {featured ? (
-              <section className={styles.featuredPanel}>
-                <h2>
-                  <Icon>▤</Icon> Berita Terbaru
-                </h2>
-                <article className={styles.featured}>
-                  {mediaUrl(featured.gambar, desa.id) ? (
-                    <Image
-                      src={mediaUrl(featured.gambar, desa.id)!}
-                      alt={featured.judul}
-                      fill
-                      priority
-                      unoptimized
-                      sizes="(max-width: 900px) 100vw, 65vw"
-                    />
-                  ) : (
-                    <div className={styles.featuredFallback}>BERITA DESA</div>
-                  )}
-                  <div className={styles.featuredShade} />
-                  <div className={styles.featuredContent}>
-                    <span className={styles.featuredCategory}>
-                      {featured.kategori ?? "Informasi"}
-                    </span>
-                    <h3>
-                      <Link href={`/berita/${encodeURIComponent(featured.slug)}`}>
-                        {featured.judul}
-                      </Link>
-                    </h3>
-                    <div className={styles.newsMeta}>
-                      <span>▣ {tanggal(featured.terbitPada ?? featured.createdAt)}</span>
-                      <span>◉ {angka(featured.hit)} kali dibaca</span>
-                    </div>
-                    {featured.ringkasan ? <p>{featured.ringkasan}</p> : null}
-                    <Link
-                      className={styles.readButton}
-                      href={`/berita/${encodeURIComponent(featured.slug)}`}
-                    >
-                      Baca Selengkapnya <b>→</b>
-                    </Link>
-                  </div>
-                </article>
-              </section>
-            ) : null}
-
-            <section className={styles.allNews}>
-              <h2>
-                <Icon>▤</Icon> {q || kategori ? "Hasil Pencarian Berita" : "Semua Berita"}
-              </h2>
-              {pageItems.length ? (
-                <div className={styles.newsGrid}>
-                  {pageItems.map((item) => (
-                    <article className={styles.newsCard} key={item.id}>
-                      <Link
-                        className={styles.newsImage}
-                        href={`/berita/${encodeURIComponent(item.slug)}`}
-                      >
-                        {mediaUrl(item.gambar, desa.id) ? (
+            <div className={styles.container}>
+              <div className={styles.layout}>
+                <div className={styles.mainColumn}>
+                  {featured ? (
+                    <section className={styles.featuredPanel}>
+                      <h2>
+                        <Icon>▤</Icon> Berita Terbaru
+                      </h2>
+                      <article className={styles.featured}>
+                        {mediaUrl(featured.gambar, desa.id) ? (
                           <Image
-                            src={mediaUrl(item.gambar, desa.id)!}
-                            alt=""
+                            src={mediaUrl(featured.gambar, desa.id)!}
+                            alt={featured.judul}
                             fill
+                            priority
                             unoptimized
-                            sizes="(max-width: 700px) 120px, 180px"
+                            sizes="(max-width: 900px) 100vw, 65vw"
                           />
                         ) : (
-                          <span>INFO DESA</span>
+                          <div className={styles.featuredFallback}>BERITA DESA</div>
                         )}
-                      </Link>
-                      <div className={styles.newsCopy}>
-                        <span className={styles.tag}>{item.kategori ?? "Informasi"}</span>
-                        <h3>
-                          <Link href={`/berita/${encodeURIComponent(item.slug)}`}>
-                            {item.judul}
+                        <div className={styles.featuredShade} />
+                        <div className={styles.featuredContent}>
+                          <span className={styles.featuredCategory}>
+                            {featured.kategori ?? "Informasi"}
+                          </span>
+                          <h3>
+                            <Link href={`/berita/${encodeURIComponent(featured.slug)}`}>
+                              {featured.judul}
+                            </Link>
+                          </h3>
+                          <div className={styles.newsMeta}>
+                            <span>▣ {tanggal(featured.terbitPada ?? featured.createdAt)}</span>
+                            <span>◉ {angka(featured.hit)} kali dibaca</span>
+                          </div>
+                          {featured.ringkasan ? <p>{featured.ringkasan}</p> : null}
+                          <Link
+                            className={styles.readButton}
+                            href={`/berita/${encodeURIComponent(featured.slug)}`}
+                          >
+                            Baca Selengkapnya <b>→</b>
                           </Link>
-                        </h3>
-                        <div className={styles.smallMeta}>
-                          <span>▣ {tanggal(item.terbitPada ?? item.createdAt)}</span>
-                          <span>◉ {angka(item.hit)}</span>
                         </div>
-                        {item.ringkasan ? <p>{item.ringkasan}</p> : null}
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <div className={styles.empty}>
-                  <strong>
-                    {q || kategori ? "Berita tidak ditemukan" : "Belum ada berita yang diterbitkan"}
-                  </strong>
-                  <p>
-                    {q || kategori
-                      ? "Coba kata kunci atau kategori lainnya."
-                      : "Berita desa akan tampil di sini setelah diterbitkan."}
-                  </p>
-                </div>
-              )}
-              {pageCount > 1 ? (
-                <nav className={styles.pagination} aria-label="Paginasi berita">
-                  <Link href={urlBerita(1, q, kategori)} aria-label="Halaman pertama">
-                    «
-                  </Link>
-                  <Link
-                    href={urlBerita(Math.max(1, safePage - 1), q, kategori)}
-                    aria-label="Halaman sebelumnya"
-                  >
-                    ‹
-                  </Link>
-                  {Array.from(
-                    { length: Math.min(5, pageCount) },
-                    (_, i) => Math.max(1, Math.min(pageCount - 4, safePage - 2)) + i,
-                  ).map((number) => (
-                    <Link
-                      key={number}
-                      className={number === safePage ? styles.pageActive : undefined}
-                      href={urlBerita(number, q, kategori)}
-                    >
-                      {number}
-                    </Link>
-                  ))}
-                  <Link
-                    href={urlBerita(Math.min(pageCount, safePage + 1), q, kategori)}
-                    aria-label="Halaman berikutnya"
-                  >
-                    ›
-                  </Link>
-                  <Link href={urlBerita(pageCount, q, kategori)} aria-label="Halaman terakhir">
-                    »
-                  </Link>
-                </nav>
-              ) : null}
-            </section>
-          </div>
+                      </article>
+                    </section>
+                  ) : null}
 
-          <aside className={styles.sidebar}>
-            <section className={styles.sideCard}>
-              <h2>
-                <Icon>⌕</Icon> Cari Berita
-              </h2>
-              <form action="/berita" method="get" className={styles.searchForm}>
-                {kategori ? <input type="hidden" name="kategori" value={kategori} /> : null}
-                <input
-                  name="q"
-                  type="search"
-                  defaultValue={q}
-                  placeholder="Masukkan kata kunci..."
-                  aria-label="Cari berita"
-                />
-                <button type="submit" aria-label="Cari">
-                  ⌕
-                </button>
-              </form>
-            </section>
-            <section className={styles.sideCard}>
-              <h2>
-                <Icon>▤</Icon> Kategori Berita
-              </h2>
-              <div className={styles.categoryList}>
-                {visibleCategories.map((item) => (
-                  <Link
-                    key={item.slug || "all"}
-                    href={urlBerita(1, q, item.slug)}
-                    className={
-                      (!kategori && !item.slug) || (kategori === item.slug && item.slug)
-                        ? styles.categoryActive
-                        : undefined
-                    }
-                  >
-                    <span className={styles.categoryIcon}>{item.icon}</span>
-                    <strong>{item.nama}</strong>
-                    <small>{angka(item.jumlah)}</small>
-                  </Link>
-                ))}
-              </div>
-            </section>
-            <section className={styles.sideCard}>
-              <h2>
-                <Icon>♨</Icon> Berita Populer
-              </h2>
-              <div className={styles.popularList}>
-                {popular.length ? (
-                  popular.map((item) => (
-                    <Link
-                      key={item.id}
-                      href={`/berita/${encodeURIComponent(item.slug)}`}
-                      className={styles.popularItem}
-                    >
-                      <span className={styles.popularImage}>
-                        {mediaUrl(item.gambar, desa.id) ? (
-                          <Image
-                            src={mediaUrl(item.gambar, desa.id)!}
-                            alt=""
-                            fill
-                            unoptimized
-                            sizes="110px"
-                          />
-                        ) : null}
-                      </span>
-                      <span className={styles.popularCopy}>
-                        <strong>{item.judul}</strong>
-                        <small>
-                          ▣ {tanggal(item.terbitPada ?? item.createdAt)}　◉ {angka(item.hit)}
-                        </small>
-                      </span>
-                    </Link>
-                  ))
-                ) : (
-                  <p className={styles.emptySmall}>Belum ada berita populer.</p>
-                )}
-              </div>
-            </section>
-            <section className={styles.sideCard}>
-              <div className={styles.agendaHead}>
-                <h2>
-                  <Icon>▦</Icon> Agenda Kegiatan
-                </h2>
-                <Link href="/agenda">Lihat Semua →</Link>
-              </div>
-              <div className={styles.agendaList}>
-                {agenda.length ? (
-                  agenda.map((item) => {
-                    const date = new Date(`${item.mulai}T00:00:00`);
-                    const day = new Intl.DateTimeFormat("id-ID", { day: "2-digit" }).format(date);
-                    const month = new Intl.DateTimeFormat("id-ID", { month: "short" }).format(date);
-                    return (
-                      <div className={styles.agendaItem} key={item.id}>
-                        <span className={styles.agendaDate}>
-                          <b>{day}</b>
-                          <small>{month}</small>
-                        </span>
-                        <span>
-                          <strong>{item.judul}</strong>
-                          <small>{item.deskripsi ?? item.kategori}</small>
-                          <small>
-                            ◷ {item.jamMulai ? `${item.jamMulai} WIB` : "Waktu belum ditentukan"}
-                            {item.lokasi ? ` – ${item.lokasi}` : ""}
-                          </small>
-                        </span>
+                  <section className={styles.allNews}>
+                    <h2>
+                      <Icon>▤</Icon> {q || kategori ? "Hasil Pencarian Berita" : "Semua Berita"}
+                    </h2>
+                    {pageItems.length ? (
+                      <div className={styles.newsGrid}>
+                        {pageItems.map((item) => (
+                          <article className={styles.newsCard} key={item.id}>
+                            <Link
+                              className={styles.newsImage}
+                              href={`/berita/${encodeURIComponent(item.slug)}`}
+                            >
+                              {mediaUrl(item.gambar, desa.id) ? (
+                                <Image
+                                  src={mediaUrl(item.gambar, desa.id)!}
+                                  alt=""
+                                  fill
+                                  unoptimized
+                                  sizes="(max-width: 700px) 120px, 180px"
+                                />
+                              ) : (
+                                <span>INFO DESA</span>
+                              )}
+                            </Link>
+                            <div className={styles.newsCopy}>
+                              <span className={styles.tag}>{item.kategori ?? "Informasi"}</span>
+                              <h3>
+                                <Link href={`/berita/${encodeURIComponent(item.slug)}`}>
+                                  {item.judul}
+                                </Link>
+                              </h3>
+                              <div className={styles.smallMeta}>
+                                <span>▣ {tanggal(item.terbitPada ?? item.createdAt)}</span>
+                                <span>◉ {angka(item.hit)}</span>
+                              </div>
+                              {item.ringkasan ? <p>{item.ringkasan}</p> : null}
+                            </div>
+                          </article>
+                        ))}
                       </div>
-                    );
-                  })
-                ) : (
-                  <p className={styles.emptySmall}>Belum ada agenda mendatang.</p>
-                )}
+                    ) : (
+                      <div className={styles.empty}>
+                        <strong>
+                          {q || kategori
+                            ? "Berita tidak ditemukan"
+                            : "Belum ada berita yang diterbitkan"}
+                        </strong>
+                        <p>
+                          {q || kategori
+                            ? "Coba kata kunci atau kategori lainnya."
+                            : "Berita desa akan tampil di sini setelah diterbitkan."}
+                        </p>
+                      </div>
+                    )}
+                    {pageCount > 1 ? (
+                      <nav className={styles.pagination} aria-label="Paginasi berita">
+                        <Link href={urlBerita(1, q, kategori)} aria-label="Halaman pertama">
+                          «
+                        </Link>
+                        <Link
+                          href={urlBerita(Math.max(1, safePage - 1), q, kategori)}
+                          aria-label="Halaman sebelumnya"
+                        >
+                          ‹
+                        </Link>
+                        {Array.from(
+                          { length: Math.min(5, pageCount) },
+                          (_, i) => Math.max(1, Math.min(pageCount - 4, safePage - 2)) + i,
+                        ).map((number) => (
+                          <Link
+                            key={number}
+                            className={number === safePage ? styles.pageActive : undefined}
+                            href={urlBerita(number, q, kategori)}
+                          >
+                            {number}
+                          </Link>
+                        ))}
+                        <Link
+                          href={urlBerita(Math.min(pageCount, safePage + 1), q, kategori)}
+                          aria-label="Halaman berikutnya"
+                        >
+                          ›
+                        </Link>
+                        <Link
+                          href={urlBerita(pageCount, q, kategori)}
+                          aria-label="Halaman terakhir"
+                        >
+                          »
+                        </Link>
+                      </nav>
+                    ) : null}
+                  </section>
+                </div>
+
+                <aside className={styles.sidebar}>
+                  <section className={styles.sideCard}>
+                    <h2>
+                      <Icon>⌕</Icon> Cari Berita
+                    </h2>
+                    <form action="/berita" method="get" className={styles.searchForm}>
+                      {kategori ? <input type="hidden" name="kategori" value={kategori} /> : null}
+                      <input
+                        name="q"
+                        type="search"
+                        defaultValue={q}
+                        placeholder="Masukkan kata kunci..."
+                        aria-label="Cari berita"
+                      />
+                      <button type="submit" aria-label="Cari">
+                        ⌕
+                      </button>
+                    </form>
+                  </section>
+                  <section className={styles.sideCard}>
+                    <h2>
+                      <Icon>▤</Icon> Kategori Berita
+                    </h2>
+                    <div className={styles.categoryList}>
+                      {visibleCategories.map((item) => (
+                        <Link
+                          key={item.slug || "all"}
+                          href={urlBerita(1, q, item.slug)}
+                          className={
+                            (!kategori && !item.slug) || (kategori === item.slug && item.slug)
+                              ? styles.categoryActive
+                              : undefined
+                          }
+                        >
+                          <span className={styles.categoryIcon}>{item.icon}</span>
+                          <strong>{item.nama}</strong>
+                          <small>{angka(item.jumlah)}</small>
+                        </Link>
+                      ))}
+                    </div>
+                  </section>
+                  <section className={styles.sideCard}>
+                    <h2>
+                      <Icon>♨</Icon> Berita Populer
+                    </h2>
+                    <div className={styles.popularList}>
+                      {popular.length ? (
+                        popular.map((item) => (
+                          <Link
+                            key={item.id}
+                            href={`/berita/${encodeURIComponent(item.slug)}`}
+                            className={styles.popularItem}
+                          >
+                            <span className={styles.popularImage}>
+                              {mediaUrl(item.gambar, desa.id) ? (
+                                <Image
+                                  src={mediaUrl(item.gambar, desa.id)!}
+                                  alt=""
+                                  fill
+                                  unoptimized
+                                  sizes="110px"
+                                />
+                              ) : null}
+                            </span>
+                            <span className={styles.popularCopy}>
+                              <strong>{item.judul}</strong>
+                              <small>
+                                ▣ {tanggal(item.terbitPada ?? item.createdAt)}　◉ {angka(item.hit)}
+                              </small>
+                            </span>
+                          </Link>
+                        ))
+                      ) : (
+                        <p className={styles.emptySmall}>Belum ada berita populer.</p>
+                      )}
+                    </div>
+                  </section>
+                  <section className={styles.sideCard}>
+                    <div className={styles.agendaHead}>
+                      <h2>
+                        <Icon>▦</Icon> Agenda Kegiatan
+                      </h2>
+                      <Link href="/agenda">Lihat Semua →</Link>
+                    </div>
+                    <div className={styles.agendaList}>
+                      {agenda.length ? (
+                        agenda.map((item) => {
+                          const date = new Date(`${item.mulai}T00:00:00`);
+                          const day = new Intl.DateTimeFormat("id-ID", { day: "2-digit" }).format(
+                            date,
+                          );
+                          const month = new Intl.DateTimeFormat("id-ID", { month: "short" }).format(
+                            date,
+                          );
+                          return (
+                            <div className={styles.agendaItem} key={item.id}>
+                              <span className={styles.agendaDate}>
+                                <b>{day}</b>
+                                <small>{month}</small>
+                              </span>
+                              <span>
+                                <strong>{item.judul}</strong>
+                                <small>{item.deskripsi ?? item.kategori}</small>
+                                <small>
+                                  ◷{" "}
+                                  {item.jamMulai
+                                    ? `${item.jamMulai} WIB`
+                                    : "Waktu belum ditentukan"}
+                                  {item.lokasi ? ` – ${item.lokasi}` : ""}
+                                </small>
+                              </span>
+                            </div>
+                          );
+                        })
+                      ) : (
+                        <p className={styles.emptySmall}>Belum ada agenda mendatang.</p>
+                      )}
+                    </div>
+                  </section>
+                </aside>
               </div>
-            </section>
-          </aside>
-        </div>
-      </div>
-            </PublicThemeSurface>
+            </div>
+          </>
+        )}
+      </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );

@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { TENANT_TEMPLATE } from "@/features/multi-desa/domain/tenant-template-data";
+
 import configArunika from "./arunika/1.0.0/config.json";
 import configCakrawala from "./cakrawala/1.0.0/config.json";
 import {
@@ -14,7 +16,6 @@ import {
 } from "./registry";
 import configSamudra from "./samudra/1.0.0/config.json";
 import { migrasiOpsiVersi, parseConfigOpsi, SURFACE_WAJIB, validasiOpsiTenant } from "./types";
-import { TENANT_TEMPLATE } from "@/features/multi-desa/domain/tenant-template-data";
 
 describe("registry tema", () => {
   it("memvalidasi semua paket: surface wajib lengkap, opsi terbaca", () => {
@@ -70,7 +71,6 @@ describe("registry tema", () => {
       ]),
     ).toThrow(/di luar rentang/);
   });
-
 
   it("tidak menerima properti bawaan object sebagai opsi select", () => {
     expect(() =>
@@ -194,6 +194,14 @@ describe("registry tema", () => {
     }
   });
 
+  it("songket menyediakan renderer native untuk berita, statistik, dan profil", () => {
+    const paket = TEMA_REGISTRY["songket@1.0.0"];
+    expect(typeof paket?.berita, "songket berita").toBe("function");
+    expect(typeof paket?.statistik, "songket statistik").toBe("function");
+    expect(typeof paket?.profil, "songket profil").toBe("function");
+    expect(typeof paket?.footer, "songket footer").toBe("function");
+  });
+
   it("setiap preview manifest menunjuk aset statis yang tersedia", () => {
     for (const paket of Object.values(TEMA_REGISTRY)) {
       const preview = paket.manifest.preview;
@@ -202,5 +210,4 @@ describe("registry tema", () => {
       expect(existsSync(join(process.cwd(), "public", preview.slice(1)))).toBe(true);
     }
   });
-
 });

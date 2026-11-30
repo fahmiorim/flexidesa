@@ -21,6 +21,17 @@ import manifestSamudra from "./samudra/1.0.0/manifest.json";
 import { halamanSamudra } from "./samudra/1.0.0/pages";
 import { ProfilSamudra } from "./samudra/1.0.0/profil-samudra";
 import { widgetSamudra } from "./samudra/1.0.0/widgets";
+import { BerandaSongket } from "./songket/1.0.0/beranda";
+import { BeritaSongket } from "./songket/1.0.0/berita-songket";
+import configSongket from "./songket/1.0.0/config.json";
+import { FooterSongket } from "./songket/1.0.0/footer";
+import { HeroSongket } from "./songket/1.0.0/hero";
+import LayoutSongket from "./songket/1.0.0/layout";
+import manifestSongket from "./songket/1.0.0/manifest.json";
+import { halamanSongket } from "./songket/1.0.0/pages";
+import { ProfilSongket } from "./songket/1.0.0/profil-songket";
+import { StatistikSongket } from "./songket/1.0.0/statistik-songket";
+import { widgetSongket } from "./songket/1.0.0/widgets";
 import {
   parseConfigOpsi,
   SURFACE_WAJIB,
@@ -47,6 +58,8 @@ function definisi(
   beranda?: ThemeDefinition["beranda"],
   footer?: ThemeDefinition["footer"],
   profil?: ThemeDefinition["profil"],
+  berita?: ThemeDefinition["berita"],
+  statistik?: ThemeDefinition["statistik"],
 ): ThemeDefinition {
   const opsi = parseConfigOpsi(config);
   return {
@@ -59,6 +72,8 @@ function definisi(
     beranda,
     footer,
     profil,
+    berita,
+    statistik,
     defaultOpsi: () => Object.fromEntries(opsi.map((o) => [o.key, o.default])),
   };
 }
@@ -93,11 +108,26 @@ const SAMUDRA: ThemeDefinition = definisi(
   ProfilSamudra,
 );
 
+const SONGKET: ThemeDefinition = definisi(
+  manifestSongket as ThemeManifest,
+  configSongket,
+  LayoutSongket,
+  halamanSongket,
+  widgetSongket,
+  HeroSongket,
+  BerandaSongket,
+  FooterSongket,
+  ProfilSongket,
+  BeritaSongket,
+  StatistikSongket,
+);
+
 /** Pasangan `slug@version` → definisi paket. */
 export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   "arunika@1.0.0": ARUNIKA,
   "cakrawala@1.0.0": CAKRAWALA,
   "samudra@1.0.0": SAMUDRA,
+  "songket@1.0.0": SONGKET,
 };
 
 /**
@@ -168,8 +198,10 @@ export function validasiRegistry(): string[] {
       );
     }
     const preview = manifest.preview;
-    if (preview !== undefined &&
-      (typeof preview !== "string" || !preview.startsWith(`/themes/${manifestSlug}/`))) {
+    if (
+      preview !== undefined &&
+      (typeof preview !== "string" || !preview.startsWith(`/themes/${manifestSlug}/`))
+    ) {
       errors.push(`${key} preview harus berada di direktori public/themes/${manifestSlug}/`);
     }
     const surfaceRaw = manifest.surfaces;

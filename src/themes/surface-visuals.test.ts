@@ -24,6 +24,12 @@ const paket = [
     pages: "src/themes/samudra/1.0.0/pages.tsx",
     css: "src/themes/samudra/1.0.0/theme.module.css",
   },
+  {
+    slug: "songket",
+    prefix: "surface",
+    pages: "src/themes/songket/1.0.0/pages.tsx",
+    css: "src/themes/songket/1.0.0/theme.module.css",
+  },
 ] as const;
 
 function source(path: string) {
@@ -44,9 +50,7 @@ describe("visual surface paket tema", () => {
       expect(pages, `${tema.slug} pages harus memakai styles.${className}`).toContain(
         `styles.${className}`,
       );
-      expect(css, `${tema.slug} CSS harus mendefinisikan .${className}`).toContain(
-        `.${className}`,
-      );
+      expect(css, `${tema.slug} CSS harus mendefinisikan .${className}`).toContain(`.${className}`);
     }
   });
 
@@ -59,6 +63,7 @@ describe("visual surface paket tema", () => {
       arunika: ["@media (max-width: 700px)"],
       cakrawala: ["@media (max-width: 900px)", "@media (max-width: 620px)"],
       samudra: ["@media (max-width: 900px)", "@media (max-width: 620px)"],
+      songket: ["@media (max-width: 900px)", "@media (max-width: 620px)"],
     } as const;
     for (const tema of paket) {
       const css = source(tema.css);
@@ -66,9 +71,10 @@ describe("visual surface paket tema", () => {
         expect(css, `${tema.slug} harus punya breakpoint ${query}`).toContain(query);
       }
     }
-    const preview = source("src/features/multi-desa/presentation/template-package-preview.module.css");
+    const preview = source(
+      "src/features/multi-desa/presentation/template-package-preview.module.css",
+    );
     expect(preview).toContain("@media (max-width: 620px)");
     expect(preview).toContain(".siteHeader nav");
   });
-
 });

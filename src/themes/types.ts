@@ -196,6 +196,102 @@ export interface ThemeProfilData {
 
 type ThemeProfilComponent = (props: ThemeProfilData) => ReactNode;
 
+export interface ThemeBeritaItem {
+  id: number;
+  slug: string;
+  judul: string;
+  ringkasan: string | null;
+  kategori: string | null;
+  tanggal: string;
+  gambarUrl: string | null;
+  dibaca: number;
+}
+
+export interface ThemeBeritaKategori {
+  nama: string;
+  slug: string;
+  jumlah: number;
+}
+
+export interface ThemeBeritaAgenda {
+  id: number;
+  judul: string;
+  keterangan: string | null;
+  tanggal: string;
+  jam: string | null;
+  lokasi: string | null;
+}
+
+/** Data halaman Berita Desa untuk renderer native paket. */
+export interface ThemeBeritaData {
+  villageName: string | null;
+  location: string;
+  /** Kata kunci pencarian aktif (sudah dibatasi route). */
+  query: string;
+  /** Slug kategori aktif; string kosong berarti semua kategori. */
+  kategori: string;
+  /** Jumlah berita pada filter aktif, bukan seluruh arsip. */
+  total: number;
+  halaman: number;
+  jumlahHalaman: number;
+  unggulan: ThemeBeritaItem | null;
+  daftar: ThemeBeritaItem[];
+  kategoriDaftar: ThemeBeritaKategori[];
+  populer: ThemeBeritaItem[];
+  agenda: ThemeBeritaAgenda[];
+}
+
+type ThemeBeritaComponent = (props: ThemeBeritaData) => ReactNode;
+
+export interface ThemeBarisStatistik {
+  label: string;
+  total: number;
+}
+
+export interface ThemeDusunStatistik {
+  label: string;
+  total: number;
+  lakiLaki: number;
+  perempuan: number;
+  keluarga: number;
+}
+
+export interface ThemeWilayahStatistik {
+  nama: string;
+  pathD: string | null;
+}
+
+/** Data halaman Statistik Desa untuk renderer native paket. */
+export interface ThemeStatistikData {
+  villageName: string | null;
+  location: string;
+  periode: string;
+  penduduk: {
+    total: number;
+    lakiLaki: number;
+    perempuan: number;
+    keluarga: number;
+    areaGis: number;
+  };
+  bantuan: { program: number; peserta: number };
+  keuangan: {
+    tahun: string;
+    pendapatan: string;
+    belanja: string;
+    realisasiBelanja: string;
+    tersedia: boolean;
+  };
+  kelompokUsia: ThemeBarisStatistik[];
+  pendidikan: ThemeBarisStatistik[];
+  pekerjaan: ThemeBarisStatistik[];
+  perDusun: ThemeDusunStatistik[];
+  wilayah: ThemeWilayahStatistik[];
+  /** Aksi halaman (misalnya tombol cetak) yang tetap disediakan route. */
+  aksiCetak?: ReactNode;
+}
+
+type ThemeStatistikComponent = (props: ThemeStatistikData) => ReactNode;
+
 export interface ThemeWidgetProps {
   villageId: number;
   villageName: string | null;
@@ -220,6 +316,10 @@ export interface ThemeDefinition {
   footer?: ThemeFooterComponent;
   /** Halaman Profil Desa khusus paket; bila tidak ada, dipakai halaman bersama. */
   profil?: ThemeProfilComponent;
+  /** Halaman Berita Desa khusus paket; bila tidak ada, dipakai halaman bersama. */
+  berita?: ThemeBeritaComponent;
+  /** Halaman Statistik Desa khusus paket; bila tidak ada, dipakai halaman bersama. */
+  statistik?: ThemeStatistikComponent;
   /** Renderer per surface wajib; komponen bersama terdaftar sebagai shared. */
   pages: Record<SurfaceKey, ThemePageComponent>;
   widgets: ThemeWidgets;

@@ -7,6 +7,8 @@ import { getRincianStatistikPublik } from "@/features/info-desa/desa/application
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { formatRupiah } from "@/features/keuangan-desa/keuangan/domain/keuangan";
 import { mediaUrl } from "@/lib/media-url";
+import { resolveTema } from "@/themes/registry";
+import type { ThemeStatistikData } from "@/themes/types";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
@@ -78,346 +80,406 @@ export default async function StatistikPage() {
     new Date(),
   );
 
+  // Paket tema boleh merender halaman statistik sendiri; angka tetap berasal dari
+  // use case publik yang sama, termasuk tombol cetak milik halaman ini.
+  const definisiTema = tema ? resolveTema(tema.slug, tema.versi) : null;
+  const StatistikTema = definisiTema?.statistik ?? null;
+  const dataStatistik: ThemeStatistikData | null = StatistikTema
+    ? {
+        villageName: desa.namaDesa ?? null,
+        location,
+        periode: periodeLabel,
+        penduduk: {
+          total: data.total,
+          lakiLaki: data.lakiLaki,
+          perempuan: data.perempuan,
+          keluarga: data.keluarga,
+          areaGis: rincian.wilayah.length,
+        },
+        bantuan: { program: data.bantuan.program, peserta: data.bantuan.peserta },
+        keuangan: {
+          tahun: String(data.keuangan.tahun),
+          pendapatan: formatRupiah(data.keuangan.pendapatan),
+          belanja: formatRupiah(data.keuangan.belanja),
+          realisasiBelanja: formatRupiah(data.keuangan.realisasiBelanja),
+          tersedia: hasKeuangan,
+        },
+        kelompokUsia: rincian.kelompokUsia,
+        pendidikan: rincian.pendidikan,
+        pekerjaan: rincian.pekerjaan,
+        perDusun: rincian.perDusun,
+        wilayah: rincian.wilayah.map((area) => ({ nama: area.nama, pathD: area.pathD ?? null })),
+        aksiCetak: <PrintStatisticsButton />,
+      }
+    : null;
+
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/statistik" />
-      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/statistik" surface="data">
-      <section className={styles.hero}>
-        <div className={styles.container}>
-          <nav className={styles.breadcrumb}>
-            <Link href="/">Beranda</Link>
-            <span>›</span>
-            <span>Informasi</span>
-            <span>›</span>
-            <span>Data Statistik Desa</span>
-          </nav>
-          <div className={styles.heroContent}>
-            <div>
-              <h1>Data Statistik Desa</h1>
-              <p>Data kependudukan, sosial, ekonomi, dan wilayah desa.</p>
-            </div>
-            <div className={styles.heroArt} aria-hidden="true">
-              <span>▥</span>
-              <span>▥</span>
-              <span>▥</span>
-              <b>◔</b>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className={styles.container + " " + styles.content}>
-        <nav className={styles.statTabs} aria-label="Bagian statistik">
-          <a className={styles.activeTab} href="#penduduk">
-            ▥　Statistik Penduduk
-          </a>
-          <a href="#sosial">♧　Statistik Sosial</a>
-          <a href="#ekonomi">▱　Statistik Ekonomi</a>
-          <a href="#wilayah">⌖　Data Wilayah</a>
-        </nav>
-        <section id="penduduk" className={styles.summaryPanel}>
-          <div className={styles.sectionHead}>
-            <div>
-              <h2>Ringkasan Data Kependudukan</h2>
-              <p>
-                Rekapitulasi jumlah penduduk {desa.namaDesa ?? "desa"} berdasarkan data terbaru.
-              </p>
-            </div>
-            <span className={styles.period}>
-              Periode data · {periodeLabel}
-              <small>Snapshot data saat ini</small>
-            </span>
-          </div>
-          <div className={styles.metricGrid}>
-            <article className={styles.metric}>
-              <span className={styles.metricIcon}>♙</span>
-              <div>
-                <strong>{angka(data.total)}</strong>
-                <b>Jiwa</b>
-                <small>Total Penduduk</small>
-              </div>
-            </article>
-            <article className={styles.metric}>
-              <span className={styles.metricIcon}>♂</span>
-              <div>
-                <strong>{angka(data.lakiLaki)}</strong>
-                <b>Jiwa</b>
-                <small>Laki-laki ({lakiPersen}%)</small>
-              </div>
-            </article>
-            <article className={styles.metric}>
-              <span className={styles.metricIcon}>♀</span>
-              <div>
-                <strong>{angka(data.perempuan)}</strong>
-                <b>Jiwa</b>
-                <small>Perempuan ({perempuanPersen}%)</small>
-              </div>
-            </article>
-            <article className={styles.metric}>
-              <span className={styles.metricIcon}>⌂</span>
-              <div>
-                <strong>{angka(data.keluarga)}</strong>
-                <b>KK</b>
-                <small>Jumlah Kepala Keluarga</small>
-              </div>
-            </article>
-            <article className={styles.metric}>
-              <span className={styles.metricIcon}>⌖</span>
-              <div>
-                <strong>{rincian.wilayah.length ? angka(rincian.wilayah.length) : "—"}</strong>
-                <b>Area</b>
-                <small>Area GIS terdata</small>
-              </div>
-            </article>
-            <article className={styles.metric}>
-              <span className={styles.metricIcon}>▥</span>
-              <div>
-                <strong>
-                  {totalGender ? angka(Math.round(data.total / Math.max(1, data.keluarga))) : "—"}
-                </strong>
-                <b>Jiwa/KK</b>
-                <small>Rata-rata anggota KK</small>
-              </div>
-            </article>
-          </div>
-        </section>
-        <div className={styles.twoCol}>
-          <section className={styles.panel}>
-            <div className={styles.panelHead}>
-              <h2>Komposisi Penduduk Berdasarkan Jenis Kelamin</h2>
-            </div>
-            {totalGender ? (
-              <div className={styles.genderLayout}>
-                <div
-                  className={styles.genderChart}
-                  style={{
-                    background:
-                      "conic-gradient(#2878f5 0 " +
-                      lakiPersen +
-                      "%, #ed4bb5 " +
-                      lakiPersen +
-                      "% 100%)",
-                  }}
-                  role="img"
-                  aria-label={
-                    "Laki-laki " + lakiPersen + " persen, perempuan " + perempuanPersen + " persen"
-                  }
-                >
+      <PublicThemeSurface
+        villageId={desa.id}
+        villageName={desa.namaDesa}
+        location={location}
+        activePath="/statistik"
+        surface="data"
+      >
+        {StatistikTema && dataStatistik ? (
+          <StatistikTema {...dataStatistik} />
+        ) : (
+          <>
+            <section className={styles.hero}>
+              <div className={styles.container}>
+                <nav className={styles.breadcrumb}>
+                  <Link href="/">Beranda</Link>
+                  <span>›</span>
+                  <span>Informasi</span>
+                  <span>›</span>
+                  <span>Data Statistik Desa</span>
+                </nav>
+                <div className={styles.heroContent}>
                   <div>
-                    <strong>{angka(totalGender)}</strong>
-                    <span>Jiwa</span>
+                    <h1>Data Statistik Desa</h1>
+                    <p>Data kependudukan, sosial, ekonomi, dan wilayah desa.</p>
+                  </div>
+                  <div className={styles.heroArt} aria-hidden="true">
+                    <span>▥</span>
+                    <span>▥</span>
+                    <span>▥</span>
+                    <b>◔</b>
                   </div>
                 </div>
-                <div className={styles.genderLegend}>
-                  <p>
-                    <i className={styles.maleDot} />
-                    Laki-laki
-                    <strong>
-                      {angka(data.lakiLaki)} jiwa ({lakiPersen}%)
-                    </strong>
-                  </p>
-                  <p>
-                    <i className={styles.femaleDot} />
-                    Perempuan
-                    <strong>
-                      {angka(data.perempuan)} jiwa ({perempuanPersen}%)
-                    </strong>
-                  </p>
+              </div>
+            </section>
+            <div className={styles.container + " " + styles.content}>
+              <nav className={styles.statTabs} aria-label="Bagian statistik">
+                <a className={styles.activeTab} href="#penduduk">
+                  ▥　Statistik Penduduk
+                </a>
+                <a href="#sosial">♧　Statistik Sosial</a>
+                <a href="#ekonomi">▱　Statistik Ekonomi</a>
+                <a href="#wilayah">⌖　Data Wilayah</a>
+              </nav>
+              <section id="penduduk" className={styles.summaryPanel}>
+                <div className={styles.sectionHead}>
+                  <div>
+                    <h2>Ringkasan Data Kependudukan</h2>
+                    <p>
+                      Rekapitulasi jumlah penduduk {desa.namaDesa ?? "desa"} berdasarkan data
+                      terbaru.
+                    </p>
+                  </div>
+                  <span className={styles.period}>
+                    Periode data · {periodeLabel}
+                    <small>Snapshot data saat ini</small>
+                  </span>
                 </div>
-              </div>
-            ) : (
-              <p className={styles.empty}>Data jenis kelamin belum tersedia.</p>
-            )}
-          </section>
-          <section className={styles.panel}>
-            <div className={styles.panelHead}>
-              <h2>Distribusi Penduduk Berdasarkan Kelompok Usia</h2>
-              <small>{angka(totalAge)} penduduk dengan tanggal lahir terdata</small>
-            </div>
-            <BarList rows={rincian.kelompokUsia} />
-          </section>
-        </div>
-        <div className={styles.twoCol + " " + styles.lowerGrid}>
-          <section className={styles.panel}>
-            <div className={styles.panelHead}>
-              <h2>Tingkat Pendidikan Penduduk</h2>
-              <small>Pendidikan terakhir yang tercatat</small>
-            </div>
-            <BarList rows={rincian.pendidikan} color="green" />
-          </section>
-          <section className={styles.panel}>
-            <div className={styles.panelHead}>
-              <h2>Pekerjaan Penduduk</h2>
-              <small>Pekerjaan yang tercatat pada data penduduk</small>
-            </div>
-            <BarList rows={rincian.pekerjaan} color="blue" />
-          </section>
-        </div>
-        <div className={styles.twoCol + " " + styles.regionGrid}>
-          <section id="wilayah" className={styles.panel}>
-            <div className={styles.panelHead}>
-              <h2>Rekap Data Penduduk per Dusun</h2>
-              <small>Jumlah penduduk dan kepala keluarga setiap dusun.</small>
-            </div>
-            {rincian.perDusun.length ? (
-              <div className={styles.tableWrap}>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>No</th>
-                      <th>Nama Dusun</th>
-                      <th>Penduduk</th>
-                      <th>Laki-laki</th>
-                      <th>Perempuan</th>
-                      <th>Jumlah KK</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rincian.perDusun.map((row, index) => (
-                      <tr key={row.label}>
-                        <td>{index + 1}</td>
-                        <td>{row.label}</td>
-                        <td>{angka(row.total)}</td>
-                        <td>{angka(row.lakiLaki)}</td>
-                        <td>{angka(row.perempuan)}</td>
-                        <td>{angka(row.keluarga)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                  <tfoot>
-                    <tr>
-                      <th colSpan={2}>Total</th>
-                      <th>{angka(totalDusun)}</th>
-                      <th>{angka(rincian.perDusun.reduce((s, r) => s + r.lakiLaki, 0))}</th>
-                      <th>{angka(rincian.perDusun.reduce((s, r) => s + r.perempuan, 0))}</th>
-                      <th>{angka(data.keluarga)}</th>
-                    </tr>
-                  </tfoot>
-                </table>
-              </div>
-            ) : (
-              <p className={styles.empty}>
-                Data dusun belum tersedia. Lengkapi wilayah dan domisili penduduk di Admin Desa.
-              </p>
-            )}
-          </section>
-          <section className={styles.panel}>
-            <div className={styles.panelHead}>
-              <h2>Peta Wilayah Desa</h2>
-              <small>Layer wilayah GIS yang sudah dipublikasikan.</small>
-            </div>
-            {rincian.wilayah.some((area) => area.pathD) ? (
-              <div className={styles.mapVisual}>
-                <svg viewBox="0 0 400 260" role="img" aria-label="Peta batas area wilayah desa">
-                  {rincian.wilayah.map((area, index) =>
-                    area.pathD ? (
-                      <path
-                        key={area.nama}
-                        d={area.pathD}
-                        fill={
-                          ["#d8c9ff", "#c6e3ff", "#c7f1d3", "#ffe2a8", "#e8d5ff", "#bce9e8"][
-                            index % 6
-                          ]
-                        }
-                        stroke={
-                          ["#8c55f5", "#2786ee", "#21a958", "#e99a18", "#9b58e9", "#159b9a"][
-                            index % 6
-                          ]
-                        }
-                        strokeWidth="2.2"
-                      />
-                    ) : null,
-                  )}
-                </svg>
-                <div className={styles.mapLegend}>
-                  {rincian.wilayah.map((area, index) => (
-                    <span key={area.nama}>
-                      <i
+                <div className={styles.metricGrid}>
+                  <article className={styles.metric}>
+                    <span className={styles.metricIcon}>♙</span>
+                    <div>
+                      <strong>{angka(data.total)}</strong>
+                      <b>Jiwa</b>
+                      <small>Total Penduduk</small>
+                    </div>
+                  </article>
+                  <article className={styles.metric}>
+                    <span className={styles.metricIcon}>♂</span>
+                    <div>
+                      <strong>{angka(data.lakiLaki)}</strong>
+                      <b>Jiwa</b>
+                      <small>Laki-laki ({lakiPersen}%)</small>
+                    </div>
+                  </article>
+                  <article className={styles.metric}>
+                    <span className={styles.metricIcon}>♀</span>
+                    <div>
+                      <strong>{angka(data.perempuan)}</strong>
+                      <b>Jiwa</b>
+                      <small>Perempuan ({perempuanPersen}%)</small>
+                    </div>
+                  </article>
+                  <article className={styles.metric}>
+                    <span className={styles.metricIcon}>⌂</span>
+                    <div>
+                      <strong>{angka(data.keluarga)}</strong>
+                      <b>KK</b>
+                      <small>Jumlah Kepala Keluarga</small>
+                    </div>
+                  </article>
+                  <article className={styles.metric}>
+                    <span className={styles.metricIcon}>⌖</span>
+                    <div>
+                      <strong>
+                        {rincian.wilayah.length ? angka(rincian.wilayah.length) : "—"}
+                      </strong>
+                      <b>Area</b>
+                      <small>Area GIS terdata</small>
+                    </div>
+                  </article>
+                  <article className={styles.metric}>
+                    <span className={styles.metricIcon}>▥</span>
+                    <div>
+                      <strong>
+                        {totalGender
+                          ? angka(Math.round(data.total / Math.max(1, data.keluarga)))
+                          : "—"}
+                      </strong>
+                      <b>Jiwa/KK</b>
+                      <small>Rata-rata anggota KK</small>
+                    </div>
+                  </article>
+                </div>
+              </section>
+              <div className={styles.twoCol}>
+                <section className={styles.panel}>
+                  <div className={styles.panelHead}>
+                    <h2>Komposisi Penduduk Berdasarkan Jenis Kelamin</h2>
+                  </div>
+                  {totalGender ? (
+                    <div className={styles.genderLayout}>
+                      <div
+                        className={styles.genderChart}
                         style={{
-                          background: [
-                            "#8c55f5",
-                            "#2786ee",
-                            "#21a958",
-                            "#e99a18",
-                            "#9b58e9",
-                            "#159b9a",
-                          ][index % 6],
+                          background:
+                            "conic-gradient(#2878f5 0 " +
+                            lakiPersen +
+                            "%, #ed4bb5 " +
+                            lakiPersen +
+                            "% 100%)",
                         }}
-                      />
-                      {area.nama}
-                    </span>
-                  ))}
-                </div>
+                        role="img"
+                        aria-label={
+                          "Laki-laki " +
+                          lakiPersen +
+                          " persen, perempuan " +
+                          perempuanPersen +
+                          " persen"
+                        }
+                      >
+                        <div>
+                          <strong>{angka(totalGender)}</strong>
+                          <span>Jiwa</span>
+                        </div>
+                      </div>
+                      <div className={styles.genderLegend}>
+                        <p>
+                          <i className={styles.maleDot} />
+                          Laki-laki
+                          <strong>
+                            {angka(data.lakiLaki)} jiwa ({lakiPersen}%)
+                          </strong>
+                        </p>
+                        <p>
+                          <i className={styles.femaleDot} />
+                          Perempuan
+                          <strong>
+                            {angka(data.perempuan)} jiwa ({perempuanPersen}%)
+                          </strong>
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className={styles.empty}>Data jenis kelamin belum tersedia.</p>
+                  )}
+                </section>
+                <section className={styles.panel}>
+                  <div className={styles.panelHead}>
+                    <h2>Distribusi Penduduk Berdasarkan Kelompok Usia</h2>
+                    <small>{angka(totalAge)} penduduk dengan tanggal lahir terdata</small>
+                  </div>
+                  <BarList rows={rincian.kelompokUsia} />
+                </section>
               </div>
-            ) : (
-              <div className={styles.mapEmpty}>
-                <span>⌖</span>
-                <strong>Data peta belum tersedia</strong>
-                <p>
-                  Tambahkan polygon dan area dusun melalui modul GIS agar batas wilayah dapat
-                  ditampilkan.
-                </p>
-                <Link href="/wilayah">Lihat informasi wilayah →</Link>
+              <div className={styles.twoCol + " " + styles.lowerGrid}>
+                <section className={styles.panel}>
+                  <div className={styles.panelHead}>
+                    <h2>Tingkat Pendidikan Penduduk</h2>
+                    <small>Pendidikan terakhir yang tercatat</small>
+                  </div>
+                  <BarList rows={rincian.pendidikan} color="green" />
+                </section>
+                <section className={styles.panel}>
+                  <div className={styles.panelHead}>
+                    <h2>Pekerjaan Penduduk</h2>
+                    <small>Pekerjaan yang tercatat pada data penduduk</small>
+                  </div>
+                  <BarList rows={rincian.pekerjaan} color="blue" />
+                </section>
               </div>
-            )}
-            <Link className={styles.regionLink} href="/wilayah">
-              Lihat detail wilayah desa →
-            </Link>
-          </section>
-        </div>
-        <div className={styles.twoCol + " " + styles.bottomGrid}>
-          <section id="sosial" className={styles.panel}>
-            <div className={styles.panelHead}>
-              <h2>Statistik Sosial</h2>
-              <small>Program bantuan masyarakat yang tercatat.</small>
-            </div>
-            <div className={styles.supportGrid}>
-              <div>
-                <strong>{angka(data.bantuan.program)}</strong>
-                <span>Program bantuan aktif</span>
+              <div className={styles.twoCol + " " + styles.regionGrid}>
+                <section id="wilayah" className={styles.panel}>
+                  <div className={styles.panelHead}>
+                    <h2>Rekap Data Penduduk per Dusun</h2>
+                    <small>Jumlah penduduk dan kepala keluarga setiap dusun.</small>
+                  </div>
+                  {rincian.perDusun.length ? (
+                    <div className={styles.tableWrap}>
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>No</th>
+                            <th>Nama Dusun</th>
+                            <th>Penduduk</th>
+                            <th>Laki-laki</th>
+                            <th>Perempuan</th>
+                            <th>Jumlah KK</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {rincian.perDusun.map((row, index) => (
+                            <tr key={row.label}>
+                              <td>{index + 1}</td>
+                              <td>{row.label}</td>
+                              <td>{angka(row.total)}</td>
+                              <td>{angka(row.lakiLaki)}</td>
+                              <td>{angka(row.perempuan)}</td>
+                              <td>{angka(row.keluarga)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                        <tfoot>
+                          <tr>
+                            <th colSpan={2}>Total</th>
+                            <th>{angka(totalDusun)}</th>
+                            <th>{angka(rincian.perDusun.reduce((s, r) => s + r.lakiLaki, 0))}</th>
+                            <th>{angka(rincian.perDusun.reduce((s, r) => s + r.perempuan, 0))}</th>
+                            <th>{angka(data.keluarga)}</th>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
+                  ) : (
+                    <p className={styles.empty}>
+                      Data dusun belum tersedia. Lengkapi wilayah dan domisili penduduk di Admin
+                      Desa.
+                    </p>
+                  )}
+                </section>
+                <section className={styles.panel}>
+                  <div className={styles.panelHead}>
+                    <h2>Peta Wilayah Desa</h2>
+                    <small>Layer wilayah GIS yang sudah dipublikasikan.</small>
+                  </div>
+                  {rincian.wilayah.some((area) => area.pathD) ? (
+                    <div className={styles.mapVisual}>
+                      <svg
+                        viewBox="0 0 400 260"
+                        role="img"
+                        aria-label="Peta batas area wilayah desa"
+                      >
+                        {rincian.wilayah.map((area, index) =>
+                          area.pathD ? (
+                            <path
+                              key={area.nama}
+                              d={area.pathD}
+                              fill={
+                                ["#d8c9ff", "#c6e3ff", "#c7f1d3", "#ffe2a8", "#e8d5ff", "#bce9e8"][
+                                  index % 6
+                                ]
+                              }
+                              stroke={
+                                ["#8c55f5", "#2786ee", "#21a958", "#e99a18", "#9b58e9", "#159b9a"][
+                                  index % 6
+                                ]
+                              }
+                              strokeWidth="2.2"
+                            />
+                          ) : null,
+                        )}
+                      </svg>
+                      <div className={styles.mapLegend}>
+                        {rincian.wilayah.map((area, index) => (
+                          <span key={area.nama}>
+                            <i
+                              style={{
+                                background: [
+                                  "#8c55f5",
+                                  "#2786ee",
+                                  "#21a958",
+                                  "#e99a18",
+                                  "#9b58e9",
+                                  "#159b9a",
+                                ][index % 6],
+                              }}
+                            />
+                            {area.nama}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className={styles.mapEmpty}>
+                      <span>⌖</span>
+                      <strong>Data peta belum tersedia</strong>
+                      <p>
+                        Tambahkan polygon dan area dusun melalui modul GIS agar batas wilayah dapat
+                        ditampilkan.
+                      </p>
+                      <Link href="/wilayah">Lihat informasi wilayah →</Link>
+                    </div>
+                  )}
+                  <Link className={styles.regionLink} href="/wilayah">
+                    Lihat detail wilayah desa →
+                  </Link>
+                </section>
               </div>
-              <div>
-                <strong>{angka(data.bantuan.peserta)}</strong>
-                <span>Penerima terdata</span>
+              <div className={styles.twoCol + " " + styles.bottomGrid}>
+                <section id="sosial" className={styles.panel}>
+                  <div className={styles.panelHead}>
+                    <h2>Statistik Sosial</h2>
+                    <small>Program bantuan masyarakat yang tercatat.</small>
+                  </div>
+                  <div className={styles.supportGrid}>
+                    <div>
+                      <strong>{angka(data.bantuan.program)}</strong>
+                      <span>Program bantuan aktif</span>
+                    </div>
+                    <div>
+                      <strong>{angka(data.bantuan.peserta)}</strong>
+                      <span>Penerima terdata</span>
+                    </div>
+                  </div>
+                </section>
+                <section id="ekonomi" className={styles.panel}>
+                  <div className={styles.panelHead}>
+                    <h2>Statistik Ekonomi · APBDes {data.keuangan.tahun}</h2>
+                    <Link href="/transparansi/apbdes">Laporan lengkap →</Link>
+                  </div>
+                  {hasKeuangan ? (
+                    <div className={styles.financeGrid}>
+                      <div>
+                        <span>Pendapatan</span>
+                        <strong>{formatRupiah(data.keuangan.pendapatan)}</strong>
+                      </div>
+                      <div>
+                        <span>Belanja</span>
+                        <strong>{formatRupiah(data.keuangan.belanja)}</strong>
+                      </div>
+                      <div>
+                        <span>Realisasi belanja</span>
+                        <strong>{formatRupiah(data.keuangan.realisasiBelanja)}</strong>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className={styles.empty}>Data APBDes belum dipublikasikan.</p>
+                  )}
+                </section>
               </div>
-            </div>
-          </section>
-          <section id="ekonomi" className={styles.panel}>
-            <div className={styles.panelHead}>
-              <h2>Statistik Ekonomi · APBDes {data.keuangan.tahun}</h2>
-              <Link href="/transparansi/apbdes">Laporan lengkap →</Link>
-            </div>
-            {hasKeuangan ? (
-              <div className={styles.financeGrid}>
+              <section className={styles.publicCta}>
                 <div>
-                  <span>Pendapatan</span>
-                  <strong>{formatRupiah(data.keuangan.pendapatan)}</strong>
+                  <h2>Data Desa Terbuka &amp; Transparan</h2>
+                  <p>
+                    Data statistik desa disajikan berdasarkan data yang tercatat dan dipublikasikan
+                    pemerintah desa. Informasi agregat ini tidak menampilkan identitas pribadi
+                    penduduk.
+                  </p>
                 </div>
-                <div>
-                  <span>Belanja</span>
-                  <strong>{formatRupiah(data.keuangan.belanja)}</strong>
-                </div>
-                <div>
-                  <span>Realisasi belanja</span>
-                  <strong>{formatRupiah(data.keuangan.realisasiBelanja)}</strong>
-                </div>
-              </div>
-            ) : (
-              <p className={styles.empty}>Data APBDes belum dipublikasikan.</p>
-            )}
-          </section>
-        </div>
-        <section className={styles.publicCta}>
-          <div>
-            <h2>Data Desa Terbuka &amp; Transparan</h2>
-            <p>
-              Data statistik desa disajikan berdasarkan data yang tercatat dan dipublikasikan
-              pemerintah desa. Informasi agregat ini tidak menampilkan identitas pribadi penduduk.
-            </p>
-          </div>
-          <PrintStatisticsButton />
-        </section>
-      </div>
-            </PublicThemeSurface>
+                <PrintStatisticsButton />
+              </section>
+            </div>
+          </>
+        )}
+      </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );

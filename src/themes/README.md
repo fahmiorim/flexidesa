@@ -114,6 +114,7 @@ opsi tidak menulis ke baris yang salah atau memakai hasil migrasi kedaluwarsa.
 - `arunika@1.0.0`
 - `cakrawala@1.0.0`
 - `samudra@1.0.0`
+- `songket@1.0.0`
 
 Tes `registry.test.ts` memeriksa identitas manifest, surface, widget, dan konfigurasi. Tes `isolation.test.ts` menjaga agar stylesheet tema tidak bocor ke root layout. Tes `route-coverage.test.ts` memastikan route publik memakai adapter tema yang disetujui.
 
@@ -151,6 +152,16 @@ bukan hanya memasang atribut `data-surface`.
 - **Arunika** memakai kartu bertumpuk dengan bayangan lembut dan aksen warna
   per keluarga surface. Root layout selalu menandai identitas paket sebagai
   `data-tema="arunika"`; varian layout disimpan terpisah di `data-varian`.
+- **Songket** memakai kanvas terang dengan panel zamrud pekat, aksen emas
+  Melayu, pola geometris halus pada hero dan footer, kartu kaca, serta bento
+  layanan. Setiap surface diberi latar dan ritme berbeda: profil bergaya
+  dossier bergaris emas, konten bergaya editorial berkartu, data berkanvas
+  lebar dengan tabel bernuansa zamrud, media berkanvas gelap, dan layanan
+  berkanvas formulir dengan kontrol bertoken. Songket juga menyediakan
+  renderer native per route untuk `profil`, `berita`, dan `statistik`
+  (`ThemeDefinition.profil/berita/statistik`); route tetap menyiapkan data
+  dari use case yang sama, sehingga filter, paginasi, tabel, peta, dan aksi
+  halaman seperti tombol cetak tidak hilang.
 
 Kontrak ini dijaga oleh `surface-visuals.test.ts`. Pemetaan route ke surface
 dijaga oleh `route-coverage.test.ts`. Perubahan tampilan visual tetap perlu

@@ -339,7 +339,7 @@ describe("isolasi aset tema", () => {
   });
 
   it("aset preview katalog tetap berada di public/themes per tema", () => {
-    for (const slug of ["arunika", "cakrawala", "samudra"]) {
+    for (const slug of ["arunika", "cakrawala", "samudra", "songket"]) {
       expect(existsSync(join(ROOT, "public", "themes", slug, "preview.svg"))).toBe(true);
     }
   });
