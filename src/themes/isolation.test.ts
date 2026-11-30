@@ -102,6 +102,16 @@ describe("isolasi aset tema", () => {
     expect(useCase).toContain("Tema website berubah saat opsi disimpan");
   });
 
+  it("distribusi versi mengunci tenant dan hanya memperbarui tema yang masih aktif", () => {
+    const repository = source("src/features/multi-desa/infrastructure/template-website-repository.ts");
+    const distribusi = repository.slice(repository.indexOf("export async function distribusikanVersiTemplate("));
+    expect(distribusi).toContain("[...new Set(villageIds)].sort((a, b) => a - b)");
+    expect(distribusi).toContain('.for("update")');
+    expect(distribusi).toContain("eq(theme.villageId, villageId)");
+    expect(distribusi).toContain("eq(theme.slug, template.slug)");
+    expect(distribusi).toContain("eq(theme.aktif, true)");
+  });
+
   it("tema aktif dengan opsi NULL tetap memakai token/default tema", () => {
     const loader = source("src/features/info-desa/publik/application/website-admin.ts");
     expect(loader).toContain("if (!active) return null");
