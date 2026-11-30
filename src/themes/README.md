@@ -83,8 +83,11 @@ Penyimpanan opsi juga mengirim ID tema yang divalidasi; repository mengunci
 tenant dan menolak penulisan jika tema aktif sudah berubah sejak validasi.
 Distribusi versi memakai lock tenant yang sama, memproses ID desa dalam urutan
 deterministik, lalu memeriksa ulang slug dan status aktif sebelum memperbarui
-snapshot paket. Dengan begitu, distribusi yang beradu dengan pergantian tema
-tidak memperbarui versi pada baris tema yang sudah menjadi nonaktif.
+snapshot paket. Snapshot opsi yang dipakai untuk migrasi juga dibandingkan
+kembali dengan data terkini di dalam transaksi; jika tenant mengubah opsi
+selama proses distribusi, transaksi ditolak agar nilai baru tidak tertimpa.
+Dengan begitu, distribusi yang beradu dengan pergantian tema maupun penyimpanan
+opsi tidak menulis ke baris yang salah atau memakai hasil migrasi kedaluwarsa.
 
 ## 7. Paket yang terdaftar
 
