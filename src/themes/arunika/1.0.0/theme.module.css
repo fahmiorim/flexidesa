@@ -73,6 +73,36 @@
 .surface :global(h2) {
   text-wrap: balance;
 }
+
+.surface :global(input),
+.surface :global(select),
+.surface :global(textarea) {
+  color: var(--public-text, #0f172a);
+  background: var(--public-surface, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--public-text, #0f172a) 20%, transparent);
+  border-radius: calc(var(--public-radius, 18px) * 0.55);
+}
+.surface :global(input::placeholder),
+.surface :global(textarea::placeholder) {
+  color: color-mix(in srgb, var(--public-text, #0f172a) 55%, transparent);
+}
+.surface :global(input:focus-visible),
+.surface :global(select:focus-visible),
+.surface :global(textarea:focus-visible),
+.surface :global(button:focus-visible),
+.surface :global(a:focus-visible) {
+  outline: 2px solid var(--public-accent, #7c3aed);
+  outline-offset: 2px;
+}
+.surface :global(table) {
+  color: var(--public-text, #0f172a);
+  border-color: color-mix(in srgb, var(--public-text, #0f172a) 16%, transparent);
+}
+.surface :global(th),
+.surface :global(td) {
+  border-color: color-mix(in srgb, var(--public-text, #0f172a) 14%, transparent);
+}
+
 @media (max-width: 700px) {
   .surface,
   .surfaceBeranda,
