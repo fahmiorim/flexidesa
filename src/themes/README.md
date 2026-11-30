@@ -124,6 +124,10 @@ Boundary shell tambahan seperti dokumen publik, pengaduan, dan detail galeri jug
 menerapkan token tenant pada latar, tipografi, header, tombol, kartu, serta footer.
 Opsi visibilitas logo dihormati oleh header/footer bersama maupun shell tersebut.
 Renderer paket menerima token hasil resolusi yang sama, termasuk override
+Radius dan font heading dipakai langsung oleh ketiga paket. Mode gelap Arunika
+menggunakan warna teks dan permukaan tenant untuk menjaga kontras; Cakrawala dan
+Samudra juga mengambil latar panel khusus dari token `background`, bukan warna
+statis yang mengabaikan konfigurasi tenant.
 `warna_dasar` yang telah divalidasi, font heading, dan radius.
 
 Token branding tenant (warna utama/sekunder/aksen, latar, surface, teks,
