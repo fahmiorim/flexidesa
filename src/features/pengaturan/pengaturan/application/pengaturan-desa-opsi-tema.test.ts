@@ -72,7 +72,7 @@ function temaAktif(templateOptions: Record<string, unknown>) {
 describe("Opsi tema: aset media dibatasi ruang tenant", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.simpanOpsiTemaDesaRepo.mockResolvedValue(undefined);
+    mocks.simpanOpsiTemaDesaRepo.mockResolvedValue(true);
     mocks.hapusMedia.mockResolvedValue(undefined);
     mocks.simpanBerkasMedia.mockResolvedValue(`${VILLAGE_ID}/umum/foto_baru.jpg`);
   });
@@ -105,6 +105,15 @@ describe("Opsi tema: aset media dibatasi ruang tenant", () => {
     expect(mocks.simpanOpsiTemaDesaRepo).not.toHaveBeenCalled();
   });
 
+  it("menolak penyimpanan jika tema aktif berubah setelah validasi opsi", async () => {
+    mocks.bacaTemaAktif.mockResolvedValue(temaAktif({}));
+    mocks.simpanOpsiTemaDesaRepo.mockResolvedValue(false);
+
+    await expect(
+      simpanOpsiTemaDesa(VILLAGE_ID, { opsi: { warna_dasar: "#123456" } }),
+    ).rejects.toThrow(/Tema website berubah/);
+  });
+
   it("menyimpan opsi dengan path media tenant sendiri", async () => {
     mocks.bacaTemaAktif.mockResolvedValue(temaAktif({}));
 
@@ -118,6 +127,7 @@ describe("Opsi tema: aset media dibatasi ruang tenant", () => {
         foto_tidak_tersedia: `${VILLAGE_ID}/umum/foto.jpg`,
         warna_dasar: "#123456",
       }),
+      1,
     );
   });
 });
