@@ -115,6 +115,9 @@ describe("isolasi aset tema", () => {
     const useCase = source("src/features/multi-desa/application/template-website-use-cases.ts");
     expect(useCase).toContain("const opsiAsal = new Map<number, string | null>()");
     expect(useCase).toContain("distribusikanVersiTemplate(template, target, opsiBaru, opsiAsal)");
+    expect(useCase).toContain("Versi tema baru belum tersedia di registry aplikasi");
+    expect(useCase).toContain("Versi paket tema tidak tersedia di registry aplikasi");
+    expect(distribusi).toContain("opsiAsal && !opsiAsal.has(villageId)");
   });
 
   it("tema aktif dengan opsi NULL tetap memakai token/default tema", () => {
