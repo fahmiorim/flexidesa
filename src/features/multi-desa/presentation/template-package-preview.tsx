@@ -2,7 +2,13 @@ import type { CSSProperties } from "react";
 
 import type { TokenTemplate } from "@/features/multi-desa/domain/template-website";
 import { resolveTema } from "@/themes/registry";
-import type { ThemeBerandaData, ThemeHeroProps, ThemeLayoutProps, ThemePageProps } from "@/themes/types";
+import type {
+  ThemeBerandaData,
+  ThemeFooterProps,
+  ThemeHeroProps,
+  ThemeLayoutProps,
+  ThemePageProps,
+} from "@/themes/types";
 
 import { TemplatePreview } from "./template-preview";
 import styles from "./template-package-preview.module.css";
@@ -138,6 +144,7 @@ export function TemplatePackagePreview({
   const Layout = paket.layout;
   const Hero = paket.hero;
   const Beranda = paket.beranda;
+  const Footer = paket.footer;
   const Page = paket.pages.beranda;
 
   const layoutProps: Omit<ThemeLayoutProps, "children"> = {
@@ -172,7 +179,11 @@ export function TemplatePackagePreview({
         <i />
         <span>pratinjau.flexidesa.id</span>
       </div>
-      <header className={styles.siteHeader}>
+      <header
+        className={styles.siteHeader}
+        data-gelap={tokens.style === "gelap" ? "ya" : undefined}
+        data-varian={tokens.layout}
+      >
         <div className={styles.brand}>
           <span className={styles.logo}>F</span>
           <span>
@@ -206,6 +217,39 @@ export function TemplatePackagePreview({
           </Layout>
         </main>
       </div>
+      {Footer ? (
+        <Footer
+          villageName={DATA_CONTOH.villageName}
+          location={DATA_CONTOH.location}
+          logoUrl={null}
+          judul={tokens.judulHero || "Sistem Informasi Desa"}
+          tagline={
+            tokens.taglineFooter ||
+            "Portal informasi resmi desa untuk pelayanan publik yang transparan, informatif, dan mudah diakses masyarakat."
+          }
+          alamat="Alamat kantor desa contoh"
+          telepon="0812-0000-0000"
+          email="desa@example.test"
+          widget={null}
+        />
+      ) : (
+        <footer className={styles.sharedFooter}>
+          <div>
+            <strong>{tokens.judulHero || "Sistem Informasi Desa"}</strong>
+            <b>{DATA_CONTOH.villageName}</b>
+            <span>{tokens.taglineFooter || "Portal informasi resmi dan layanan publik desa."}</span>
+          </div>
+          <div>
+            <strong>Menu</strong>
+            <span>Profil Desa · Informasi · Layanan · Kontak</span>
+          </div>
+          <div>
+            <strong>Kontak Desa</strong>
+            <span>{DATA_CONTOH.location}</span>
+            <span>desa@example.test</span>
+          </div>
+        </footer>
+      )}
       <footer className={styles.previewNote}>
         Render komponen tema asli · Data ilustrasi, bukan data tenant
       </footer>
