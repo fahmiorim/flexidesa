@@ -8,6 +8,7 @@ import { muatHalamanPublik } from "@/features/info-desa/publik/application/websi
 import { sanitasiHtml } from "@/lib/sanitize";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
+import { PublicThemeSurface } from "../../public-theme-surface";
 import styles from "./halaman-statis.module.css";
 
 export const dynamic = "force-dynamic";
@@ -45,6 +46,7 @@ export default async function HalamanStatisPage({ params }: Props) {
         logoUrl={logoUrl}
         activePath={`/halaman/${slug}`}
       />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={lokasi} activePath="/halaman" surface="konten">
       <div className={styles.container}>
         <nav className={styles.breadcrumb} aria-label="Breadcrumb">
           <Link href="/">Beranda</Link>
@@ -60,6 +62,7 @@ export default async function HalamanStatisPage({ params }: Props) {
           />
         </article>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={lokasi} logoUrl={logoUrl} />
     </main>
   );
