@@ -14,6 +14,7 @@ import { muatTemaPublik } from "@/features/info-desa/publik/application/website-
 import { mediaUrl } from "@/lib/media-url";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import styles from "./berita.module.css";
 
 export const metadata: Metadata = {
@@ -106,6 +107,7 @@ export default async function BeritaPage({ searchParams }: Props) {
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/berita" />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/berita" surface="konten">
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <nav aria-label="Breadcrumb">
@@ -380,6 +382,7 @@ export default async function BeritaPage({ searchParams }: Props) {
           </aside>
         </div>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
