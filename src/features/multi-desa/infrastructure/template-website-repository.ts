@@ -396,7 +396,7 @@ export async function opsiTemaTenant(
  * yang masih valid atau menyimpan key asing.
  */
 export async function distribusikanVersiTemplate(
-  template: Pick<TemplateWebsiteRow, "slug" | "name" | "version">,
+  template: Pick<TemplateWebsiteRow, "slug" | "name" | "version" | "tokens">,
   villageIds: number[],
   opsiBaru?: Map<number, Record<string, unknown>>,
 ): Promise<number> {
@@ -413,18 +413,29 @@ export async function distribusikanVersiTemplate(
         )
         .limit(1);
       if (!row) continue;
-      let opsi = row.opsi;
-      if (opsiBaru?.has(villageId)) {
-        let root: Record<string, unknown> = {};
-        try {
-          const parsed: unknown = JSON.parse(row.opsi ?? "{}");
-          if (parsed && typeof parsed === "object" && !Array.isArray(parsed))
-            root = parsed as Record<string, unknown>;
-        } catch {
-          root = {};
+
+      let root: Record<string, unknown> = {};
+      try {
+        const parsed: unknown = JSON.parse(row.opsi ?? "{}");
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          root = parsed as Record<string, unknown>;
         }
-        opsi = JSON.stringify({ ...root, templateOptions: opsiBaru.get(villageId) });
+      } catch {
+        root = {};
       }
+
+      // Snapshot token visual harus ikut naik bersama versi paket. Opsi tenant
+      // tetap dipertahankan; subtree templateOptions hanya diganti bila hasil
+      // migrasi untuk tenant tersebut tersedia.
+      const opsiFinal: Record<string, unknown> = {
+        ...root,
+        templateTokens: template.tokens,
+      };
+      if (opsiBaru?.has(villageId)) {
+        opsiFinal.templateOptions = opsiBaru.get(villageId);
+      }
+      const opsi = JSON.stringify(opsiFinal);
+
       await tx
         .update(theme)
         .set({ nama: template.name, versi: template.version, opsi })
