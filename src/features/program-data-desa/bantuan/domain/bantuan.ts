@@ -76,8 +76,7 @@ export function isSasaranTersedia(sasaran: number): boolean {
 
 // --- Asal dana ---------------------------------------------------------------
 
-const ASAL_DANA_BANTUAN = [1, 2, 3, 4, 5] as const;
-type AsalDanaBantuan = (typeof ASAL_DANA_BANTUAN)[number];
+type AsalDanaBantuan = 1 | 2 | 3 | 4 | 5;
 
 export const ASAL_DANA_LABELS: Readonly<Record<AsalDanaBantuan, string>> = {
   1: "Pusat",
