@@ -1,14 +1,26 @@
 import type { SurfaceKey, ThemePageProps } from "../../types";
+import styles from "./theme.module.css";
 
-/**
- * Renderer per surface untuk paket `arunika@1.0.0` (kompatibilitas token).
- *
- * Mempertahankan susunan halaman bersama yang sudah ada; setiap surface
- * dibungkus section netral bertanda `data-surface` agar test/CI dapat
- * membuktikan paket ini menyediakan renderer untuk semua surface wajib.
- */
+const SURFACE_CLASS: Record<SurfaceKey, string> = {
+  beranda: styles.surfaceBeranda,
+  profil: styles.surfaceProfil,
+  konten: styles.surfaceKonten,
+  data: styles.surfaceData,
+  media: styles.surfaceMedia,
+  layanan: styles.surfaceLayanan,
+};
+
+/** Paket Arunika: gaya kartu berlapis dengan bidang aksen ungu lembut. */
 function Permukaan({ surface, children }: ThemePageProps & { surface: SurfaceKey }) {
-  return <section data-surface={surface}>{children}</section>;
+  return (
+    <section
+      data-surface={surface}
+      data-tema="arunika"
+      className={`${styles.surface} ${SURFACE_CLASS[surface]}`}
+    >
+      {children}
+    </section>
+  );
 }
 
 export function BerandaArunika(props: ThemePageProps) {
