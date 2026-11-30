@@ -730,7 +730,7 @@ main[data-tema="samudra"] [class*="callout"] {
 }
 main[data-tema="samudra"] [class*="target"] {
   border-color: var(--public-secondary, #0e7a6d) !important;
-  background: #06202a !important;
+  background: var(--public-background, #06202a) !important;
   box-shadow: inset 0 0 0 8px color-mix(in srgb, var(--public-text, #e6f4f1) 12%, transparent) !important;
 }
 main[data-tema="samudra"] [class*="callout"] > a {
