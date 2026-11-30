@@ -103,6 +103,15 @@ describe("isolasi aset tema", () => {
     expect(samudra).toContain("font-family: var(--public-heading-font");
   });
 
+  it("surface khusus Cakrawala dan Samudra tetap mengikuti warna latar tenant", () => {
+    const cakrawala = source("src/themes/cakrawala/1.0.0/cakrawala-publik.css");
+    expect(cakrawala).toContain("background: var(--public-background, #f6f4ec) !important");
+    const samudra = source("src/themes/samudra/1.0.0/samudra-publik.css");
+    expect(samudra).toContain("background-color: var(--public-background, #06202a) !important");
+    expect(samudra).toContain("var(--public-primary, #0e7a6d)");
+    expect(samudra).not.toContain("background: #06202a !important");
+  });
+
   it("mode gelap Arunika menyediakan kontras teks dan permukaan kartu", () => {
     const header = source("src/app/public-site-layout.tsx");
     expect(header).toContain('tema.slug === "arunika" && tema.style === "gelap"');
