@@ -1,6 +1,5 @@
 /** Status editorial kegiatan; bukan status surat. */
-const AGENDA_STATUS = ["rencana", "berlangsung", "selesai"] as const;
-type AgendaStatus = (typeof AGENDA_STATUS)[number];
+type AgendaStatus = "rencana" | "berlangsung" | "selesai";
 
 /** Baris agenda kegiatan apa adanya dari database. */
 export interface AgendaRow {
