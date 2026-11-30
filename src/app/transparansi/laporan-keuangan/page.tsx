@@ -16,6 +16,7 @@ import {
 import { mediaUrl } from "@/lib/media-url";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
+import { PublicThemeSurface } from "../../public-theme-surface";
 import { MetaLaporan, MetrikLaporan } from "./bagian-meta";
 import { GrafikRealisasi, GrafikTriwulan, InfoLaporan } from "./bagian-samping";
 import { DokumenTerkait, RealisasiApbdes, RincianBidang } from "./bagian-tabel";
@@ -85,6 +86,7 @@ export default async function LaporanKeuanganPublikPage({ searchParams }: Props)
         logoUrl={logoUrl}
         activePath="/transparansi/laporan-keuangan"
       />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/transparansi/laporan-keuangan" surface="data">
       <section className={styles.hero}>
         <div className={styles.container}>
           <nav className={styles.breadcrumb} aria-label="Breadcrumb">
@@ -199,6 +201,7 @@ export default async function LaporanKeuanganPublikPage({ searchParams }: Props)
           <Link href="/transparansi/apbdes">Lihat Laporan Tahun Lainnya　→</Link>
         </section>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
