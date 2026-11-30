@@ -26,6 +26,7 @@ import {
   PlatformStatGrid,
 } from "@/features/multi-desa/presentation/platform-ui";
 import { TemplatePreview } from "@/features/multi-desa/presentation/template-preview";
+import { resolveTema } from "@/themes/registry";
 
 import { pastikanSuperAdmin } from "../../guard";
 import {
@@ -72,6 +73,7 @@ export default async function SuperAdminDetailTemplatePage({ params, searchParam
   if (!detail) notFound();
 
   const { template, versi, penggunaan } = detail;
+  const preview = resolveTema(template.slug, template.version)?.manifest.preview ?? null;
   const tab = tabDari(query.tab);
   const penggunaanTampil = penggunaan.map((item) => ({
     villageId: item.villageId,
@@ -110,10 +112,10 @@ export default async function SuperAdminDetailTemplatePage({ params, searchParam
 
       <div className="template-detail-hero">
         <div className="template-detail-preview">
-          <TemplatePreview name={template.name} tokens={template.tokens} />
+          <TemplatePreview name={template.name} preview={preview} tokens={template.tokens} />
           <p className="form-help">
-            Pratinjau komposisi dari token template. Situs publik belum memakai token ini secara
-            otomatis.
+            Pratinjau paket desain yang terdaftar. Tampilan situs aktual mengikuti data desa dan
+            konfigurasi masing-masing tenant.
           </p>
         </div>
 
