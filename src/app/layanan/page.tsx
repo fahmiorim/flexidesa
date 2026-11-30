@@ -8,6 +8,7 @@ import { listJenisSuratPublik } from "@/features/pelayanan-persuratan/surat/appl
 import { mediaUrl } from "@/lib/media-url";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import { KatalogLayanan } from "./katalog-layanan-client";
 import styles from "./katalog-layanan.module.css";
 
@@ -38,6 +39,7 @@ export default async function KatalogLayananPage() {
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/layanan" />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/layanan" surface="layanan">
       <section className={styles.hero}>
         <div className={styles.container}>
           <nav className={styles.breadcrumb} aria-label="Breadcrumb">
@@ -168,6 +170,7 @@ export default async function KatalogLayananPage() {
           <a href="/kontak">Hubungi Pemerintah Desa　→</a>
         </section>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
