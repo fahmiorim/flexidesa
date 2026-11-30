@@ -77,8 +77,11 @@ induk desa di dalam transaksi sebelum membaca dan mengganti tema aktif. Ini
 menserialisasi perubahan untuk satu tenant dan mencegah dua pergantian bersamaan
 meninggalkan lebih dari satu tema aktif.
 
-Jika tenant kembali ke slug tema yang pernah dipakai, opsi khusus pada baris
-tema tujuan diprioritaskan atas hasil migrasi dari tema yang sedang aktif.
+Jika tenant kembali ke slug tema yang pernah dipakai, preferensi dari
+baris tema tujuan itulah yang dimigrasikan ke schema paket saat ini. Jika tema
+tujuan belum pernah dipakai, opsi tema aktif menjadi sumber migrasi lintas
+paket. Dengan begitu, opsi tema nonaktif tetap dipertahankan sekaligus
+mendapatkan default dan normalisasi dari versi paket terbaru.
 Kedua jalur pergantian tema juga mengirim ID tema sumber yang dibaca sebelum
 migrasi; setelah mengunci tenant, repository membandingkan ulang ID tersebut
 dan menolak perubahan jika tema aktif sudah berganti. Ini mencegah migrasi
