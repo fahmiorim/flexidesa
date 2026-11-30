@@ -16,6 +16,7 @@ import { mediaUrl } from "@/lib/media-url";
 import { plainText } from "@/lib/plain-text";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import styles from "./informasi.module.css";
 
 export const dynamic = "force-dynamic";
@@ -100,6 +101,7 @@ export default async function InformasiDesaPage() {
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/informasi" />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/informasi" surface="konten">
       <section className={styles.hero}>
         <div className={styles.container}>
           <nav className={styles.breadcrumb}>
@@ -332,6 +334,7 @@ export default async function InformasiDesaPage() {
           <Link href="/kontak">Hubungi Kami　→</Link>
         </section>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
