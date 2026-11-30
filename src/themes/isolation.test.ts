@@ -304,4 +304,45 @@ describe("isolasi aset tema", () => {
       expect(existsSync(join(ROOT, "public", "themes", slug, "preview.svg"))).toBe(true);
     }
   });
+
+  it("Admin Desa memakai token tema aktif yang sudah divalidasi registry", () => {
+    const layout = source("src/app/(admin)/layout.tsx");
+    expect(layout).toContain("muatTemaPublik(user.villageId)");
+    expect(layout).toContain("resolveTema(activeTheme.slug, activeTheme.versi)");
+    expect(layout).toContain("validasiOpsiTenant(themeDefinition.opsi, activeTheme?.templateOptions ?? null)");
+    expect(layout).toContain("warnaDasarDari(themeOptions) ?? activeTheme?.primary");
+    expect(layout).toContain("!isPlatformAdmin && tenantBrand");
+    const css = source("src/app/globals.css");
+    expect(css).toContain("--admin-brand: var(--tenant-brand");
+    expect(css).toContain("color-mix(in srgb, var(--admin-brand)");
+    expect(css).toContain('.admin-sidebar[data-desa="true"] .admin-nav-link[aria-current="page"]');
+    expect(css).toContain("--admin-border: var(--admin-line)");
+  });
+
+  it("preview paket merender footer tema dan varian header yang dipilih", () => {
+    const preview = source("src/features/multi-desa/presentation/template-package-preview.tsx");
+    const css = source("src/features/multi-desa/presentation/template-package-preview.module.css");
+    expect(preview).toContain("const Footer = paket.footer");
+    expect(preview).toContain("<Footer");
+    expect(preview).toContain("data-varian={tokens.layout}");
+    expect(preview).toContain('data-gelap={tokens.style === "gelap" ? "ya" : undefined}');
+    expect(preview).toContain("sharedFooter");
+    expect(css).toContain('.siteHeader[data-varian="modern"]');
+    expect(css).toContain('.siteHeader[data-varian="ringkas"]');
+    expect(css).toContain(".sharedFooter");
+  });
+
+  it("aset visual Cakrawala dipakai dari direktori paket", () => {
+    const css = source("src/themes/cakrawala/1.0.0/theme.module.css");
+    for (const name of [
+      "cakrawala-landscape.svg",
+      "pattern-leaves.svg",
+      "icon-layanan.svg",
+      "icon-potensi.svg",
+    ]) {
+      expect(css).toContain(`./assets/${name}`);
+      expect(existsSync(join(ROOT, "src/themes/cakrawala/1.0.0/assets", name))).toBe(true);
+    }
+  });
+
 });
