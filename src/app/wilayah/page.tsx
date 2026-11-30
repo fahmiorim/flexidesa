@@ -14,6 +14,7 @@ import { proyeksikanKelompokRings } from "@/features/pertanahan-gis/gis/domain/p
 import { mediaUrl } from "@/lib/media-url";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import { UnduhDokumenWilayah } from "./bagian-dokumen";
 import { KondisiGeografis, TabelDusun } from "./bagian-dusun";
 import { BatasWilayah, InformasiWilayah } from "./bagian-info";
@@ -84,6 +85,7 @@ export default async function WilayahPage() {
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/wilayah" />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/wilayah" surface="profil">
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <nav aria-label="Breadcrumb">
@@ -157,6 +159,7 @@ export default async function WilayahPage() {
 
         <UnduhDokumenWilayah dokumen={dokumenWilayah} desaId={desa.id} />
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
