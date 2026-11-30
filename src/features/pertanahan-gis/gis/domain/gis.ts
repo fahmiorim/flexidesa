@@ -25,8 +25,7 @@ export const PERTANAHAN_RESOURCE = RESOURCES.pertanahan;
 // --- Polygon ----------------------------------------------------------------
 
 /** Tipe polygon: 0 = root/layer utama, 1 = sub-polygon detail. */
-const POLYGON_TIPE = [0, 1] as const;
-type PolygonTipe = (typeof POLYGON_TIPE)[number];
+type PolygonTipe = 0 | 1;
 
 export const POLYGON_TIPE_LABELS: Readonly<Record<PolygonTipe, string>> = {
   0: "Root / Layer Utama",
