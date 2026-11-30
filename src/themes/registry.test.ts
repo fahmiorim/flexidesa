@@ -194,11 +194,13 @@ describe("registry tema", () => {
     }
   });
 
-  it("songket menyediakan renderer native untuk berita, statistik, dan profil", () => {
+  it("songket menyediakan renderer native untuk profil, berita, statistik, galeri, dan surat", () => {
     const paket = TEMA_REGISTRY["songket@1.0.0"];
+    expect(typeof paket?.profil, "songket profil").toBe("function");
     expect(typeof paket?.berita, "songket berita").toBe("function");
     expect(typeof paket?.statistik, "songket statistik").toBe("function");
-    expect(typeof paket?.profil, "songket profil").toBe("function");
+    expect(typeof paket?.galeri, "songket galeri").toBe("function");
+    expect(typeof paket?.surat, "songket surat").toBe("function");
     expect(typeof paket?.footer, "songket footer").toBe("function");
   });
 

@@ -25,12 +25,14 @@ import { BerandaSongket } from "./songket/1.0.0/beranda";
 import { BeritaSongket } from "./songket/1.0.0/berita-songket";
 import configSongket from "./songket/1.0.0/config.json";
 import { FooterSongket } from "./songket/1.0.0/footer";
+import { GaleriSongket } from "./songket/1.0.0/galeri-songket";
 import { HeroSongket } from "./songket/1.0.0/hero";
 import LayoutSongket from "./songket/1.0.0/layout";
 import manifestSongket from "./songket/1.0.0/manifest.json";
 import { halamanSongket } from "./songket/1.0.0/pages";
 import { ProfilSongket } from "./songket/1.0.0/profil-songket";
 import { StatistikSongket } from "./songket/1.0.0/statistik-songket";
+import { SuratSongket } from "./songket/1.0.0/surat-songket";
 import { widgetSongket } from "./songket/1.0.0/widgets";
 import {
   parseConfigOpsi,
@@ -60,6 +62,8 @@ function definisi(
   profil?: ThemeDefinition["profil"],
   berita?: ThemeDefinition["berita"],
   statistik?: ThemeDefinition["statistik"],
+  galeri?: ThemeDefinition["galeri"],
+  surat?: ThemeDefinition["surat"],
 ): ThemeDefinition {
   const opsi = parseConfigOpsi(config);
   return {
@@ -74,6 +78,8 @@ function definisi(
     profil,
     berita,
     statistik,
+    galeri,
+    surat,
     defaultOpsi: () => Object.fromEntries(opsi.map((o) => [o.key, o.default])),
   };
 }
@@ -120,6 +126,8 @@ const SONGKET: ThemeDefinition = definisi(
   ProfilSongket,
   BeritaSongket,
   StatistikSongket,
+  GaleriSongket,
+  SuratSongket,
 );
 
 /** Pasangan `slug@version` → definisi paket. */

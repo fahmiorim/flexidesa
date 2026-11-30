@@ -158,7 +158,8 @@ bukan hanya memasang atribut `data-surface`.
   dossier bergaris emas, konten bergaya editorial berkartu, data berkanvas
   lebar dengan tabel bernuansa zamrud, media berkanvas gelap, dan layanan
   berkanvas formulir dengan kontrol bertoken. Songket juga menyediakan
-  renderer native per route untuk `profil`, `berita`, dan `statistik`
+  renderer native per route untuk `profil`, `berita`, `statistik`, `galeri`,
+  dan `layanan surat`
   (`ThemeDefinition.profil/berita/statistik`); route tetap menyiapkan data
   dari use case yang sama, sehingga filter, paginasi, tabel, peta, dan aksi
   halaman seperti tombol cetak tidak hilang.

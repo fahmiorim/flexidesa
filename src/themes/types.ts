@@ -292,6 +292,71 @@ export interface ThemeStatistikData {
 
 type ThemeStatistikComponent = (props: ThemeStatistikData) => ReactNode;
 
+export interface ThemeAlbumGaleri {
+  id: number;
+  slug: string;
+  nama: string;
+  kategori: string | null;
+  jumlahFoto: number;
+  sampulUrl: string | null;
+  tanggal: string | null;
+}
+
+export interface ThemeFotoGaleri {
+  id: number;
+  url: string | null;
+  judul: string;
+  albumSlug: string;
+  albumNama: string;
+}
+
+export interface ThemeVideoGaleri {
+  id: number;
+  judul: string;
+  url: string;
+  keterangan: string | null;
+  provider: string;
+  tanggal: string | null;
+}
+
+/** Data halaman Galeri Desa untuk renderer native paket. */
+export interface ThemeGaleriData {
+  villageName: string | null;
+  location: string;
+  query: string;
+  tipe: "semua" | "foto" | "album" | "video";
+  kategori: string;
+  heroCoverUrl: string | null;
+  album: ThemeAlbumGaleri[];
+  kategoriDaftar: { nama: string; jumlah: number }[];
+  foto: ThemeFotoGaleri[];
+  totalFoto: number;
+  video: ThemeVideoGaleri[];
+}
+
+type ThemeGaleriComponent = (props: ThemeGaleriData) => ReactNode;
+
+export interface ThemeJenisSurat {
+  id: number;
+  nama: string;
+  kode: string;
+  klasifikasi: string | null;
+  masaBerlakuBulan: number;
+  satuanMasaBerlaku: string | null;
+  lampiran: string[];
+}
+
+/** Data halaman Layanan Surat untuk renderer native paket. */
+export interface ThemeSuratData {
+  villageName: string | null;
+  location: string;
+  jenisSurat: ThemeJenisSurat[];
+  /** Formulir pengajuan interaktif tetap disediakan route sebagai slot. */
+  formulir: ReactNode;
+}
+
+type ThemeSuratComponent = (props: ThemeSuratData) => ReactNode;
+
 export interface ThemeWidgetProps {
   villageId: number;
   villageName: string | null;
@@ -320,6 +385,10 @@ export interface ThemeDefinition {
   berita?: ThemeBeritaComponent;
   /** Halaman Statistik Desa khusus paket; bila tidak ada, dipakai halaman bersama. */
   statistik?: ThemeStatistikComponent;
+  /** Halaman Galeri Desa khusus paket; bila tidak ada, dipakai halaman bersama. */
+  galeri?: ThemeGaleriComponent;
+  /** Halaman Layanan Surat khusus paket; bila tidak ada, dipakai halaman bersama. */
+  surat?: ThemeSuratComponent;
   /** Renderer per surface wajib; komponen bersama terdaftar sebagai shared. */
   pages: Record<SurfaceKey, ThemePageComponent>;
   widgets: ThemeWidgets;
