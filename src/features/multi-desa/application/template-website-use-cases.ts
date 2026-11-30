@@ -231,6 +231,7 @@ export async function gantiTemplateDesa(input: {
       tokens: template.tokens,
     },
     opsiFinal,
+    sebelum?.id ?? null,
   );
 
   await recordAuditEvent({
