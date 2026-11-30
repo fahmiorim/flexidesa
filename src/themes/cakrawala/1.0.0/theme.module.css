@@ -1264,14 +1264,6 @@
   margin-top: 0;
 }
 
-.misiDaftar li,
-.potensiDaftar li {
-  background-image: url("./assets/icon-potensi.svg");
-  background-position: right 12px bottom 10px;
-  background-repeat: no-repeat;
-  background-size: 34px;
-}
-
 .potensiDaftar li {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -1280,6 +1272,10 @@
   padding: 1rem 1.1rem;
   border-radius: 16px;
   background: color-mix(in srgb, var(--ck-bg) 70%, var(--ck-surface));
+  background-image: url("./assets/icon-potensi.svg");
+  background-position: right 12px bottom 10px;
+  background-repeat: no-repeat;
+  background-size: 34px;
 }
 
 .misiDaftar b,
