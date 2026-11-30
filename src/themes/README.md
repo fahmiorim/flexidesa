@@ -72,6 +72,13 @@ Jangan mengubah isi versi yang sudah pernah didistribusikan. Perubahan desain ya
 
 ## Pergantian tema dan penyimpanan opsi
 
+Provisioning tenant merupakan jalur tulis khusus: baris desa, fondasi tenant,
+dan tema bawaan dibuat dalam satu transaksi yang sama. Jika Super Admin memilih
+tema katalog saat membuat tenant, baris tema yang baru dibuat fondasi diperbarui
+sebelum transaksi provisioning di-commit. Karena tenant belum dipublikasikan
+sebelum transaksi selesai, jalur ini tidak memerlukan lock tema terpisah; transaksi
+gagal akan membatalkan pembuatan desa beserta tema awalnya.
+
 Semua jalur pergantian tema (Super Admin maupun Pengaturan Desa) mengunci baris
 induk desa di dalam transaksi sebelum membaca dan mengganti tema aktif. Ini
 menserialisasi perubahan untuk satu tenant dan mencegah dua pergantian bersamaan
