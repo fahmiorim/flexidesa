@@ -44,6 +44,21 @@ describe("isolasi aset tema", () => {
     },
   );
 
+  it("token tenant dibatasi pada boundary situs dan opsi shell divalidasi", () => {
+    for (const path of [
+      "src/app/public-site-layout.tsx",
+      "src/app/public-shell.tsx",
+      "src/app/galeri/gallery-shell.tsx",
+    ]) {
+      const component = source(path);
+      expect(component).not.toContain(":root{--public-");
+      expect(component).toContain('main[class*="site"]{--public-primary:');
+      if (path !== "src/app/public-site-layout.tsx") {
+        expect(component).toContain("validasiOpsiTenant(definisiTema.opsi, tema?.templateOptions)");
+      }
+    }
+  });
+
   it("aset preview katalog tetap berada di public/themes per tema", () => {
     for (const slug of ["arunika", "cakrawala", "samudra"]) {
       expect(existsSync(join(ROOT, "public", "themes", slug, "preview.svg"))).toBe(true);
