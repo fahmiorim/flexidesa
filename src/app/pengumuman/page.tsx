@@ -11,6 +11,7 @@ import { muatTemaPublik } from "@/features/info-desa/publik/application/website-
 import { mediaUrl } from "@/lib/media-url";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import styles from "./pengumuman.module.css";
 
 export const dynamic = "force-dynamic";
@@ -114,6 +115,7 @@ export default async function PengumumanPage({ searchParams }: Props) {
         logoUrl={logoUrl}
         activePath="/pengumuman"
       />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/pengumuman" surface="konten">
       <section className={styles.hero}>
         <div className={styles.container}>
           <nav className={styles.breadcrumb}>
@@ -331,6 +333,7 @@ export default async function PengumumanPage({ searchParams }: Props) {
           <Link href="/kontak">Hubungi Pemerintah Desa　→</Link>
         </section>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
