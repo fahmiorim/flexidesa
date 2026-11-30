@@ -24,7 +24,7 @@
   position: relative; z-index: 30; background: var(--public-surface, #fff); border: 0; box-shadow: 0 5px 24px #123d2b0d;
 }
 :global(main[data-tema="cakrawala"] > header [class*="headerInner"]) { min-height: 76px; width: min(1280px,calc(100% - 56px)); }
-:global(main[data-tema="cakrawala"] > header [class*="brand"]) { color: #123b31; gap: 12px; }
+:global(main[data-tema="cakrawala"] > header [class*="brand"]) { color: var(--public-text, #123b31); gap: 12px; }
 :global(main[data-tema="cakrawala"] > header [class*="brandText"] strong),
 :global(main[data-tema="cakrawala"] > header [class*="brand"] strong) { color: color-mix(in srgb, var(--public-text, #45645a) 68%, transparent); font-size: 10px; letter-spacing: .07em; }
 :global(main[data-tema="cakrawala"] > header [class*="brandText"] b),
@@ -33,7 +33,7 @@
 :global(main[data-tema="cakrawala"] > header [class*="nav"] .active),
 :global(main[data-tema="cakrawala"] > header [class*="nav"] a:hover) { color: var(--ck-green); }
 :global(main[data-tema="cakrawala"] > header [class*="nav"] .active:after) { height: 3px; bottom: 14px; background: var(--ck-green); }
-:global(main[data-tema="cakrawala"] > header [class*="login"]) { background: var(--ck-green); color: white; border-radius: 999px; padding: 0 22px; min-height: 42px; }
+:global(main[data-tema="cakrawala"] > header [class*="login"]) { background: var(--public-primary, var(--ck-green)); color: #fff; border-radius: var(--public-radius, 999px); padding: 0 22px; min-height: 42px; }
 :global(main[data-tema="cakrawala"] > footer) { background: var(--public-secondary, #063f36); color: #f4fbf7; border: 0; }
 :global(main[data-tema="cakrawala"] > footer [class*="footerInner"]) { width: min(1280px,calc(100% - 56px)); min-height: 76px; }
 
