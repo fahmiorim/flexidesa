@@ -23,6 +23,7 @@ import { resolveTema } from "@/themes/registry";
 import type { ThemeProfilData } from "@/themes/types";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import styles from "./profil.module.css";
 
 export const metadata: Metadata = {
@@ -165,6 +166,8 @@ export default async function ProfilDesaPage() {
         logoUrl={mediaUrl(desa.logo, desa.id)}
         activePath="/profil"
       />
+
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/profil" surface="profil">
 
       {ProfilTema && profilTema ? (
         <ProfilTema {...profilTema} />
@@ -469,6 +472,7 @@ export default async function ProfilDesaPage() {
           </div>
         </>
       )}
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={mediaUrl(desa.logo, desa.id)} />
     </main>
   );
