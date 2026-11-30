@@ -2,18 +2,26 @@ import type { SurfaceKey, ThemePageProps } from "../../types";
 import styles from "./theme.module.css";
 
 /**
- * Renderer per surface untuk paket `cakrawala@1.0.0`.
- *
- * Beranda, hero, footer, dan profil memakai komponen native paket ini;
- * renderer di sini adalah pembungkus kolom editorial untuk surface lain
- * (konten, data, media, layanan) serta cadangan beranda/profil bila
- * komponen native tidak dipakai. Setiap surface bertanda `data-surface`
- * agar test/CI dapat membuktikan paket ini menyediakan renderer untuk
- * semua surface wajib.
+ * Boundary visual tiap surface Cakrawala.
+ * Semua data halaman tetap berasal dari route/use case; paket hanya
+ * menentukan ritme, lebar kanvas, dan bahasa visual surface.
  */
+const SURFACE_CLASS: Record<SurfaceKey, string> = {
+  beranda: styles.surfaceBeranda,
+  profil: styles.surfaceProfil,
+  konten: styles.surfaceKonten,
+  data: styles.surfaceData,
+  media: styles.surfaceMedia,
+  layanan: styles.surfaceLayanan,
+};
+
 function Permukaan({ surface, children }: ThemePageProps & { surface: SurfaceKey }) {
   return (
-    <section data-surface={surface} data-tema="cakrawala" className={styles.konten}>
+    <section
+      data-surface={surface}
+      data-tema="cakrawala"
+      className={`${styles.konten} ${SURFACE_CLASS[surface]}`}
+    >
       {children}
     </section>
   );
