@@ -82,7 +82,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
   const opsiTema = tema
     ? validasiOpsiTenant(resolveTema(tema.slug, tema.versi)?.opsi ?? [], tema.templateOptions)
     : {};
-  const cakrawalaPintasanMasuk = tema ? String(opsiTema.pintasan_masuk ?? "1") === "1" : true;
+  const pintasanMasuk = tema ? String(opsiTema.pintasan_masuk ?? "1") === "1" : true;
   const warnaDasar = warnaDasarDari(opsiTema);
   const menuItems =
     configuredMenu.length > 0
@@ -199,7 +199,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
                 )}
               </nav>
             </details>
-            {cakrawalaPintasanMasuk ? (
+            {pintasanMasuk ? (
               <details className={styles.loginMenu}>
                 <summary className={styles.login}>
                   ♙ <span>Masuk</span>
@@ -239,7 +239,7 @@ export async function PublicSiteFooter({ desa, location, logoUrl }: Props) {
       <FooterTema
         villageName={desa.namaDesa}
         location={location}
-        logoUrl={logoUrl}
+        logoUrl={tema?.logoTampil === false ? null : logoUrl}
         judul={tema?.judulHero || "Sistem Informasi Desa"}
         tagline={
           tema?.taglineFooter ||
