@@ -232,7 +232,7 @@ export async function terapkanTemplateKeDesaRepo(
   };
   await db.transaction(async (tx) => {
     const [currentActive] = await tx
-      .select({ opsi: theme.opsi })
+      .select({ slug: theme.slug, opsi: theme.opsi })
       .from(theme)
       .where(and(eq(theme.villageId, villageId), eq(theme.aktif, true)))
       .limit(1);
@@ -244,6 +244,17 @@ export async function terapkanTemplateKeDesaRepo(
       .limit(1);
     if (same) {
       const previous = bacaObjek(currentActive?.opsi ?? same.opsi);
+      if (currentActive && currentActive.slug !== template.slug) {
+        const branding =
+          previous.branding && typeof previous.branding === "object" && !Array.isArray(previous.branding)
+            ? { ...(previous.branding as Record<string, unknown>) }
+            : null;
+        if (branding) {
+          // Branding warna utama lama mengalahkan token paket baru jika dibiarkan.
+          delete branding.warnaUtama;
+          previous.branding = branding;
+        }
+      }
       await tx
         .update(theme)
         .set({
@@ -255,6 +266,16 @@ export async function terapkanTemplateKeDesaRepo(
         .where(and(eq(theme.villageId, villageId), eq(theme.id, same.id)));
     } else {
       const previous = bacaObjek(currentActive?.opsi ?? null);
+      if (currentActive && currentActive.slug !== template.slug) {
+        const branding =
+          previous.branding && typeof previous.branding === "object" && !Array.isArray(previous.branding)
+            ? { ...(previous.branding as Record<string, unknown>) }
+            : null;
+        if (branding) {
+          delete branding.warnaUtama;
+          previous.branding = branding;
+        }
+      }
       await tx.insert(theme).values({
         villageId,
         slug: template.slug,
