@@ -33,6 +33,7 @@ import {
   bacaDataBackupDesa,
   bacaKuotaMedia,
   bacaTemaAktif,
+  bacaTemaDesa,
   bacaTemplateTerbit,
   createLayananDesa,
   listLayananAdminDesa,
@@ -227,10 +228,15 @@ export async function terapkanTemplateDesa(villageId: number, input: unknown): P
   const template = await bacaTemplateTerbit(parsed.data.templateSlug);
   if (!template) throw notFound("Template tidak tersedia atau belum diterbitkan.");
   const lama = await bacaTemaAktif(villageId);
+  const temaTujuanTersimpan = await bacaTemaDesa(villageId, template.slug);
+  // Saat kembali ke tema lama, migrasikan opsi milik tema tujuan itu sendiri,
+  // bukan opsi tema yang kebetulan sedang aktif.
+  const sumberOpsi = temaTujuanTersimpan ?? lama;
+  const opsiSumber = parseOpsiTema(sumberOpsi?.opsi);
   const migrasi = migrasiOpsiUntukTema(
     template.slug,
     template.version,
-    templateOptionsDari(parseOpsiTema(lama?.opsi)),
+    templateOptionsDari(opsiSumber),
   );
   if (!migrasi) {
     throw conflict("Template ini belum memiliki paket tema berkode di registry aplikasi.");
