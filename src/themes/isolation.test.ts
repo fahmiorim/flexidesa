@@ -120,6 +120,19 @@ describe("isolasi aset tema", () => {
     expect(distribusi).toContain("opsiAsal && !opsiAsal.has(villageId)");
   });
 
+  it("pergantian tema menolak snapshot tema aktif yang sudah kedaluwarsa", () => {
+    const superAdminRepo = source("src/features/multi-desa/infrastructure/template-website-repository.ts");
+    const superAdminUseCase = source("src/features/multi-desa/application/template-website-use-cases.ts");
+    const settingsRepo = source("src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts");
+    const settingsUseCase = source("src/features/pengaturan/pengaturan/application/pengaturan-desa-use-cases.ts");
+    expect(superAdminRepo).toContain("expectedActiveThemeId: number | null");
+    expect(superAdminRepo).toContain("(currentActive?.id ?? null) !== expectedActiveThemeId");
+    expect(superAdminRepo).toContain("id: theme.id, villageId: theme.villageId");
+    expect(superAdminUseCase).toContain("sebelum?.id ?? null");
+    expect(settingsRepo).toContain("(currentActive?.id ?? null) !== expectedActiveThemeId");
+    expect(settingsUseCase).toContain("lama?.id ?? null");
+  });
+
   it("restore backup hanya mengaktifkan tema terdaftar dan mengunci tenant", () => {
     const useCase = source("src/features/pengaturan/pengaturan/application/pengaturan-desa-use-cases.ts");
     const repository = source("src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts");
