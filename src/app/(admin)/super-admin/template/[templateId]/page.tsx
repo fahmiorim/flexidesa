@@ -114,8 +114,8 @@ export default async function SuperAdminDetailTemplatePage({ params, searchParam
         <div className="template-detail-preview">
           <TemplatePackagePreview\n            fallbackPreview={preview}\n            name={template.name}\n            slug={template.slug}\n            tokens={template.tokens}\n            version={template.version}\n          />
           <p className="form-help">
-            Pratinjau paket desain yang terdaftar. Tampilan situs aktual mengikuti data desa dan
-            konfigurasi masing-masing tenant.
+            Pratinjau ini merender komponen asli paket tema dengan data ilustrasi. Situs tenant tetap
+            menggunakan data desa dan konfigurasi masing-masing.
           </p>
         </div>
 
