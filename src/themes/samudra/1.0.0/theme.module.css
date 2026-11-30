@@ -1449,7 +1449,7 @@
 }
 .permukaanData :global([class*="__metric"]),
 .permukaanData :global([class*="__summary"]) {
-  border-radius: 12px;
+  border-radius: var(--public-radius, 12px);
   box-shadow: none;
 }
 .permukaanMedia :global([class*="__galleryGrid"]),
@@ -1465,4 +1465,34 @@
   .permukaanLayanan {
     width: calc(100% - 32px);
   }
+}
+
+
+.permukaan :global(input),
+.permukaan :global(select),
+.permukaan :global(textarea) {
+  color: var(--public-text, #e6f4f1);
+  background: var(--public-surface, #0b2932);
+  border: 1px solid color-mix(in srgb, var(--public-text, #e6f4f1) 24%, transparent);
+  border-radius: calc(var(--public-radius, 16px) * 0.55);
+}
+.permukaan :global(input::placeholder),
+.permukaan :global(textarea::placeholder) {
+  color: color-mix(in srgb, var(--public-text, #e6f4f1) 58%, transparent);
+}
+.permukaan :global(input:focus-visible),
+.permukaan :global(select:focus-visible),
+.permukaan :global(textarea:focus-visible),
+.permukaan :global(button:focus-visible),
+.permukaan :global(a:focus-visible) {
+  outline: 2px solid var(--public-accent, #f59e0b);
+  outline-offset: 2px;
+}
+.permukaan :global(table) {
+  color: var(--public-text, #e6f4f1);
+  border-color: color-mix(in srgb, var(--public-text, #e6f4f1) 18%, transparent);
+}
+.permukaan :global(th),
+.permukaan :global(td) {
+  border-color: color-mix(in srgb, var(--public-text, #e6f4f1) 16%, transparent);
 }
