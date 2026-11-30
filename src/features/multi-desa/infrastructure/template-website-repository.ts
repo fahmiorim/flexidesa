@@ -442,7 +442,20 @@ export async function distribusikanVersiTemplate(
 
   return db.transaction(async (tx) => {
     let jumlah = 0;
-    for (const villageId of villageIds) {
+    // Urutan lock deterministik mengurangi risiko deadlock bila dua distribusi
+    // versi menyasar kumpulan tenant yang sama dengan urutan input berbeda.
+    const tenantIds = [...new Set(villageIds)].sort((a, b) => a - b);
+    for (const villageId of tenantIds) {
+      // Distribusi versi tidak boleh menulis ke row yang sudah tidak aktif
+      // akibat pergantian tema yang terjadi setelah daftar tenant dibaca.
+      // Gunakan lock induk yang sama dengan seluruh jalur pergantian tema.
+      const [desa] = await tx
+        .select({ id: villages.id })
+        .from(villages)
+        .where(eq(villages.id, villageId))
+        .for("update");
+      if (!desa) continue;
+
       const [row] = await tx
         .select({ id: theme.id, opsi: theme.opsi })
         .from(theme)
@@ -477,7 +490,14 @@ export async function distribusikanVersiTemplate(
       await tx
         .update(theme)
         .set({ nama: template.name, versi: template.version, opsi })
-        .where(eq(theme.id, row.id));
+        .where(
+          and(
+            eq(theme.id, row.id),
+            eq(theme.villageId, villageId),
+            eq(theme.slug, template.slug),
+            eq(theme.aktif, true),
+          ),
+        );
       jumlah += 1;
     }
     return jumlah;
