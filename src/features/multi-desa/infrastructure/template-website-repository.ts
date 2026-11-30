@@ -465,6 +465,9 @@ export async function distribusikanVersiTemplate(
         )
         .limit(1);
       if (!row) continue;
+      // Tenant yang tidak muncul pada snapshot opsi sudah berganti tema
+      // sebelum snapshot dibuat; jangan distribusikan versi ke perubahan baru.
+      if (opsiAsal && !opsiAsal.has(villageId)) continue;
       // Migrasi opsi dihitung sebelum transaksi distribusi. Tolak seluruh
       // distribusi bila tenant mengubah opsi setelah snapshot dibaca agar
       // nilai yang lebih baru tidak tertimpa hasil migrasi yang kedaluwarsa.
