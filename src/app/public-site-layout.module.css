@@ -87,7 +87,7 @@
 }
 .header[data-varian="modern"] .dropdownMenu,
 .header[data-varian="modern"] .loginMenuPanel {
-  border-color: #ffffff2e;
+  border-color: color-mix(in srgb, var(--public-text, #ffffff) 18%, transparent);
   background: color-mix(in srgb, var(--public-surface, #fff) 96%, black);
   box-shadow: 0 16px 36px #030d1c66;
 }
@@ -116,16 +116,16 @@
  * header terang tidak mengalahkan varian modern/ringkas.
  */
 .header[data-gelap]:not([data-varian="modern"]) {
-  background: #0b1220;
-  border-bottom-color: #ffffff1f;
+  background: var(--public-surface, #0b1220);
+  border-bottom-color: color-mix(in srgb, var(--public-text, #f1f5fb) 14%, transparent);
 }
 .header[data-gelap]:not([data-varian="modern"]) .brandText strong,
 .header[data-gelap]:not([data-varian="modern"]) .brandText b {
-  color: #f1f5fb;
+  color: var(--public-text, #f1f5fb);
 }
 .header[data-gelap]:not([data-varian="modern"]) .brandText small,
 .header[data-gelap]:not([data-varian="modern"]) .nav {
-  color: #b8c7dd;
+  color: color-mix(in srgb, var(--public-text, #b8c7dd) 72%, transparent);
 }
 .brand {
   display: flex;
@@ -232,7 +232,7 @@
   display: grid;
   gap: 2px;
   padding: 8px;
-  border: 1px solid #e3eaf6;
+  border: 1px solid color-mix(in srgb, var(--public-text, #101a3b) 16%, transparent);
   border-radius: 12px;
   background: var(--public-surface, white);
   box-shadow: 0 14px 32px #10234a20;
