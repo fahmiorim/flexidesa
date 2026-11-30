@@ -14,6 +14,7 @@ import { muatTemaPublik } from "@/features/info-desa/publik/application/website-
 import { plainText } from "@/lib/plain-text";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import styles from "./agenda.module.css";
 import { BULAN, KATEGORI } from "./bagian-agenda";
 import { DaftarAgenda } from "./bagian-daftar";
@@ -132,6 +133,7 @@ export default async function AgendaPage({ searchParams }: Props) {
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={lokasi} logoUrl={logoUrl} activePath="/agenda" />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={lokasi} activePath="/agenda" surface="konten">
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <nav aria-label="Breadcrumb">
@@ -222,6 +224,7 @@ export default async function AgendaPage({ searchParams }: Props) {
           <SampingAgenda stats={stats} selectedMonth={selectedMonth} upcoming={upcoming} />
         </div>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={lokasi} logoUrl={logoUrl} />
     </main>
   );
