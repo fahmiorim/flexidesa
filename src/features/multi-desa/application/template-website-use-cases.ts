@@ -123,6 +123,11 @@ export async function ubahTemplateWebsiteData(input: unknown): Promise<{ versiBa
 
   const versiBerubah = parsed.version !== sebelum.version;
   if (versiBerubah) {
+    // Katalog tidak boleh menunjuk versi paket yang belum dikompilasi dan
+    // didaftarkan di registry; renderer tenant hanya memuat pasangan ini.
+    if (!resolveTema(sebelum.slug, parsed.version)) {
+      throw conflict("Versi tema baru belum tersedia di registry aplikasi.");
+    }
     if (bandingkanVersi(parsed.version, sebelum.version) <= 0) {
       throw conflict("Versi baru harus lebih tinggi dari versi saat ini.");
     }
@@ -272,7 +277,10 @@ export async function distribusikanVersiTemplateWebsite(
     opsiAsal.set(row.villageId, row.opsi);
     const lama = opsiTersimpan(row.opsi) ?? {};
     const migrasi = migrasiOpsiUntukTema(template.slug, template.version, lama);
-    if (migrasi) opsiBaru.set(row.villageId, { ...lama, ...migrasi.opsi });
+    if (!migrasi) {
+      throw conflict("Versi paket tema tidak tersedia di registry aplikasi.");
+    }
+    opsiBaru.set(row.villageId, { ...lama, ...migrasi.opsi });
   }
   const jumlah = await distribusikanVersiTemplate(template, target, opsiBaru, opsiAsal);
 
