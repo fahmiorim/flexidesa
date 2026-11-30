@@ -13,6 +13,7 @@ import {
 import { mediaUrl } from "@/lib/media-url";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
+import { PublicThemeSurface } from "../../public-theme-surface";
 import styles from "../pembangunan.module.css";
 
 export const dynamic = "force-dynamic";
@@ -59,6 +60,7 @@ export default async function DetailPembangunanPage({
         logoUrl={logoUrl}
         activePath="/pembangunan"
       />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/pembangunan" surface="data">
       <section className={styles.hero}>
         <div className={styles.container}>
           <nav>
@@ -182,6 +184,7 @@ export default async function DetailPembangunanPage({
           ← Kembali ke daftar pembangunan
         </Link>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter
         desa={desa}
         location={[desa.namaKecamatan, desa.namaKabupaten, desa.namaPropinsi]
