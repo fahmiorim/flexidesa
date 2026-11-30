@@ -127,6 +127,19 @@
 .header[data-gelap]:not([data-varian="modern"]) .nav {
   color: color-mix(in srgb, var(--public-text, #b8c7dd) 72%, transparent);
 }
+
+.brand:focus-visible,
+.nav > a:focus-visible,
+.dropdown > summary:focus-visible,
+.mobileNavToggle:focus-visible,
+.mobileNavPanel a:focus-visible,
+.login:focus-visible,
+.loginMenu > summary:focus-visible,
+.loginMenuPanel a:focus-visible {
+  outline: 2px solid var(--public-accent, var(--public-primary, #075cf0));
+  outline-offset: 3px;
+}
+
 .brand {
   display: flex;
   align-items: center;
