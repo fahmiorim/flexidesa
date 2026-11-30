@@ -110,6 +110,11 @@ describe("isolasi aset tema", () => {
     expect(distribusi).toContain("eq(theme.villageId, villageId)");
     expect(distribusi).toContain("eq(theme.slug, template.slug)");
     expect(distribusi).toContain("eq(theme.aktif, true)");
+    expect(distribusi).toContain("row.opsi !== opsiAsal.get(villageId)");
+    expect(distribusi).toContain("Konfigurasi tema desa berubah selama distribusi versi");
+    const useCase = source("src/features/multi-desa/application/template-website-use-cases.ts");
+    expect(useCase).toContain("const opsiAsal = new Map<number, string | null>()");
+    expect(useCase).toContain("distribusikanVersiTemplate(template, target, opsiBaru, opsiAsal)");
   });
 
   it("tema aktif dengan opsi NULL tetap memakai token/default tema", () => {
