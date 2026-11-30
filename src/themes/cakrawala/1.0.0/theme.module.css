@@ -1493,3 +1493,45 @@
     width: calc(100% - 32px);
   }
 }
+
+/* Surface identity: tiap keluarga halaman mendapat ritme editorial sendiri. */
+.surfaceBeranda {
+  width: min(1360px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.surfaceProfil {
+  padding-bottom: 4rem;
+}
+.surfaceProfil > :global(section:first-child),
+.surfaceKonten > :global(section:first-child),
+.surfaceData > :global(section:first-child),
+.surfaceMedia > :global(section:first-child),
+.surfaceLayanan > :global(section:first-child) {
+  margin-bottom: 1.5rem;
+}
+.surfaceKonten > :global(section:not(:first-child)),
+.surfaceData > :global(section:not(:first-child)),
+.surfaceLayanan > :global(section:not(:first-child)) {
+  border-radius: 20px;
+}
+.surfaceData {
+  --ck-surface-gap: 1.35rem;
+}
+.surfaceData :global([class*="__metricGrid"]),
+.surfaceData :global([class*="__summaryGrid"]) {
+  gap: var(--ck-surface-gap);
+}
+.surfaceMedia {
+  padding-bottom: 4.5rem;
+}
+.surfaceMedia :global([class*="__galleryGrid"]),
+.surfaceMedia :global([class*="__photoGrid"]) {
+  gap: 1rem;
+}
+.surfaceLayanan {
+  padding-bottom: 4rem;
+}
+.surfaceLayanan :global([class*="__serviceGrid"]),
+.surfaceLayanan :global([class*="__layananGrid"]) {
+  gap: 1rem;
+}
