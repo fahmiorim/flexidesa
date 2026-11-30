@@ -12,6 +12,7 @@ import { daftarPotensiDesa } from "@/features/program-data-desa/potensi-sarana/a
 import { mediaUrl } from "@/lib/media-url";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import styles from "./potensi.module.css";
 
 export const metadata: Metadata = {
@@ -72,6 +73,7 @@ export default async function PotensiPage({ searchParams }: Props) {
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/profil" />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/potensi" surface="profil">
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <nav aria-label="Breadcrumb">
@@ -301,6 +303,7 @@ export default async function PotensiPage({ searchParams }: Props) {
           <Link href="/kontak">Hubungi Pemerintah Desa　→</Link>
         </section>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
