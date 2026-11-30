@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { AdminSidebar } from "@/components/shell/admin-sidebar";
 import { AdminTopbar } from "@/components/shell/admin-topbar";
@@ -14,6 +14,9 @@ import {
   hasPermission,
 } from "@/features/pengaturan/rbac/application/authorization";
 import { verifySession } from "@/lib/dal";
+import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
+import { resolveTema } from "@/themes/registry";
+import { validasiOpsiTenant, warnaDasarDari } from "@/themes/types";
 
 export default async function AdminLayout({ children }: Readonly<{ children: ReactNode }>) {
   const user = await verifySession("/masuk-admin");
@@ -32,14 +35,30 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
     redirect("/masuk-admin");
   }
 
-  const [villageName, menu, konteksImpersonasi] = await Promise.all([
+  const [villageName, menu, konteksImpersonasi, activeTheme] = await Promise.all([
     user.villageId === null ? Promise.resolve(null) : getNamaDesaUseCase(user.villageId),
     getMenuForUser(user),
     getKonteksImpersonasi().catch(() => null),
+    !isPlatformAdmin && user.villageId !== null
+      ? muatTemaPublik(user.villageId).catch(() => null)
+      : Promise.resolve(null),
   ]);
 
+  // Hanya paket yang terdaftar boleh memasok token ke shell Admin Desa.
+  // Pilihan warna dasar per-tenant dinormalisasi lewat schema paket yang sama
+  // dengan renderer publik; tenant tanpa tema valid memakai fallback global.
+  const themeDefinition = activeTheme ? resolveTema(activeTheme.slug, activeTheme.versi) : null;
+  const themeOptions = themeDefinition
+    ? validasiOpsiTenant(themeDefinition.opsi, activeTheme?.templateOptions ?? null)
+    : null;
+  const tenantBrand = themeOptions ? warnaDasarDari(themeOptions) ?? activeTheme?.primary : null;
+  const tenantThemeStyle: CSSProperties | undefined =
+    !isPlatformAdmin && tenantBrand
+      ? ({ "--tenant-brand": tenantBrand } as CSSProperties)
+      : undefined;
+
   return (
-    <div className="admin-frame">
+    <div className="admin-frame" style={tenantThemeStyle}>
       <AdminSidebar
         menu={menu}
         canReadDashboard={canReadDashboard}
