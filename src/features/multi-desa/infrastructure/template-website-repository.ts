@@ -437,6 +437,7 @@ export async function distribusikanVersiTemplate(
   template: Pick<TemplateWebsiteRow, "slug" | "name" | "version" | "tokens">,
   villageIds: number[],
   opsiBaru?: Map<number, Record<string, unknown>>,
+  opsiAsal?: Map<number, string | null>,
 ): Promise<number> {
   if (villageIds.length === 0) return 0;
 
@@ -464,6 +465,14 @@ export async function distribusikanVersiTemplate(
         )
         .limit(1);
       if (!row) continue;
+      // Migrasi opsi dihitung sebelum transaksi distribusi. Tolak seluruh
+      // distribusi bila tenant mengubah opsi setelah snapshot dibaca agar
+      // nilai yang lebih baru tidak tertimpa hasil migrasi yang kedaluwarsa.
+      if (opsiAsal?.has(villageId) && row.opsi !== opsiAsal.get(villageId)) {
+        throw conflict(
+          "Konfigurasi tema desa berubah selama distribusi versi. Muat ulang daftar tenant lalu coba lagi.",
+        );
+      }
 
       let root: Record<string, unknown> = {};
       try {
