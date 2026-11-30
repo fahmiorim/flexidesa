@@ -243,6 +243,10 @@ export async function terapkanTemplateKeDesaRepo(
     }
   };
   await db.transaction(async (tx) => {
+    // Serialisasi pergantian tema per tenant. Lock baris induk desa agar dua
+    // request bersamaan tidak sama-sama membaca tema aktif lama lalu
+    // meninggalkan dua baris aktif.
+    await tx.select({ id: villages.id }).from(villages).where(eq(villages.id, villageId)).for("update");
     const [currentActive] = await tx
       .select({ slug: theme.slug, opsi: theme.opsi })
       .from(theme)
@@ -255,17 +259,33 @@ export async function terapkanTemplateKeDesaRepo(
       .where(and(eq(theme.villageId, villageId), eq(theme.slug, template.slug)))
       .limit(1);
     if (same) {
-      const previous = bacaObjek(currentActive?.opsi ?? same.opsi);
-      if (currentActive && currentActive.slug !== template.slug) {
-        hapusOverrideWarnaBrandingLama(previous);
-      }
+      // Setiap slug menyimpan opsi tenant-nya sendiri. Saat kembali ke tema
+      // yang pernah dipakai, jangan menimpa pengaturan tema tujuan dengan
+      // opsi tema yang sedang aktif.
+      const previous = bacaObjek(same.opsi);
+      const opsiTemaTersimpan =
+        previous.templateOptions &&
+        typeof previous.templateOptions === "object" &&
+        !Array.isArray(previous.templateOptions)
+          ? (previous.templateOptions as Record<string, unknown>)
+          : {};
+      const opsiMigrasi =
+        options.templateOptions &&
+        typeof options.templateOptions === "object" &&
+        !Array.isArray(options.templateOptions)
+          ? (options.templateOptions as Record<string, unknown>)
+          : {};
+      const optionsTarget = {
+        ...options,
+        templateOptions: { ...opsiMigrasi, ...opsiTemaTersimpan },
+      };
       await tx
         .update(theme)
         .set({
           nama: template.nama,
           versi: template.versi,
           aktif: true,
-          opsi: JSON.stringify({ ...previous, ...options }),
+          opsi: JSON.stringify({ ...previous, ...optionsTarget }),
         })
         .where(and(eq(theme.villageId, villageId), eq(theme.id, same.id)));
     } else {
