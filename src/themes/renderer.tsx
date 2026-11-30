@@ -9,6 +9,7 @@ import {
   type ThemeBerandaData,
   type ThemeBerandaSlots,
   type ThemeHeroProps,
+  warnaDasarDari,
 } from "./types";
 
 type TemaRendererProps = {
@@ -71,13 +72,15 @@ export async function TemaRenderer({
         opsi={opsi}
         widgets={definisi.widgets}
         tema={{
-          primary: tema.primary,
+          primary: warnaDasarDari(opsi) ?? tema.primary,
           secondary: tema.secondary,
           accent: tema.accent,
           background: tema.background,
           surface: tema.surface,
           text: tema.text,
           judulHero: tema.judulHero,
+          fontHeading: tema.fontHeading,
+          radius: tema.radius,
           layout: tema.layout,
           style: tema.style === "gelap" ? "gelap" : "terang",
         }}
