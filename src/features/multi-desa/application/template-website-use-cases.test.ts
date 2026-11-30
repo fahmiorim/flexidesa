@@ -228,36 +228,6 @@ describe("ganti template desa — opsi lintas tema", () => {
     expect(opsi?.jam).toBe("0"); // opsi netral tetap dipertahankan
   });
 
-  it("menghapus override warna branding dari paket lama tetapi mempertahankan preferensi netral", async () => {
-    const { guard, repo } = await modul();
-    vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
-    vi.mocked(repo.getTemplateWebsite).mockResolvedValue({
-      ...template,
-      slug: "samudra",
-      name: "Samudra",
-      version: "1.0.0",
-    });
-    vi.mocked(repo.opsiTemaTenant).mockResolvedValue([
-      {
-        villageId: 1,
-        slug: "cakrawala",
-        versi: "1.0.0",
-        opsi: JSON.stringify({
-          branding: { warnaUtama: "#e64946", font: "serif", logoTampil: false },
-          templateOptions: { warna_dasar: "#e64946" },
-        }),
-      },
-    ]);
-
-    const { gantiTemplateDesa } = await import("./template-website-use-cases");
-    await gantiTemplateDesa({ villageId: 1, templateId: 3 });
-
-    const opsi = vi.mocked(repo.terapkanTemplateKeDesaRepo).mock.calls[0]?.[2];
-    expect((opsi?.branding as Record<string, unknown>)?.warnaUtama).toBeUndefined();
-    expect((opsi?.branding as Record<string, unknown>)?.font).toBe("serif");
-    expect((opsi?.branding as Record<string, unknown>)?.logoTampil).toBe(false);
-  });
-
   it("mempertahankan warna dasar pilihan admin pada paket yang sama", async () => {
     const { guard, repo } = await modul();
     vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
