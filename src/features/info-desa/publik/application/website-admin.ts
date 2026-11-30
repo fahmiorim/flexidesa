@@ -237,6 +237,14 @@ export const muatTemaPublik = cache(async function muatTemaPublik(villageId: num
         : {};
     const layout: "klasik" | "modern" | "ringkas" =
       token.layout === "modern" || token.layout === "ringkas" ? token.layout : "klasik";
+    const fontHeading: "serif" | "sans" =
+      branding.font === "serif"
+        ? "serif"
+        : branding.font === "sans" || branding.font === "system"
+          ? "sans"
+          : token.fontHeading === "serif"
+            ? "serif"
+            : "sans";
     const color = (key: string, fallback: string, brandingKey?: string) => {
       const value =
         brandingKey && typeof branding[brandingKey] === "string"
@@ -267,14 +275,7 @@ export const muatTemaPublik = cache(async function muatTemaPublik(villageId: num
       judulHero: teks("judulHero"),
       subHero: teks("subHero"),
       taglineFooter: teks("taglineFooter"),
-      fontHeading:
-        branding.font === "serif"
-          ? "serif"
-          : branding.font === "sans" || branding.font === "system"
-            ? "sans"
-            : token.fontHeading === "serif"
-              ? "serif"
-              : "sans",
+      fontHeading,
       logoTampil: typeof branding.logoTampil === "boolean" ? branding.logoTampil : true,
       radius: token.radius === "kecil" ? "10px" : token.radius === "besar" ? "22px" : "15px",
       style: token.style === "gelap" ? "gelap" : "terang",

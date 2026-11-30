@@ -1,7 +1,7 @@
 import type { SurfaceKey, ThemePageProps } from "../../types";
 import styles from "./theme.module.css";
 
-const SURFACE_CLASS: Record<SurfaceKey, string> = {
+const SURFACE_CLASS: Record<SurfaceKey, string | undefined> = {
   beranda: styles.permukaanBeranda,
   profil: styles.permukaanProfil,
   konten: styles.permukaanKonten,
@@ -15,7 +15,7 @@ function Permukaan({ surface, children }: ThemePageProps & { surface: SurfaceKey
     <div
       data-surface={surface}
       data-tema="samudra"
-      className={`${styles.permukaan} ${SURFACE_CLASS[surface]}`}
+      className={`${styles.permukaan} ${SURFACE_CLASS[surface] ?? ""}`}
     >
       {children}
     </div>

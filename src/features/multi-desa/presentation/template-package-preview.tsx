@@ -9,8 +9,8 @@ import type {
   ThemePageProps,
 } from "@/themes/types";
 
-import { TemplatePreview } from "./template-preview";
 import styles from "./template-package-preview.module.css";
+import { TemplatePreview } from "./template-preview";
 
 const DATA_CONTOH: ThemeBerandaData = {
   villageId: 0,
@@ -123,6 +123,8 @@ export function TemplatePackagePreview({
     surface: tokens.surface,
     text: tokens.text,
     judulHero: tokens.judulHero,
+    fontHeading: tokens.fontHeading,
+    radius: tokens.radius,
     layout: tokens.layout,
     style: tokens.style,
   } satisfies NonNullable<ThemeLayoutProps["tema"]>;
@@ -135,7 +137,9 @@ export function TemplatePackagePreview({
     "--public-surface": tokens.surface,
     "--public-text": tokens.text,
     "--public-heading-font":
-      tokens.fontHeading === "serif" ? "Georgia, serif" : "Inter, ui-sans-serif, system-ui, sans-serif",
+      tokens.fontHeading === "serif"
+        ? "Georgia, serif"
+        : "Inter, ui-sans-serif, system-ui, sans-serif",
     "--public-radius":
       tokens.radius === "kecil" ? "10px" : tokens.radius === "besar" ? "22px" : "15px",
   } as CSSProperties;

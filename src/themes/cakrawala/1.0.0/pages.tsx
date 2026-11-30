@@ -6,7 +6,7 @@ import styles from "./theme.module.css";
  * Semua data halaman tetap berasal dari route/use case; paket hanya
  * menentukan ritme, lebar kanvas, dan bahasa visual surface.
  */
-const SURFACE_CLASS: Record<SurfaceKey, string> = {
+const SURFACE_CLASS: Record<SurfaceKey, string | undefined> = {
   beranda: styles.surfaceBeranda,
   profil: styles.surfaceProfil,
   konten: styles.surfaceKonten,
@@ -20,7 +20,7 @@ function Permukaan({ surface, children }: ThemePageProps & { surface: SurfaceKey
     <section
       data-surface={surface}
       data-tema="cakrawala"
-      className={`${styles.konten} ${SURFACE_CLASS[surface]}`}
+      className={`${styles.konten} ${SURFACE_CLASS[surface] ?? ""}`}
     >
       {children}
     </section>

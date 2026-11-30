@@ -21,6 +21,7 @@ vi.mock("@/features/multi-desa/infrastructure/template-website-repository", () =
   setStatusTemplateWebsite: vi.fn(),
   distribusikanVersiTemplate: vi.fn(),
   opsiTemaTenant: vi.fn(async () => []),
+  opsiTemaTenantUntukSlug: vi.fn(async () => null),
   listDesaUntukTemplate: vi.fn(async () => [{ id: 1, namaDesa: "Kwala Gunung" }]),
   terapkanTemplateKeDesaRepo: vi.fn(),
 }));
@@ -161,7 +162,12 @@ describe("distribusi versi template", () => {
       villageIds: ["1", "999"],
     });
 
-    expect(repo.distribusikanVersiTemplate).toHaveBeenCalledWith(template, [1], expect.any(Map));
+    expect(repo.distribusikanVersiTemplate).toHaveBeenCalledWith(
+      template,
+      [1],
+      expect.any(Map),
+      expect.any(Map),
+    );
     const [templateDistribusi] = vi.mocked(repo.distribusikanVersiTemplate).mock.calls[0] ?? [];
     expect(templateDistribusi?.tokens).toEqual(template.tokens);
     expect(audit.recordAuditEvent).toHaveBeenCalledWith(
@@ -213,6 +219,7 @@ describe("ganti template desa — opsi lintas tema", () => {
     });
     vi.mocked(repo.opsiTemaTenant).mockResolvedValue([
       {
+        id: 1,
         villageId: 1,
         slug: "cakrawala",
         versi: "1.0.0",
@@ -234,6 +241,7 @@ describe("ganti template desa — opsi lintas tema", () => {
     vi.mocked(repo.getTemplateWebsite).mockResolvedValue({ ...template, version: "1.0.0" });
     vi.mocked(repo.opsiTemaTenant).mockResolvedValue([
       {
+        id: 1,
         villageId: 1,
         slug: "arunika",
         versi: "1.0.0",

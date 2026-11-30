@@ -48,6 +48,12 @@ vi.mock("../public-site-layout", () => ({
   PublicSiteHeader: () => null,
   PublicSiteFooter: () => null,
 }));
+// Surface tema memakai komponen async (`TemaRenderer`) yang tidak dapat
+// dirender `renderToStaticMarkup`; test ini memeriksa markup bawaan halaman,
+// jadi isi surface diteruskan apa adanya.
+vi.mock("../public-theme-surface", () => ({
+  PublicThemeSurface: ({ children }: { children: ReactNode }) => <>{children}</>,
+}));
 vi.mock("next/link", () => ({
   default: ({ href, children }: { href: string; children: ReactNode }) => (
     <a href={href}>{children}</a>

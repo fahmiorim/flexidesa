@@ -55,15 +55,6 @@ async function muatMigrasi() {
   return import("./migrasi-uji");
 }
 
-function koneksiBerhasil() {
-  const query = vi
-    .fn()
-    .mockResolvedValueOnce([[{ ok: 1 }], []])
-    .mockResolvedValueOnce([[], []]);
-  const end = vi.fn().mockResolvedValue(undefined);
-  return { query, end };
-}
-
 beforeEach(() => {
   vi.clearAllMocks();
   setelEnv();
@@ -82,26 +73,15 @@ afterEach(() => {
 });
 
 describe("jalankanMigrasiUji — guard sebelum koneksi", () => {
-  it("menjalankan migrasi dengan opsi koneksi eksplisit setelah semua guard lolos", async () => {
-    const koneksi = koneksiBerhasil();
-    mocks.buatKoneksi.mockResolvedValue(koneksi);
+  it("menjalankan migrasi tanpa koneksi tambahan setelah semua guard lolos", async () => {
     const { jalankanMigrasiUji } = await muatMigrasi();
 
     await jalankanMigrasiUji({} as never, { dsn: DSN, migrationsFolder: FOLDER });
 
-    // String URL tidak pernah diberikan ke mysql2; hanya field yang divalidasi.
-    expect(mocks.buatKoneksi).toHaveBeenCalledWith({
-      host: "127.0.0.1",
-      port: 3306,
-      user: "uji",
-      password: "uji",
-      database: "desa_test",
-    });
-    expect(koneksi.query).toHaveBeenNthCalledWith(1, "SELECT GET_LOCK(?, 120) AS ok", [
-      "sid_desa_migrasi_uji",
-    ]);
+    // Migrasi memakai pool Drizzle yang sudah ada dan diserialkan oleh runner
+    // test; tidak ada koneksi terpisah (lock) yang dibuka.
+    expect(mocks.buatKoneksi).not.toHaveBeenCalled();
     expect(mocks.migrasi).toHaveBeenCalledWith({}, { migrationsFolder: FOLDER });
-    expect(koneksi.end).toHaveBeenCalledTimes(1);
   });
 
   it("menolak migrasi tanpa TEST_DATABASE_ACK dan tidak membuka koneksi", async () => {
@@ -177,30 +157,23 @@ describe("siapkanDatabaseUji — guard sebelum CREATE DATABASE", () => {
   it("membuat database lewat koneksi tanpa nama database, lalu memigrasi", async () => {
     const serverQuery = vi.fn().mockResolvedValue([[], []]);
     const serverEnd = vi.fn().mockResolvedValue(undefined);
-    const koneksi = koneksiBerhasil();
 
-    mocks.buatKoneksi
-      .mockResolvedValueOnce({ query: serverQuery, end: serverEnd })
-      .mockResolvedValueOnce(koneksi);
+    mocks.buatKoneksi.mockResolvedValue({ query: serverQuery, end: serverEnd });
 
     const { siapkanDatabaseUji } = await muatMigrasi();
 
     await siapkanDatabaseUji({} as never, { migrationsFolder: FOLDER });
 
-    expect(mocks.buatKoneksi).toHaveBeenNthCalledWith(1, {
+    // Hanya satu koneksi server (tanpa nama database) yang dibuka.
+    expect(mocks.buatKoneksi).toHaveBeenCalledTimes(1);
+    expect(mocks.buatKoneksi).toHaveBeenCalledWith({
       host: "127.0.0.1",
       port: 3306,
       user: "uji",
       password: "uji",
     });
     expect(serverQuery).toHaveBeenCalledWith("CREATE DATABASE IF NOT EXISTS `desa_test`");
-    expect(mocks.buatKoneksi).toHaveBeenNthCalledWith(2, {
-      host: "127.0.0.1",
-      port: 3306,
-      user: "uji",
-      password: "uji",
-      database: "desa_test",
-    });
+    expect(serverEnd).toHaveBeenCalledTimes(1);
     expect(mocks.migrasi).toHaveBeenCalledWith({}, { migrationsFolder: FOLDER });
   });
 
