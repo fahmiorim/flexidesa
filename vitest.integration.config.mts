@@ -75,8 +75,12 @@ export default defineConfig({
       "src/features/info-desa/wilayah/infrastructure/wilayah-repository.integration.test.ts",
     ],
     setupFiles: ["./src/testing/setup-integration.ts"],
-    // Suite migration membuat beberapa database dan menjalankan DDL; pada
-    // Windows dengan suite paralel, beforeAll dapat melewati 120 detik.
+    // Setiap file integration test memakai database disposable dan dapat
+    // menjalankan migrasi baseline yang sama. Serialisasi antar-file mencegah
+    // dua migrator membuat tabel yang sama pada saat bersamaan. Test yang
+    // menguji race condition tetap dapat menjalankan operasi paralel di dalam
+    // satu file test.
+    fileParallelism: false,
     hookTimeout: 300_000,
     env: {
       NODE_ENV: "test",
