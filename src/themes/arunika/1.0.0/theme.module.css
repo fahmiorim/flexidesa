@@ -30,3 +30,55 @@
 .konten {
   display: contents;
 }
+
+.surface {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+  padding: 1.5rem 0 3rem;
+  color: var(--public-text, #0f172a);
+}
+.surfaceBeranda {
+  width: min(1240px, calc(100% - 40px));
+}
+.surfaceProfil {
+  --arunika-surface-accent: #7c3aed;
+}
+.surfaceKonten {
+  --arunika-surface-accent: #6366f1;
+}
+.surfaceData {
+  --arunika-surface-accent: #0d9488;
+  width: min(1280px, calc(100% - 40px));
+}
+.surfaceMedia {
+  --arunika-surface-accent: #c026d3;
+  width: min(1320px, calc(100% - 40px));
+}
+.surfaceLayanan {
+  --arunika-surface-accent: #7c3aed;
+  width: min(1040px, calc(100% - 40px));
+}
+.surface :global(section:not(:first-child)) {
+  margin-top: 1.25rem;
+}
+.surface :global([class*="__panel"]),
+.surface :global([class*="__card"]),
+.surface :global([class*="__Panel"]),
+.surface :global([class*="__Card"]) {
+  border-color: color-mix(in srgb, var(--arunika-surface-accent, #7c3aed) 18%, transparent);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px -24px color-mix(in srgb, var(--arunika-surface-accent, #7c3aed) 48%, transparent);
+}
+.surface :global(h1),
+.surface :global(h2) {
+  text-wrap: balance;
+}
+@media (max-width: 700px) {
+  .surface,
+  .surfaceBeranda,
+  .surfaceData,
+  .surfaceMedia,
+  .surfaceLayanan {
+    width: calc(100% - 32px);
+  }
+}
