@@ -112,7 +112,13 @@ export default async function SuperAdminDetailTemplatePage({ params, searchParam
 
       <div className="template-detail-hero">
         <div className="template-detail-preview">
-          <TemplatePackagePreview\n            fallbackPreview={preview}\n            name={template.name}\n            slug={template.slug}\n            tokens={template.tokens}\n            version={template.version}\n          />
+          <TemplatePackagePreview
+            fallbackPreview={preview}
+            name={template.name}
+            slug={template.slug}
+            tokens={template.tokens}
+            version={template.version}
+          />
           <p className="form-help">
             Pratinjau ini merender komponen asli paket tema dengan data ilustrasi. Situs tenant tetap
             menggunakan data desa dan konfigurasi masing-masing.
