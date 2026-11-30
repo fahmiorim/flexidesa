@@ -27,8 +27,7 @@ export const RUMAH_TANGGA_RESOURCE = RESOURCES.rumahTangga;
  * Nilai numerik mengikuti katalog tingkat (1 kepala, 2 anggota)
  * agar migrasi data lama tetap mudah. Disimpan sebagai angka pada baris penduduk.
  */
-const RTM_LEVELS = [1, 2] as const;
-type RtmLevel = (typeof RTM_LEVELS)[number];
+type RtmLevel = 1 | 2;
 
 export const RTM_LEVEL_KEPALA: RtmLevel = 1;
 export const RTM_LEVEL_ANGGOTA: RtmLevel = 2;
