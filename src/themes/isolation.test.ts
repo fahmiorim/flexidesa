@@ -120,6 +120,18 @@ describe("isolasi aset tema", () => {
     expect(distribusi).toContain("opsiAsal && !opsiAsal.has(villageId)");
   });
 
+  it("restore backup hanya mengaktifkan tema terdaftar dan mengunci tenant", () => {
+    const useCase = source("src/features/pengaturan/pengaturan/application/pengaturan-desa-use-cases.ts");
+    const repository = source("src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts");
+    expect(useCase).toContain("migrasiOpsiUntukTema(backup.tema.slug, backup.tema.versi, opsiLama)");
+    expect(useCase).toContain("Tema dalam backup tidak tersedia pada versi Theme Registry aplikasi");
+    expect(useCase).toContain("opsi: JSON.stringify({ ...root, templateOptions: migrasi.opsi })");
+    const restore = repository.slice(repository.indexOf("export async function pulihkanDataBackupDesa("));
+    expect(restore).toContain('.for("update")');
+    expect(restore).toContain('if (!desa) throw notFound("Desa tidak ditemukan.")');
+    expect(restore).toContain("await tx.update(theme).set({ aktif: false })");
+  });
+
   it("tema aktif dengan opsi NULL tetap memakai token/default tema", () => {
     const loader = source("src/features/info-desa/publik/application/website-admin.ts");
     expect(loader).toContain("if (!active) return null");
