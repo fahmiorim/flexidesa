@@ -221,9 +221,10 @@ export async function muatMenuPublik(villageId: number): Promise<MenuPublikRingk
 /** Token tema aktif tenant untuk rendering situs publik; hanya nilai HEX/enum tervalidasi yang diteruskan ke CSS. Cache per-request agar header/footer/renderer membaca sekali. */
 export const muatTemaPublik = cache(async function muatTemaPublik(villageId: number) {
   const active = await ambilTemaAktifDenganOpsi(villageId);
-  if (!active?.opsi) return null;
+  if (!active) return null;
   try {
-    const parsed: unknown = JSON.parse(active.opsi);
+    // Tema aktif dengan opsi NULL tetap memakai token/default paket, bukan fallback tanpa tema.
+    const parsed: unknown = JSON.parse(active.opsi ?? "{}");
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
     const root = parsed as Record<string, unknown>;
     const raw = root.templateTokens;
