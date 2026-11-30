@@ -4,7 +4,6 @@ import type { TokenTemplate } from "@/features/multi-desa/domain/template-websit
 import { resolveTema } from "@/themes/registry";
 import type {
   ThemeBerandaData,
-  ThemeFooterProps,
   ThemeHeroProps,
   ThemeLayoutProps,
   ThemePageProps,
