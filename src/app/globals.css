@@ -12405,9 +12405,9 @@ a.beranda-quick-tile:hover {
 .admin-main[data-desa="true"],
 .admin-sidebar[data-desa="true"] {
   --admin-brand: var(--tenant-brand, var(--color-action));
-  --admin-brand-strong: var(--tenant-brand-strong, var(--color-action-strong));
-  --admin-brand-soft: var(--tenant-brand-soft, var(--color-action-soft));
-  --admin-brand-border: var(--tenant-brand-border, var(--color-action-border));
+  --admin-brand-strong: var(--tenant-brand-strong, color-mix(in srgb, var(--admin-brand) 82%, #000));
+  --admin-brand-soft: var(--tenant-brand-soft, color-mix(in srgb, var(--admin-brand) 10%, #fff));
+  --admin-brand-border: var(--tenant-brand-border, color-mix(in srgb, var(--admin-brand) 26%, #fff));
   --admin-page-bg: var(--tenant-admin-background, var(--color-background));
   --admin-panel-bg: var(--tenant-admin-surface, var(--color-surface));
   --admin-panel-muted: var(--tenant-admin-surface-muted, var(--color-surface-muted));
@@ -12554,7 +12554,7 @@ a.beranda-quick-tile:hover {
   --font-display: "Manrope", "Nunito Sans", Arial, sans-serif;
   --admin-gap: 14px;
   --admin-radius: 14px;
-  --admin-border: #e7eaf3;
+  --admin-border: var(--admin-line);
   font-family: var(--font-sans);
 }
 
