@@ -59,6 +59,28 @@ describe("isolasi aset tema", () => {
     }
   });
 
+  it("renderer meneruskan token tenant yang sudah diselesaikan ke layout paket", () => {
+    const renderer = source("src/themes/renderer.tsx");
+    expect(renderer).toContain("primary: warnaDasarDari(opsi) ?? tema.primary");
+    expect(renderer).toContain("fontHeading: tema.fontHeading");
+    expect(renderer).toContain("radius: tema.radius");
+    const types = source("src/themes/types.ts");
+    expect(types).toContain('fontHeading: "serif" | "sans"');
+    expect(types).toContain("radius: string");
+  });
+
+  it("shell publik menghormati pengaturan visibilitas logo tenant", () => {
+    expect(source("src/app/public-site-layout.tsx")).toContain(
+      "tema?.logoTampil === false ? null : logoUrl",
+    );
+    expect(source("src/app/public-shell.tsx")).toContain(
+      "showMark && tema?.logoTampil !== false",
+    );
+    expect(source("src/app/galeri/gallery-shell.tsx")).toContain(
+      "tema?.logoTampil !== false",
+    );
+  });
+
   it("aset preview katalog tetap berada di public/themes per tema", () => {
     for (const slug of ["arunika", "cakrawala", "samudra"]) {
       expect(existsSync(join(ROOT, "public", "themes", slug, "preview.svg"))).toBe(true);
