@@ -71,6 +71,13 @@ describe("isolasi aset tema", () => {
     expect(galeri).toContain("background: var(--public-secondary");
   });
 
+  it("pergantian template mempertahankan opsi khusus milik paket tujuan", () => {
+    const repository = source("src/features/multi-desa/infrastructure/template-website-repository.ts");
+    expect(repository).toContain("const previous = bacaObjek(same.opsi)");
+    expect(repository).toContain("...opsiMigrasi, ...opsiTemaTersimpan");
+    expect(repository).toContain('.for("update")');
+  });
+
   it("pergantian paket menghapus override warna branding lama di boundary penyimpanan", () => {
     const repository = source("src/features/multi-desa/infrastructure/template-website-repository.ts");
     expect(repository).toContain("slug: theme.slug, opsi: theme.opsi");
