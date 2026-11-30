@@ -12398,6 +12398,150 @@ a.beranda-quick-tile:hover {
   }
 }
 
+
+/* Theme Engine — token bridge untuk seluruh shell Admin Desa.
+ * Warna komponen diturunkan dari token, bukan literal per halaman. Nilai
+ * fallback menjaga kompatibilitas saat tenant belum mengatur branding. */
+.admin-main[data-desa="true"],
+.admin-sidebar[data-desa="true"] {
+  --admin-brand: var(--tenant-brand, var(--color-action));
+  --admin-brand-strong: var(--tenant-brand-strong, var(--color-action-strong));
+  --admin-brand-soft: var(--tenant-brand-soft, var(--color-action-soft));
+  --admin-brand-border: var(--tenant-brand-border, var(--color-action-border));
+  --admin-page-bg: var(--tenant-admin-background, var(--color-background));
+  --admin-panel-bg: var(--tenant-admin-surface, var(--color-surface));
+  --admin-panel-muted: var(--tenant-admin-surface-muted, var(--color-surface-muted));
+  --admin-ink: var(--tenant-admin-text, var(--color-text));
+  --admin-muted: var(--tenant-admin-text-muted, var(--color-text-muted));
+  --admin-line: var(--tenant-admin-border, var(--color-border));
+  --admin-focus: var(--admin-brand);
+  --admin-border: var(--admin-line);
+  color: var(--admin-ink);
+}
+
+.admin-main[data-desa="true"] .admin-page :is(.form-label, label) {
+  color: var(--admin-muted);
+}
+
+.admin-main[data-desa="true"] .admin-page :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]),
+  select,
+  textarea
+) {
+  border-color: var(--admin-line);
+  background: var(--admin-panel-bg);
+  color: var(--admin-ink);
+}
+
+.admin-main[data-desa="true"] .admin-page :is(input, select, textarea):focus-visible {
+  border-color: var(--admin-brand);
+  outline: 3px solid color-mix(in srgb, var(--admin-focus) 22%, transparent);
+  outline-offset: 1px;
+}
+
+.admin-main[data-desa="true"] .admin-page :is(input, textarea)::placeholder {
+  color: var(--admin-muted);
+  opacity: .78;
+}
+
+.admin-main[data-desa="true"] .admin-page :is(.modul-card, .platform-card, .website-section,
+  .beranda-card, [class*="_panel_"], [class*="_metric_"], [class*="_kpi_"],
+  [class*="_ls-card_"], [class*="_data-panel_"], .ui-card) {
+  border-color: var(--admin-line);
+  background-color: var(--admin-panel-bg);
+  color: var(--admin-ink);
+}
+
+.admin-main[data-desa="true"] .admin-page :is(.ui-card-head, .ui-card-foot) {
+  border-color: var(--admin-line);
+}
+
+.admin-main[data-desa="true"] .admin-page .ui-card-title,
+.admin-main[data-desa="true"] .admin-page .ui-stat-value,
+.admin-main[data-desa="true"] .admin-page .website-metric > strong {
+  color: var(--admin-ink);
+}
+
+.admin-main[data-desa="true"] .admin-page :is(.ui-card-desc, .ui-secondary,
+  .ui-stat-label, .ui-stat-note, .website-metric > span, .website-metric > small) {
+  color: var(--admin-muted);
+}
+
+.admin-main[data-desa="true"] .admin-page .ui-table {
+  color: var(--admin-ink);
+}
+
+.admin-main[data-desa="true"] .admin-page .ui-table th {
+  background: var(--admin-panel-muted);
+  color: var(--admin-muted);
+}
+
+.admin-main[data-desa="true"] .admin-page .ui-table td {
+  border-color: var(--admin-line);
+  color: var(--admin-ink);
+}
+
+.admin-main[data-desa="true"] .admin-page .ui-table tbody tr:hover {
+  background: color-mix(in srgb, var(--admin-brand) 5%, var(--admin-panel-bg));
+}
+
+.admin-main[data-desa="true"] .admin-page .button-primary,
+.admin-main[data-desa="true"] .admin-page :is(
+  button[class*="_primary_"], a[class*="_primary_"], [data-variant="primary"]
+) {
+  background: var(--admin-brand);
+  border-color: var(--admin-brand);
+  color: #fff;
+}
+
+.admin-main[data-desa="true"] .admin-page .button-primary:hover:not(:disabled),
+.admin-main[data-desa="true"] .admin-page :is(
+  button[class*="_primary_"], a[class*="_primary_"], [data-variant="primary"]
+):hover:not(:disabled) {
+  background: var(--admin-brand-strong);
+  border-color: var(--admin-brand-strong);
+}
+
+.admin-main[data-desa="true"] .admin-page .button-secondary {
+  border-color: var(--admin-line);
+  background: var(--admin-panel-bg);
+  color: var(--admin-ink);
+}
+
+.admin-main[data-desa="true"] .admin-page .button-secondary:hover:not(:disabled) {
+  border-color: var(--admin-brand-border);
+  background: var(--admin-brand-soft);
+  color: var(--admin-brand-strong);
+}
+
+.admin-main[data-desa="true"] .admin-page .button-ghost:hover:not(:disabled) {
+  background: var(--admin-brand-soft);
+  color: var(--admin-brand-strong);
+}
+
+.admin-sidebar[data-desa="true"] .admin-nav-link[aria-current="page"],
+.admin-sidebar[data-desa="true"] .admin-nav-sublink[aria-current="page"] {
+  background: linear-gradient(100deg, var(--admin-brand) 0%, var(--admin-brand-strong) 100%);
+}
+
+.admin-sidebar[data-desa="true"] .admin-nav-parent[data-aktif="true"] {
+  background: color-mix(in srgb, var(--admin-brand) 32%, transparent);
+}
+
+.admin-main[data-desa="true"] :is(button, a, input, select, textarea):focus-visible {
+  outline-color: color-mix(in srgb, var(--admin-focus) 62%, white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-main[data-desa="true"] *,
+  .admin-sidebar[data-desa="true"] * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 /* --- Lapisan tampilan bersama Admin Desa --------------------------------
  * Halaman desa memakai beberapa stylesheet modul yang tumbuh terpisah. Aturan
  * di bawah menormalkan tipografi, jarak, kartu, tab, tabel, dan form tanpa
