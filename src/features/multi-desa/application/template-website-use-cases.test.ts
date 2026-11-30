@@ -162,6 +162,8 @@ describe("distribusi versi template", () => {
     });
 
     expect(repo.distribusikanVersiTemplate).toHaveBeenCalledWith(template, [1], expect.any(Map));
+    const [templateDistribusi] = vi.mocked(repo.distribusikanVersiTemplate).mock.calls[0] ?? [];
+    expect(templateDistribusi?.tokens).toEqual(template.tokens);
     expect(audit.recordAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({
         details: { slug: "arunika", version: "2.0.0", jumlahTenant: 1 },
