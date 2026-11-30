@@ -289,7 +289,8 @@ export async function simpanOpsiTemaDesa(
   const nilai = validasiOpsiUntukTema(aktif.slug, aktif.versi, parsed.data.opsi);
   if (!nilai) throw conflict("Schema opsi tema tidak ditemukan.");
   const { peringatan } = migrasiOpsiVersi(parsed.data.opsi, definisi);
-  await simpanOpsiTemaDesaRepo(villageId, nilai);
+  const tersimpan = await simpanOpsiTemaDesaRepo(villageId, nilai, aktif.id);
+  if (!tersimpan) throw conflict("Tema website berubah saat opsi disimpan. Muat ulang halaman lalu coba lagi.");
   return { peringatan };
 }
 
@@ -341,7 +342,11 @@ export async function simpanOpsiTemaMedia(
   const lama = pathMediaTenant(villageId, opsi[key]);
   const nilai = validasiOpsiUntukTema(aktif.slug, aktif.versi, { ...opsi, [key]: path });
   if (!nilai) throw conflict("Schema opsi tema tidak ditemukan.");
-  await simpanOpsiTemaDesaRepo(villageId, nilai);
+  const tersimpan = await simpanOpsiTemaDesaRepo(villageId, nilai, aktif.id);
+  if (!tersimpan) {
+    await hapusMedia(path).catch(() => undefined);
+    throw conflict("Tema website berubah saat aset disimpan. Muat ulang halaman lalu coba lagi.");
+  }
   if (lama && lama !== path) await hapusMedia(lama).catch(() => undefined);
   return { path };
 }
@@ -352,7 +357,8 @@ export async function hapusOpsiTemaMedia(villageId: number, key: string): Promis
   const lama = pathMediaTenant(villageId, opsi[key]);
   const nilai = validasiOpsiUntukTema(aktif.slug, aktif.versi, { ...opsi, [key]: null });
   if (!nilai) throw conflict("Schema opsi tema tidak ditemukan.");
-  await simpanOpsiTemaDesaRepo(villageId, nilai);
+  const tersimpan = await simpanOpsiTemaDesaRepo(villageId, nilai, aktif.id);
+  if (!tersimpan) throw conflict("Tema website berubah saat aset dihapus. Muat ulang halaman lalu coba lagi.");
   if (lama) await hapusMedia(lama).catch(() => undefined);
 }
 
