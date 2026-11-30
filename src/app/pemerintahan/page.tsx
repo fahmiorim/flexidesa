@@ -13,6 +13,7 @@ import { muatTemaPublik } from "@/features/info-desa/publik/application/website-
 import { mediaUrl } from "@/lib/media-url";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import { BpdSection, LembagaDesaSection, PerangkatDesaSection } from "./bagian-lembaga";
 import { StrukturOrganisasi } from "./bagian-struktur";
 import { TugasFungsiSection } from "./bagian-tugas";
@@ -59,6 +60,7 @@ export default async function PemerintahanPage() {
         logoUrl={logoUrl}
         activePath="/pemerintahan"
       />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/pemerintahan" surface="profil">
       <section
         className={styles.hero}
         style={
@@ -111,6 +113,7 @@ export default async function PemerintahanPage() {
         <LembagaDesaSection lembaga={lembagaPublik} desaId={desa.id} />
         <TugasFungsiSection />
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
