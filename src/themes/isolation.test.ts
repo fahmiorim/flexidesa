@@ -71,6 +71,13 @@ describe("isolasi aset tema", () => {
     expect(galeri).toContain("background: var(--public-secondary");
   });
 
+  it("pergantian paket menghapus override warna branding lama di boundary penyimpanan", () => {
+    const repository = source("src/features/multi-desa/infrastructure/template-website-repository.ts");
+    expect(repository).toContain("slug: theme.slug, opsi: theme.opsi");
+    expect(repository).toContain("currentActive.slug !== template.slug");
+    expect(repository).toContain("delete branding.warnaUtama");
+  });
+
   it("tema aktif dengan opsi NULL tetap memakai token/default tema", () => {
     const loader = source("src/features/info-desa/publik/application/website-admin.ts");
     expect(loader).toContain("if (!active) return null");
