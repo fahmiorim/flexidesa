@@ -211,19 +211,25 @@ export async function terapkanTemaDesa(
 export async function simpanOpsiTemaDesa(
   villageId: number,
   templateOptions: Record<string, unknown>,
+  expectedThemeId: number,
 ): Promise<boolean> {
-  const [aktif] = await db
-    .select({ id: theme.id, opsi: theme.opsi })
-    .from(theme)
-    .where(and(eq(theme.villageId, villageId), eq(theme.aktif, true)))
-    .limit(1);
-  if (!aktif) return false;
-  const opsi = { ...bacaObjek(aktif.opsi), templateOptions };
-  const [hasil] = await db
-    .update(theme)
-    .set({ opsi: JSON.stringify(opsi) })
-    .where(and(eq(theme.id, aktif.id), eq(theme.villageId, villageId)));
-  return Boolean(hasil.affectedRows);
+  return db.transaction(async (tx) => {
+    // Sinkron dengan pergantian tema: jangan menyimpan opsi yang divalidasi
+    // untuk tema lama ke baris tema baru setelah pergantian berlangsung.
+    await tx.select({ id: villages.id }).from(villages).where(eq(villages.id, villageId)).for("update");
+    const [aktif] = await tx
+      .select({ id: theme.id, opsi: theme.opsi })
+      .from(theme)
+      .where(and(eq(theme.villageId, villageId), eq(theme.aktif, true)))
+      .limit(1);
+    if (!aktif || aktif.id !== expectedThemeId) return false;
+    const opsi = { ...bacaObjek(aktif.opsi), templateOptions };
+    const [hasil] = await tx
+      .update(theme)
+      .set({ opsi: JSON.stringify(opsi) })
+      .where(and(eq(theme.id, aktif.id), eq(theme.villageId, villageId), eq(theme.aktif, true)));
+    return Boolean(hasil.affectedRows);
+  });
 }
 
 export async function simpanKontakDesa(villageId: number, d: KontakDesa): Promise<void> {
