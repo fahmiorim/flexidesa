@@ -729,7 +729,7 @@ main[data-tema="cakrawala"] [class*="callout"] {
 }
 main[data-tema="cakrawala"] [class*="target"] {
   border-color: var(--public-secondary, #0b7a5f) !important;
-  background: #f6f4ec !important;
+  background: var(--public-background, #f6f4ec) !important;
   box-shadow: inset 0 0 0 8px color-mix(in srgb, var(--public-text, #15241f) 12%, transparent) !important;
 }
 main[data-tema="cakrawala"] [class*="callout"] > a {
