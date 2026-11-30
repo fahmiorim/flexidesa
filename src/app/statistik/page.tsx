@@ -9,6 +9,7 @@ import { formatRupiah } from "@/features/keuangan-desa/keuangan/domain/keuangan"
 import { mediaUrl } from "@/lib/media-url";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import { PrintStatisticsButton } from "./print-statistics-button";
 import styles from "./statistik.module.css";
 
@@ -80,6 +81,7 @@ export default async function StatistikPage() {
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/statistik" />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/statistik" surface="data">
       <section className={styles.hero}>
         <div className={styles.container}>
           <nav className={styles.breadcrumb}>
@@ -415,6 +417,7 @@ export default async function StatistikPage() {
           <PrintStatisticsButton />
         </section>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
