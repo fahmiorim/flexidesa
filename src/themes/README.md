@@ -176,3 +176,22 @@ satu tenant tidak mengubah halaman admin atau situs tenant lain yang dirender
 dalam konteks yang sama. `PublicShell` dan `GalleryShell` juga menyelesaikan opsi melalui
 `resolveTema` + `validasiOpsiTenant` sebelum membaca opsi tampilan, sama seperti
 header dan renderer tema utama.
+
+## Kontrak token Admin Desa
+
+Lapisan token komponen Admin Desa disediakan oleh selector shell
+`[data-desa="true"]` pada `src/app/globals.css`. Selector ini sengaja
+terpisah dari boundary publik `--public-*` dan dari konsol Super Admin.
+Komponen admin sebaiknya memakai token semantik berikut, bukan nilai warna
+literal:
+
+- `--admin-brand`, `--admin-brand-strong`, `--admin-brand-soft`,
+  `--admin-brand-border` untuk aksi, state aktif, dan fokus.
+- `--admin-page-bg`, `--admin-panel-bg`, `--admin-panel-muted` untuk
+  kanvas dan permukaan.
+- `--admin-ink`, `--admin-muted`, `--admin-line` untuk teks dan border.
+
+Token mempunyai fallback ke fondasi warna aplikasi sehingga halaman yang
+belum menyediakan branding tenant tetap memiliki tampilan yang stabil.
+Jangan memakai token publik `--public-*` di halaman admin dan jangan
+menaruh selector tema tenant pada `:root`.
