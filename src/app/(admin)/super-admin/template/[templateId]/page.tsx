@@ -25,7 +25,7 @@ import {
   PlatformStat,
   PlatformStatGrid,
 } from "@/features/multi-desa/presentation/platform-ui";
-import { TemplatePreview } from "@/features/multi-desa/presentation/template-preview";
+import { TemplatePackagePreview } from "@/features/multi-desa/presentation/template-package-preview";
 import { resolveTema } from "@/themes/registry";
 
 import { pastikanSuperAdmin } from "../../guard";
@@ -112,7 +112,7 @@ export default async function SuperAdminDetailTemplatePage({ params, searchParam
 
       <div className="template-detail-hero">
         <div className="template-detail-preview">
-          <TemplatePreview name={template.name} preview={preview} tokens={template.tokens} />
+          <TemplatePackagePreview\n            fallbackPreview={preview}\n            name={template.name}\n            slug={template.slug}\n            tokens={template.tokens}\n            version={template.version}\n          />
           <p className="form-help">
             Pratinjau paket desain yang terdaftar. Tampilan situs aktual mengikuti data desa dan
             konfigurasi masing-masing tenant.
