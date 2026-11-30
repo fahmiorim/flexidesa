@@ -10,7 +10,7 @@ import styles from "./theme.module.css";
  */
 export default function SongketLayout(props: ThemeLayoutProps) {
   return (
-    <div className={styles.themeRoot} data-tema="songket" data-tema-paket="songket-songket">
+    <div className={styles.themeRoot} data-tema="songket" data-tema-paket="songket">
       <div className={styles.content}>{props.children}</div>
     </div>
   );

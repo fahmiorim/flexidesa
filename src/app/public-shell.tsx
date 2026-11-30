@@ -8,6 +8,7 @@ import { resolveTema } from "@/themes/registry";
 import { opsiYa, validasiOpsiTenant, warnaDasarDari, type SurfaceKey } from "@/themes/types";
 
 import styles from "./informasi-publik.module.css";
+import { FooterTemaPublik } from "./public-theme-footer";
 
 type PublicNavigationItem = {
   href: string;
@@ -25,6 +26,16 @@ type PublicShellProps = {
   villageId?: number;
   /** Surface tema yang dirender; menentukan renderer halaman paket tema. */
   surface?: SurfaceKey;
+  /** Lokasi desa (kecamatan, kabupaten, provinsi) untuk layout dan footer tema. */
+  location?: string;
+  /** Logo desa untuk footer tema; null bila tidak ada. */
+  logoUrl?: string | null;
+  /** Kontak desa untuk footer tema; null bila tidak ada. */
+  alamat?: string | null;
+  telepon?: string | null;
+  email?: string | null;
+  /** Path halaman saat ini, diteruskan ke tema agar penanda aktifnya benar. */
+  activePath?: string;
   children?: ReactNode;
 };
 
@@ -35,6 +46,12 @@ export async function PublicShell({
   showMark = true,
   villageId,
   surface = "layanan",
+  location = "",
+  logoUrl = null,
+  alamat = null,
+  telepon = null,
+  email = null,
+  activePath = "/",
   children,
 }: PublicShellProps) {
   const tema = typeof villageId === "number" ? await muatTemaPublik(villageId) : null;
@@ -90,8 +107,8 @@ export async function PublicShell({
         <TemaRenderer
           villageId={villageId}
           villageName={villageName}
-          location=""
-          activePath="/"
+          location={location}
+          activePath={activePath}
           surface={surface}
         >
           {children}
@@ -100,14 +117,22 @@ export async function PublicShell({
         children
       )}
 
-      <footer className={styles.footer}>
-        <div className={styles.container + " " + styles.footerInner}>
-          <strong>{villageName}</strong>
-          <span>
-            © {new Date().getFullYear()} · Pemerintah {villageName}
-          </span>
-        </div>
-      </footer>
+      {tema && typeof villageId === "number" && definisiTema?.footer ? (
+        <FooterTemaPublik
+          tema={tema}
+          definisi={definisiTema}
+          data={{ villageId, villageName, location, logoUrl, alamat, telepon, email }}
+        />
+      ) : (
+        <footer className={styles.footer}>
+          <div className={styles.container + " " + styles.footerInner}>
+            <strong>{villageName}</strong>
+            <span>
+              © {new Date().getFullYear()} · Pemerintah {villageName}
+            </span>
+          </div>
+        </footer>
+      )}
     </main>
   );
 }

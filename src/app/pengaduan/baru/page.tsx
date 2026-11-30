@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getIdentitasFromRequest } from "@/features/info-desa/desa/application/resolve-village";
 import { getNavPublik } from "@/features/info-desa/publik/application/nav-publik";
 import { KATEGORI_PENGADUAN } from "@/features/layanan-warga/pengaduan/domain/pengaduan";
+import { mediaUrl } from "@/lib/media-url";
 
 import styles from "../../informasi-publik.module.css";
 import { PublicShell } from "../../public-shell";
@@ -25,6 +26,14 @@ export default async function BuatPengaduanPage({
       surface="layanan"
       brandLabel="Pengaduan Masyarakat"
       navigation={await getNavPublik(desa.id)}
+      location={[desa.namaKecamatan, desa.namaKabupaten, desa.namaPropinsi]
+        .filter(Boolean)
+        .join(", ")}
+      logoUrl={mediaUrl(desa.logo, desa.id)}
+      alamat={desa.alamatKantor}
+      telepon={desa.telepon}
+      email={desa.emailDesa}
+      activePath="/pengaduan/baru"
     >
       <section className={styles.hero}>
         <div className={styles.container}>

@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import { getVillageIdByHost } from "@/features/info-desa/desa/application/resolve-village";
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { resolveTema } from "@/themes/registry";
+import { TemaRenderer } from "@/themes/renderer";
 import { validasiOpsiTenant, warnaDasarDari } from "@/themes/types";
 
 import styles from "./not-found.module.css";
@@ -27,12 +28,17 @@ type TemaAktif = Awaited<ReturnType<typeof muatTemaPublik>>;
  * resolver publik) tanpa pernah melempar 404; kegagalan apa pun jatuh ke
  * `null` sehingga 404 netral tetap tampil.
  */
-async function temaAktifDariHost(): Promise<TemaAktif> {
+async function temaAktifDariHost(): Promise<{
+  tema: NonNullable<TemaAktif>;
+  villageId: number;
+} | null> {
   try {
     const host = (await headers()).get("host");
     const villageId = await getVillageIdByHost(host);
     if (villageId === null) return null;
-    return await muatTemaPublik(villageId);
+    const tema = await muatTemaPublik(villageId);
+    if (!tema) return null;
+    return { tema, villageId };
   } catch {
     return null;
   }
@@ -42,13 +48,15 @@ async function temaAktifDariHost(): Promise<TemaAktif> {
  * Halaman 404 mengikuti tema desa yang aktif.
  *
  * Token tema disuntikkan sebagai variabel `--public-*` pada `<main>` (pola
- * yang sama dengan shell publik), dan `data-tema` menandai slug paket agar
- * stylesheet paket (`samudra-publik.css`, `cakrawala-publik.css`) ikut
- * berlaku. Tanpa tema (host platform/tak dikenal) tampilannya netral
- * seperti sebelumnya.
+ * yang sama dengan shell publik), dan konten dibungkus `TemaRenderer`
+ * sehingga layout paket — termasuk stylesheet paket (`samudra-publik.css`,
+ * `cakrawala-publik.css`) — ikut dimuat seperti halaman publik lain.
+ * Tanpa tema (host platform/tak dikenal) tampilannya netral seperti
+ * sebelumnya.
  */
 export default async function NotFound() {
-  const tema = await temaAktifDariHost();
+  const aktif = await temaAktifDariHost();
+  const tema = aktif?.tema ?? null;
   const opsiTema = tema
     ? validasiOpsiTenant(resolveTema(tema.slug, tema.versi)?.opsi ?? [], tema.templateOptions ?? {})
     : {};
@@ -67,30 +75,46 @@ export default async function NotFound() {
       } as CSSProperties)
     : undefined;
 
+  const isi = (
+    <section className={styles.inner} aria-labelledby="not-found-title">
+      <div className={styles.art} aria-hidden="true">
+        <span className={styles.code}>404</span>
+        <svg className={styles.magnifier} viewBox="0 0 96 96" focusable="false">
+          <circle cx="42" cy="42" r="26" />
+          <path d="M61 61l20 20" />
+          <path d="M32 37c3-5 9-8 15-7" className={styles.glint} />
+        </svg>
+      </div>
+
+      <h1 id="not-found-title">Halaman Tidak Ditemukan</h1>
+      <p className={styles.lead}>Halaman tidak ditemukan atau sudah dipindahkan.</p>
+
+      <div className={styles.actions}>
+        <Link className={styles.primary} href="/">
+          Kembali ke Beranda
+        </Link>
+        <Link className={styles.secondary} href="/masuk">
+          Masuk ke Akun
+        </Link>
+      </div>
+    </section>
+  );
+
   return (
     <main className={styles.page} data-tema={tema?.slug} data-gaya={tema?.style} style={gaya}>
-      <section className={styles.inner} aria-labelledby="not-found-title">
-        <div className={styles.art} aria-hidden="true">
-          <span className={styles.code}>404</span>
-          <svg className={styles.magnifier} viewBox="0 0 96 96" focusable="false">
-            <circle cx="42" cy="42" r="26" />
-            <path d="M61 61l20 20" />
-            <path d="M32 37c3-5 9-8 15-7" className={styles.glint} />
-          </svg>
-        </div>
-
-        <h1 id="not-found-title">Halaman Tidak Ditemukan</h1>
-        <p className={styles.lead}>Halaman tidak ditemukan atau sudah dipindahkan.</p>
-
-        <div className={styles.actions}>
-          <Link className={styles.primary} href="/">
-            Kembali ke Beranda
-          </Link>
-          <Link className={styles.secondary} href="/masuk">
-            Masuk ke Akun
-          </Link>
-        </div>
-      </section>
+      {aktif && tema ? (
+        <TemaRenderer
+          villageId={aktif.villageId}
+          villageName={null}
+          location=""
+          activePath="/"
+          surface="konten"
+        >
+          {isi}
+        </TemaRenderer>
+      ) : (
+        isi
+      )}
     </main>
   );
 }

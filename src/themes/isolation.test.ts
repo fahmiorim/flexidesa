@@ -28,13 +28,14 @@ describe("isolasi aset tema", () => {
   it("root layout hanya memuat fondasi global, bukan stylesheet paket tema", () => {
     const rootLayout = source("src/app/layout.tsx");
     expect(rootLayout).toContain('import "./globals.css";');
-    expect(rootLayout).not.toMatch(/themes\/(arunika|cakrawala|samudra)\/.*\.css/);
+    expect(rootLayout).not.toMatch(/themes\/(arunika|cakrawala|samudra|songket)\/.*\.css/);
   });
 
   it.each([
     ["arunika", "src/themes/arunika/1.0.0/layout.tsx", "./theme.module.css"],
     ["cakrawala", "src/themes/cakrawala/1.0.0/layout.tsx", "./cakrawala-v2.module.css"],
     ["samudra", "src/themes/samudra/1.0.0/layout.tsx", "./theme.module.css"],
+    ["songket", "src/themes/songket/1.0.0/layout.tsx", "./theme.module.css"],
   ])("%s memuat stylesheet modul dari paketnya sendiri", (_slug, layoutPath, importPath) => {
     const layout = source(layoutPath);
     expect(layout).toContain(`from "${importPath}"`);
@@ -246,6 +247,9 @@ describe("isolasi aset tema", () => {
     expect(cakrawala).toContain("--ck-gaya-kepala: var(--public-heading-font");
     const samudra = source("src/themes/samudra/1.0.0/theme.module.css");
     expect(samudra).toContain("font-family: var(--public-heading-font");
+    const songket = source("src/themes/songket/1.0.0/theme.module.css");
+    expect(songket).toContain("--sk-radius: var(--public-radius");
+    expect(songket).toContain("--sk-kepala: var(--public-heading-font");
   });
 
   it("surface khusus Cakrawala dan Samudra tetap mengikuti warna latar tenant", () => {
@@ -328,7 +332,7 @@ describe("isolasi aset tema", () => {
     expect(cakrawala).not.toMatch(
       /body:has\(main\[data-tema="cakrawala"\]\) \[class\*="(?:header|nav|brand|footer)/,
     );
-    expect(cakrawala).toContain("background: var(--public-background, #f5f8f5)");
+    expect(cakrawala).toContain("background: var(--public-background, #f6f4ec)");
     expect(cakrawala).toContain("border-radius: var(--public-radius, 18px)");
   });
 

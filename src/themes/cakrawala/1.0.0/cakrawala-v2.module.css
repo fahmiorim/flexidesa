@@ -41,7 +41,7 @@
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"]) {
   position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: end;
   width: 100%; min-height: clamp(430px, 48vw, 590px); margin: 0 auto; padding: clamp(44px,7vw,96px) clamp(28px,6vw,80px);
-  border-radius: 24px; color: white; background: #063d31 url("./assets/cakrawala-landscape.svg") center 55%/cover no-repeat;
+  border-radius: 24px; color: white; background: var(--public-secondary, #063d31) url("./assets/cakrawala-landscape.svg") center 55%/cover no-repeat;
 }
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroTirai"]) {
   position: absolute; inset: 0; z-index: -1;
@@ -54,7 +54,7 @@
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroJudul"]) { max-width: 760px; font-size: clamp(42px,6vw,76px); line-height: .98; font-weight: 850; text-shadow: 0 3px 24px #002c2266; }
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroJudul"] em) { color: #f0c75e; background: none; }
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroSub"]) { max-width: 590px; color: #f0f8f2; font-size: clamp(15px,1.5vw,18px); }
-:global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="tombolUtama"]) { color: #fff; background: #0c9b70; border-radius: 999px; min-height: 48px; padding: 0 24px; }
+:global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="tombolUtama"]) { color: #fff; background: var(--public-primary, #0c9b70); border-radius: 999px; min-height: 48px; padding: 0 24px; }
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="tombolGaris"]) { border-radius: 999px; min-height: 48px; padding: 0 24px; }
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroKartu"]) { background: #ffffffdf; color: #173d32; border: 1px solid #ffffff; backdrop-filter: blur(16px); border-radius: 18px; }
 :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroKartu"] small) { color: #5b756b; }
@@ -81,7 +81,7 @@
 .themeRoot :global([class*="kolofon"] small), .themeRoot :global([class*="kolofon"] p), .themeRoot :global([class*="kolofon"] span) { color: #c2ded0; }
 
 /* Other public page surfaces: editorial white panels, green controls, consistent rhythm. */
-:global(main[data-tema="cakrawala"]) { background: var(--public-background, #f5f8f5) !important; color: var(--public-text, #17342f) !important; }
+:global(main[data-tema="cakrawala"]) { background: var(--public-background, #f6f4ec) !important; color: var(--public-text, #17342f) !important; }
 :global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] h1),
 :global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] h2),
 :global(body:has(main[data-tema="cakrawala"]) main[data-tema="cakrawala"] h3) { color: var(--public-text, #173d32); letter-spacing: -.03em; }

@@ -6,9 +6,10 @@ import { getNavPublik } from "@/features/info-desa/publik/application/nav-publik
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { listPengaduanPublikData } from "@/features/layanan-warga/pengaduan/application/use-cases";
 import { labelKategori, labelStatus } from "@/features/layanan-warga/pengaduan/domain/pengaduan";
+import { mediaUrl } from "@/lib/media-url";
 import { plainText } from "@/lib/plain-text";
 import { resolveTema } from "@/themes/registry";
-import { validasiOpsiTenant } from "@/themes/types";
+import { opsiAngka, validasiOpsiTenant } from "@/themes/types";
 
 import styles from "../informasi-publik.module.css";
 import { PublicShell } from "../public-shell";
@@ -33,10 +34,7 @@ export default async function PengaduanPage({
   const opsiTema = tema
     ? validasiOpsiTenant(resolveTema(tema.slug, tema.versi)?.opsi ?? [], tema.templateOptions)
     : {};
-  const perHalaman = Math.max(
-    1,
-    Math.min(50, Number(opsiTema.jumlah_pengaduan_perhalaman ?? 10) || 10),
-  );
+  const perHalaman = opsiAngka(opsiTema, "jumlah_pengaduan_perhalaman", 10);
   // `jumlah_pengaduan_perhalaman` adalah batas per halaman, bukan potongan
   // total: halaman berikutnya tetap dapat dibuka lewat `?page=`.
   const totalHalaman = Math.max(1, Math.ceil(allItems.length / perHalaman));
@@ -54,6 +52,14 @@ export default async function PengaduanPage({
       surface="layanan"
       brandLabel="Pengaduan Masyarakat"
       navigation={await getNavPublik(desa.id)}
+      location={[desa.namaKecamatan, desa.namaKabupaten, desa.namaPropinsi]
+        .filter(Boolean)
+        .join(", ")}
+      logoUrl={mediaUrl(desa.logo, desa.id)}
+      alamat={desa.alamatKantor}
+      telepon={desa.telepon}
+      email={desa.emailDesa}
+      activePath="/pengaduan"
     >
       <section className={styles.hero}>
         <div className={styles.container}>

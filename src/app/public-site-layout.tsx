@@ -9,6 +9,7 @@ import { resolveTema } from "@/themes/registry";
 import { opsiYa, validasiOpsiTenant, warnaDasarDari, type ThemeWidgets } from "@/themes/types";
 
 import styles from "./public-site-layout.module.css";
+import { FooterTemaPublik } from "./public-theme-footer";
 
 export type PublicVillageIdentity = {
   id: number;
@@ -232,28 +233,21 @@ export async function PublicSiteFooter({ desa, location, logoUrl }: Props) {
   const tampilJam = Boolean(widgets) && opsiYa(opsiTema, "jam", false);
   const tampilStatistik = Boolean(widgets) && opsiYa(opsiTema, "statistik_desa", false);
   // Paket tema boleh menyediakan footer sendiri (seperti hero/beranda);
-  // Arunika memakai footer bersama; Cakrawala dan Samudra menyediakan footer paket.
-  if (definisi?.footer) {
-    const FooterTema = definisi.footer;
+  // Arunika memakai footer bersama; Cakrawala, Samudra, dan Songket menyediakan footer paket.
+  if (tema && definisi?.footer) {
     return (
-      <FooterTema
-        villageName={desa.namaDesa}
-        location={location}
-        logoUrl={tema?.logoTampil === false ? null : logoUrl}
-        judul={tema?.judulHero || "Sistem Informasi Desa"}
-        tagline={
-          tema?.taglineFooter ||
-          "Portal informasi resmi desa untuk pelayanan publik yang transparan, informatif, dan mudah diakses masyarakat."
-        }
-        alamat={desa.alamatKantor}
-        telepon={desa.telepon}
-        email={desa.emailDesa}
-        widget={
-          <>
-            {tampilStatistik && widgets ? widgets.statistik(propsWidget) : null}
-            {tampilJam && widgets ? widgets.jam(propsWidget) : null}
-          </>
-        }
+      <FooterTemaPublik
+        tema={tema}
+        definisi={definisi}
+        data={{
+          villageId: desa.id,
+          villageName: desa.namaDesa,
+          location,
+          logoUrl,
+          alamat: desa.alamatKantor,
+          telepon: desa.telepon,
+          email: desa.emailDesa,
+        }}
       />
     );
   }

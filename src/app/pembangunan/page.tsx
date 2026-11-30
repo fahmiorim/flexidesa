@@ -10,7 +10,7 @@ import {
 } from "@/features/pembangunan-aset/pembangunan/domain/pembangunan";
 import { mediaUrl } from "@/lib/media-url";
 import { resolveTema } from "@/themes/registry";
-import { validasiOpsiTenant } from "@/themes/types";
+import { opsiAngka, validasiOpsiTenant } from "@/themes/types";
 
 import { FotoTema } from "../foto-tema";
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
@@ -39,10 +39,7 @@ export default async function PembangunanPage({ searchParams }: Props) {
   const opsiTema = tema
     ? validasiOpsiTenant(resolveTema(tema.slug, tema.versi)?.opsi ?? [], tema.templateOptions)
     : {};
-  const perHalaman = Math.max(
-    1,
-    Math.min(50, Number(opsiTema.jumlah_pembangunan_perhalaman ?? 10) || 10),
-  );
+  const perHalaman = opsiAngka(opsiTema, "jumlah_pembangunan_perhalaman", 10);
   // Page-size tema menjadi batas per halaman; sisa data tetap terjangkau
   // melalui navigasi halaman berikutnya.
   const totalHalaman = Math.max(1, Math.ceil(data.rows.length / perHalaman));

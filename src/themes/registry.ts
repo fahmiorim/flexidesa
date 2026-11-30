@@ -243,4 +243,10 @@ export function validasiRegistry(): string[] {
   return errors;
 }
 
+/** Registry tidak valid tidak boleh lolos diam-diam ke runtime. */
+const kesalahanRegistry = validasiRegistry();
+if (kesalahanRegistry.length > 0) {
+  throw new Error(`Registry tema tidak valid: ${kesalahanRegistry.join("; ")}`);
+}
+
 export default TEMA_REGISTRY;

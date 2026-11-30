@@ -114,6 +114,23 @@ describe("Opsi tema: aset media dibatasi ruang tenant", () => {
     ).rejects.toThrow(/Tema website berubah/);
   });
 
+  it("melaporkan opsi tak dikenal yang dibuang saat menyimpan", async () => {
+    mocks.bacaTemaAktif.mockResolvedValue(temaAktif({}));
+
+    const hasil = await simpanOpsiTemaDesa(VILLAGE_ID, {
+      opsi: { warna_dasar: "#123456", opsi_tidak_dikenal: "nilai" },
+    });
+
+    expect(hasil.peringatan).toEqual([
+      "Opsi 'opsi_tidak_dikenal' tidak ada pada schema baru dan dihapus.",
+    ]);
+    expect(mocks.simpanOpsiTemaDesaRepo).toHaveBeenCalledWith(
+      VILLAGE_ID,
+      expect.not.objectContaining({ opsi_tidak_dikenal: expect.anything() }),
+      1,
+    );
+  });
+
   it("menyimpan opsi dengan path media tenant sendiri", async () => {
     mocks.bacaTemaAktif.mockResolvedValue(temaAktif({}));
 

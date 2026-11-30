@@ -20,6 +20,27 @@ const navigation = [
   { href: "/kontak", label: "Kontak" },
 ];
 
+const TEMA_CAKRAWALA = {
+  slug: "cakrawala",
+  versi: "1.0.0",
+  templateOptions: { warna_dasar: "#abcdef", pintasan_masuk: "0" },
+  primary: "#e64946",
+  secondary: "#0d2136",
+  accent: "#7a20f0",
+  background: "#f1f6ff",
+  surface: "#ffffff",
+  text: "#101b4b",
+  judulHero: "",
+  subHero: "",
+  taglineFooter: "",
+  fontHeading: "sans" as const,
+  logoTampil: true,
+  radius: "15px",
+  style: "terang" as const,
+  layout: "klasik" as const,
+  templateName: "Cakrawala",
+};
+
 describe("PublicShell", () => {
   it("renders the page-supplied navigation in order with the village identity and footer", async () => {
     const markup = renderToStaticMarkup(
@@ -81,26 +102,7 @@ describe("PublicShell", () => {
   });
 
   it("menerapkan warna dasar tema dan menyembunyikan pintasan masuk dari opsi tenant", async () => {
-    vi.mocked(muatTemaPublik).mockResolvedValue({
-      slug: "cakrawala",
-      versi: "1.0.0",
-      templateOptions: { warna_dasar: "#abcdef", pintasan_masuk: "0" },
-      primary: "#e64946",
-      secondary: "#0d2136",
-      accent: "#7a20f0",
-      background: "#f1f6ff",
-      surface: "#ffffff",
-      text: "#101b4b",
-      judulHero: "",
-      subHero: "",
-      taglineFooter: "",
-      fontHeading: "sans",
-      logoTampil: true,
-      radius: "15px",
-      style: "terang",
-      layout: "klasik",
-      templateName: "Cakrawala",
-    });
+    vi.mocked(muatTemaPublik).mockResolvedValue(TEMA_CAKRAWALA);
 
     const markup = renderToStaticMarkup(
       await PublicShell({
@@ -113,5 +115,26 @@ describe("PublicShell", () => {
 
     expect(markup).toContain("--public-primary:#abcdef");
     expect(markup).not.toContain('href="/masuk"');
+  });
+
+  it("memakai footer paket tema saat tema menyediakan footer sendiri", async () => {
+    vi.mocked(muatTemaPublik).mockResolvedValue(TEMA_CAKRAWALA);
+
+    const markup = renderToStaticMarkup(
+      await PublicShell({
+        villageName: "Desa Contoh",
+        brandLabel: "Dokumen Publik",
+        navigation,
+        villageId: 3,
+        location: "Kec. Contoh, Kab. Contoh",
+        alamat: "Jl. Contoh No. 1",
+        telepon: "081234567890",
+        email: "desa@contoh.id",
+      }),
+    );
+
+    expect(markup).toContain('data-native="cakrawala"');
+    expect(markup).toContain("Jl. Contoh No. 1");
+    expect(markup).not.toContain("Pemerintah Desa Contoh");
   });
 });

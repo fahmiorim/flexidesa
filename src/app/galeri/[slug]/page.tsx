@@ -75,6 +75,12 @@ export default async function DetailGaleriPage({ params }: Props) {
       villageName={desa.namaDesa ?? "Pemerintah Desa"}
       villageId={desa.id}
       surface="media"
+      location={location}
+      logoUrl={mediaUrl(desa.logo, desa.id)}
+      alamat={desa.alamatKantor}
+      telepon={desa.telepon}
+      email={desa.emailDesa}
+      activePath={`/galeri/${slug}`}
     >
       {AlbumTema && dataAlbum ? (
         <AlbumTema {...dataAlbum} />

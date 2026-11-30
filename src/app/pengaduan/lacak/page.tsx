@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { getIdentitasFromRequest } from "@/features/info-desa/desa/application/resolve-village";
 import { getNavPublik } from "@/features/info-desa/publik/application/nav-publik";
+import { mediaUrl } from "@/lib/media-url";
 
 import styles from "../../informasi-publik.module.css";
 import { PublicShell } from "../../public-shell";
@@ -20,6 +21,14 @@ export default async function LacakPengaduanPage() {
       surface="layanan"
       brandLabel="Pengaduan Masyarakat"
       navigation={await getNavPublik(desa.id)}
+      location={[desa.namaKecamatan, desa.namaKabupaten, desa.namaPropinsi]
+        .filter(Boolean)
+        .join(", ")}
+      logoUrl={mediaUrl(desa.logo, desa.id)}
+      alamat={desa.alamatKantor}
+      telepon={desa.telepon}
+      email={desa.emailDesa}
+      activePath="/pengaduan/lacak"
     >
       <section className={styles.hero}>
         <div className={styles.container}>

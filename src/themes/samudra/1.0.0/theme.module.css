@@ -7,8 +7,8 @@
  * tema. Tidak ada transition/animation (reduced-motion inheren).
  */
 .tema {
-  background: var(--public-background, #f4fbfa);
-  color: var(--public-text, #0f172a);
+  background: var(--public-background, #06202a);
+  color: var(--public-text, #e6f4f1);
   min-height: 100%;
 }
 

@@ -68,4 +68,26 @@ describe("GalleryShell", () => {
     expect(markup).toContain("--public-primary:#abcdef");
     expect(markup).not.toContain('href="/masuk"');
   });
+
+  it("memakai footer paket tema saat tema menyediakan footer sendiri", async () => {
+    vi.mocked(muatTemaPublik).mockResolvedValue({
+      ...TEMA_DASAR,
+      templateOptions: { warna_dasar: "#abcdef" },
+    });
+
+    const markup = renderToStaticMarkup(
+      await GalleryShell({
+        villageName: "Desa Contoh",
+        villageId: 3,
+        location: "Kec. Contoh, Kab. Contoh",
+        alamat: "Jl. Contoh No. 1",
+        telepon: "081234567890",
+        email: "desa@contoh.id",
+      }),
+    );
+
+    expect(markup).toContain('data-native="cakrawala"');
+    expect(markup).toContain("Jl. Contoh No. 1");
+    expect(markup).not.toContain("Pemerintah Desa Contoh");
+  });
 });

@@ -47,6 +47,14 @@ export default async function DokumenPage({ searchParams }: Props) {
       surface="konten"
       brandLabel="Dokumen & Informasi Publik"
       navigation={await getNavPublik(desa.id)}
+      location={[desa.namaKecamatan, desa.namaKabupaten, desa.namaPropinsi]
+        .filter(Boolean)
+        .join(", ")}
+      logoUrl={mediaUrl(desa.logo, desa.id)}
+      alamat={desa.alamatKantor}
+      telepon={desa.telepon}
+      email={desa.emailDesa}
+      activePath="/dokumen"
     >
       <section className={styles.hero}>
         <div className={styles.container}>
