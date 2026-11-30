@@ -9,6 +9,7 @@ import { formatMoney, toMinor } from "@/features/keuangan-desa/keuangan/domain/k
 import { mediaUrl } from "@/lib/media-url";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
+import { PublicThemeSurface } from "../../public-theme-surface";
 import styles from "./apbdes.module.css";
 import { palette } from "./bagian-apbdes";
 import { RealisasiAnggaran } from "./bagian-realisasi";
@@ -97,6 +98,7 @@ export default async function ApbdesPublikPage({ searchParams }: Props) {
         logoUrl={logoUrl}
         activePath="/transparansi/apbdes"
       />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/transparansi/apbdes" surface="data">
       <section className={styles.hero}>
         <div className={styles.container}>
           <nav className={styles.breadcrumb}>
@@ -204,6 +206,7 @@ export default async function ApbdesPublikPage({ searchParams }: Props) {
           <Link href="#laporan">Lihat Laporan Lengkap　→</Link>
         </section>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
