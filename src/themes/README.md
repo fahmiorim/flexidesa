@@ -68,7 +68,7 @@ Renderer boleh menggunakan primitive bersama, tetapi susunan dan presentasi visu
 7. Setelah paket terdaftar dan lolos validasi, buat entri katalog dan publikasikan melalui Super Admin.
 8. Distribusikan versi ke tenant yang dipilih setelah memeriksa kompatibilitas dan hasil migrasi opsi.
 
-Jangan mengubah isi versi yang sudah pernah didistribusikan. Perubahan desain yang kompatibel tetap diterbitkan sebagai versi baru agar tenant dapat ditelusuri dan diperbarui secara terkendali.
+Jangan mengubah isi versi yang sudah pernah didistribusikan. Perubahan desain yang kompatibel tetap diterbitkan sebagai versi baru agar tenant dapat ditelusuri dan diperbarui secara terkendali. Versi baru wajib sudah tersedia pada registry aplikasi sebelum metadata katalog dapat dinaikkan; katalog tidak boleh menerbitkan referensi ke paket yang belum dikompilasi.
 
 ## Pergantian tema dan penyimpanan opsi
 
