@@ -241,8 +241,7 @@ export interface KelompokReferenceData {
  * Halaman daftar memakai `aktif` sebagai bawaan; tombol Bersihkan
  * mengembalikan filter ke bawaan itu.
  */
-const KELOMPOK_STATUS_FILTERS = ["aktif", "tidak-aktif"] as const;
-type KelompokStatusFilter = (typeof KELOMPOK_STATUS_FILTERS)[number];
+type KelompokStatusFilter = "aktif" | "tidak-aktif";
 
 /** Status bawaan daftar kelompok (ketua masih hidup). */
 const KELOMPOK_STATUS_DEFAULT: KelompokStatusFilter = "aktif";
