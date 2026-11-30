@@ -154,6 +154,17 @@ describe("isolasi aset tema", () => {
   });
 
 
+
+  it("Arunika menerapkan token tenant pada kanvas dan komponen halaman publik", () => {
+    const arunika = source("src/themes/arunika/1.0.0/theme.module.css");
+    expect(arunika).toContain('surface :global([class*="site"])');
+    expect(arunika).toContain("background: var(--public-background");
+    expect(arunika).toContain(' [class*="featuredPanel"]');
+    expect(arunika).toContain("background: var(--public-surface");
+    expect(arunika).toContain("border-radius: var(--public-radius");
+    expect(arunika).toContain("color: var(--public-text");
+  });
+
   it("navigasi Galeri tetap dapat diakses pada layar kecil", () => {
     const gallery = source("src/app/galeri/galeri.module.css");
     expect(gallery).toContain("overflow-x: auto");
