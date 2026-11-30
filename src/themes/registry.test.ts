@@ -11,10 +11,15 @@ import {
 } from "./registry";
 import configSamudra from "./samudra/1.0.0/config.json";
 import { migrasiOpsiVersi, parseConfigOpsi, SURFACE_WAJIB, validasiOpsiTenant } from "./types";
+import { TENANT_TEMPLATE } from "@/features/multi-desa/domain/tenant-template-data";
 
 describe("registry tema", () => {
   it("memvalidasi semua paket: surface wajib lengkap, opsi terbaca", () => {
     expect(validasiRegistry()).toEqual([]);
+  });
+
+  it("tema bawaan provisioning tenant tersedia di registry", () => {
+    expect(resolveTema(TENANT_TEMPLATE.tema.slug, TENANT_TEMPLATE.tema.versi)).not.toBeNull();
   });
 
   it("mengandung arunika dan cakrawala", () => {
