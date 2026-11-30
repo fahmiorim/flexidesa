@@ -203,6 +203,18 @@ export async function listDesaUntukTemplate(): Promise<DesaUntukTemplateRow[]> {
     .orderBy(asc(villages.name));
 }
 
+function hapusOverrideWarnaBrandingLama(options: Record<string, unknown>) {
+  const branding =
+    options.branding && typeof options.branding === "object" && !Array.isArray(options.branding)
+      ? { ...(options.branding as Record<string, unknown>) }
+      : null;
+  if (branding) {
+    // Branding warna utama lama mengalahkan token paket baru jika dibiarkan.
+    delete branding.warnaUtama;
+    options.branding = branding;
+  }
+}
+
 /**
  * Terapkan template terbit sebagai tema aktif satu desa.
  *
@@ -245,15 +257,7 @@ export async function terapkanTemplateKeDesaRepo(
     if (same) {
       const previous = bacaObjek(currentActive?.opsi ?? same.opsi);
       if (currentActive && currentActive.slug !== template.slug) {
-        const branding =
-          previous.branding && typeof previous.branding === "object" && !Array.isArray(previous.branding)
-            ? { ...(previous.branding as Record<string, unknown>) }
-            : null;
-        if (branding) {
-          // Branding warna utama lama mengalahkan token paket baru jika dibiarkan.
-          delete branding.warnaUtama;
-          previous.branding = branding;
-        }
+        hapusOverrideWarnaBrandingLama(previous);
       }
       await tx
         .update(theme)
@@ -267,14 +271,7 @@ export async function terapkanTemplateKeDesaRepo(
     } else {
       const previous = bacaObjek(currentActive?.opsi ?? null);
       if (currentActive && currentActive.slug !== template.slug) {
-        const branding =
-          previous.branding && typeof previous.branding === "object" && !Array.isArray(previous.branding)
-            ? { ...(previous.branding as Record<string, unknown>) }
-            : null;
-        if (branding) {
-          delete branding.warnaUtama;
-          previous.branding = branding;
-        }
+        hapusOverrideWarnaBrandingLama(previous);
       }
       await tx.insert(theme).values({
         villageId,
