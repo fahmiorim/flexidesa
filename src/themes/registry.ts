@@ -153,17 +153,26 @@ export function validasiRegistry(): string[] {
   for (const [key, d] of Object.entries(TEMA_REGISTRY)) {
     if (seen.has(key)) errors.push(`Duplikat registry: ${key}`);
     seen.add(key);
-    if (!d.manifest.slug || !d.manifest.version || !d.manifest.kompatibilitas.trim()) {
+    const manifest = d.manifest as unknown as Record<string, unknown>;
+    const manifestSlug = typeof manifest.slug === "string" ? manifest.slug : "";
+    const manifestVersion = typeof manifest.version === "string" ? manifest.version : "";
+    const kompatibilitas =
+      typeof manifest.kompatibilitas === "string" ? manifest.kompatibilitas.trim() : "";
+    if (!manifestSlug || !manifestVersion || !kompatibilitas) {
       errors.push(`Manifest tidak lengkap pada ${key}`);
     }
     const [slugRegistry, versiRegistry] = key.split("@");
-    if (d.manifest.slug !== slugRegistry || d.manifest.version !== versiRegistry) {
-      errors.push(`${key} tidak cocok dengan identitas manifest ${d.manifest.slug}@${d.manifest.version}`);
+    if (manifestSlug !== slugRegistry || manifestVersion !== versiRegistry) {
+      errors.push(`${key} tidak cocok dengan identitas manifest ${manifestSlug}@${manifestVersion}`);
     }
-    if (d.manifest.preview && !d.manifest.preview.startsWith(`/themes/${d.manifest.slug}/`)) {
-      errors.push(`${key} preview harus berada di direktori public/themes/${d.manifest.slug}/`);
+    const preview = manifest.preview;
+    if (preview !== undefined &&
+      (typeof preview !== "string" || !preview.startsWith(`/themes/${manifestSlug}/`))) {
+      errors.push(`${key} preview harus berada di direktori public/themes/${manifestSlug}/`);
     }
-    const surfaces: SurfaceKey[] = d.manifest.surfaces ?? [];
+    const surfaceRaw = manifest.surfaces;
+    const surfaces: SurfaceKey[] = Array.isArray(surfaceRaw) ? (surfaceRaw as SurfaceKey[]) : [];
+    if (!Array.isArray(surfaceRaw)) errors.push(`${key} manifest.surfaces harus berupa array`);
     const surfaceUnik = new Set(surfaces);
     if (surfaceUnik.size !== surfaces.length) errors.push(`${key} memiliki surface duplikat`);
     for (const surface of SURFACE_WAJIB) {
