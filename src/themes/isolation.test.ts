@@ -117,6 +117,8 @@ describe("isolasi aset tema", () => {
     expect(header).toContain('tema.slug === "arunika" && tema.style === "gelap"');
     expect(header).toContain('main[data-tema="arunika"] [class*="__panel"]');
     expect(header).toContain("background:var(--public-surface)!important");
+    expect(header).toContain("background-color:var(--public-background)!important");
+    expect(header).not.toContain("background-color:#0b1220!important");
   });
 
   it("aset preview katalog tetap berada di public/themes per tema", () => {
