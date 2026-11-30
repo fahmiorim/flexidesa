@@ -46,7 +46,9 @@ export async function GalleryShell({
       <header className={styles.header} data-varian={tema?.layout ?? "klasik"}>
         <div className={styles.container + " " + styles.headerInner}>
           <Link href="/" className={styles.brand}>
-            <Image src="/images/logo.png" alt="" width={42} height={42} />
+            {tema?.logoTampil !== false ? (
+              <Image src="/images/logo.png" alt="" width={42} height={42} />
+            ) : null}
             <span>
               <strong>{tema?.judulHero || villageName}</strong>
               <small>Galeri Desa</small>
