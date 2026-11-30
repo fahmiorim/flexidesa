@@ -1413,3 +1413,55 @@
 .permukaan[data-surface="layanan"] {
   width: min(66rem, calc(100% - 40px));
 }
+
+/* Setiap surface memakai ritme Samudra: bidang lapang, garis teal, aksen amber. */
+.permukaanBeranda {
+  width: min(1180px, calc(100% - 40px));
+  padding-top: 0.5rem;
+}
+.permukaanProfil {
+  width: min(1120px, calc(100% - 40px));
+  padding-block: 1.25rem 3rem;
+}
+.permukaanKonten {
+  width: min(1040px, calc(100% - 40px));
+  padding-block: 1.25rem 3rem;
+}
+.permukaanData {
+  width: min(1240px, calc(100% - 40px));
+  padding-block: 1.25rem 3.5rem;
+}
+.permukaanMedia {
+  width: min(1320px, calc(100% - 40px));
+  padding-block: 1.25rem 3.5rem;
+}
+.permukaanLayanan {
+  width: min(1000px, calc(100% - 40px));
+  padding-block: 1.25rem 3rem;
+}
+.permukaanProfil > :global(section),
+.permukaanKonten > :global(section),
+.permukaanData > :global(section),
+.permukaanMedia > :global(section),
+.permukaanLayanan > :global(section) {
+  border-top: 1px solid color-mix(in srgb, var(--public-primary, #0e7a6d) 26%, transparent);
+}
+.permukaanData :global([class*="__metric"]),
+.permukaanData :global([class*="__summary"]) {
+  border-radius: 12px;
+  box-shadow: none;
+}
+.permukaanMedia :global([class*="__galleryGrid"]),
+.permukaanMedia :global([class*="__photoGrid"]) {
+  gap: 0.75rem;
+}
+@media (max-width: 56rem) {
+  .permukaanBeranda,
+  .permukaanProfil,
+  .permukaanKonten,
+  .permukaanData,
+  .permukaanMedia,
+  .permukaanLayanan {
+    width: calc(100% - 32px);
+  }
+}
