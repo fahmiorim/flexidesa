@@ -13,6 +13,7 @@ import { mediaUrl } from "@/lib/media-url";
 import { plainText } from "@/lib/plain-text";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import styles from "./visi-misi.module.css";
 
 export const metadata: Metadata = {
@@ -61,6 +62,7 @@ export default async function VisiMisiPage() {
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/visi-misi" />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/visi-misi" surface="profil">
       <section
         className={styles.hero}
         style={
@@ -258,6 +260,7 @@ export default async function VisiMisiPage() {
           <Link href="/informasi">Lihat Informasi Desa　→</Link>
         </section>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
