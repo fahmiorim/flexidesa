@@ -120,6 +120,12 @@ kontrak source/CSS, bukan screenshot atau pixel rendering.
 
 ## Token tenant dan isolasi CSS
 
+Boundary shell tambahan seperti dokumen publik, pengaduan, dan detail galeri juga
+menerapkan token tenant pada latar, tipografi, header, tombol, kartu, serta footer.
+Opsi visibilitas logo dihormati oleh header/footer bersama maupun shell tersebut.
+Renderer paket menerima token hasil resolusi yang sama, termasuk override
+`warna_dasar` yang telah divalidasi, font heading, dan radius.
+
 Token branding tenant (warna utama/sekunder/aksen, latar, surface, teks,
 font heading, radius, dan varian layout) diterapkan pada boundary situs publik
 `main[class*="site"]`, bukan pada `:root`. Dengan begitu, pilihan visual
