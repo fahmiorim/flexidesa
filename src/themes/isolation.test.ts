@@ -9,6 +9,18 @@ function source(path: string) {
 }
 
 describe("isolasi aset tema", () => {
+  it("provisioning membuat tema bawaan dalam transaksi tenant yang sama", () => {
+    const foundation = source("src/features/multi-desa/infrastructure/template-tenant-repository.ts");
+    const provisioning = source("src/features/multi-desa/infrastructure/provisioning-repository.ts");
+    expect(foundation).toContain("await tx.insert(theme).values({");
+    expect(foundation).toContain("aktif: true");
+    expect(provisioning).toContain("return db.transaction(async (tx) => {");
+    expect(provisioning).toContain("await tx.insert(villages)");
+    expect(provisioning).toContain("await tulisFondasiTenant(tx, villageId, template)");
+    expect(provisioning).toContain(".update(theme)");
+    expect(provisioning).toContain(".where(eq(theme.villageId, villageId))");
+  });
+
   it("root layout hanya memuat fondasi global, bukan stylesheet paket tema", () => {
     const rootLayout = source("src/app/layout.tsx");
     expect(rootLayout).toContain('import "./globals.css";');
