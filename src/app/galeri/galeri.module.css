@@ -79,9 +79,28 @@
 @media (max-width: 680px) {
   .headerInner {
     min-height: 64px;
+    flex-wrap: wrap;
+    padding-block: 10px;
   }
   .headerInner nav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    gap: 16px;
+    padding: 0 0 8px;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .headerInner nav::-webkit-scrollbar {
     display: none;
+  }
+  .headerInner nav a {
+    flex: none;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
   }
   .footer > div {
     align-items: flex-start;
