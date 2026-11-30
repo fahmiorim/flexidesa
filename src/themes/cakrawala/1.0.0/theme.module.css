@@ -1471,3 +1471,25 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Lebar kanvas tiap surface mengikuti kebutuhan kontennya. */
+.konten[data-surface="profil"] {
+  width: min(1240px, calc(100% - 48px));
+}
+.konten[data-surface="konten"] {
+  width: min(1120px, calc(100% - 48px));
+}
+.konten[data-surface="data"] {
+  width: min(1320px, calc(100% - 48px));
+}
+.konten[data-surface="media"] {
+  width: min(1360px, calc(100% - 48px));
+}
+.konten[data-surface="layanan"] {
+  width: min(1080px, calc(100% - 48px));
+}
+@media (max-width: 700px) {
+  .konten[data-surface] {
+    width: calc(100% - 32px);
+  }
+}
