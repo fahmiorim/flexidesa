@@ -200,6 +200,7 @@ describe("registry tema", () => {
     expect(typeof paket?.berita, "songket berita").toBe("function");
     expect(typeof paket?.statistik, "songket statistik").toBe("function");
     expect(typeof paket?.galeri, "songket galeri").toBe("function");
+    expect(typeof paket?.galeriAlbum, "songket detail album").toBe("function");
     expect(typeof paket?.surat, "songket surat").toBe("function");
     expect(typeof paket?.footer, "songket footer").toBe("function");
   });

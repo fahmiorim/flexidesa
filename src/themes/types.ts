@@ -336,6 +336,30 @@ export interface ThemeGaleriData {
 
 type ThemeGaleriComponent = (props: ThemeGaleriData) => ReactNode;
 
+export interface ThemeFotoAlbumGaleri {
+  id: number;
+  url: string | null;
+  judul: string | null;
+  keterangan: string | null;
+}
+
+/** Data halaman detail album galeri untuk renderer native paket. */
+export interface ThemeAlbumDetailData {
+  villageName: string | null;
+  location: string;
+  album: {
+    slug: string;
+    nama: string;
+    keterangan: string | null;
+    kategori: string | null;
+    sampulUrl: string | null;
+    tanggal: string | null;
+  };
+  foto: ThemeFotoAlbumGaleri[];
+}
+
+type ThemeAlbumGaleriComponent = (props: ThemeAlbumDetailData) => ReactNode;
+
 export interface ThemeJenisSurat {
   id: number;
   nama: string;
@@ -387,6 +411,8 @@ export interface ThemeDefinition {
   statistik?: ThemeStatistikComponent;
   /** Halaman Galeri Desa khusus paket; bila tidak ada, dipakai halaman bersama. */
   galeri?: ThemeGaleriComponent;
+  /** Halaman detail album galeri khusus paket; bila tidak ada, dipakai halaman bersama. */
+  galeriAlbum?: ThemeAlbumGaleriComponent;
   /** Halaman Layanan Surat khusus paket; bila tidak ada, dipakai halaman bersama. */
   surat?: ThemeSuratComponent;
   /** Renderer per surface wajib; komponen bersama terdaftar sebagai shared. */

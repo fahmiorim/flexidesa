@@ -6,7 +6,7 @@ Theme Engine memisahkan **paket kode tema**, **katalog distribusi**, dan **konfi
 
 - **Paket kode** berada di `src/themes/<slug>/<version>/`: komponen React, CSS, aset, `manifest.json`, dan `config.json`. Paket dikompilasi bersama aplikasi.
 - **Registry** berada di `src/themes/registry.ts`: satu-satunya allowlist yang memetakan pasangan `slug@version` ke komponen yang sudah dikompilasi. Jangan membuat dynamic import dari slug/versi database.
-- **Katalog platform** berada di `website_templates`: metadata, status publikasi, token tampilan, tag, dan riwayat versi. Katalog tidak menyimpan atau mengeksekusi kode React.
+- **Katalog platform** berada di `website_templates`: metadata, status publikasi, token tampilan, tag, dan riwayat versi. Katalog tidak menyimpan atau mengeksekusi kode React. Paket baru didaftarkan lewat Super Admin → Template, atau lewat skrip idempoten `scripts/platform/tambah-template-<slug>.mjs`; baris katalog harus memakai slug dan versi yang sama dengan `manifest.json` agar registry menemukan komponennya.
 - **Pilihan tenant** disimpan pada baris `theme` per pasangan `villageId + slug`: versi, token, branding, dan subtree `templateOptions`. Satu baris aktif dipilih untuk rendering, sedangkan baris tema nonaktif menyimpan preferensi agar tenant dapat kembali ke tema sebelumnya tanpa kehilangan pengaturan. Data ini tidak boleh dibaca lintas tenant.
 - **Renderer** berada di `src/themes/renderer.tsx`: menyelesaikan tema melalui registry, memvalidasi opsi terhadap konfigurasi paket, lalu merender layout dan surface.
 
@@ -159,7 +159,7 @@ bukan hanya memasang atribut `data-surface`.
   lebar dengan tabel bernuansa zamrud, media berkanvas gelap, dan layanan
   berkanvas formulir dengan kontrol bertoken. Songket juga menyediakan
   renderer native per route untuk `profil`, `berita`, `statistik`, `galeri`,
-  dan `layanan surat`
+  `detail album galeri`, dan `layanan surat`
   (`ThemeDefinition.profil/berita/statistik`); route tetap menyiapkan data
   dari use case yang sama, sehingga filter, paginasi, tabel, peta, dan aksi
   halaman seperti tombol cetak tidak hilang.

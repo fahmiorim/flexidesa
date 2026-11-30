@@ -3555,6 +3555,191 @@
   white-space: nowrap;
 }
 
+/* ============================ DETAIL ALBUM GALERI ============================ */
+
+.albHalaman {
+  display: block;
+  width: 100%;
+  color: #f2f7f4;
+}
+
+.albHalaman :global(p) {
+  color: rgba(226, 240, 232, 0.82);
+}
+
+.albHero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 -24px;
+  padding: 32px 24px 34px;
+  background: linear-gradient(160deg, var(--sk-pekat), var(--sk-lebih-pekat));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.albHeroMedia {
+  position: absolute;
+  inset: 0;
+  opacity: 0.32;
+}
+
+.albHeroMedia img {
+  object-fit: cover;
+}
+
+.albHero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 30, 24, 0.45),
+    color-mix(in srgb, var(--sk-lebih-pekat) 92%, transparent)
+  );
+}
+
+.albHeroIsi {
+  position: relative;
+  z-index: 1;
+  width: min(1140px, 100%);
+  margin-inline: auto;
+}
+
+.albHero .crumb {
+  color: rgba(214, 232, 222, 0.72);
+}
+
+.albHero .crumb a {
+  color: rgba(226, 240, 232, 0.92);
+}
+
+.albChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.albChips .newsChip {
+  margin-top: 0;
+}
+
+.albIsi {
+  width: min(1140px, 100%);
+  margin: 24px auto 0;
+}
+
+.albKepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.albKepala h2 {
+  margin-top: 4px;
+  color: #ffffff;
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 800;
+}
+
+.albKembali {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  border-radius: 999px;
+  color: #fbd48d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.albKembali:hover {
+  background: rgba(251, 191, 36, 0.14);
+  color: #ffffff;
+}
+
+.albGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.albFoto {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.albFotoMedia {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  color: rgba(251, 191, 36, 0.6);
+  font-size: 24px;
+}
+
+.albFotoMedia img {
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.albFoto:hover .albFotoMedia img {
+  transform: scale(1.04);
+}
+
+.albFoto figcaption {
+  padding: 10px 12px;
+  color: rgba(232, 243, 236, 0.9);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.albKosong {
+  padding: 22px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(226, 240, 232, 0.8);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.albCta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--sk-emas) 38%, transparent);
+  border-radius: calc(var(--sk-radius) + 2px);
+  background: linear-gradient(120deg, var(--sk-pekat), var(--sk-lebih-pekat));
+}
+
+.albCta strong {
+  display: block;
+  color: #ffffff;
+  font-family: var(--sk-kepala);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.albCta small {
+  color: rgba(226, 240, 232, 0.78);
+  font-size: 12px;
+}
+
 /* ============================ HALAMAN LAYANAN SURAT ============================ */
 
 .suratHalaman {
@@ -3969,6 +4154,10 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .albGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .suratHeroGrid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -4149,9 +4338,18 @@
   }
 
   .galHero,
+  .albHero,
   .suratHero {
     margin: 0 -16px;
     padding: 24px 16px 28px;
+  }
+
+  .albGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .albCta .galBannerTautan {
+    margin-left: 0;
   }
 
   .galHeroCover {
