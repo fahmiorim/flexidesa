@@ -1,21 +1,79 @@
-# Arsitektur paket tema FlexiDesa
+# Arsitektur Theme Engine FlexiDesa
 
-Setiap tema publik adalah paket mandiri di `src/themes/<slug>/<version>/`.
+Theme Engine memisahkan **paket kode tema**, **katalog distribusi**, dan **konfigurasi tenant**. Ketiganya memiliki tanggung jawab berbeda dan tidak boleh dijadikan satu sumber kode.
 
-## Aturan isolasi
+## 1. Batas tanggung jawab
 
-- Komponen, CSS module, stylesheet publik, konfigurasi, manifest, dan aset visual khusus tema harus berada di folder paket tema.
+- **Paket kode** berada di `src/themes/<slug>/<version>/`: komponen React, CSS, aset, `manifest.json`, dan `config.json`. Paket dikompilasi bersama aplikasi.
+- **Registry** berada di `src/themes/registry.ts`: satu-satunya allowlist yang memetakan pasangan `slug@version` ke komponen yang sudah dikompilasi. Jangan membuat dynamic import dari slug/versi database.
+- **Katalog platform** berada di `website_templates`: metadata, status publikasi, token tampilan, tag, dan riwayat versi. Katalog tidak menyimpan atau mengeksekusi kode React.
+- **Pilihan tenant** berada di baris tema aktif milik tenant: slug, versi, token, dan subtree `templateOptions`. Data ini tidak boleh dibaca lintas tenant.
+- **Renderer** berada di `src/themes/renderer.tsx`: menyelesaikan tema melalui registry, memvalidasi opsi terhadap konfigurasi paket, lalu merender layout dan surface.
+
+## 2. Struktur paket
+
+Setiap versi tema harus memiliki struktur minimal berikut:
+
+```text
+src/themes/<slug>/<version>/
+├── manifest.json
+├── config.json
+├── layout.tsx
+├── pages.tsx
+├── widgets.tsx
+├── theme.module.css
+└── assets/
+```
+
+Komponen seperti hero, footer, beranda, dan profil boleh dipisah menjadi file tersendiri. Semua aset visual dan CSS khusus tema harus tetap berada di direktori paketnya.
+
+## 3. Kontrak manifest dan konfigurasi
+
+`manifest.json` mendeskripsikan identitas paket, kompatibilitas, enam surface wajib, dan path preview opsional. Identitas manifest harus sama persis dengan kunci registry `<slug>@<version>`.
+
+`config.json` adalah array definisi opsi tenant. Setiap opsi wajib memiliki key unik, label, tipe, dan default yang valid. Opsi select harus memiliki default yang tercantum dalam `options`; default input angka harus berada di rentang yang didefinisikan; warna harus berupa HEX enam digit.
+
+Parsing konfigurasi bersifat **fail-fast**. Entri rusak atau key duplikat menggagalkan validasi paket, bukan dibuang diam-diam. Ini mencegah sebagian pengaturan tema hilang tanpa diketahui.
+
+## 4. Surface dan renderer
+
+Setiap paket menyediakan renderer untuk:
+
+- `beranda`
+- `profil`
+- `konten`
+- `data`
+- `media`
+- `layanan`
+
+Renderer boleh menggunakan primitive bersama, tetapi susunan dan presentasi visual merupakan tanggung jawab paket tema. Memiliki fungsi renderer untuk setiap surface hanya membuktikan kontrak teknis tersedia; hal itu **tidak otomatis membuktikan desain setiap halaman sudah unik atau lengkap**. Pemeriksaan visual tetap perlu dilakukan terhadap halaman nyata.
+
+## 5. Aturan isolasi
+
 - Layout tema menjadi entry point stylesheet paket. Root app layout hanya memuat fondasi global (`src/app/globals.css`).
 - Jangan menambahkan selector visual yang menyebut slug tema ke CSS bersama di `src/app`.
-- CSS bersama hanya untuk struktur netral yang memang dipakai semua tema (misalnya kerangka header/footer, responsive primitives, dan token `--public-*`).
-- Variasi visual yang hanya berlaku untuk satu tema harus memakai CSS module atau stylesheet lokal paket tersebut dan discope ke root/slug tema.
-- Preview katalog boleh berada di `public/themes/<slug>/preview.svg` karena harus disajikan sebagai URL statis.
+- CSS bersama hanya untuk struktur netral yang memang dipakai semua tema (misalnya responsive primitives dan token `--public-*`).
+- Variasi visual khusus tema memakai CSS module atau stylesheet lokal paket dan harus discoped ke root tema.
+- Preview katalog disajikan sebagai aset statis di `public/themes/<slug>/`; jangan menganggap gambar preview sebagai bukti bahwa renderer aktual sudah benar.
 - Jangan memindahkan aset platform (logo FlexiDesa, ilustrasi login platform, dan dashboard platform) ke paket tema.
 
-## Paket yang terdaftar
+## 6. Cara menambahkan versi tema baru
+
+1. Buat direktori versi baru tanpa menimpa versi lama, misalnya `src/themes/samudra/1.1.0/`.
+2. Salin kontrak paket, lalu perbarui `manifest.json` dan `config.json`.
+3. Implementasikan layout, enam surface, widget, stylesheet, dan aset.
+4. Tambahkan import eksplisit serta entri `slug@version` ke `src/themes/registry.ts`.
+5. Tambahkan atau perbarui tes kontrak dan tes isolasi.
+6. Buat preview yang sesuai dengan tampilan aktual paket.
+7. Setelah paket terdaftar dan lolos validasi, buat entri katalog dan publikasikan melalui Super Admin.
+8. Distribusikan versi ke tenant yang dipilih setelah memeriksa kompatibilitas dan hasil migrasi opsi.
+
+Jangan mengubah isi versi yang sudah pernah didistribusikan. Perubahan desain yang kompatibel tetap diterbitkan sebagai versi baru agar tenant dapat ditelusuri dan diperbarui secara terkendali.
+
+## 7. Paket yang terdaftar
 
 - `arunika@1.0.0`
 - `cakrawala@1.0.0`
 - `samudra@1.0.0`
 
-Tes `isolation.test.ts` menjaga agar root layout tidak kembali mengimpor stylesheet tema dan setiap paket memuat stylesheet lokalnya sendiri.
+Tes `registry.test.ts` memeriksa identitas manifest, surface, widget, dan konfigurasi. Tes `isolation.test.ts` menjaga agar stylesheet tema tidak bocor ke root layout. Tes `route-coverage.test.ts` memastikan route publik memakai adapter tema yang disetujui.
