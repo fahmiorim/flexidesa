@@ -139,6 +139,11 @@ describe("isolasi aset tema", () => {
     expect(arunika).toContain("surface :global(input)");
     expect(arunika).toContain("background: var(--public-surface");
     expect(arunika).toContain("surface :global(button:focus-visible)");
+    const samudra = source("src/themes/samudra/1.0.0/theme.module.css");
+    expect(samudra).toContain("permukaan :global(input)");
+    expect(samudra).toContain("background: var(--public-surface");
+    expect(samudra).toContain("permukaan :global(button:focus-visible)");
+    expect(samudra).toContain("border-radius: var(--public-radius, 12px)");
   });
 
   it("hero editorial Cakrawala memakai warna teks dan radius tenant", () => {
