@@ -241,9 +241,9 @@ export const opsiDefinisiSchema = z.object({
     .transform((value) => value ?? undefined),
   attributes: z
     .object({
-      min: z.number().optional(),
-      max: z.number().optional(),
-      step: z.number().positive().optional(),
+      min: z.number().finite().optional(),
+      max: z.number().finite().optional(),
+      step: z.number().finite().positive().optional(),
       class: z.string().optional(),
       accept: z.string().optional(),
     })
@@ -276,7 +276,7 @@ export function parseConfigOpsi(value: unknown): ThemeOptionDefinition[] {
 
     if (option.type === "select") {
       const options = option.options ?? {};
-      if (!(String(option.default) in options)) {
+      if (!Object.hasOwn(options, String(option.default))) {
         throw new Error(`Default opsi select "${option.key}" tidak tersedia pada daftar options.`);
       }
     }
@@ -312,7 +312,7 @@ function validasiNilai(item: ThemeOptionDefinition, value: unknown): unknown {
     }
     case "select": {
       const text = String(parsed ?? "").trim();
-      return item.options && text in item.options ? text : String(item.default);
+      return item.options && Object.hasOwn(item.options, text) ? text : String(item.default);
     }
     case "input-number": {
       const num = Number(parsed);
