@@ -189,7 +189,7 @@ export function TemplatePackagePreview({
         <span className={styles.login}>Masuk</span>
       </header>
       <div className={styles.page}>
-        <>
+        <main className={styles.site} data-tema={slug}>
           {Hero ? <Hero {...HERO_CONTOH} /> : null}
           <Layout {...layoutProps}>
             {Beranda ? (
@@ -204,7 +204,7 @@ export function TemplatePackagePreview({
               </Page>
             )}
           </Layout>
-        </>
+        </main>
       </div>
       <footer className={styles.previewNote}>
         Render komponen tema asli · Data ilustrasi, bukan data tenant
