@@ -1,0 +1,56 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+import { SURFACE_WAJIB } from "./types";
+
+const ROOT = process.cwd();
+const paket = [
+  {
+    slug: "arunika",
+    prefix: "surface",
+    pages: "src/themes/arunika/1.0.0/pages.tsx",
+    css: "src/themes/arunika/1.0.0/theme.module.css",
+  },
+  {
+    slug: "cakrawala",
+    prefix: "surface",
+    pages: "src/themes/cakrawala/1.0.0/pages.tsx",
+    css: "src/themes/cakrawala/1.0.0/theme.module.css",
+  },
+  {
+    slug: "samudra",
+    prefix: "permukaan",
+    pages: "src/themes/samudra/1.0.0/pages.tsx",
+    css: "src/themes/samudra/1.0.0/theme.module.css",
+  },
+] as const;
+
+function source(path: string) {
+  return readFileSync(join(ROOT, path), "utf8");
+}
+
+function kapitalisasi(value: string) {
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+describe("visual surface paket tema", () => {
+  it.each(paket)("$slug memberi class visual pada keenam surface", (tema) => {
+    const pages = source(tema.pages);
+    const css = source(tema.css);
+
+    for (const surface of SURFACE_WAJIB) {
+      const className = `${tema.prefix}${kapitalisasi(surface)}`;
+      expect(pages, `${tema.slug} pages harus memakai styles.${className}`).toContain(
+        `styles.${className}`,
+      );
+      expect(css, `${tema.slug} CSS harus mendefinisikan .${className}`).toContain(
+        `.${className}`,
+      );
+    }
+  });
+
+  it("Arunika menandai identitas paket, bukan varian layout, pada root tema", () => {
+    expect(source("src/themes/arunika/1.0.0/layout.tsx")).toContain('data-tema="arunika"');
+  });
+});
