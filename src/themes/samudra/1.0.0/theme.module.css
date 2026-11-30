@@ -20,6 +20,7 @@
 .konten :global(h1),
 .konten :global(h2),
 .konten :global(h3) {
+  font-family: var(--public-heading-font, inherit);
   letter-spacing: -0.02em;
 }
 
