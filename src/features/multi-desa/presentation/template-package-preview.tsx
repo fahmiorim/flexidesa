@@ -189,20 +189,22 @@ export function TemplatePackagePreview({
         <span className={styles.login}>Masuk</span>
       </header>
       <div className={styles.page}>
-        <Layout {...layoutProps}>
+        <>
           {Hero ? <Hero {...HERO_CONTOH} /> : null}
-          {Beranda ? (
-            <Beranda {...DATA_CONTOH} />
-          ) : (
-            <Page {...pageProps}>
-              <div className={styles.fallbackContent}>
-                <p>PORTAL RESMI DESA</p>
-                <h2>Selamat datang di Desa Contoh</h2>
-                <span>Contoh komposisi halaman untuk paket tema ini.</span>
-              </div>
-            </Page>
-          )}
-        </Layout>
+          <Layout {...layoutProps}>
+            {Beranda ? (
+              <Beranda {...DATA_CONTOH} />
+            ) : (
+              <Page {...pageProps}>
+                <div className={styles.fallbackContent}>
+                  <p>PORTAL RESMI DESA</p>
+                  <h2>Selamat datang di Desa Contoh</h2>
+                  <span>Contoh komposisi halaman untuk paket tema ini.</span>
+                </div>
+              </Page>
+            )}
+          </Layout>
+        </>
       </div>
       <footer className={styles.previewNote}>
         Render komponen tema asli · Data ilustrasi, bukan data tenant
