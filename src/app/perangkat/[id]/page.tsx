@@ -9,6 +9,7 @@ import { muatTemaPublik } from "@/features/info-desa/publik/application/website-
 import { mediaUrl } from "@/lib/media-url";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
+import { PublicThemeSurface } from "../../public-theme-surface";
 import styles from "./detail-perangkat.module.css";
 
 export const dynamic = "force-dynamic";
@@ -89,6 +90,7 @@ export default async function DetailPerangkatPage({ params }: Props) {
         logoUrl={logoUrl}
         activePath="/pemerintahan"
       />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/perangkat" surface="profil">
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <nav aria-label="Breadcrumb">
@@ -363,6 +365,7 @@ export default async function DetailPerangkatPage({ params }: Props) {
           <Link href="/pemerintahan">Lihat Struktur Organisasi →</Link>
         </section>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );
