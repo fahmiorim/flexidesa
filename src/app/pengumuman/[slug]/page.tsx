@@ -17,6 +17,7 @@ import { mediaUrl } from "@/lib/media-url";
 import { sanitasiHtml } from "@/lib/sanitize";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
+import { PublicThemeSurface } from "../../public-theme-surface";
 import { BagikanPengumuman } from "./bagikan-pengumuman";
 import styles from "./pengumuman-detail.module.css";
 
@@ -85,6 +86,7 @@ export default async function DetailPengumumanPage({ params }: Props) {
   return (
     <main className={styles.site} data-tema={tema?.slug}>
       <PublicSiteHeader desa={desa} location={location} logoUrl={logo} activePath="/pengumuman" />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/pengumuman" surface="konten">
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <nav aria-label="Breadcrumb">
@@ -295,6 +297,7 @@ export default async function DetailPengumumanPage({ params }: Props) {
           </aside>
         </div>
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logo} />
     </main>
   );
