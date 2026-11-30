@@ -3,6 +3,7 @@ import "server-only";
 import { and, asc, eq } from "drizzle-orm";
 
 import { db } from "@/db";
+import { notFound } from "@/lib/errors";
 import {
   layananPublik,
   pengaturanDesa,
@@ -372,6 +373,15 @@ export async function bacaDataBackupDesa(villageId: number) {
 /** Pulihkan konfigurasi desa dari backup tervalidasi (satu transaksi). */
 export async function pulihkanDataBackupDesa(villageId: number, backup: BackupDesa): Promise<void> {
   await db.transaction(async (tx) => {
+    // Restore dan pergantian tema memakai urutan lock yang sama agar restore
+    // tidak berjalan bersamaan dengan perubahan konfigurasi tema tenant.
+    const [desa] = await tx
+      .select({ id: villages.id })
+      .from(villages)
+      .where(eq(villages.id, villageId))
+      .for("update");
+    if (!desa) throw notFound("Desa tidak ditemukan.");
+
     await tx
       .update(villages)
       .set({
