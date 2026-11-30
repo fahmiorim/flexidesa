@@ -53,4 +53,22 @@ describe("visual surface paket tema", () => {
   it("Arunika menandai identitas paket, bukan varian layout, pada root tema", () => {
     expect(source("src/themes/arunika/1.0.0/layout.tsx")).toContain('data-tema="arunika"');
   });
+
+  it("semua paket tema memiliki kontrak layout mobile", () => {
+    const breakpoint = {
+      arunika: ["@media (max-width: 700px)"],
+      cakrawala: ["@media (max-width: 900px)", "@media (max-width: 620px)"],
+      samudra: ["@media (max-width: 900px)", "@media (max-width: 620px)"],
+    } as const;
+    for (const tema of paket) {
+      const css = source(tema.css);
+      for (const query of breakpoint[tema.slug]) {
+        expect(css, `${tema.slug} harus punya breakpoint ${query}`).toContain(query);
+      }
+    }
+    const preview = source("src/features/multi-desa/presentation/template-package-preview.module.css");
+    expect(preview).toContain("@media (max-width: 620px)");
+    expect(preview).toContain(".siteHeader nav");
+  });
+
 });
