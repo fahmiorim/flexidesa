@@ -14,6 +14,7 @@ import { validasiOpsiTenant } from "@/themes/types";
 
 import { FotoTema } from "../foto-tema";
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
+import { PublicThemeSurface } from "../public-theme-surface";
 import styles from "./pembangunan.module.css";
 
 export const metadata: Metadata = {
@@ -67,6 +68,7 @@ export default async function PembangunanPage({ searchParams }: Props) {
         logoUrl={logoUrl}
         activePath="/pembangunan"
       />
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={lokasi(desa)} activePath="/pembangunan" surface="data">
       <section className={styles.hero}>
         <div className={styles.container}>
           <nav>
@@ -202,6 +204,7 @@ export default async function PembangunanPage({ searchParams }: Props) {
           </nav>
         ) : null}
       </div>
+            </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={lokasi(desa)} logoUrl={logoUrl} />
     </main>
   );
