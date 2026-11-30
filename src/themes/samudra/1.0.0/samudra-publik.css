@@ -679,8 +679,13 @@ main[data-tema="samudra"] :is([class*="table"], [class*="Table"]) :is(th, td) {
 /* Visi & misi: baris misi buatan Arunika (kayu ungu + gradasi terang) menjadi
    daftar editorial Samudra; ikon bernomor dipadatkan ke teks. */
 main[data-tema="samudra"] [class*="visionBanner"] {
-  background-image: linear-gradient(95deg, #06202a 0%, #0f3d46 58%, #0e7a6d 100%) !important;
-  background-color: #06202a !important;
+  background-image: linear-gradient(
+    95deg,
+    color-mix(in srgb, var(--public-background, #06202a) 96%, black) 0%,
+    color-mix(in srgb, var(--public-secondary, #0e7a6d) 58%, var(--public-background, #06202a)) 58%,
+    color-mix(in srgb, var(--public-primary, #0e7a6d) 72%, var(--public-background, #06202a)) 100%
+  ) !important;
+  background-color: var(--public-background, #06202a) !important;
   border-radius: 0 !important;
 }
 main[data-tema="samudra"] [class*="visionQuote"] {
