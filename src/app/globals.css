@@ -738,6 +738,9 @@ select.form-input {
   display: flex;
   width: 264px;
   height: 100vh;
+  /* dvh mengikuti tinggi layar yang benar-benar terlihat di browser seluler,
+   * sehingga kaki sidebar tidak terpotong bilah alamat. */
+  height: 100dvh;
   flex-direction: column;
   border-right: 1px solid var(--color-border);
   background: var(--color-surface);
@@ -1177,6 +1180,8 @@ select.form-input {
 
 @media (max-width: 900px) {
   .admin-sidebar {
+    /* Sisakan sebagian layar agar konteks halaman tetap terlihat di ponsel sempit. */
+    max-width: 86vw;
     visibility: hidden;
     transform: translateX(-100%);
     transition:
@@ -1339,8 +1344,22 @@ select.form-input {
     z-index: 40;
     top: 12px;
     left: 12px;
-    min-height: 40px;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
     padding: 8px 12px;
+  }
+
+  .admin-nav-sublink {
+    min-height: 40px;
+  }
+
+  /* Tombol aksi di dalam tabel perlu sasaran sentuh yang lebih besar. */
+  .modul-table form button,
+  .ui-table form button {
+    min-height: 36px;
+    padding: 8px 14px;
+    font-size: 12px;
   }
 
   .admin-topbar {
@@ -9773,7 +9792,7 @@ a.beranda-quick-tile:hover {
   }
   .website-settings-tabs a {
     padding: 10px 11px;
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
@@ -16399,9 +16418,9 @@ a.beranda-quick-tile:hover {
   }
 
   .platform-topbar-heading .ui-page-actions .button {
-    min-height: 30px;
+    min-height: 34px;
     padding: 5px 9px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .ui-page-heading h1 {
@@ -16409,7 +16428,7 @@ a.beranda-quick-tile:hover {
   }
 
   .ui-page-heading p {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 

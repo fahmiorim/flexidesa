@@ -569,7 +569,7 @@
     font-size: 27px;
   }
   .hero p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .heroArt {
     width: 110px;
@@ -585,7 +585,7 @@
     min-width: 0;
     flex: 1;
     padding: 10px 5px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .panel,
   .sideCard {
@@ -604,10 +604,10 @@
     font-size: 22px;
   }
   .announcement h3 {
-    font-size: 11px;
+    font-size: 12px;
   }
   .announcementCopy > p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .important {
     font-size: 7px;
@@ -615,7 +615,7 @@
   }
   .meta {
     gap: 8px;
-    font-size: 8px;
+    font-size: 12px;
   }
   .agendaItem {
     gap: 8px;
@@ -629,16 +629,16 @@
     font-size: 20px;
   }
   .dateTile strong {
-    font-size: 10px;
+    font-size: 12px;
   }
   .dateTile small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .agendaCopy h3 {
-    font-size: 11px;
+    font-size: 12px;
   }
   .agendaCopy > p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .eventVisual {
     display: none;

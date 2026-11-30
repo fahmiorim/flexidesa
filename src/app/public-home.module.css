@@ -206,7 +206,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 16px;
   border-radius: 10px;
   font-size: 11px;
@@ -849,7 +849,7 @@
   }
   .leaderPlaceholder {
     height: 160px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .leaderCaption {
     left: -4px;
@@ -857,7 +857,7 @@
     padding: 6px;
   }
   .leaderCaption strong {
-    font-size: 8px;
+    font-size: 12px;
   }
   .leaderCaption span {
     font-size: 7px;
@@ -866,10 +866,10 @@
     font-size: 25px;
   }
   .heroContent > p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .eyebrow {
-    font-size: 8px;
+    font-size: 12px;
   }
   .heroActions {
     gap: 6px;
@@ -877,9 +877,9 @@
   }
   .primaryButton,
   .secondaryButton {
-    min-height: 32px;
+    min-height: 44px;
     padding: 0 8px;
-    font-size: 8px;
+    font-size: 12px;
   }
   .quickLinks {
     grid-template-columns: repeat(2, 1fr);
@@ -904,10 +904,10 @@
     font-size: 18px;
   }
   .quickText strong {
-    font-size: 9px;
+    font-size: 12px;
   }
   .quickText small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .introStats {
     grid-template-columns: 1fr;
@@ -925,7 +925,7 @@
   .welcomeCard > p:not(.quoteMark) {
     max-width: 88%;
     margin: 12px 0 0 32px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .quoteMark {
     left: 20px;
@@ -937,10 +937,10 @@
     bottom: 10px;
   }
   .signature strong {
-    font-size: 9px;
+    font-size: 12px;
   }
   .signature small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .statsCard,
   .newsPanel,
@@ -969,17 +969,17 @@
     height: 42px;
   }
   .newsSideList strong {
-    font-size: 8px;
+    font-size: 12px;
   }
   .newsSideList small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .profileCard {
     grid-template-columns: 1fr 1fr;
     padding: 9px;
   }
   .profileCard p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .profileCard > img {
     height: 130px;
@@ -1011,7 +1011,7 @@
     font-size: 12px;
   }
   .bannerCopy small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .bannerSteps {
     gap: 3px;
@@ -1030,7 +1030,7 @@
     grid-template-columns: 1fr;
   }
   .relatedLinks a {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 

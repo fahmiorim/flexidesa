@@ -597,7 +597,7 @@
   }
   .hero p {
     max-width: 270px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .heroArt {
     gap: 4px;
@@ -620,7 +620,7 @@
   }
   .statTabs a {
     min-height: 40px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .sectionHead {
     align-items: flex-start;
@@ -671,7 +671,7 @@
   .barRow {
     grid-template-columns: 90px minmax(30px, 1fr) 32px;
     gap: 6px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .financeGrid {
     grid-template-columns: 1fr;

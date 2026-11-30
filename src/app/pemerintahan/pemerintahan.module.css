@@ -576,7 +576,7 @@
   }
   .heroInner > p {
     max-width: 310px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .topGrid {
     grid-template-columns: 1fr;
@@ -594,7 +594,7 @@
     display: inline-flex;
     margin: 2px;
     padding: 7px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .orgPanel,
   .sectionCard {
@@ -610,14 +610,14 @@
     font-size: 21px;
   }
   .sectionHeading p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .sectionHeading > a {
     padding: 7px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .sectionHint {
-    font-size: 9px;
+    font-size: 12px;
   }
   .orgCanvas {
     min-height: 0;
@@ -667,10 +667,10 @@
     padding: 9px;
   }
   .functionCard h3 {
-    font-size: 11px;
+    font-size: 12px;
   }
   .functionCard p {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 

@@ -442,7 +442,7 @@
   }
   .hero p {
     max-width: 235px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .heroCollage {
     right: -18%;
@@ -455,7 +455,7 @@
   }
   .profileTabs a,
   .profileTabs span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .panel {
     padding: 11px;
@@ -464,7 +464,7 @@
     font-size: 16px;
   }
   .sectionTitle p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .categoryGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -483,20 +483,21 @@
     font-size: 18px;
   }
   .categoryInfo strong {
-    font-size: 11px;
+    font-size: 13px;
   }
   .categoryInfo small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .categoryInfo i {
     width: 22px;
     height: 22px;
   }
   .categoryTabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .categoryTabs a {
-    font-size: 9px;
+    min-height: 44px;
+    font-size: 12px;
   }
   .featured {
     grid-template-columns: 1fr;
@@ -511,8 +512,8 @@
     font-size: 12px;
   }
   .gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
   }
   .gallery a {
     min-height: 76px;
@@ -529,11 +530,15 @@
     font-size: 14px;
   }
   .cta p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .cta > a {
+    display: flex;
+    min-height: 44px;
     grid-column: 1/-1;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    font-size: 11px;
+    font-size: 13px;
   }
 }

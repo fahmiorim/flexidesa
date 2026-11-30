@@ -564,15 +564,15 @@
     font-size: 26px;
   }
   .heroInner > p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .sectionNav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 5px;
   }
   .sectionNav a {
-    min-height: 38px;
-    font-size: 10px;
+    min-height: 44px;
+    font-size: 12px;
   }
   .sectionNav a:last-child {
     grid-column: 1/-1;
@@ -599,10 +599,10 @@
     height: 42px;
   }
   .personCopy strong {
-    font-size: 9px;
+    font-size: 12px;
   }
   .personCopy small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .person > b {
     font-size: 16px;
@@ -619,11 +619,11 @@
     font-size: 17px;
   }
   .profileInfo blockquote {
-    font-size: 10px;
+    font-size: 12px;
     margin: 8px 0;
   }
   .role {
-    font-size: 9px;
+    font-size: 12px;
     padding: 5px 8px;
   }
   .metaGrid {
@@ -659,10 +659,10 @@
     font-size: 15px;
   }
   .otherHeading p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .otherHeading > a {
-    font-size: 9px;
+    font-size: 12px;
   }
   .callout {
     grid-template-columns: 40px minmax(0, 1fr);
@@ -676,12 +676,12 @@
     font-size: 13px;
   }
   .callout p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .callout > a {
     grid-column: 2;
     justify-self: start;
     padding: 8px 12px;
-    font-size: 9px;
+    font-size: 12px;
   }
 }

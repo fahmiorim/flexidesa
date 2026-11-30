@@ -83,6 +83,58 @@
   align-items: center;
   gap: 10px;
 }
+/* Menu seluler: <details> tanpa JS, hanya tampil di <=760px (lihat @media). */
+.mobileNav {
+  display: none;
+  position: relative;
+}
+.mobileNavToggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid #5d4be7;
+  border-radius: 11px;
+  color: #3525c4;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.mobileNavToggle::-webkit-details-marker {
+  display: none;
+}
+.mobileNavPanel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  min-width: 200px;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid #e8ebf5;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 16px 36px #111a3624;
+}
+.mobileNavPanel a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: #27324f;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.mobileNavPanel a:hover,
+.mobileNavPanel .navActive {
+  background: #f0edff;
+  color: #3928c8;
+}
 .loginButton,
 .demoButton {
   display: inline-flex;
@@ -786,20 +838,26 @@
     font-size: 18px;
   }
   .brandCopy small {
-    font-size: 8px;
+    font-size: 10px;
   }
   .nav {
     display: none;
+  }
+  .mobileNav {
+    display: block;
   }
   .headerActions {
     gap: 7px;
   }
   .loginButton,
   .demoButton {
-    min-height: 36px;
-    padding: 0 11px;
+    min-height: 44px;
+    padding: 0 12px;
     border-radius: 9px;
-    font-size: 10.5px;
+    font-size: 12px;
+  }
+  .demoButton {
+    display: none;
   }
   .hero {
     padding: 48px 0 34px;
@@ -827,12 +885,12 @@
     padding: 8px 10px;
   }
   .floatingNote small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .trustPoints {
     gap: 10px 14px;
     margin-top: 20px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .valueBand {
     padding: 20px 0;
@@ -893,7 +951,7 @@
     font-size: 12.5px;
   }
   .featureCard p {
-    font-size: 10.5px;
+    font-size: 12px;
   }
   .accessPanel {
     padding: 23px 18px;

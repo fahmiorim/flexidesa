@@ -502,7 +502,7 @@
     font-size: 17px;
   }
   .ak-kpi span {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 
@@ -1095,7 +1095,8 @@
     border-bottom: 1px solid #eeeaf6;
   }
   .ak-subnav a {
-    font-size: 10px;
+    min-height: 40px;
+    font-size: 12px;
   }
   :global(.modul-page > .page-heading h1:before) {
     flex-basis: 40px;

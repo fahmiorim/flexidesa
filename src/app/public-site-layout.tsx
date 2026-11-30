@@ -171,6 +171,34 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
           </nav>
 
           <div className={styles.headerActions}>
+            <details className={styles.mobileNav}>
+              <summary className={styles.mobileNavToggle} aria-label="Buka menu navigasi">
+                <span aria-hidden="true">☰</span> Menu
+              </summary>
+              <nav className={styles.mobileNavPanel} aria-label="Navigasi seluler">
+                {menu.map((item) =>
+                  "href" in item ? (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={activePath === item.href ? styles.active : undefined}
+                      aria-current={activePath === item.href ? "page" : undefined}
+                    >
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <span className={styles.mobileNavGroup} key={item.label}>
+                      <span className={styles.mobileNavGroupLabel}>{item.label}</span>
+                      {item.children.map((child) => (
+                        <Link key={child.href} href={child.href}>
+                          {child.label}
+                        </Link>
+                      ))}
+                    </span>
+                  ),
+                )}
+              </nav>
+            </details>
             {cakrawalaPintasanMasuk ? (
               <details className={styles.loginMenu}>
                 <summary className={styles.login}>

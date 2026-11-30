@@ -619,7 +619,7 @@
     font-size: 29px;
   }
   .hero p:not(.breadcrumb) {
-    font-size: 11px;
+    font-size: 12px;
   }
   .desktopBreak {
     display: none;
@@ -649,9 +649,9 @@
   }
   .sidebar nav a {
     flex: none;
-    min-height: 31px;
-    padding: 6px 9px;
-    font-size: 9px;
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 12px;
   }
   .sidebar nav a > span {
     font-size: 13px;
@@ -682,7 +682,7 @@
     padding: 5px 2px 18px;
   }
   .aboutText p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .factGrid {
     gap: 6px;
@@ -697,7 +697,7 @@
     font-size: 17px;
   }
   .factGrid small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .factGrid strong {
     font-size: 12px;
@@ -709,38 +709,38 @@
     font-size: 15px;
   }
   .historyBody {
-    grid-template-columns: 1fr 0.75fr;
+    grid-template-columns: 1fr;
   }
   .historyBody p {
-    font-size: 10px;
+    font-size: 12px;
     -webkit-line-clamp: 6;
   }
   .historyPhoto {
     min-height: 130px;
   }
   .regionBody {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
   .regionTable > div {
-    font-size: 8px;
-    padding: 4px 6px;
+    font-size: 12px;
+    padding: 6px 8px;
   }
   .mapPreview {
     min-height: 150px;
   }
   .visionQuote p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .visionCard li {
-    font-size: 9px;
+    font-size: 12px;
   }
   .potentialCard .sectionTitle p,
   .facilityCard .sectionTitle p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .emptyInline {
     padding: 12px;
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 @media (max-width: 380px) {

@@ -505,7 +505,7 @@
   }
   .heroInner > p:last-of-type {
     max-width: 250px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .heroArtwork {
     right: 0;
@@ -524,7 +524,7 @@
     right: 4px;
     width: 36px;
     height: 15px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .heroArtwork > i:nth-child(2) {
     top: 8px;
@@ -542,9 +542,9 @@
     padding: 7px;
   }
   .sectionNav a {
-    min-height: 37px;
+    min-height: 44px;
     gap: 6px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .sectionNav a span {
     font-size: 21px;
@@ -580,7 +580,7 @@
   }
   .missionHeading p {
     margin-left: 36px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .missionList {
     gap: 6px;
@@ -594,7 +594,7 @@
   .missionList li > b {
     width: 27px;
     height: 27px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .missionIcon {
     width: 41px;
@@ -602,7 +602,7 @@
     font-size: 27px;
   }
   .missionList p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .sideColumn {
     grid-template-rows: auto;
@@ -612,10 +612,10 @@
     padding: 11px;
   }
   .sideCard p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .sideIntro {
-    font-size: 9px !important;
+    font-size: 12px !important;
   }
   .policyCard {
     grid-template-columns: 1fr;
@@ -629,7 +629,7 @@
     padding: 12px;
   }
   .policyContent > p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .callout {
     grid-template-columns: 52px 1fr;
@@ -650,12 +650,12 @@
     font-size: 14px;
   }
   .callout p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .callout > a {
     grid-column: 2;
     padding: 9px 12px;
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 
@@ -781,7 +781,7 @@
     min-height: 0;
   }
   .meaningCard p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .policyCard {
     grid-template-columns: 1fr;
@@ -794,7 +794,7 @@
     padding: 12px;
   }
   .policyEmpty p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .valueEmpty {
     min-height: 60px;

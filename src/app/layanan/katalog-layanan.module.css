@@ -660,7 +660,7 @@
     font-size: 27px;
   }
   .hero p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .heroArt {
     width: 125px;
@@ -670,7 +670,7 @@
   }
   .heroActions a {
     padding: 8px 10px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .benefits {
     padding: 8px 4px;
@@ -685,10 +685,10 @@
     font-size: 19px;
   }
   .benefits b {
-    font-size: 9px;
+    font-size: 12px;
   }
   .benefits small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .catalog {
     padding: 11px;

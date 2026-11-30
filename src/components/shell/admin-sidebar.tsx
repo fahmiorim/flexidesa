@@ -83,6 +83,17 @@ export function AdminSidebar({
     triggerRef.current?.focus();
   }
 
+  // Saat drawer terbuka di ponsel, kunci gulir halaman di belakangnya agar
+  // sentuhan pada backdrop tidak menggeser konten yang sedang tertutup.
+  useEffect(() => {
+    if (!open) return;
+    const sebelumnya = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = sebelumnya;
+    };
+  }, [open]);
+
   useEffect(() => {
     const drawer = drawerRef.current;
     if (!open || !drawer) return;

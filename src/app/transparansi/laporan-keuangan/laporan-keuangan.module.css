@@ -808,7 +808,7 @@
   }
   .hero p {
     max-width: 280px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .heroArt {
     width: 130px;
@@ -823,8 +823,8 @@
     padding: 6px;
   }
   .tabs a {
-    min-height: 39px;
-    font-size: 10px;
+    min-height: 44px;
+    font-size: 12px;
   }
   .headingPanel {
     flex-wrap: wrap;
@@ -839,7 +839,7 @@
     font-size: 18px;
   }
   .headingText p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .yearFilter {
     width: 100%;
@@ -879,10 +879,10 @@
     font-size: 13px;
   }
   .metrics small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .metrics em {
-    font-size: 8px;
+    font-size: 12px;
   }
   .dashboard {
     grid-template-columns: 1fr;
@@ -894,7 +894,7 @@
     font-size: 14px;
   }
   .sectionTitle p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .budgetRow {
     grid-template-columns: minmax(0, 1fr) 48px;
@@ -915,7 +915,7 @@
     height: 110px;
   }
   .quarter > b {
-    font-size: 8px;
+    font-size: 12px;
   }
   .quarter > small {
     font-size: 7px;
@@ -932,7 +932,7 @@
     width: 100%;
   }
   .tableWrap table {
-    font-size: 9px;
+    font-size: 12px;
   }
   .tableWrap th,
   .tableWrap td {

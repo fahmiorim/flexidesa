@@ -555,7 +555,7 @@
   }
   .heroDescription {
     max-width: 270px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .heroArchive {
     right: 2%;
@@ -582,9 +582,9 @@
     padding: 7px;
   }
   .sectionNav a {
-    min-height: 37px;
+    min-height: 44px;
     gap: 6px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .sectionNav a span {
     font-size: 20px;
@@ -634,7 +634,7 @@
     min-height: 165px;
   }
   .storyCopy p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .timelineCard {
     min-height: 190px;
@@ -649,16 +649,16 @@
     font-size: 20px;
   }
   .timelineEmpty strong {
-    font-size: 11px;
+    font-size: 12px;
   }
   .timelineEmpty p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .galleryHeading {
     align-items: flex-start;
   }
   .galleryHeading > a {
-    font-size: 9px;
+    font-size: 12px;
   }
   .galleryGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -687,12 +687,12 @@
     font-size: 14px;
   }
   .callout p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .callout > a {
     grid-column: 2;
     padding: 9px 12px;
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 
@@ -809,10 +809,10 @@
     font-size: 13px;
   }
   .timelineDescription strong {
-    font-size: 10px;
+    font-size: 12px;
   }
   .timelineDescription p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .timelineIcon {
     display: none;

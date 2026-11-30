@@ -601,7 +601,7 @@
   }
   .heroInner > p {
     max-width: 260px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .heroPaper {
     top: 68px;
@@ -614,7 +614,7 @@
     opacity: 0.5;
   }
   .heroPaper strong {
-    font-size: 8px;
+    font-size: 12px;
   }
   .heroPaper i {
     height: 5px;
@@ -648,7 +648,7 @@
     font-size: 19px;
   }
   .featuredContent > p {
-    font-size: 10px;
+    font-size: 12px;
     margin: 8px 0;
   }
   .newsGrid {
@@ -664,11 +664,11 @@
     min-height: 125px;
   }
   .newsCopy h3 {
-    font-size: 11px;
+    font-size: 12px;
     margin: 6px 0;
   }
   .newsCopy p {
-    font-size: 9px;
+    font-size: 12px;
     -webkit-line-clamp: 2;
   }
   .sidebar {
@@ -1056,7 +1056,7 @@
   }
   .detailMeta {
     gap: 7px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .detailCover {
     min-height: 190px;
@@ -1079,10 +1079,10 @@
     min-height: 75px;
   }
   .relatedText strong {
-    font-size: 10px;
+    font-size: 12px;
   }
   .relatedText em {
-    font-size: 9px;
+    font-size: 12px;
   }
   .articleActions {
     align-items: flex-start;

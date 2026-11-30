@@ -126,6 +126,19 @@ export function PlatformLanding() {
             <Link className={styles.demoButton} href="/masuk">
               Coba Demo <span aria-hidden="true">↗</span>
             </Link>
+            <details className={styles.mobileNav}>
+              <summary className={styles.mobileNavToggle} aria-label="Buka menu navigasi">
+                <span aria-hidden="true">☰</span> Menu
+              </summary>
+              <nav className={styles.mobileNavPanel} aria-label="Navigasi seluler">
+                <a className={styles.navActive} href="#beranda">
+                  Beranda
+                </a>
+                <a href="#fitur">Fitur</a>
+                <a href="#pilar">Solusi</a>
+                <a href="#akses">Akses</a>
+              </nav>
+            </details>
           </div>
         </div>
       </header>

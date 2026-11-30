@@ -453,7 +453,7 @@
   }
   .heroInner > p {
     max-width: 255px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .heroMap {
     top: 69px;
@@ -480,9 +480,9 @@
     padding: 7px;
   }
   .sectionNav a {
-    min-height: 36px;
+    min-height: 44px;
     gap: 6px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .sectionNav a span {
     font-size: 21px;
@@ -516,19 +516,19 @@
   }
   .infoCard dt,
   .infoCard dd {
-    font-size: 10px;
+    font-size: 12px;
   }
   .tableWrap th,
   .tableWrap td {
     padding: 8px 6px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .tableFoot {
     flex-wrap: wrap;
-    font-size: 9px;
+    font-size: 12px;
   }
   .geoCard > p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .downloadCard {
     grid-template-columns: 40px 1fr;
@@ -543,10 +543,10 @@
     font-size: 14px;
   }
   .downloadCard p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .pending {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 
@@ -661,7 +661,7 @@
   .mapActionDisabled {
     min-height: 31px;
     padding: 6px 8px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .downloadCard {
     grid-template-columns: 40px 1fr;
@@ -671,7 +671,7 @@
     justify-content: flex-start;
   }
   .downloadActions span {
-    font-size: 8px;
+    font-size: 12px;
     white-space: normal;
   }
   .geoPhoto,

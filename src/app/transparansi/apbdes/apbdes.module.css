@@ -606,8 +606,8 @@
 }
 .documentList a {
   display: grid;
-  width: 26px;
-  height: 26px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border-radius: 50%;
   background: #eee6ff;
@@ -807,7 +807,7 @@
   }
   .hero p {
     max-width: 280px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .heroArt {
     width: 150px;
@@ -822,8 +822,8 @@
     padding: 6px;
   }
   .tabs a {
-    min-height: 39px;
-    font-size: 10px;
+    min-height: 44px;
+    font-size: 12px;
   }
   .filter {
     flex-wrap: wrap;
@@ -860,7 +860,7 @@
     font-size: 14px;
   }
   .sectionTitle p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .summaryCards {
     grid-template-columns: 1fr;
@@ -884,7 +884,7 @@
   .legend > div {
     grid-template-columns: 10px minmax(0, 1fr) auto;
     gap: 6px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .legend small {
     grid-column: 2;
@@ -892,7 +892,7 @@
     text-align: left;
   }
   .legend strong {
-    font-size: 9px;
+    font-size: 12px;
   }
   .tablesGrid {
     grid-template-columns: 1fr;
@@ -939,7 +939,7 @@
     width: 100%;
   }
   .periodTag {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 @media print {

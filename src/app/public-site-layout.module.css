@@ -253,6 +253,75 @@
   align-items: center;
   gap: 10px;
 }
+/* Menu seluler: <details> tanpa JS, hanya tampil di <=980px (lihat @media). */
+.mobileNav {
+  display: none;
+  position: relative;
+}
+.mobileNavToggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid var(--public-primary, #075cf0);
+  border-radius: 999px;
+  color: var(--public-primary, #075cf0);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+.mobileNavToggle::-webkit-details-marker {
+  display: none;
+}
+.mobileNavPanel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 30;
+  display: grid;
+  width: min(320px, calc(100vw - 28px));
+  max-height: calc(100dvh - 90px);
+  gap: 2px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid #e3eaf6;
+  border-radius: 14px;
+  background: var(--public-surface, #fff);
+  box-shadow: 0 16px 36px #10234a24;
+}
+.mobileNavPanel > a,
+.mobileNavGroup > a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--public-text, #101a3b);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.mobileNavPanel > a:hover,
+.mobileNavGroup > a:hover,
+.mobileNavPanel .active {
+  background: color-mix(in srgb, var(--public-accent, #075cf0) 14%, transparent);
+  color: var(--public-primary, #075cf0);
+}
+.mobileNavGroup {
+  display: grid;
+  gap: 2px;
+}
+.mobileNavGroupLabel {
+  padding: 10px 12px 4px;
+  color: #66748e;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .login {
   display: flex;
   align-items: center;
@@ -392,30 +461,17 @@
 }
 @media (max-width: 980px) {
   .headerInner {
-    flex-wrap: wrap;
-    padding: 9px 0 0;
-    min-height: 0;
+    flex-wrap: nowrap;
+    padding: 9px 0;
+    min-height: 60px;
     row-gap: 6px;
   }
+  /* Di tablet/HP navigasi penuh diganti tombol hamburger (panel .mobileNav). */
   .nav {
-    order: 3;
-    width: 100%;
-    height: 44px;
-    justify-content: flex-start;
-    overflow-x: auto;
-    gap: 2px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .nav::-webkit-scrollbar {
     display: none;
   }
-  .nav .active:after {
-    bottom: 8px;
-  }
-  .header[data-varian="modern"] .nav > a,
-  .header[data-varian="modern"] .dropdown > summary {
-    height: 34px;
+  .mobileNav {
+    display: block;
   }
   .brand {
     min-width: 0;
@@ -432,7 +488,7 @@
   }
   .topline > div {
     min-height: 25px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .topline > div span:last-child {
     display: none;
@@ -446,25 +502,25 @@
     height: 36px;
   }
   .brandText strong {
-    font-size: 9px;
+    font-size: 12px;
   }
   .brandText b {
-    font-size: 11px;
+    font-size: 13px;
   }
   .brandText small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .headerActions {
-    gap: 10px;
+    gap: 8px;
   }
   .login {
-    min-height: 34px;
-    padding: 0 12px;
-    font-size: 11px;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 12px;
   }
   .nav {
     gap: 0;
-    font-size: 11px;
+    font-size: 12px;
   }
   .nav > a,
   .dropdown > summary {
@@ -483,6 +539,6 @@
     flex-direction: column;
     gap: 5px;
     padding: 12px 14px;
-    font-size: 8px;
+    font-size: 12px;
   }
 }

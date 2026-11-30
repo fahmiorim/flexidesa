@@ -751,7 +751,7 @@
   }
   .heroInner > p {
     max-width: 250px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .heroArt {
     top: 65px;
@@ -765,7 +765,7 @@
     grid-template-columns: 1fr 1fr;
   }
   .tabs a {
-    font-size: 10px;
+    font-size: 12px;
   }
   .layout {
     gap: 8px;
@@ -823,10 +823,10 @@
     font-size: 12px;
   }
   .description {
-    font-size: 9px;
+    font-size: 12px;
   }
   .eventMeta {
-    font-size: 9px;
+    font-size: 12px;
   }
   .eventCopy > a {
     justify-self: start;
@@ -841,6 +841,6 @@
     align-items: start;
   }
   .listHeading > span {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
