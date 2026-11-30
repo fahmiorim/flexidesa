@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import configArunika from "./arunika/1.0.0/config.json";
 import configCakrawala from "./cakrawala/1.0.0/config.json";
-import { ALIAS_SLUG_TEMA, daftarKunciRegistry, slugTerdaftar, validasiRegistry } from "./registry";
+import { ALIAS_SLUG_TEMA, daftarKunciRegistry, slugTerdaftar, TEMA_REGISTRY, validasiRegistry } from "./registry";
 import configSamudra from "./samudra/1.0.0/config.json";
 import { migrasiOpsiVersi, parseConfigOpsi, SURFACE_WAJIB, validasiOpsiTenant } from "./types";
 
@@ -15,6 +15,44 @@ describe("registry tema", () => {
     expect(daftarKunciRegistry()).toEqual(expect.arrayContaining(["arunika@1.0.0", "cakrawala@1.0.0"]));
     expect(slugTerdaftar().has("arunika")).toBe(true);
     expect(slugTerdaftar().has("cakrawala")).toBe(true);
+  });
+
+  it("manifest setiap paket harus cocok dengan slug dan versi registry", () => {
+    for (const [key, paket] of Object.entries(TEMA_REGISTRY)) {
+      expect(`${paket.manifest.slug}@${paket.manifest.version}`).toBe(key);
+      expect(paket.manifest.kompatibilitas.trim().length).toBeGreaterThan(0);
+      expect(new Set(paket.manifest.surfaces).size).toBe(paket.manifest.surfaces.length);
+    }
+  });
+
+  it("menolak config yang memiliki entri tidak valid atau key duplikat", () => {
+    expect(() => parseConfigOpsi([{ key: "rusak" }])).toThrow(/config.json tema tidak valid/);
+    const opsi = {
+      key: "warna",
+      label: "Warna",
+      type: "color-picker",
+      default: "#123456",
+    };
+    expect(() => parseConfigOpsi([opsi, opsi])).toThrow(/key opsi duplikat/);
+  });
+
+  it("menolak default select dan angka yang tidak konsisten", () => {
+    expect(() =>
+      parseConfigOpsi([
+        { key: "pilihan", label: "Pilihan", type: "select", default: "x", options: { y: "Y" } },
+      ]),
+    ).toThrow(/Default opsi select/);
+    expect(() =>
+      parseConfigOpsi([
+        {
+          key: "jumlah",
+          label: "Jumlah",
+          type: "input-number",
+          default: 99,
+          attributes: { min: 1, max: 10 },
+        },
+      ]),
+    ).toThrow(/di luar rentang/);
   });
 
   it("menolak slug/versi asing (tidak terdaftar)", async () => {
