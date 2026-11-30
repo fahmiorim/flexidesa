@@ -232,7 +232,7 @@ export async function PublicSiteFooter({ desa, location, logoUrl }: Props) {
   const tampilJam = Boolean(widgets) && opsiYa(opsiTema, "jam", false);
   const tampilStatistik = Boolean(widgets) && opsiYa(opsiTema, "statistik_desa", false);
   // Paket tema boleh menyediakan footer sendiri (seperti hero/beranda);
-  // Arunika/Cakrawala tidak memilikinya sehingga footer bersama tidak berubah.
+  // Arunika memakai footer bersama; Cakrawala dan Samudra menyediakan footer paket.
   if (definisi?.footer) {
     const FooterTema = definisi.footer;
     return (
