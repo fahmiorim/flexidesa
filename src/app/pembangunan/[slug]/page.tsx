@@ -60,7 +60,7 @@ export default async function DetailPembangunanPage({
         logoUrl={logoUrl}
         activePath="/pembangunan"
       />
-      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/pembangunan" surface="data">
+      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={[desa.namaKecamatan, desa.namaKabupaten, desa.namaPropinsi].filter(Boolean).join(", ")} activePath="/pembangunan" surface="data">
       <section className={styles.hero}>
         <div className={styles.container}>
           <nav>
