@@ -3,7 +3,7 @@ import "server-only";
 import { and, asc, eq } from "drizzle-orm";
 
 import { db } from "@/db";
-import { notFound } from "@/lib/errors";
+import { conflict, notFound } from "@/lib/errors";
 import {
   layananPublik,
   pengaturanDesa,
@@ -129,7 +129,8 @@ function bacaObjek(raw: string | null): Record<string, unknown> {
 export async function terapkanTemaDesa(
   villageId: number,
   template: { slug: string; nama: string; versi: string; tokens: Record<string, unknown> },
-  templateOptions?: Record<string, unknown>,
+  templateOptions: Record<string, unknown> | undefined,
+  expectedActiveThemeId: number | null,
 ): Promise<void> {
   const options: Record<string, unknown> = {
     templateSlug: template.slug,
@@ -140,10 +141,13 @@ export async function terapkanTemaDesa(
     // Serialisasi pergantian tema untuk tenant ini, termasuk jalur pengaturan desa.
     await tx.select({ id: villages.id }).from(villages).where(eq(villages.id, villageId)).for("update");
     const [currentActive] = await tx
-      .select({ slug: theme.slug, opsi: theme.opsi })
+      .select({ id: theme.id, slug: theme.slug, opsi: theme.opsi })
       .from(theme)
       .where(and(eq(theme.villageId, villageId), eq(theme.aktif, true)))
       .limit(1);
+    if ((currentActive?.id ?? null) !== expectedActiveThemeId) {
+      throw conflict("Tema desa berubah sebelum template diterapkan. Muat ulang halaman lalu coba lagi.");
+    }
     await tx.update(theme).set({ aktif: false }).where(eq(theme.villageId, villageId));
     const [same] = await tx
       .select({ id: theme.id, opsi: theme.opsi })
