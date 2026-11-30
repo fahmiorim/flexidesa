@@ -21,20 +21,20 @@
 
 /* Shared government strip and navigation */
 :global(main[data-tema="cakrawala"] > header) {
-  position: relative; z-index: 30; background: #fff; border: 0; box-shadow: 0 5px 24px #123d2b0d;
+  position: relative; z-index: 30; background: var(--public-surface, #fff); border: 0; box-shadow: 0 5px 24px #123d2b0d;
 }
 :global(main[data-tema="cakrawala"] > header [class*="headerInner"]) { min-height: 76px; width: min(1280px,calc(100% - 56px)); }
 :global(main[data-tema="cakrawala"] > header [class*="brand"]) { color: #123b31; gap: 12px; }
 :global(main[data-tema="cakrawala"] > header [class*="brandText"] strong),
-:global(body:has(main[data-tema="cakrawala"]) [class*="brand"] strong) { color: #45645a; font-size: 10px; letter-spacing: .07em; }
-:global(body:has(main[data-tema="cakrawala"]) [class*="brandText"] b),
-:global(body:has(main[data-tema="cakrawala"]) [class*="brand"] b) { color: #103c31; font-size: 16px; }
-:global(main[data-tema="cakrawala"] > header [class*="nav"]) { color: #31564b; font-size: 12px; gap: 8px; }
-:global(body:has(main[data-tema="cakrawala"]) [class*="nav"] .active),
-:global(body:has(main[data-tema="cakrawala"]) [class*="nav"] a:hover) { color: var(--ck-green); }
-:global(body:has(main[data-tema="cakrawala"]) [class*="nav"] .active:after) { height: 3px; bottom: 14px; background: var(--ck-green); }
+:global(main[data-tema="cakrawala"] > header [class*="brand"] strong) { color: color-mix(in srgb, var(--public-text, #45645a) 68%, transparent); font-size: 10px; letter-spacing: .07em; }
+:global(main[data-tema="cakrawala"] > header [class*="brandText"] b),
+:global(main[data-tema="cakrawala"] > header [class*="brand"] b) { color: var(--public-text, #103c31); font-size: 16px; }
+:global(main[data-tema="cakrawala"] > header [class*="nav"]) { color: var(--public-text, #31564b); font-size: 12px; gap: 8px; }
+:global(main[data-tema="cakrawala"] > header [class*="nav"] .active),
+:global(main[data-tema="cakrawala"] > header [class*="nav"] a:hover) { color: var(--ck-green); }
+:global(main[data-tema="cakrawala"] > header [class*="nav"] .active:after) { height: 3px; bottom: 14px; background: var(--ck-green); }
 :global(main[data-tema="cakrawala"] > header [class*="login"]) { background: var(--ck-green); color: white; border-radius: 999px; padding: 0 22px; min-height: 42px; }
-:global(main[data-tema="cakrawala"] > footer) { background: #063f36; color: #f4fbf7; border: 0; }
+:global(main[data-tema="cakrawala"] > footer) { background: var(--public-secondary, #063f36); color: #f4fbf7; border: 0; }
 :global(main[data-tema="cakrawala"] > footer [class*="footerInner"]) { width: min(1280px,calc(100% - 56px)); min-height: 76px; }
 
 /* Hero is rendered before the layout wrapper, so scope it to the active tenant marker. */
@@ -98,7 +98,7 @@
 }
 @media(max-width:900px) {
   .content { width: min(100% - 32px, 680px); }
-  :global(body:has(main[data-tema="cakrawala"]) [class*="headerInner"]) { width: calc(100% - 32px); }
+  :global(main[data-tema="cakrawala"] > header [class*="headerInner"]) { width: calc(100% - 32px); }
   :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"]) { min-height: 500px; padding: 52px 22px 64px; background-position: 58% center; }
   :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroIsi"]) { align-items: start; }
   :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroKartu"]) { display: none; }
@@ -110,7 +110,7 @@
 }
 @media(max-width:560px) {
   .content { width: calc(100% - 24px); }
-  :global(body:has(main[data-tema="cakrawala"]) [class*="headerInner"]) { min-height: 64px; }
+  :global(main[data-tema="cakrawala"] > header [class*="headerInner"]) { min-height: 64px; }
   :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"]) { min-height: 460px; padding: 38px 18px 52px; }
   :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroTeks"]) { gap: 14px; }
   :global(body:has(main[data-tema="cakrawala"]) [data-hero="cakrawala"] [class*="heroAksi"]) { width: 100%; }
@@ -130,8 +130,7 @@
 .themeRoot :global([data-native="cakrawala"] > [class*="muka"]) { order: 3; }
 .themeRoot :global([data-native="cakrawala"] > [class*="sambutan"]) { order: 4; }
 .themeRoot :global([data-native="cakrawala"] > [class*="profil"]) { order: 5; }
-:global(body:has(main[data-tema="cakrawala"]) [class*="header"]) { background: #fff; }
+:global(main[data-tema="cakrawala"] > header) { background: var(--public-surface, #fff); }
 @media(max-width:760px) {
-  :global(body:has(main[data-tema="cakrawala"]) [class*="headerInner"]) { flex-wrap: wrap; gap: 10px; padding-block: 10px; }
-  :global(body:has(main[data-tema="cakrawala"]) [class*="nav"]) { max-width: 100%; overflow-x: auto; justify-content: flex-start; }
+  :global(main[data-tema="cakrawala"] > header [class*="headerInner"]) { flex-wrap: wrap; gap: 10px; padding-block: 10px; }
 }
