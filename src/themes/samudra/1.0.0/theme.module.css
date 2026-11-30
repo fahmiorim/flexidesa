@@ -1396,3 +1396,20 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Kanvas surface Samudra: data dan media memerlukan ruang lebih lebar. */
+.permukaan[data-surface="profil"] {
+  width: min(74rem, calc(100% - 40px));
+}
+.permukaan[data-surface="konten"] {
+  width: min(68rem, calc(100% - 40px));
+}
+.permukaan[data-surface="data"] {
+  width: min(78rem, calc(100% - 40px));
+}
+.permukaan[data-surface="media"] {
+  width: min(82rem, calc(100% - 40px));
+}
+.permukaan[data-surface="layanan"] {
+  width: min(66rem, calc(100% - 40px));
+}
