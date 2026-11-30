@@ -81,6 +81,10 @@ export default defineConfig({
     // menguji race condition tetap dapat menjalankan operasi paralel di dalam
     // satu file test.
     fileParallelism: false,
+    // Vitest 5 tetap dapat menjadwalkan worker lain pada beberapa pool CI;
+    // batasi worker eksplisit karena semua file memakai satu database yang sama.
+    maxWorkers: 1,
+    minWorkers: 1,
     hookTimeout: 300_000,
     env: {
       NODE_ENV: "test",
