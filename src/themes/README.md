@@ -99,3 +99,21 @@ Halaman profil yang memiliki renderer native paket tetap menyiapkan
 `profil`. Route yang memakai `PublicShell` atau `GalleryShell` tetap dapat
 menggunakan boundary tema bawaan shell; pastikan nilai surface-nya eksplisit
 dan sesuai jenis halaman.
+
+## Bahasa visual surface per paket
+
+Setiap renderer `pages.tsx` memilih class surface khusus dari stylesheet paket,
+bukan hanya memasang atribut `data-surface`.
+
+- **Cakrawala** memakai kanvas editorial terang, lebar konten berdasarkan fungsi,
+  ruang antarbagian yang lapang, serta grid data/media yang lebih lebar.
+- **Samudra** memakai kanvas teal gelap, pemisah garis aksen, panel minim bayangan,
+  dan lebar berbeda untuk profil, konten, data, media, serta layanan.
+- **Arunika** memakai kartu bertumpuk dengan bayangan lembut dan aksen warna
+  per keluarga surface. Root layout selalu menandai identitas paket sebagai
+  `data-tema="arunika"`; varian layout disimpan terpisah di `data-varian`.
+
+Kontrak ini dijaga oleh `surface-visuals.test.ts`. Pemetaan route ke surface
+dijaga oleh `route-coverage.test.ts`. Perubahan tampilan visual tetap perlu
+diverifikasi di browser pada desktop dan mobile karena tes tersebut memeriksa
+kontrak source/CSS, bukan screenshot atau pixel rendering.
