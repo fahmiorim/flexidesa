@@ -193,4 +193,14 @@ describe("registry tema", () => {
       }
     }
   });
+
+  it("setiap preview manifest menunjuk aset statis yang tersedia", () => {
+    for (const paket of Object.values(TEMA_REGISTRY)) {
+      const preview = paket.manifest.preview;
+      if (!preview) continue;
+      expect(preview.startsWith(`/themes/${paket.manifest.slug}/`)).toBe(true);
+      expect(existsSync(join(process.cwd(), "public", preview.slice(1)))).toBe(true);
+    }
+  });
+
 });
