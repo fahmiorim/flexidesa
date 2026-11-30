@@ -107,6 +107,22 @@ export async function bacaTemaAktif(villageId: number) {
   return row ?? null;
 }
 
+/** Preferensi tema tenant berdasarkan slug, termasuk tema yang sedang nonaktif. */
+export async function bacaTemaDesa(villageId: number, slug: string) {
+  const [row] = await db
+    .select({
+      id: theme.id,
+      slug: theme.slug,
+      nama: theme.nama,
+      versi: theme.versi,
+      opsi: theme.opsi,
+    })
+    .from(theme)
+    .where(and(eq(theme.villageId, villageId), eq(theme.slug, slug)))
+    .limit(1);
+  return row ?? null;
+}
+
 function bacaObjek(raw: string | null): Record<string, unknown> {
   if (!raw) return {};
   try {
@@ -171,7 +187,9 @@ export async function terapkanTemaDesa(
           : {};
       const optionsTarget = {
         ...options,
-        templateOptions: { ...migrasi, ...tersimpan },
+        // Opsi yang masuk sudah dimigrasikan dari preferensi tema tujuan
+        // (atau tema aktif jika tujuan belum pernah dipakai).
+        templateOptions: { ...tersimpan, ...migrasi },
       };
       await tx
         .update(theme)
