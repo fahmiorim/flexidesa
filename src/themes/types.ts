@@ -72,6 +72,8 @@ export interface ThemeLayoutProps {
     surface: string;
     text: string;
     judulHero: string;
+    fontHeading: "serif" | "sans";
+    radius: string;
     layout: "klasik" | "modern" | "ringkas";
     style: "terang" | "gelap";
   } | null;
