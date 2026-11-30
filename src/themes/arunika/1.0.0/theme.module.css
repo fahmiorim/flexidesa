@@ -103,6 +103,58 @@
   border-color: color-mix(in srgb, var(--public-text, #0f172a) 14%, transparent);
 }
 
+
+/* Halaman publik memakai CSS module masing-masing; tokenisasi ini menyatukan
+   kanvas dan komponen dasar tanpa mengubah komposisi hero atau ilustrasinya. */
+.surface :global([class*="site"]) {
+  background: var(--public-background, #f8fafc) !important;
+  color: var(--public-text, #0f172a);
+}
+.surface :global(:is(
+  [class*="card"], [class*="Card"],
+  [class*="panel"], [class*="Panel"],
+  [class*="featuredPanel"], [class*="allNews"],
+  [class*="sideCard"], [class*="statTabs"],
+  [class*="aboutCard"], [class*="historyCard"],
+  [class*="regionCard"], [class*="visionCard"],
+  [class*="potentialCard"], [class*="facilityCard"],
+  [class*="generalData"], [class*="detailCard"],
+  [class*="contactItem"], [class*="doc"]
+)) {
+  background: var(--public-surface, #ffffff);
+  border-color: color-mix(in srgb, var(--public-text, #0f172a) 14%, transparent);
+  border-radius: var(--public-radius, 18px);
+}
+.surface :global(:is(
+  [class*="card"], [class*="Card"],
+  [class*="panel"], [class*="Panel"],
+  [class*="featuredPanel"], [class*="allNews"],
+  [class*="sideCard"], [class*="statTabs"],
+  [class*="aboutCard"], [class*="historyCard"],
+  [class*="regionCard"], [class*="visionCard"],
+  [class*="potentialCard"], [class*="facilityCard"],
+  [class*="generalData"], [class*="detailCard"],
+  [class*="contactItem"], [class*="doc"]
+)) :is(h2, h3, p, label, li, dt, dd, th, td) {
+  color: var(--public-text, #0f172a);
+}
+.surface :global(button),
+.surface :global([role="button"]),
+.surface :global(input),
+.surface :global(select),
+.surface :global(textarea) {
+  border-radius: calc(var(--public-radius, 18px) * 0.55);
+}
+.surface :global(button:focus-visible),
+.surface :global([role="button"]:focus-visible) {
+  outline: 2px solid var(--public-accent, #7c3aed);
+  outline-offset: 2px;
+}
+.surface :global(table) {
+  color: var(--public-text, #0f172a);
+  border-color: color-mix(in srgb, var(--public-text, #0f172a) 16%, transparent);
+}
+
 @media (max-width: 700px) {
   .surface,
   .surfaceBeranda,
