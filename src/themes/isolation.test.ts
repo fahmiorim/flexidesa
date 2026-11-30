@@ -93,6 +93,23 @@ describe("isolasi aset tema", () => {
     );
   });
 
+  it("semua paket tema mengonsumsi radius dan font heading dari tenant", () => {
+    const arunika = source("src/themes/arunika/1.0.0/theme.module.css");
+    expect(arunika).toContain("border-radius: var(--public-radius");
+    const cakrawala = source("src/themes/cakrawala/1.0.0/theme.module.css");
+    expect(cakrawala).toContain("--ck-radius: var(--public-radius");
+    expect(cakrawala).toContain("--ck-gaya-kepala: var(--public-heading-font");
+    const samudra = source("src/themes/samudra/1.0.0/theme.module.css");
+    expect(samudra).toContain("font-family: var(--public-heading-font");
+  });
+
+  it("mode gelap Arunika menyediakan kontras teks dan permukaan kartu", () => {
+    const header = source("src/app/public-site-layout.tsx");
+    expect(header).toContain('tema.slug === "arunika" && tema.style === "gelap"');
+    expect(header).toContain('main[data-tema="arunika"] [class*="__panel"]');
+    expect(header).toContain("background:var(--public-surface)!important");
+  });
+
   it("aset preview katalog tetap berada di public/themes per tema", () => {
     for (const slug of ["arunika", "cakrawala", "samudra"]) {
       expect(existsSync(join(ROOT, "public", "themes", slug, "preview.svg"))).toBe(true);
