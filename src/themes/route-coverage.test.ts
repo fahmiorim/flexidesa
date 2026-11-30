@@ -49,6 +49,41 @@ const ROUTE_PUBLIK = [
   "src/app/kontak/page.tsx",
 ];
 
+
+const ROUTE_SURFACE: readonly [string, (typeof SURFACE_WAJIB)[number]][] = [
+  ["src/app/profil/page.tsx", "profil"],
+  ["src/app/sejarah/page.tsx", "profil"],
+  ["src/app/visi-misi/page.tsx", "profil"],
+  ["src/app/wilayah/page.tsx", "profil"],
+  ["src/app/pemerintahan/page.tsx", "profil"],
+  ["src/app/perangkat/[id]/page.tsx", "profil"],
+  ["src/app/desa/status-des/page.tsx", "data"],
+  ["src/app/informasi/page.tsx", "konten"],
+  ["src/app/halaman/[slug]/page.tsx", "konten"],
+  ["src/app/berita/page.tsx", "konten"],
+  ["src/app/berita/[slug]/page.tsx", "konten"],
+  ["src/app/pengumuman/page.tsx", "konten"],
+  ["src/app/pengumuman/[slug]/page.tsx", "konten"],
+  ["src/app/agenda/page.tsx", "konten"],
+  ["src/app/agenda/[id]/page.tsx", "konten"],
+  ["src/app/dokumen/page.tsx", "konten"],
+  ["src/app/statistik/page.tsx", "data"],
+  ["src/app/pembangunan/page.tsx", "data"],
+  ["src/app/pembangunan/[slug]/page.tsx", "data"],
+  ["src/app/potensi/page.tsx", "profil"],
+  ["src/app/transparansi/apbdes/page.tsx", "data"],
+  ["src/app/transparansi/laporan-keuangan/page.tsx", "data"],
+  ["src/app/galeri/page.tsx", "media"],
+  ["src/app/galeri/[slug]/page.tsx", "media"],
+  ["src/app/layanan/page.tsx", "layanan"],
+  ["src/app/layanan/surat/page.tsx", "layanan"],
+  ["src/app/pengaduan/page.tsx", "layanan"],
+  ["src/app/pengaduan/baru/page.tsx", "layanan"],
+  ["src/app/pengaduan/berhasil/page.tsx", "layanan"],
+  ["src/app/pengaduan/lacak/page.tsx", "layanan"],
+  ["src/app/kontak/page.tsx", "layanan"],
+];
+
 const ADAPTER = [
   "TemaRenderer",
   "PublicThemeSurface",
@@ -79,6 +114,13 @@ describe("route coverage tema", () => {
         ADAPTER.some((a) => source.includes(a)),
         `${rel} tidak memakai adapter tema`,
       ).toBe(true);
+    }
+  });
+
+  it("route publik mengirim surface yang sesuai ke Theme Engine", () => {
+    for (const [rel, surface] of ROUTE_SURFACE) {
+      const source = readFileSync(join(process.cwd(), rel), "utf8");
+      expect(source, `${rel} harus memilih surface ${surface}`).toContain(`surface="${surface}"`);
     }
   });
 
