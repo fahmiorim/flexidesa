@@ -38,6 +38,9 @@ describe("isolasi aset tema", () => {
       const stylesheetPath = layoutPath.replace("layout.tsx", importPath.replace("./", ""));
       expect(existsSync(join(ROOT, stylesheetPath))).toBe(true);
       expect(source("src/app/layout.tsx")).not.toContain(`themes/${slug}/`);
+      const stylesheet = source(stylesheetPath);
+      expect(stylesheet).toContain(`main[data-tema="${slug}"]`);
+      expect(stylesheet).not.toMatch(/(^|\\n)\\s*(?:html|body|:root)\\s*\\{/);
     },
   );
 
