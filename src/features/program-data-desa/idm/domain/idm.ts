@@ -92,15 +92,7 @@ export function normalisasiSkor(skor: number | null | undefined): number | null 
   return Number((dibatasi / 100).toFixed(4));
 }
 
-const IDM_STATUS = [
-  "Sangat Tertinggal",
-  "Tertinggal",
-  "Berkembang",
-  "Maju",
-  "Mandiri",
-] as const;
-
-type IdmStatus = (typeof IDM_STATUS)[number];
+type IdmStatus = "Sangat Tertinggal" | "Tertinggal" | "Berkembang" | "Maju" | "Mandiri";
 
 /**
  * Klasifikasi status IDM dari skor 0–1.
