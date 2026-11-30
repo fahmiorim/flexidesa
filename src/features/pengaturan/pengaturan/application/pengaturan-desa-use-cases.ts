@@ -252,6 +252,7 @@ export async function terapkanTemplateDesa(villageId: number, input: unknown): P
       tokens: tokens.data,
     },
     migrasi.opsi,
+    lama?.id ?? null,
   );
   const catatan = migrasi.peringatan.length
     ? ` Opsi lama tidak dipakai: ${migrasi.peringatan.join(" ")}`
