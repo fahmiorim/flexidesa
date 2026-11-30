@@ -121,6 +121,33 @@ describe("isolasi aset tema", () => {
     expect(header).not.toContain("background-color:#0b1220!important");
   });
 
+
+  it("mode gelap seluruh shell publik memakai token tenant dan tidak memaksa warna tetap", () => {
+    for (const path of ["src/app/public-shell.tsx", "src/app/galeri/gallery-shell.tsx"]) {
+      const shell = source(path);
+      expect(shell).toContain("background-color:var(--public-background)!important");
+      expect(shell).toContain("color:var(--public-text)!important");
+      expect(shell).not.toContain("#0b1220");
+      expect(shell).not.toContain("#e8eef8");
+    }
+  });
+
+  it("status aktif tidak ditimpa aturan warna global dan kontrol Arunika memakai token", () => {
+    const layout = source("src/app/public-site-layout.tsx");
+    expect(layout).not.toContain('[class*="active"]{color:var(--public-primary)');
+    const arunika = source("src/themes/arunika/1.0.0/theme.module.css");
+    expect(arunika).toContain("surface :global(input)");
+    expect(arunika).toContain("background: var(--public-surface");
+    expect(arunika).toContain("surface :global(button:focus-visible)");
+  });
+
+  it("hero editorial Cakrawala memakai warna teks dan radius tenant", () => {
+    const cakrawala = source("src/themes/cakrawala/1.0.0/cakrawala-publik.css");
+    expect(cakrawala).toContain("border-radius: var(--public-radius, 28px)");
+    expect(cakrawala).toContain("color: var(--public-text, #15241f) !important");
+    expect(cakrawala).not.toContain("color: #15241f !important");
+  });
+
   it("aset preview katalog tetap berada di public/themes per tema", () => {
     for (const slug of ["arunika", "cakrawala", "samudra"]) {
       expect(existsSync(join(ROOT, "public", "themes", slug, "preview.svg"))).toBe(true);
