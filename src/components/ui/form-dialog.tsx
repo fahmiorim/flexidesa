@@ -90,8 +90,8 @@ export function FormDialog({
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
           <div>
-            <h2 id={`${id}-judul`}>{judul}</h2>
-            {deskripsi ? <p>{deskripsi}</p> : null}
+            <h2 className="text-lg font-semibold text-slate-900" id={`${id}-judul`}>{judul}</h2>
+            {deskripsi ? <p className="mt-1 text-sm text-slate-500">{deskripsi}</p> : null}
           </div>
           <button
             aria-label="Tutup dialog"
