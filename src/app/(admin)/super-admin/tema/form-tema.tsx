@@ -95,18 +95,18 @@ export function FormTema({
   }
 
   return (
-    <form action={formAction} className="form-stack">
+    <form action={formAction} className="grid gap-4">
       <input name="id" type="hidden" value={awal?.id ?? ""} />
 
-      <section className="platform-card">
-        <div className="platform-card-head">
+      <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="border-b border-slate-200 px-5 py-4">
           <div>
             <h2>Informasi dasar</h2>
             <p>Identitas tema yang tampil di katalog dan dipilih desa.</p>
           </div>
         </div>
-        <div className="platform-card-body form-stack">
-          <div className="ui-form-grid">
+        <div className="p-5 grid gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <FormField
               defaultValue={awal?.name ?? ""}
               error={fieldErrors.name?.[0]}
@@ -211,18 +211,18 @@ export function FormTema({
         </div>
       </section>
 
-      <section className="platform-card">
-        <div className="platform-card-head">
+      <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="border-b border-slate-200 px-5 py-4">
           <div>
             <h2>Token tampilan</h2>
             <p>Warna dan susunan bawaan tema; desa dapat menimpa opsi yang diizinkan.</p>
           </div>
         </div>
-        <div className="platform-card-body form-stack">
+        <div className="p-5 grid gap-4">
           <div className="template-color-grid">
             {WARNA_TOKEN.map(([kunci, label]) => (
               <label className="form-field" key={kunci}>
-                <span className="form-label">{label}</span>
+                <span className="text-sm font-medium text-slate-700">{label}</span>
                 <span className="template-color-field">
                   <input
                     aria-label={label}
@@ -231,7 +231,7 @@ export function FormTema({
                     value={tokens[kunci]}
                   />
                   <input
-                    className="form-input"
+                    className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
                     maxLength={7}
                     name={kunci}
                     onChange={(event) => ubahToken(kunci, event.target.value)}
@@ -241,7 +241,7 @@ export function FormTema({
                   />
                 </span>
                 {fieldErrors[`tokens.${kunci}`]?.[0] ? (
-                  <span className="form-help" role="alert">
+                  <span className="text-xs text-slate-500" role="alert">
                     {fieldErrors[`tokens.${kunci}`]?.[0]}
                   </span>
                 ) : null}
@@ -249,7 +249,7 @@ export function FormTema({
             ))}
           </div>
 
-          <div className="ui-form-grid">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <FormField
               kind="select"
               label="Font judul"
@@ -340,8 +340,8 @@ export function FormTema({
         </div>
       </section>
 
-      <div className="platform-card">
-        <div className="platform-card-body form-stack">
+      <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="p-5 grid gap-4">
           {state.status === "error" ? (
             <p className="alert alert-error" role="alert">
               {state.message}
@@ -367,7 +367,7 @@ export function FormTema({
             ) : null}
           </div>
           {mode === "baru" ? (
-            <p className="form-help">
+            <p className="text-xs text-slate-500">
               Tema baru disimpan sebagai draf. Terbitkan dari halaman detail setelah konfigurasi
               diperiksa.
             </p>
