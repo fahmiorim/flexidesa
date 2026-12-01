@@ -4,7 +4,7 @@ import { useActionState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
-import { FormField } from "@/components/ui/form-field";
+import { FormField } from "@/components/ui/grid gap-1.5";
 import { createIdleActionState, type ActionState } from "@/lib/action-state";
 
 export interface PilihanPaketBaru {
@@ -38,12 +38,12 @@ export function FormTambahDesa({
   return (
     <form action={formAction} className="grid gap-4">
       {state.status === "error" ? (
-        <p className="alert alert-error" role="alert">
+        <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
           {state.message}
         </p>
       ) : null}
       {state.status === "success" ? (
-        <p className="alert alert-success" role="status">
+        <p className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800" role="status">
           {state.message}{" "}
           <ButtonLink href={`/super-admin/desa/${state.data.id}`} variant="secondary">
             Lihat desa
