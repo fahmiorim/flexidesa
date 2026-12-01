@@ -2,10 +2,14 @@ import type { ReactNode } from "react";
 
 export type StatTone = "ungu" | "biru" | "hijau" | "merah" | "oranye";
 
-/**
- * Grid ringkasan. Dipakai hanya pada halaman yang memang punya metrik —
- * bukan kewajiban untuk semua halaman.
- */
+const TONE: Record<StatTone, string> = {
+  ungu: "bg-violet-50 text-violet-700",
+  biru: "bg-blue-50 text-blue-700",
+  hijau: "bg-green-50 text-green-700",
+  merah: "bg-red-50 text-red-700",
+  oranye: "bg-amber-50 text-amber-700",
+};
+
 export function StatGrid({
   children,
   columns = 3,
@@ -17,21 +21,16 @@ export function StatGrid({
   className?: string;
   ariaLabel?: string;
 }) {
-  return (
-    <section
-      aria-label={ariaLabel}
-      className={`ui-stat-grid${className ? ` ${className}` : ""}`}
-      data-columns={columns === 3 ? undefined : String(columns)}
-    >
-      {children}
-    </section>
-  );
+  const cols: Record<number, string> = {
+    2: "sm:grid-cols-2",
+    3: "sm:grid-cols-2 xl:grid-cols-3",
+    4: "sm:grid-cols-2 xl:grid-cols-4",
+    5: "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5",
+    6: "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6",
+  };
+  return <section aria-label={ariaLabel} className={`grid grid-cols-1 gap-4 ${cols[columns]} ${className}`}>{children}</section>;
 }
 
-/**
- * Kartu KPI bersama. Varian `utama` memakai latar gradient untuk metrik
- * paling penting; metrik lain memakai kartu putih dengan garis aksen.
- */
 export function StatCard({
   label,
   value,
@@ -48,28 +47,20 @@ export function StatCard({
   icon?: ReactNode;
   tone?: StatTone;
   utama?: boolean;
-  /** Persentase 0–100 untuk bilah progres opsional. */
   progress?: number;
   className?: string;
 }) {
   return (
-    <article
-      className={`ui-stat${utama ? " is-utama" : ""}${className ? ` ${className}` : ""}`}
-      data-tone={tone}
-    >
-      <div className="ui-stat-head">
-        {icon ? (
-          <span aria-hidden="true" className="ui-stat-icon">
-            {icon}
-          </span>
-        ) : null}
-        <span className="ui-stat-label">{label}</span>
+    <article className={`rounded-xl border border-slate-200 bg-white p-5 shadow-sm ${utama ? "ring-1 ring-blue-100" : ""} ${className}`}>
+      <div className="flex items-center gap-3">
+        {icon ? <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${TONE[tone]}`}>{icon}</span> : null}
+        <span className="text-sm font-medium text-slate-500">{label}</span>
       </div>
-      <strong className="ui-stat-value">{value}</strong>
-      {note ? <small className="ui-stat-note">{note}</small> : null}
+      <strong className="mt-3 block text-2xl font-bold tracking-tight text-slate-900">{value}</strong>
+      {note ? <small className="mt-1 block text-xs text-slate-500">{note}</small> : null}
       {typeof progress === "number" ? (
-        <div className="ui-stat-meter" aria-hidden="true">
-          <span style={{ width: `${Math.min(100, Math.max(0, progress))}%` }} />
+        <div aria-hidden="true" className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
+          <span className="block h-full rounded-full bg-blue-600" style={{ width: `${Math.min(100, Math.max(0, progress))}%` }} />
         </div>
       ) : null}
     </article>
