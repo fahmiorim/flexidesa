@@ -5,9 +5,7 @@ import type { ReactNode } from "react";
 
 function nomorHalaman(aktif: number, total: number): (number | "elipsis")[] {
   if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1);
-  const nomor = [...new Set([1, total, aktif - 1, aktif, aktif + 1])]
-    .filter((item) => item >= 1 && item <= total)
-    .sort((a, b) => a - b);
+  const nomor = [...new Set([1, total, aktif - 1, aktif, aktif + 1])].filter((item) => item >= 1 && item <= total).sort((a, b) => a - b);
   const hasil: (number | "elipsis")[] = [];
   for (const item of nomor) {
     const sebelumnya = hasil[hasil.length - 1];
@@ -17,17 +15,6 @@ function nomorHalaman(aktif: number, total: number): (number | "elipsis")[] {
   return hasil;
 }
 
-/**
- * Pagination bersama.
- *
- * Dua mode: tautan (`hrefBase` + `hrefQuery`, untuk form GET server-side)
- * atau klik (`onPageChange`, untuk konsol client-side). Halaman tidak boleh
- * menulis kontrol pagination sendiri.
- *
- * Mode tautan memakai string, bukan fungsi: komponen ini `"use client"`,
- * jadi fungsi dari Server Component tidak bisa dikirim sebagai prop —
- * halaman Audit sempat 500 karena prop fungsi pembuat tautan yang lama.
- */
 export function Pagination({
   page,
   pageCount,
@@ -40,9 +27,7 @@ export function Pagination({
 }: {
   page: number;
   pageCount: number;
-  /** Path tanpa query, mis. "/super-admin/audit". */
   hrefBase?: string;
-  /** Query filter tanpa `page` dan tanpa "?" di depan, mis. "q=cari&desa=3". */
   hrefQuery?: string;
   onPageChange?: (page: number) => void;
   summary?: ReactNode;
@@ -51,65 +36,27 @@ export function Pagination({
 }) {
   if (pageCount <= 1 && !pageSize) return null;
   const halamanAktif = Math.min(Math.max(page, 1), Math.max(pageCount, 1));
-
-  /** Tautan halaman, meniru aturan lama: halaman 1 tanpa `page`, filter dipertahankan. */
   const tautanHalaman = (target: number): string => {
     if (!hrefBase) return "";
     if (target <= 1) return hrefQuery ? `${hrefBase}?${hrefQuery}` : hrefBase;
     return hrefQuery ? `${hrefBase}?${hrefQuery}&page=${target}` : `${hrefBase}?page=${target}`;
   };
-
   const kontrol = (target: number, isi: ReactNode, ariaLabel: string, nonaktif: boolean) => {
-    const className = `ui-page-button${target === halamanAktif ? " is-active" : ""}`;
+    const className = `inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-3 text-sm font-medium ${target === halamanAktif ? "border-blue-600 bg-blue-600 text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"} disabled:cursor-not-allowed disabled:opacity-40`;
     if (hrefBase) {
-      if (nonaktif) {
-        return (
-          <span aria-disabled="true" className={className} key={ariaLabel}>
-            {isi}
-          </span>
-        );
-      }
-      return (
-        <Link
-          aria-current={target === halamanAktif ? "page" : undefined}
-          aria-label={ariaLabel}
-          className={className}
-          href={tautanHalaman(target)}
-          key={ariaLabel}
-        >
-          {isi}
-        </Link>
-      );
+      if (nonaktif) return <span aria-disabled="true" className={`${className} opacity-40`} key={ariaLabel}>{isi}</span>;
+      return <Link aria-current={target === halamanAktif ? "page" : undefined} aria-label={ariaLabel} className={className} href={tautanHalaman(target)} key={ariaLabel}>{isi}</Link>;
     }
-    return (
-      <button
-        aria-current={target === halamanAktif ? "page" : undefined}
-        aria-label={ariaLabel}
-        className={className}
-        disabled={nonaktif}
-        key={ariaLabel}
-        onClick={() => onPageChange?.(target)}
-        type="button"
-      >
-        {isi}
-      </button>
-    );
+    return <button aria-current={target === halamanAktif ? "page" : undefined} aria-label={ariaLabel} className={className} disabled={nonaktif} key={ariaLabel} onClick={() => onPageChange?.(target)} type="button">{isi}</button>;
   };
-
   return (
-    <div className="ui-pagination">
-      <div className="ui-pagination-summary">{summary}</div>
-      <nav aria-label={label} className="ui-pagination-pages">
+    <div className="flex flex-col gap-3 border-t border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="text-sm text-slate-500">{summary}</div>
+      <nav aria-label={label} className="flex flex-wrap items-center gap-1">
         {kontrol(halamanAktif - 1, "‹", "Halaman sebelumnya", halamanAktif <= 1)}
-        {nomorHalaman(halamanAktif, pageCount).map((item, index) =>
-          item === "elipsis" ? (
-            <span aria-hidden="true" className="ui-pagination-ellipsis" key={`elipsis-${index}`}>
-              …
-            </span>
-          ) : (
-            kontrol(item, item, `Halaman ${item}`, false)
-          ),
-        )}
+        {nomorHalaman(halamanAktif, pageCount).map((item, index) => item === "elipsis"
+          ? <span aria-hidden="true" className="px-2 text-slate-400" key={`elipsis-${index}`}>…</span>
+          : kontrol(item, item, `Halaman ${item}`, false))}
         {kontrol(halamanAktif + 1, "›", "Halaman berikutnya", halamanAktif >= pageCount)}
       </nav>
       {pageSize}
