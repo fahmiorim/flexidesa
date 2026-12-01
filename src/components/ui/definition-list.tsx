@@ -1,11 +1,7 @@
 import type { ReactNode } from "react";
 
-/**
- * Daftar definisi (label → nilai) bersama untuk halaman detail/ringkasan.
- * Halaman tidak menulis `<dl>` beserta gayanya sendiri.
- */
 export function DefinitionList({ children }: { children: ReactNode }) {
-  return <dl className="ui-def">{children}</dl>;
+  return <dl className="divide-y divide-slate-100 rounded-lg border border-slate-200">{children}</dl>;
 }
 
 export function DefinitionItem({
@@ -15,14 +11,13 @@ export function DefinitionItem({
 }: {
   label: ReactNode;
   children: ReactNode;
-  /** Elemen ketiga opsional, mis. badge status di ujung baris. */
   extra?: ReactNode;
 }) {
   return (
-    <div className="ui-def-row">
-      <dt>{label}</dt>
-      <dd>{children}</dd>
-      {extra ? <div className="ui-def-extra">{extra}</div> : null}
+    <div className="grid gap-1 px-4 py-3 sm:grid-cols-[minmax(10rem,1fr)_2fr_auto] sm:items-center sm:gap-4">
+      <dt className="text-sm text-slate-500">{label}</dt>
+      <dd className="min-w-0 text-sm font-medium text-slate-800">{children}</dd>
+      {extra ? <div className="sm:text-right">{extra}</div> : null}
     </div>
   );
 }
