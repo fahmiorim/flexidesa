@@ -185,7 +185,7 @@ export default async function SuperAdminDetailTemaPage({ params }: Props) {
         {desa ? (
           <FormGantiTemplateDesa aksi={gantiTemplateDesaAction} desa={desa} id={template.id} />
         ) : (
-          <p className="form-help">Daftar desa belum tersedia.</p>
+          <p className="text-xs text-slate-500">Daftar desa belum tersedia.</p>
         )}
       </PlatformCard>
 
@@ -221,7 +221,7 @@ export default async function SuperAdminDetailTemaPage({ params }: Props) {
             ))}
           </ol>
         ) : (
-          <p className="form-help">Belum ada riwayat versi.</p>
+          <p className="text-xs text-slate-500">Belum ada riwayat versi.</p>
         )}
       </PlatformCard>
     </>
