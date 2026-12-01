@@ -209,7 +209,7 @@ export default async function SuperAdminDetailTemaPage({ params }: Props) {
           <ol className="grid gap-3">
             {versi.map((item, index) => (
               <li key={item.id}>
-                <span className={index === 0 ? "template-version is-current" : "template-version"}>
+                <span className={`inline-flex rounded-md px-2 py-1 text-xs font-semibold ${index === 0 ? "bg-blue-50 text-blue-700" : "bg-slate-100 text-slate-700"}`}>
                   v{item.version}
                 </span>
                 <div>
