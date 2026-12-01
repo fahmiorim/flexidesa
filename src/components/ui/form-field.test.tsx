@@ -12,7 +12,7 @@ describe("FormField", () => {
     const input = screen.getByLabelText("Nama");
     expect(input.tagName).toBe("INPUT");
     expect(input.getAttribute("placeholder")).toBe("Tulis nama");
-    expect(input.className).toContain("form-input");
+    expect(input.className).toContain("block w-full rounded-lg border border-slate-300");
   });
 
   it("merender select dengan opsi dan mengikat label", () => {

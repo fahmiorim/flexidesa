@@ -26,9 +26,9 @@ describe("FormDialog", () => {
     const batal = screen.getByRole("button", { name: "Batal", hidden: true });
     const simpan = screen.getByRole("button", { name: "Simpan", hidden: true });
 
-    expect(pemicu.className).toContain("button-primary");
+    expect(pemicu.className).toContain("bg-blue-600");
     expect(pemicu.getAttribute("type")).toBe("button");
-    expect(batal.className).toContain("button-secondary");
+    expect(batal.className).toContain("border-slate-300");
     expect(batal.getAttribute("type")).toBe("button");
     expect(simpan.getAttribute("type")).toBe("submit");
   });

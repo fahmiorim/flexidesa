@@ -69,8 +69,10 @@ describe("DialogFormTenant", () => {
       "konfirmasi",
     );
 
-    expect(html).toMatch(/<dialog aria-labelledby="([^"]+)"/);
-    expect(html).toMatch(/<h2 id="[^"]+">Konfirmasi purge<\/h2>/);
+    const idJudul = html.match(/<dialog aria-labelledby="([^"]+)"/)?.[1];
+    expect(idJudul).toBeTruthy();
+    expect(html).toMatch(/<h2[^>]*>Konfirmasi purge<\/h2>/);
+    expect(html).toContain(`id="${idJudul}">Konfirmasi purge</h2>`);
     expect(html).toContain('aria-label="Tutup dialog"');
   });
 });

@@ -38,12 +38,18 @@ export function FormTambahDesa({
   return (
     <form action={formAction} className="grid gap-4">
       {state.status === "error" ? (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+        <p
+          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+          role="alert"
+        >
           {state.message}
         </p>
       ) : null}
       {state.status === "success" ? (
-        <p className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800" role="status">
+        <p
+          className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800"
+          role="status"
+        >
           {state.message}{" "}
           <ButtonLink href={`/super-admin/desa/${state.data.id}`} variant="secondary">
             Lihat desa
@@ -66,14 +72,12 @@ export function FormTambahDesa({
         maxLength={10}
         name="code"
         pattern="[0-9]{10}"
-        inputMode="numeric"
         required
       />
       <FormField
         error={state.status === "error" ? state.fieldErrors?.domain?.[0] : undefined}
-        helpText="Kosongkan bila desa belum punya domain — subdomain platform dibuat otomatis."
+        helpText="Kosongkan bila desa belum punya domain — subdomain platform dibuat otomatis. Masukkan hostname saja, tanpa http:// atau https://."
         autoComplete="off"
-        helpText="Masukkan hostname saja, tanpa http:// atau https://."
         label="Domain (opsional)"
         maxLength={253}
         name="domain"

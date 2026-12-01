@@ -31,13 +31,13 @@ describe("ButtonLink", () => {
     );
     const tautan = screen.getByRole("link", { name: "Ke Penduduk" });
     expect(tautan.getAttribute("href")).toBe("/penduduk");
-    expect(tautan.className).toContain("button");
-    expect(tautan.className).toContain("button-ghost");
-    expect(tautan.className).toContain("button-sm");
+    expect(tautan.className).toContain("inline-flex");
+    expect(tautan.className).toContain("text-slate-600 hover:bg-slate-100");
+    expect(tautan.className).toContain("min-h-8 px-3 py-1.5 text-xs");
   });
 
   it("meneruskannya sebagai tautan biasa secara bawaan", () => {
     render(<ButtonLink href="/unduh">Unduh</ButtonLink>);
-    expect(screen.getByRole("link", { name: "Unduh" }).className).toContain("button-primary");
+    expect(screen.getByRole("link", { name: "Unduh" }).className).toContain("bg-blue-600");
   });
 });

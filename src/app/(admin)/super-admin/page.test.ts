@@ -247,19 +247,19 @@ describe("SuperAdminPage", () => {
 
     expect(html).toContain("Ringkasan");
     expect(html).toContain("Desa");
-    expect(html).toContain("Domain");
+    expect(html).toContain("Total domain");
     expect(html).toContain("Pengguna platform");
     expect(html).toContain("Pengguna desa");
     expect(html).toContain("1 aktif");
     expect(html).toContain("1 domain utama");
     expect(html).toContain("di 2 desa");
-    expect(html).toContain('ui-stat-value">7<');
+    expect(html).toContain('text-3xl font-bold tracking-tight text-slate-900">7</p>');
 
     expect(html).toContain("Kesehatan platform");
     expect(html).toContain("Terhubung");
     expect(html).toContain("12 ms");
     expect(html).toContain("SSL aktif");
-    expect(html).toContain("2 dari 2");
+    expect(html).toContain("2 / 2");
     expect(html).toContain("DNS normal");
     expect(html).toContain("Semua sertifikat aktif");
 
@@ -424,7 +424,7 @@ describe("SuperAdminPage", () => {
     const html = await muatHalaman();
 
     expect(html).toContain("Perlu perhatian");
-    expect(html).toContain("Tidak ada yang perlu perhatian");
+    expect(html).toContain("Tidak ada temuan yang memerlukan perhatian saat ini.");
     expect(html).not.toContain("tanpa domain");
     expect(html).not.toContain("tanpa tema");
     expect(html).not.toContain("desa nonaktif");
