@@ -14,13 +14,13 @@
  *   spesifisitas yang sama.
  *
  * Bahasa visualnya mengikuti beranda: kanvas gelap bertoken, pita/hero
- * bergradasi teal dengan sorot amber, bagian bergaris rambut (bukan kotak
+ * datar dengan sorot amber hemat, bagian bergaris rambut (bukan kotak
  * kartu), daftar bernomor, dan aksen amber untuk aksi/hari aktif.
  */
 
 /* ---------- Kanvas & tipografi ---------- */
 main[data-tema="samudra"][class*="site"] {
-  background: var(--public-background, #06202a) !important;
+  background: color-mix(in srgb, var(--public-background, #06202a) 25%, #06202a) !important;
   color: var(--public-text, #e6f4f1) !important;
 }
 
@@ -29,6 +29,7 @@ main[data-tema="samudra"] h2,
 main[data-tema="samudra"] h3,
 main[data-tema="samudra"] h4 {
   letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--public-text, #e6f4f1) !important;
 }
 
@@ -62,22 +63,7 @@ main[data-tema="samudra"] [class*="container"] {
 main[data-tema="samudra"] > section[class*="hero"]:not([data-hero]) {
   border-radius: 0 !important;
   border-bottom: 1px solid color-mix(in srgb, var(--public-accent, #f59e0b) 45%, transparent);
-  background:
-    radial-gradient(
-      circle at 82% 12%,
-      color-mix(in srgb, var(--public-accent, #f59e0b) 26%, transparent),
-      transparent 46%
-    ),
-    radial-gradient(
-      circle at 12% 90%,
-      color-mix(in srgb, var(--public-primary, #0e7a6d) 55%, transparent),
-      transparent 55%
-    ),
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--public-secondary, #083344) 94%, black),
-      color-mix(in srgb, var(--public-primary, #0e7a6d) 62%, black)
-    ) !important;
+  background: color-mix(in srgb, var(--public-secondary, #083344) 30%, #04121a) !important;
   background-position: center !important;
   background-size: cover !important;
   color: #f4fbfa !important;
@@ -152,7 +138,7 @@ main[data-tema="samudra"]
   ) {
   background: transparent !important;
   border: 0 !important;
-  border-top: 2px solid color-mix(in srgb, var(--public-primary, #0e7a6d) 55%, transparent) !important;
+  border-top: 1px solid color-mix(in srgb, var(--public-text, #e6f4f1) 16%, transparent) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 1.1rem 0 1.25rem !important;
@@ -285,21 +271,17 @@ main[data-tema="samudra"] [class*="tabs"] :is([class*="active"], [class*="select
 
 /* ---------- Kalender agenda ---------- */
 main[data-tema="samudra"] [class*="calendarGrid"] {
-  background: var(--public-surface, #0f2b36) !important;
+  background: color-mix(in srgb, var(--public-surface, #0f2b36) 25%, #0f2b36) !important;
   border-color: color-mix(in srgb, var(--public-text, #e6f4f1) 14%, transparent) !important;
 }
 
 main[data-tema="samudra"] [class*="calendarGrid"] > b {
-  background: color-mix(
-    in srgb,
-    var(--public-text, #e6f4f1) 8%,
-    var(--public-surface, #0f2b36)
-  ) !important;
+  background: color-mix(in srgb, var(--public-text, #e6f4f1) 8%, #0f2b36) !important;
   color: var(--public-text, #e6f4f1) !important;
 }
 
 main[data-tema="samudra"] [class*="calendarGrid"] > :is(span, a) {
-  background: var(--public-surface, #0f2b36) !important;
+  background: color-mix(in srgb, var(--public-surface, #0f2b36) 25%, #0f2b36) !important;
   border-color: color-mix(in srgb, var(--public-text, #e6f4f1) 12%, transparent) !important;
   color: var(--public-text, #e6f4f1) !important;
 }
@@ -331,7 +313,7 @@ main[data-tema="samudra"] :is([class*="table"], [class*="Table"]) th {
 }
 
 main[data-tema="samudra"] :is(input, select, textarea) {
-  background: var(--public-surface, #0f2b36) !important;
+  background: color-mix(in srgb, var(--public-surface, #0f2b36) 25%, #0f2b36) !important;
   border: 1px solid color-mix(in srgb, var(--public-text, #e6f4f1) 18%, transparent) !important;
   border-radius: 0.55rem !important;
   color: var(--public-text, #e6f4f1) !important;
@@ -342,8 +324,8 @@ main[data-tema="samudra"] :is(input, textarea)::placeholder {
 }
 
 main[data-tema="samudra"] :is(input, select, textarea):focus {
-  outline: 2px solid color-mix(in srgb, var(--public-accent, #f59e0b) 55%, transparent);
-  outline-offset: 1px;
+  outline: 2px solid var(--public-accent, #f59e0b);
+  outline-offset: 2px;
 }
 
 main[data-tema="samudra"] img {
@@ -368,7 +350,7 @@ main[data-tema="samudra"] :is([class*="empty"], [class*="kosong"]) {
 main[data-tema="samudra"] [class*="tabs"] {
   background: transparent !important;
   border: 0 !important;
-  border-top: 2px solid color-mix(in srgb, var(--public-primary, #0e7a6d) 55%, transparent) !important;
+  border-top: 1px solid color-mix(in srgb, var(--public-text, #e6f4f1) 16%, transparent) !important;
   border-bottom: 1px solid color-mix(in srgb, var(--public-text, #e6f4f1) 16%, transparent) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -474,7 +456,7 @@ main[data-tema="samudra"] :is([class*="help"], [class*="notify"]) > a {
 main[data-tema="samudra"] [class*="sectionNav"] {
   background: transparent !important;
   border: 0 !important;
-  border-top: 2px solid color-mix(in srgb, var(--public-primary, #0e7a6d) 55%, transparent) !important;
+  border-top: 1px solid color-mix(in srgb, var(--public-text, #e6f4f1) 16%, transparent) !important;
   border-bottom: 1px solid color-mix(in srgb, var(--public-text, #e6f4f1) 16%, transparent) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -505,7 +487,7 @@ main[data-tema="samudra"]
   ) {
   background: transparent !important;
   border: 0 !important;
-  border-top: 2px solid color-mix(in srgb, var(--public-primary, #0e7a6d) 55%, transparent) !important;
+  border-top: 1px solid color-mix(in srgb, var(--public-text, #e6f4f1) 16%, transparent) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 1.1rem 0 1.25rem !important;
@@ -576,7 +558,7 @@ main[data-tema="samudra"] [class*="pitaIdm"] {
 main[data-tema="samudra"] :is([class*="Tabs"], [class*="Tab"]) {
   background-color: transparent !important;
   border: 0 !important;
-  border-top: 2px solid color-mix(in srgb, var(--public-primary, #0e7a6d) 55%, transparent) !important;
+  border-top: 1px solid color-mix(in srgb, var(--public-text, #e6f4f1) 16%, transparent) !important;
   border-bottom: 1px solid color-mix(in srgb, var(--public-text, #e6f4f1) 16%, transparent) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -679,13 +661,8 @@ main[data-tema="samudra"] :is([class*="table"], [class*="Table"]) :is(th, td) {
 /* Visi & misi: baris misi buatan Arunika (kayu ungu + gradasi terang) menjadi
    daftar editorial Samudra; ikon bernomor dipadatkan ke teks. */
 main[data-tema="samudra"] [class*="visionBanner"] {
-  background-image: linear-gradient(
-    95deg,
-    color-mix(in srgb, var(--public-background, #06202a) 96%, black) 0%,
-    color-mix(in srgb, var(--public-secondary, #0e7a6d) 58%, var(--public-background, #06202a)) 58%,
-    color-mix(in srgb, var(--public-primary, #0e7a6d) 72%, var(--public-background, #06202a)) 100%
-  ) !important;
-  background-color: var(--public-background, #06202a) !important;
+  background-image: none !important;
+  background-color: color-mix(in srgb, var(--public-background, #06202a) 25%, #06202a) !important;
   border-radius: 0 !important;
 }
 main[data-tema="samudra"] [class*="visionQuote"] {
@@ -724,14 +701,14 @@ main[data-tema="samudra"] [class*="callout"] {
   background: transparent !important;
   background-image: none !important;
   border: none !important;
-  border-top: 2px solid var(--public-secondary, #0e7a6d) !important;
+  border-top: 1px solid color-mix(in srgb, var(--public-text, #e6f4f1) 16%, transparent) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 main[data-tema="samudra"] [class*="target"] {
-  border-color: var(--public-secondary, #0e7a6d) !important;
-  background: var(--public-background, #06202a) !important;
-  box-shadow: inset 0 0 0 8px color-mix(in srgb, var(--public-text, #e6f4f1) 12%, transparent) !important;
+  border-color: color-mix(in srgb, var(--public-text, #e6f4f1) 16%, transparent) !important;
+  background: color-mix(in srgb, var(--public-background, #06202a) 25%, #06202a) !important;
+  box-shadow: none !important;
 }
 main[data-tema="samudra"] [class*="callout"] > a {
   background: var(--public-accent, #f59e0b) !important;
@@ -746,7 +723,7 @@ main[data-tema="samudra"]
   background: transparent !important;
   background-image: none !important;
   border: none !important;
-  border-top: 2px solid var(--public-secondary, #0e7a6d) !important;
+  border-top: 1px solid color-mix(in srgb, var(--public-text, #e6f4f1) 16%, transparent) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
@@ -993,7 +970,7 @@ main[data-tema="samudra"] [class*="categoryInfo"] > b * {
 
 /* ---------- Statistik: lubang donat dan angka di tengah ---------- */
 main[data-tema="samudra"] [class*="genderChart"]:before {
-  background: var(--public-surface, #0f2b36) !important;
+  background: color-mix(in srgb, var(--public-surface, #0f2b36) 25%, #0f2b36) !important;
 }
 main[data-tema="samudra"] [class*="genderChart"] strong {
   color: var(--public-text, #e6f4f1) !important;

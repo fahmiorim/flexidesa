@@ -1,10 +1,11 @@
 /*
- * Cakrawala — modern terang: permukaan bersih, kartu membulat, pil aksi
- * bergradasi, dan hero foto gelap yang kontras.
+ * Cakrawala — modern terang: permukaan bersih, kartu putih berbingkai
+ * rambut dengan bayangan lembut, pil aksi datar, dan hero foto gelap
+ * yang kontras.
  *
  * Identitasnya dibedakan dari Arunika (kartu bertumpuk ungu) dan Samudra
- * (gelap total): kanvas terang keabu-abuan, kartu putih beradius 20px dengan
- * bayangan halus, aksen emerald bergradasi ke hijau hutan dengan sentuhan emas fajar dari token tenant,
+ * (gelap total): kanvas terang keabu-abuan, kartu putih beradius token
+ * dengan bayangan halus, aksen emerald yang hemat dengan sentuhan emas fajar dari token tenant,
  * dan tipografi sans modern untuk semua tajuk. Komponen native memakai
  * kelas paket ini; halaman lain memakai cakrawala-publik.css.
  */
@@ -17,28 +18,28 @@
   --ck-muted: color-mix(in srgb, var(--public-text, #15241f) 64%, transparent);
   --ck-accent: var(--public-accent, #0b7a5f);
   --ck-accent-2: var(--public-secondary, #063d31);
+  --ck-gelap: #063d31;
+  --ck-panel: color-mix(in srgb, var(--ck-accent) 30%, var(--ck-gelap));
+  --ck-panel-pekat: color-mix(in srgb, var(--ck-accent-2) 30%, var(--ck-gelap));
   --ck-surface: var(--public-surface, #ffffff);
   --ck-bg: var(--public-background, #f6f4ec);
   --ck-line: color-mix(in srgb, var(--public-text, #15241f) 10%, transparent);
-  --ck-shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 16px 40px -16px rgb(16 24 40 / 0.16);
+  --ck-shadow: 0 12px 32px -24px color-mix(in srgb, var(--ck-accent) 48%, transparent);
   --ck-radius: var(--public-radius, 20px);
-  --ck-gaya-kepala: var(--public-heading-font, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+  --ck-gaya-kepala: var(
+    --public-heading-font,
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif
+  );
 }
 
 .tema {
   min-height: 100%;
-  background:
-    radial-gradient(
-      1100px 480px at 85% -120px,
-      color-mix(in srgb, var(--ck-accent) 9%, transparent),
-      transparent 65%
-    ),
-    radial-gradient(
-      900px 420px at -10% 30%,
-      color-mix(in srgb, var(--ck-accent-2) 8%, transparent),
-      transparent 60%
-    ),
-    var(--ck-bg);
+  background: var(--ck-bg);
   color: var(--ck-ink);
   font-family:
     Inter,
@@ -57,10 +58,11 @@
   font-family: var(--ck-gaya-kepala);
   font-weight: 800;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .tema :global(:focus-visible) {
-  outline: 3px solid color-mix(in srgb, var(--ck-accent) 55%, transparent);
+  outline: 2px solid var(--ck-accent);
   outline-offset: 2px;
 }
 
@@ -68,7 +70,7 @@
   width: min(1240px, calc(100% - 48px));
   margin-inline: auto;
   min-width: 0;
-  padding: 0 0 3.5rem;
+  padding: 0 0 3rem;
 }
 
 .rubrik {
@@ -135,23 +137,13 @@
   min-height: clamp(30rem, 62vh, 36rem);
   margin-top: 1.25rem;
   padding: clamp(2rem, 5vw, 4rem);
-  border-radius: 28px;
+  border-radius: var(--ck-radius);
   background:
     linear-gradient(180deg, rgb(8 13 20 / 0.12) 0%, rgb(8 13 20 / 0.5) 100%),
     url("./assets/cakrawala-landscape.svg") center / cover no-repeat,
-    radial-gradient(
-      700px 320px at 88% 0%,
-      color-mix(in srgb, var(--ck-accent) 55%, transparent),
-      transparent 65%
-    ),
-    radial-gradient(
-      560px 300px at 0% 100%,
-      color-mix(in srgb, var(--ck-accent-2) 60%, transparent),
-      transparent 60%
-    ),
-    linear-gradient(135deg, #063d31 0%, color-mix(in srgb, var(--ck-accent) 55%, #063d31) 100%);
+    linear-gradient(135deg, #063d31 0%, var(--ck-panel) 100%);
   color: #fff;
-  box-shadow: 0 32px 70px -28px rgb(16 24 40 / 0.45);
+  box-shadow: 0 24px 48px -24px rgb(16 24 40 / 0.35);
 }
 
 .heroFotoBg {
@@ -342,12 +334,13 @@
 /* ---------- Beranda: kartu statistik + kabar ---------- */
 .beranda {
   display: grid;
-  gap: 2.25rem;
+  gap: 1.5rem;
   padding-top: 1.5rem;
 }
 
 .edisi {
   padding: 1.35rem 1.6rem;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
   border-radius: var(--ck-radius);
   background: var(--ck-surface);
   box-shadow: var(--ck-shadow);
@@ -385,16 +378,9 @@
 
 .edisiAngka > div {
   padding: 1rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
   border-radius: 16px;
-  background: color-mix(in srgb, var(--ck-accent) 6%, var(--ck-surface));
-}
-
-.edisiAngka > div:last-child {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--ck-accent) 14%, var(--ck-surface)),
-    color-mix(in srgb, var(--ck-accent-2) 12%, var(--ck-surface))
-  );
+  background: var(--ck-surface);
 }
 
 .edisiAngka dt {
@@ -431,7 +417,8 @@
 .utama {
   min-width: 0;
   padding: 1.6rem;
-  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
+  border-radius: var(--ck-radius);
   background: var(--ck-surface);
   box-shadow: var(--ck-shadow);
 }
@@ -468,7 +455,7 @@
   aspect-ratio: 16 / 9.4;
   overflow: hidden;
   border-radius: 18px;
-  background: color-mix(in srgb, var(--ck-accent) 8%, var(--ck-surface));
+  background: color-mix(in srgb, var(--ck-ink) 6%, var(--ck-surface));
 }
 
 .utamaFoto span {
@@ -514,8 +501,9 @@
   gap: 0.9rem;
   align-items: center;
   padding: 0.95rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
   border-radius: 16px;
-  background: color-mix(in srgb, var(--ck-bg) 70%, var(--ck-surface));
+  background: var(--ck-surface);
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease;
@@ -561,7 +549,8 @@
 
 .pengumuman {
   padding: 1.6rem;
-  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
+  border-radius: var(--ck-radius);
   background: var(--ck-surface);
   box-shadow: var(--ck-shadow);
 }
@@ -612,14 +601,10 @@
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
   padding: clamp(1.6rem, 3.5vw, 2.6rem);
-  border-radius: 24px;
-  background: linear-gradient(
-    125deg,
-    color-mix(in srgb, var(--ck-accent) 88%, #000) 0%,
-    var(--ck-accent-2) 100%
-  );
+  border-radius: var(--ck-radius);
+  background: linear-gradient(125deg, var(--ck-panel) 0%, var(--ck-panel-pekat) 100%);
   color: #fff;
-  box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--ck-accent) 55%, transparent);
+  box-shadow: 0 24px 48px -24px rgb(16 24 40 / 0.3);
 }
 
 .sambutan .rubrik {
@@ -661,7 +646,8 @@
 .layanan,
 .profil {
   padding: clamp(1.4rem, 3vw, 2.2rem);
-  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
+  border-radius: var(--ck-radius);
   background: var(--ck-surface);
   box-shadow: var(--ck-shadow);
 }
@@ -672,7 +658,6 @@
   gap: 0.9rem;
   margin-top: 0;
 }
-
 
 .layananDaftar::after {
   content: "";
@@ -691,8 +676,9 @@
   align-items: center;
   height: 100%;
   padding: 1.15rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
   border-radius: 18px;
-  background: color-mix(in srgb, var(--ck-bg) 70%, var(--ck-surface));
+  background: var(--ck-surface);
   color: inherit;
   transition:
     transform 0.18s ease,
@@ -710,7 +696,7 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--ck-accent), var(--ck-accent-2));
+  background: var(--ck-panel);
   color: #fff;
   font-size: 0.78rem;
 }
@@ -769,8 +755,9 @@
   gap: 0.25rem;
   height: 100%;
   padding: 1.1rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
   border-radius: 18px;
-  background: color-mix(in srgb, var(--ck-bg) 70%, var(--ck-surface));
+  background: var(--ck-surface);
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease;
@@ -802,7 +789,7 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 14px;
-  background: color-mix(in srgb, var(--ck-accent) 8%, var(--ck-surface));
+  background: color-mix(in srgb, var(--ck-ink) 6%, var(--ck-surface));
 }
 
 .pitaFoto a img {
@@ -832,6 +819,7 @@
   gap: 0.7rem 1rem;
   align-items: center;
   padding: 1.2rem 1.4rem;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
   border-radius: var(--ck-radius);
   background: var(--ck-surface);
   box-shadow: var(--ck-shadow);
@@ -857,8 +845,9 @@
 .tautanTerkait a {
   display: inline-flex;
   padding: 0.5rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--ck-bg) 75%, var(--ck-surface));
+  background: var(--ck-surface);
   color: var(--ck-ink);
   font-size: 0.84rem;
   font-weight: 700;
@@ -1049,7 +1038,11 @@
 }
 
 .dossierKepala h1 em {
-  background: linear-gradient(92deg, var(--ck-accent), var(--ck-accent-2));
+  background: linear-gradient(
+    92deg,
+    color-mix(in srgb, var(--ck-accent) 35%, var(--ck-gelap)),
+    color-mix(in srgb, var(--ck-accent-2) 35%, var(--ck-gelap))
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1073,8 +1066,8 @@
   width: 100%;
   height: auto;
   aspect-ratio: 12 / 5;
-  border-radius: 24px;
-  box-shadow: 0 32px 70px -30px rgb(16 24 40 / 0.4);
+  border-radius: var(--ck-radius);
+  box-shadow: 0 24px 48px -24px rgb(16 24 40 / 0.25);
 }
 
 .dossierFig figcaption,
@@ -1096,6 +1089,7 @@
   position: sticky;
   top: 5.2rem;
   padding: 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
   border-radius: var(--ck-radius);
   background: var(--ck-surface);
   box-shadow: var(--ck-shadow);
@@ -1154,7 +1148,8 @@
 .dossierBagian {
   scroll-margin-top: 6rem;
   padding: clamp(1.5rem, 3vw, 2.2rem);
-  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
+  border-radius: var(--ck-radius);
   background: var(--ck-surface);
   box-shadow: var(--ck-shadow);
 }
@@ -1214,8 +1209,9 @@
 .faktaBaris > div,
 .berkasBaris > div {
   padding: 1rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
   border-radius: 16px;
-  background: color-mix(in srgb, var(--ck-accent) 6%, var(--ck-surface));
+  background: var(--ck-surface);
 }
 
 .faktaBaris dt,
@@ -1245,11 +1241,7 @@
   margin: 0 0 1.3rem;
   padding: clamp(1.3rem, 3vw, 2rem);
   border-radius: 18px;
-  background: linear-gradient(
-    125deg,
-    color-mix(in srgb, var(--ck-accent) 88%, #000),
-    var(--ck-accent-2)
-  );
+  background: linear-gradient(125deg, var(--ck-panel), var(--ck-panel-pekat));
   color: #fff;
   font-size: clamp(1.3rem, 2.4vw, 1.8rem);
   font-weight: 700;
@@ -1270,8 +1262,9 @@
   gap: 0.85rem;
   align-items: start;
   padding: 1rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
   border-radius: 16px;
-  background: color-mix(in srgb, var(--ck-bg) 70%, var(--ck-surface));
+  background: var(--ck-surface);
   background-image: url("./assets/icon-potensi.svg");
   background-position: right 12px bottom 10px;
   background-repeat: no-repeat;
@@ -1285,7 +1278,7 @@
   width: 2.2rem;
   height: 2.2rem;
   border-radius: 11px;
-  background: linear-gradient(135deg, var(--ck-accent), var(--ck-accent-2));
+  background: var(--ck-panel);
   color: #fff;
   font-size: 0.74rem;
 }
@@ -1361,7 +1354,7 @@
   aspect-ratio: 3 / 2;
   object-fit: cover;
   border-radius: 16px;
-  background: color-mix(in srgb, var(--ck-accent) 8%, var(--ck-surface));
+  background: color-mix(in srgb, var(--ck-ink) 6%, var(--ck-surface));
 }
 
 .tema :global(img) {
@@ -1374,6 +1367,7 @@
 .konten :global([class*="card"]),
 .konten :global([class*="Panel"]),
 .konten :global([class*="panel"]) {
+  border: 1px solid color-mix(in srgb, var(--ck-ink) 14%, transparent);
   border-radius: var(--ck-radius);
   box-shadow: var(--ck-shadow);
 }
@@ -1520,14 +1514,14 @@
   margin-inline: auto;
 }
 .surfaceProfil {
-  padding-bottom: 4rem;
+  padding-bottom: 3rem;
 }
 .surfaceProfil > :global(section:first-child),
 .surfaceKonten > :global(section:first-child),
 .surfaceData > :global(section:first-child),
 .surfaceMedia > :global(section:first-child),
 .surfaceLayanan > :global(section:first-child) {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 .surfaceKonten > :global(section:not(:first-child)),
 .surfaceData > :global(section:not(:first-child)),
@@ -1542,14 +1536,14 @@
   gap: var(--ck-surface-gap);
 }
 .surfaceMedia {
-  padding-bottom: 4.5rem;
+  padding-bottom: 3rem;
 }
 .surfaceMedia :global([class*="__galleryGrid"]),
 .surfaceMedia :global([class*="__photoGrid"]) {
   gap: 1rem;
 }
 .surfaceLayanan {
-  padding-bottom: 4rem;
+  padding-bottom: 3rem;
 }
 .surfaceLayanan :global([class*="__serviceGrid"]),
 .surfaceLayanan :global([class*="__layananGrid"]) {

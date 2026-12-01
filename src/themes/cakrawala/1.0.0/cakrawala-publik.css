@@ -14,11 +14,16 @@
  *   spesifisitas yang sama.
  *
  * Bahasa visualnya mengikuti beranda: kanvas kertas terang bertoken, tajuk
- * serif, bagian bergaris rambut (bukan kotak kartu), daftar bernomor, dan
+ * sans, bagian bergaris rambut (bukan kotak kartu), daftar bernomor, dan
  * aksen emerald untuk aksi/hari aktif.
  */
 
 /* ---------- Kanvas & tipografi ---------- */
+main[data-tema="cakrawala"] {
+  --ck-tombol: color-mix(in srgb, var(--public-accent, #0b7a5f) 25%, #063d31);
+  --ck-tombol-hover: color-mix(in srgb, var(--public-accent, #0b7a5f) 32%, #063d31);
+}
+
 main[data-tema="cakrawala"][class*="site"] {
   background: var(--public-background, #f6f4ec) !important;
   color: var(--public-text, #15241f) !important;
@@ -26,6 +31,7 @@ main[data-tema="cakrawala"][class*="site"] {
 
 main[data-tema="cakrawala"] :is(h1, h2, h3, h4):not([data-native] *) {
   letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--public-text, #15241f) !important;
 }
 
@@ -59,22 +65,12 @@ main[data-tema="cakrawala"] > section[class*="hero"]:not([data-hero]) {
   width: min(1240px, calc(100% - 48px)) !important;
   margin: 1.25rem auto 0 !important;
   padding: clamp(2.2rem, 5vw, 3.6rem) clamp(1.4rem, 4vw, 3rem) !important;
-  border: 0 !important;
+  border: 1px solid color-mix(in srgb, var(--public-text, #15241f) 14%, transparent) !important;
   border-radius: var(--public-radius, 28px) !important;
-  background:
-    radial-gradient(
-      circle at 82% 8%,
-      color-mix(in srgb, var(--public-accent, #0b7a5f) 22%, transparent),
-      transparent 48%
-    ),
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--public-accent, #0b7a5f) 14%, var(--public-surface, #ffffff)),
-      var(--public-surface, #ffffff)
-    ) !important;
+  background: var(--public-surface, #ffffff) !important;
   background-position: center !important;
   background-size: cover !important;
-  box-shadow: 0 24px 55px -24px rgb(16 24 40 / 0.28) !important;
+  box-shadow: 0 12px 32px -24px rgb(16 24 40 / 0.1) !important;
   color: var(--public-text, #15241f) !important;
 }
 
@@ -146,11 +142,9 @@ main[data-tema="cakrawala"]
     [class*="featured"]
   ) {
   background: var(--public-surface, #ffffff) !important;
-  border: 1px solid color-mix(in srgb, var(--public-text, #15241f) 7%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--public-text, #15241f) 14%, transparent) !important;
   border-radius: var(--public-radius, 20px) !important;
-  box-shadow:
-    0 1px 2px rgb(16 24 40 / 0.05),
-    0 16px 40px -16px rgb(16 24 40 / 0.14) !important;
+  box-shadow: 0 12px 32px -24px rgb(16 24 40 / 0.1) !important;
   padding: 1.4rem 1.5rem !important;
 }
 
@@ -224,8 +218,8 @@ main[data-tema="cakrawala"]
     [class*="readButton"],
     [class*="download"]
   ) {
-  background: var(--public-accent, #0b7a5f) !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
+  border-color: var(--ck-tombol) !important;
   color: #fffdf8 !important;
   box-shadow: none !important;
 }
@@ -237,7 +231,7 @@ main[data-tema="cakrawala"]
     [class*="primaryAction"],
     [class*="readButton"]
   ):hover {
-  background: color-mix(in srgb, var(--public-accent, #0b7a5f) 82%, white) !important;
+  background: var(--ck-tombol-hover) !important;
   color: #fffdf8 !important;
 }
 
@@ -249,8 +243,8 @@ main[data-tema="cakrawala"] [class*="filters"] > button {
 }
 
 main[data-tema="cakrawala"] [class*="filters"] > button[class*="selected"] {
-  background: var(--public-accent, #0b7a5f) !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
+  border-color: var(--ck-tombol) !important;
   color: #fffdf8 !important;
 }
 
@@ -265,8 +259,8 @@ main[data-tema="cakrawala"] :is([class*="pagination"], [class*="Pagination"]) a 
 main[data-tema="cakrawala"]
   :is([class*="pagination"], [class*="Pagination"])
   :is(a[class*="active"], a[class*="Active"]) {
-  background: var(--public-accent, #0b7a5f) !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
+  border-color: var(--ck-tombol) !important;
   color: #fffdf8 !important;
   font-weight: 800;
 }
@@ -301,11 +295,11 @@ main[data-tema="cakrawala"] [class*="calendarGrid"] > :is(span, a) {
 }
 
 main[data-tema="cakrawala"] [class*="calendarGrid"] i {
-  background: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
 }
 
 main[data-tema="cakrawala"] [class*="calendarGrid"] [class*="selected"] {
-  background: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
   color: #fffdf8 !important;
   box-shadow: none !important;
 }
@@ -338,8 +332,8 @@ main[data-tema="cakrawala"] :is(input, textarea)::placeholder {
 }
 
 main[data-tema="cakrawala"] :is(input, select, textarea):focus {
-  outline: 2px solid color-mix(in srgb, var(--public-accent, #0b7a5f) 55%, transparent);
-  outline-offset: 1px;
+  outline: 2px solid var(--public-accent, #0b7a5f);
+  outline-offset: 2px;
 }
 
 main[data-tema="cakrawala"] img:not([data-native] *) {
@@ -435,8 +429,8 @@ main[data-tema="cakrawala"] [class*="selectedPanel"] > p {
 }
 
 main[data-tema="cakrawala"] [class*="quick"] > a {
-  background: var(--public-accent, #0b7a5f) !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
+  border-color: var(--ck-tombol) !important;
   color: #fffdf8 !important;
 }
 
@@ -527,8 +521,8 @@ main[data-tema="cakrawala"] :is([class*="badge"], [class*="chip"], [class*="phon
 
 /* Tombol peta/aplikasi eksternal. */
 main[data-tema="cakrawala"] [class*="mapAction"] {
-  background: var(--public-accent, #0b7a5f) !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
+  border-color: var(--ck-tombol) !important;
   color: #fffdf8 !important;
 }
 
@@ -657,16 +651,16 @@ main[data-tema="cakrawala"] :is([class*="icon"], [class*="Icon"]) {
 
 main[data-tema="cakrawala"]
   :is([class*="submit"], [class*="Send"], [class*="btn"], [class*="Btn"]) {
-  background: var(--public-accent, #0b7a5f) !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
+  border-color: var(--ck-tombol) !important;
   color: #fffdf8 !important;
   border-radius: 999px !important;
 }
 
 /* Blok ajakan menutup halaman: tombol aksen emerald. */
 main[data-tema="cakrawala"] :is([class*="bottomCta"], [class*="cta"]) a {
-  background: var(--public-accent, #0b7a5f) !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
+  border-color: var(--ck-tombol) !important;
   border-radius: 999px !important;
   color: #fffdf8 !important;
 }
@@ -693,8 +687,8 @@ main[data-tema="cakrawala"] [class*="visionQuote"] {
 }
 main[data-tema="cakrawala"] [class*="visionQuote"] > b,
 main[data-tema="cakrawala"] [class*="visionQuote"] > i {
-  color: var(--public-accent, #0b7a5f) !important;
-  background: var(--public-accent, #0b7a5f) !important;
+  color: var(--ck-tombol) !important;
+  background: var(--ck-tombol) !important;
 }
 main[data-tema="cakrawala"] [class*="missionList"] li {
   background: transparent !important;
@@ -733,7 +727,7 @@ main[data-tema="cakrawala"] [class*="target"] {
   box-shadow: inset 0 0 0 8px color-mix(in srgb, var(--public-text, #15241f) 12%, transparent) !important;
 }
 main[data-tema="cakrawala"] [class*="callout"] > a {
-  background: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
   background-image: none !important;
   color: #fffdf8 !important;
 }
@@ -768,7 +762,7 @@ main[data-tema="cakrawala"] :is([class*="quoteCard"], [class*="galleryHeading"])
 }
 main[data-tema="cakrawala"] [class*="timelineNode"] {
   background: var(--public-secondary, #0b7a5f) !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  border-color: var(--ck-tombol) !important;
 }
 main[data-tema="cakrawala"] [class*="timelineYear"] {
   background: transparent !important;
@@ -783,9 +777,9 @@ main[data-tema="cakrawala"] [class*="timelineItem"] {
 
 /* Blok ajakan penutup halaman bergaya kartu sorot ungu di Arunika. */
 main[data-tema="cakrawala"] [class*="callout"] > a {
-  background: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
   background-image: none !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  border-color: var(--ck-tombol) !important;
   color: #fffdf8 !important;
   border-radius: 999px !important;
 }
@@ -795,9 +789,9 @@ main[data-tema="cakrawala"] [class*="callout"] > a {
 main[data-tema="cakrawala"]
   :is([class*="sectionHead"], [class*="filter"], [class*="actions"], [class*="heroActions"])
   button {
-  background: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
   background-image: none !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  border-color: var(--ck-tombol) !important;
   border-radius: 999px !important;
   color: #fffdf8 !important;
 }
@@ -814,9 +808,9 @@ main[data-tema="cakrawala"] [class*="printButton"] {
 /* Kotak kosong dengan tombol ajakan (mis. "Hubungi Pemerintah Desa"). */
 main[data-tema="cakrawala"] [class*="emptyState"] > a,
 main[data-tema="cakrawala"] [class*="empty"] > a {
-  background: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
   background-image: none !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  border-color: var(--ck-tombol) !important;
   border-radius: 999px !important;
   color: #fffdf8 !important;
 }
@@ -843,9 +837,9 @@ main[data-tema="cakrawala"] :is(h1, h2, h3) > span:first-child {
 
 /* Spanduk ajakan di dasar halaman (galeri, pengumuman). */
 main[data-tema="cakrawala"] [class*="banner"] > a {
-  background: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
   background-image: none !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  border-color: var(--ck-tombol) !important;
   border-radius: 999px !important;
   color: #fffdf8 !important;
 }
@@ -921,7 +915,7 @@ main[data-tema="cakrawala"] :is([class*="contactNote"], [class*="hoursNote"]) p 
   color: color-mix(in srgb, var(--public-text, #15241f) 78%, transparent) !important;
 }
 main[data-tema="cakrawala"] :is([class*="contactNote"] a, [class*="mapLink"]) {
-  background: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
   background-image: none !important;
   border: 0 !important;
   border-radius: 999px !important;
@@ -1030,9 +1024,9 @@ main[data-tema="cakrawala"]
     [class*="help"] > a,
     [class*="notice"] > a
   ) {
-  background: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
   background-image: none !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  border-color: var(--ck-tombol) !important;
   border-radius: 999px !important;
   color: #fffdf8 !important;
 }
@@ -1066,9 +1060,9 @@ main[data-tema="cakrawala"] a[class*="registerButton"] {
 }
 
 main[data-tema="cakrawala"] [class*="help"] a {
-  background: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
   background-image: none !important;
-  border-color: var(--public-accent, #0b7a5f) !important;
+  border-color: var(--ck-tombol) !important;
   border-radius: 999px !important;
   color: #fffdf8 !important;
 }
@@ -1106,7 +1100,7 @@ main[data-tema="cakrawala"] > header {
   background: color-mix(in srgb, var(--public-surface, #ffffff) 82%, transparent) !important;
   backdrop-filter: blur(14px) !important;
   border-bottom: 1px solid color-mix(in srgb, var(--public-text, #15241f) 9%, transparent) !important;
-  box-shadow: 0 10px 34px -18px rgb(16 24 40 / 0.22) !important;
+  box-shadow: 0 12px 32px -24px rgb(16 24 40 / 0.12) !important;
 }
 
 main[data-tema="cakrawala"] > header :is([class*="brandText"]) :is(strong, b) {
@@ -1118,11 +1112,7 @@ main[data-tema="cakrawala"] > header :is([class*="brandText"]) small {
 }
 
 main[data-tema="cakrawala"] > header :is([class*="logoFallback"]) {
-  background: linear-gradient(
-    135deg,
-    var(--public-accent, #0b7a5f),
-    var(--public-secondary, #1f4c38)
-  ) !important;
+  background: var(--ck-tombol) !important;
   color: #fff !important;
   border-radius: 12px !important;
 }
@@ -1150,18 +1140,14 @@ main[data-tema="cakrawala"] > header :is([class*="nav"]) .active {
 
 main[data-tema="cakrawala"] > header :is([class*="nav"]) .active:after {
   display: block !important;
-  background: var(--public-accent, #0b7a5f) !important;
+  background: var(--ck-tombol) !important;
 }
 
 main[data-tema="cakrawala"] > header :is([class*="login"]) {
-  background: linear-gradient(
-    135deg,
-    var(--public-accent, #0b7a5f),
-    var(--public-secondary, #1f4c38)
-  ) !important;
+  background: var(--ck-tombol) !important;
   color: #fff !important;
   border-radius: 999px !important;
-  box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--public-accent, #0b7a5f) 60%, transparent) !important;
+  box-shadow: 0 12px 32px -24px rgb(16 24 40 / 0.2) !important;
   min-width: 104px !important;
   justify-content: center !important;
 }
@@ -1174,5 +1160,5 @@ main[data-tema="cakrawala"] > header :is([class*="dropdownMenu"], [class*="login
   background: var(--public-surface, #ffffff) !important;
   border: 1px solid color-mix(in srgb, var(--public-text, #15241f) 9%, transparent) !important;
   border-radius: 18px !important;
-  box-shadow: 0 24px 50px -20px rgb(16 24 40 / 0.3) !important;
+  box-shadow: 0 12px 32px -24px rgb(16 24 40 / 0.18) !important;
 }

@@ -245,7 +245,8 @@ describe("isolasi aset tema", () => {
     expect(arunika).toContain("border-radius: var(--public-radius");
     const cakrawala = source("src/themes/cakrawala/1.0.0/theme.module.css");
     expect(cakrawala).toContain("--ck-radius: var(--public-radius");
-    expect(cakrawala).toContain("--ck-gaya-kepala: var(--public-heading-font");
+    expect(cakrawala).toContain("--ck-gaya-kepala: var(");
+    expect(cakrawala).toContain("--public-heading-font,");
     const samudra = source("src/themes/samudra/1.0.0/theme.module.css");
     expect(samudra).toContain("font-family: var(--public-heading-font");
     const songket = source("src/themes/songket/1.0.0/theme.module.css");
@@ -262,7 +263,9 @@ describe("isolasi aset tema", () => {
     const cakrawala = source("src/themes/cakrawala/1.0.0/cakrawala-publik.css");
     expect(cakrawala).toContain("background: var(--public-background, #f6f4ec) !important");
     const samudra = source("src/themes/samudra/1.0.0/samudra-publik.css");
-    expect(samudra).toContain("background-color: var(--public-background, #06202a) !important");
+    expect(samudra).toContain(
+      "background-color: color-mix(in srgb, var(--public-background, #06202a) 25%, #06202a) !important",
+    );
     expect(samudra).toContain("var(--public-primary, #0e7a6d)");
     expect(samudra).not.toContain("background: #06202a !important");
   });
@@ -295,7 +298,9 @@ describe("isolasi aset tema", () => {
     expect(arunika).toContain("surface :global(button:focus-visible)");
     const samudra = source("src/themes/samudra/1.0.0/theme.module.css");
     expect(samudra).toContain("permukaan :global(input)");
-    expect(samudra).toContain("background: var(--public-surface");
+    expect(samudra).toContain(
+      "color-mix(in srgb, var(--public-surface, #0f2b36) 25%, var(--sd-panel))",
+    );
     expect(samudra).toContain("permukaan :global(button:focus-visible)");
     expect(samudra).toContain("border-radius: var(--public-radius, 12px)");
   });
