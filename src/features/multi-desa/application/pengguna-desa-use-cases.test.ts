@@ -111,6 +111,7 @@ describe("daftarPenggunaDesaTerpaginasi", () => {
     await expect(daftarPenggunaDesaTerpaginasi({ q: "suka", villageId: 3, aktif: "aktif", page: 2 })).resolves.toEqual({
       rows: [penggunaDesa],
       total: 62,
+      page: 2,
     });
     expect((await repository()).listPenggunaDesa).toHaveBeenCalledWith({
       q: "suka", villageId: 3, aktif: true, limit: 25, offset: 25,
