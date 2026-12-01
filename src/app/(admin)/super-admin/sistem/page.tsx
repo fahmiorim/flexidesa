@@ -321,6 +321,7 @@ export default async function SuperAdminSistemPage({
           <div className="flex flex-wrap items-center gap-2">
             <ConfirmSubmit
               message="Restore mengganti seluruh basis data dan memengaruhi semua desa. Lanjutkan?"
+              pendingLabel="Memulihkan basis data..."
               variant="danger"
             >
               Jalankan restore
