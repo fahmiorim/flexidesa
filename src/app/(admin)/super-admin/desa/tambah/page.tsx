@@ -26,7 +26,7 @@ export default async function SuperAdminTambahDesaPage() {
       />
       <PlatformCard title="Data desa baru">
         {pilihan.length === 0 ? (
-          <p className="alert alert-warning" role="alert">
+          <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
             Belum ada paket yang terbit, sehingga desa baru belum dapat dibuat. Terbitkan paket
             lebih dulu sebelum menambah desa.
           </p>
