@@ -5,9 +5,6 @@ import { BarList, DonutChart, TrendChart } from "@/components/ui/chart";
 import type { DistribusiPlatformItem } from "../domain/ringkasan-platform";
 import type { TitikTrenTenant } from "../domain/tren-tenant";
 
-const tombolSekunder =
-  "inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2";
-
 export function PlatformPageHeader({
   path,
   actions,
