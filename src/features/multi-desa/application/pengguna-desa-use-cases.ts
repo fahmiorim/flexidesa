@@ -63,6 +63,7 @@ export async function daftarPenggunaDesa(input: unknown = {}): Promise<PenggunaD
 export async function daftarPenggunaDesaTerpaginasi(input: unknown = {}): Promise<{
   rows: PenggunaDesaRow[];
   total: number;
+  page: number;
 }> {
   await requireSuperAdmin();
   const schema = filterSchema.extend({
@@ -73,12 +74,11 @@ export async function daftarPenggunaDesaTerpaginasi(input: unknown = {}): Promis
   if (parsed.aktif === "aktif") filter.aktif = true;
   if (parsed.aktif === "nonaktif") filter.aktif = false;
   const limit = 25;
-  const offset = (parsed.page - 1) * limit;
-  const [rows, total] = await Promise.all([
-    listPenggunaDesa({ ...filter, limit, offset }),
-    hitungTotalPenggunaDesa(filter),
-  ]);
-  return { rows, total };
+  const total = await hitungTotalPenggunaDesa(filter);
+  const pageCount = Math.max(1, Math.ceil(total / limit));
+  const page = Math.min(parsed.page, pageCount);
+  const rows = await listPenggunaDesa({ ...filter, limit, offset: (page - 1) * limit });
+  return { rows, total, page };
 }
 
 /** Akun desa milik satu tenant (tab Pengguna pada detail tenant). */
