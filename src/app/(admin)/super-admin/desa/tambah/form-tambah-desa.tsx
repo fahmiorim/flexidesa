@@ -65,12 +65,17 @@ export function FormTambahDesa({
         label="Kode desa"
         maxLength={10}
         name="code"
+        pattern="[0-9]{10}"
+        inputMode="numeric"
         required
       />
       <FormField
         error={state.status === "error" ? state.fieldErrors?.domain?.[0] : undefined}
         helpText="Kosongkan bila desa belum punya domain — subdomain platform dibuat otomatis."
+        autoComplete="off"
+        helpText="Masukkan hostname saja, tanpa http:// atau https://."
         label="Domain (opsional)"
+        maxLength={253}
         name="domain"
         placeholder="desa-sukamaju.id"
       />
@@ -98,6 +103,7 @@ export function FormTambahDesa({
       <FormField
         error={state.status === "error" ? state.fieldErrors?.adminUsername?.[0] : undefined}
         helpText="3–50 karakter: huruf, angka, titik, dan garis."
+        autoComplete="username"
         label="Username administrator"
         name="adminUsername"
         required
@@ -112,6 +118,7 @@ export function FormTambahDesa({
       <FormField
         error={state.status === "error" ? state.fieldErrors?.adminPassword?.[0] : undefined}
         helpText="Minimal 8 karakter."
+        autoComplete="new-password"
         label="Sandi administrator"
         name="adminPassword"
         required
@@ -119,6 +126,7 @@ export function FormTambahDesa({
       />
       <FormField
         error={state.status === "error" ? state.fieldErrors?.adminPasswordConfirm?.[0] : undefined}
+        autoComplete="new-password"
         label="Konfirmasi sandi"
         name="adminPasswordConfirm"
         required
