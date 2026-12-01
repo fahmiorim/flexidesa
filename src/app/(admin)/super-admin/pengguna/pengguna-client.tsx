@@ -100,7 +100,7 @@ function AksiBaris({
           onSubmit={(event) => {
             if (
               pengguna.active &&
-              !window.confirm(`Nonaktifkan akun ${pengguna.id}? Pengguna tidak dapat masuk sampai akun diaktifkan kembali.`)
+              !window.confirm("Nonaktifkan akun ini? Pengguna tidak dapat masuk sampai akun diaktifkan kembali.")
             ) {
               event.preventDefault();
             }
