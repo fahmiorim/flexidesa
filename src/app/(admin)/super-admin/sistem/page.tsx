@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { DefinitionItem, DefinitionList } from "@/components/ui/definition-list";
 import { EmptyState } from "@/components/ui/empty-state";
-import { FormField } from "@/components/ui/form-field";
+import { FormField } from "@/components/ui/grid gap-1.5";
 import { SecondaryText } from "@/components/ui/secondary-text";
 import { StatCard, StatGrid } from "@/components/ui/stat-card";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -273,7 +273,7 @@ export default async function SuperAdminSistemPage({
         title="Backup"
       >
         <p>Unduhan dibuat saat tautan dibuka dan tercatat pada audit trail platform.</p>
-        <div className="ui-page-actions">
+        <div className="flex flex-wrap items-center gap-2">
           <ButtonLink href="/api/database/backup" variant="secondary">
             Unduh SQL.GZ
           </ButtonLink>
@@ -300,7 +300,7 @@ export default async function SuperAdminSistemPage({
             checkbox wajib berada sebelum input berkas.
           */}
           <FormField
-            containerClassName="form-field-full"
+            containerClassName="grid gap-1.5-full"
             id="konfirmasi"
             kind="checkbox"
             label="Saya memahami restore mengganti seluruh basis data dan memengaruhi semua desa."
@@ -310,7 +310,7 @@ export default async function SuperAdminSistemPage({
           />
           <FormField
             accept=".sql,.sql.gz"
-            containerClassName="form-field-full"
+            containerClassName="grid gap-1.5-full"
             helpText={`Hanya .sql atau .sql.gz, maksimum ${batasMb} MB.`}
             id="berkas"
             kind="file"
@@ -318,7 +318,7 @@ export default async function SuperAdminSistemPage({
             name="berkas"
             required
           />
-          <div className="ui-page-actions">
+          <div className="flex flex-wrap items-center gap-2">
             <ConfirmSubmit
               message="Restore mengganti seluruh basis data dan memengaruhi semua desa. Lanjutkan?"
               variant="danger"
