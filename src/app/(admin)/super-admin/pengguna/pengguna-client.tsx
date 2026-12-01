@@ -8,7 +8,7 @@ import { FormDialog } from "@/components/ui/form-dialog";
 import { FormField } from "@/components/ui/form-field";
 import { SecondaryText } from "@/components/ui/secondary-text";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { Cell, Row } from "@/components/ui/table";
+import { Cell, Row } from "@/features/multi-desa/presentation/platform-table";
 import type { HasilResetSandiDesa } from "@/features/multi-desa/application/pengguna-desa-use-cases";
 import type { HasilResetSandiPlatform } from "@/features/multi-desa/application/pengguna-platform-use-cases";
 import { createIdleActionState, successState, type ActionState } from "@/lib/action-state";
