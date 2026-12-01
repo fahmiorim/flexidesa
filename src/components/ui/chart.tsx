@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 /**
  * Grafik ringkas bersama untuk konsol.
  *
- * Semua gaya berasal dari kelas `.ui-chart-*`; halaman tidak menulis SVG atau
- * warna sendiri. Data selalu berasal dari pemanggil (tanpa deret contoh).
+ * Semua tata letak memakai utilitas Tailwind; SVG dan warna grafik ditentukan
+ * oleh komponen bersama. Data selalu berasal dari pemanggil (tanpa deret contoh).
  */
 
 interface TitikGaris {
