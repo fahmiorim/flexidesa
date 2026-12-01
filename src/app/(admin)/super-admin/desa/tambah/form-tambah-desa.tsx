@@ -4,7 +4,7 @@ import { useActionState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
-import { FormField } from "@/components/ui/grid gap-1.5";
+import { FormField } from "@/components/ui/form-field";
 import { createIdleActionState, type ActionState } from "@/lib/action-state";
 
 export interface PilihanPaketBaru {
