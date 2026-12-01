@@ -72,8 +72,8 @@ export default async function SuperAdminAuditPage({
       <PlatformPageHeader path="/super-admin/audit" />
       <PlatformCard
         actions={
-          <div className="platform-card-actions">
-            <span className="tenant-result-count">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-xs text-slate-500">
               {formatNumber(data.total)} peristiwa · halaman {formatNumber(data.page)}/
               {formatNumber(data.pageCount)}
             </span>
@@ -86,7 +86,7 @@ export default async function SuperAdminAuditPage({
         flush
         title="Riwayat aktivitas"
       >
-        <div className="platform-card-body">
+        <div className="p-5">
           <SearchToolbar
             action="/super-admin/audit"
             filters={[
