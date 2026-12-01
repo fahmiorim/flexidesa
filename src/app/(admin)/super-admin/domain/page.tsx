@@ -133,7 +133,9 @@ export default async function SuperAdminDomainPage() {
           />
           <FormField
             autoComplete="off"
+            helpText="Masukkan hostname saja, tanpa http:// atau https://."
             label="Domain"
+            maxLength={253}
             name="domain"
             placeholder="contoh: sukamaju.go.id"
             required
@@ -205,9 +207,13 @@ export default async function SuperAdminDomainPage() {
                     <Cell>
                       <div className="flex flex-wrap items-center gap-2">
                         <form action={periksaUlangDomainFormAction.bind(null, row.id)}>
-                          <Button size="sm" type="submit" variant="secondary">
+                          <ConfirmSubmit
+                            message={`Periksa ulang DNS dan SSL untuk ${row.domain}?`}
+                            size="sm"
+                            variant="secondary"
+                          >
                             Periksa ulang
-                          </Button>
+                          </ConfirmSubmit>
                         </form>
                         {row.isPrimary ? null : (
                           <>
