@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { LoginForm } from "@/app/(auth)/masuk/login-form";
-import { hostPlatformEksplisit } from "@/features/info-desa/desa/application/platform-host";
 import { getIdentitasFromRequest } from "@/features/info-desa/desa/application/resolve-village";
-import { adalahHostPlatform } from "@/features/info-desa/desa/domain/host";
 import { urlMediaDesa } from "@/features/info-desa/publik/application/media-url";
 import { getCurrentUser } from "@/lib/dal";
 import { safeNextPath } from "@/lib/safe-next-path";
@@ -22,14 +19,6 @@ export const metadata: Metadata = {
 type SearchParams = Promise<{ next?: string | string[] }>;
 
 export default async function LoginPage({ searchParams }: { searchParams: SearchParams }) {
-  // Host platform tidak melayani tenant desa, sehingga login warga/desa di sini
-  // tidak punya tujuan. Administrator platform memakai halaman masuk khusus.
-  // Daftar eksplisit dipakai agar deployment satu-domain (tanpa PLATFORM_HOSTS)
-  // tetap dapat memakai `/masuk` sebagai jalan masuk staf desa.
-  if (adalahHostPlatform((await headers()).get("host"), hostPlatformEksplisit)) {
-    redirect("/super-admin-login");
-  }
-
   const [user, desa] = await Promise.all([getCurrentUser(), getIdentitasFromRequest()]);
   const params = await searchParams;
   const nextPath = safeNextPath(params.next);

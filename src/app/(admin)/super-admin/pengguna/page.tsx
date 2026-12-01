@@ -1,47 +1,169 @@
 import type { Metadata } from "next";
 
+import { EmptyState } from "@/components/ui/empty-state";
+import { SearchToolbar } from "@/components/ui/search-toolbar";
+import { HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/components/ui/table";
+import { Tabs } from "@/components/ui/tabs";
+import { daftarPenggunaDesa } from "@/features/multi-desa/application/pengguna-desa-use-cases";
 import { daftarPenggunaPlatform } from "@/features/multi-desa/application/pengguna-platform-use-cases";
-import { DialogTambahPengguna } from "@/features/multi-desa/presentation/dialog-tambah-pengguna";
-import { PenggunaPlatformConsole } from "@/features/multi-desa/presentation/pengguna-platform-console";
+import { daftarDesaSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
 import { PlatformCard, PlatformPageHeader } from "@/features/multi-desa/presentation/platform-ui";
 
 import { pastikanSuperAdmin } from "../guard";
 import {
-  buatPenggunaAction,
-  cabutSesiPenggunaAction,
-  resetSandiPenggunaAction,
-  ubahStatusPenggunaAction,
-} from "./actions";
+  BarisPenggunaDesa,
+  BarisPenggunaPlatform,
+  DialogTambahPenggunaPlatform,
+} from "./pengguna-client";
 
 export const metadata: Metadata = {
-  title: "Akun Platform",
+  title: "Pengguna",
   robots: { index: false, follow: false },
 };
 
-export default async function SuperAdminPenggunaPage() {
+type Props = {
+  searchParams: Promise<{
+    tab?: string | string[];
+    desa?: string | string[];
+    q?: string | string[];
+  }>;
+};
+
+function satu(nilai: string | string[] | undefined): string {
+  return (Array.isArray(nilai) ? nilai[0] : nilai)?.trim() ?? "";
+}
+
+export default async function SuperAdminPenggunaPage({ searchParams }: Props) {
   const user = await pastikanSuperAdmin();
 
-  const pengguna = await daftarPenggunaPlatform();
+  const params = await searchParams;
+  const tab = satu(params.tab) === "desa" ? "desa" : "platform";
+  const desaParam = satu(params.desa);
+  const kataKunci = satu(params.q).slice(0, 120);
+  const villageId = /^\d{1,9}$/.test(desaParam) ? Number.parseInt(desaParam, 10) : undefined;
+
+  const [penggunaPlatform, penggunaDesa, desa] = await Promise.all([
+    daftarPenggunaPlatform(),
+    daftarPenggunaDesa({ q: kataKunci || undefined, villageId }),
+    daftarDesaSuperAdmin(),
+  ]);
+
+  const adaFilterDesa = Boolean(kataKunci || villageId);
 
   return (
     <>
       <PlatformPageHeader path="/super-admin/pengguna" />
 
-      <PlatformCard
-        actions={<DialogTambahPengguna aksi={buatPenggunaAction} />}
-        description="Nonaktifkan akun atau cabut sesinya."
-        title="Akun pengelola platform"
-      >
-        <PenggunaPlatformConsole
-          aksi={{
-            status: ubahStatusPenggunaAction,
-            reset: resetSandiPenggunaAction,
-            cabut: cabutSesiPenggunaAction,
-          }}
-          idSaya={user.id}
-          pengguna={pengguna}
-        />
-      </PlatformCard>
+      <Tabs
+        active={tab}
+        items={[
+          { href: "/super-admin/pengguna", id: "platform", label: "Akun Platform" },
+          { href: "/super-admin/pengguna?tab=desa", id: "desa", label: "Pengguna Desa" },
+        ]}
+        label="Pengguna"
+      />
+
+      {tab === "platform" ? (
+        <PlatformCard
+          actions={<DialogTambahPenggunaPlatform />}
+          description="Nonaktifkan akun atau cabut sesinya. Akun yang sedang dipakai tidak dapat dinonaktifkan."
+          title="Akun pengelola platform"
+        >
+          {penggunaPlatform.length === 0 ? (
+            <EmptyState
+              description="Tambahkan pengguna pertama lewat tombol di atas."
+              title="Belum ada akun platform"
+            />
+          ) : (
+            <TableScroll frame>
+              <Table>
+                <THead>
+                  <Row>
+                    <HeaderCell scope="col">Nama</HeaderCell>
+                    <HeaderCell scope="col">Username</HeaderCell>
+                    <HeaderCell scope="col">Role</HeaderCell>
+                    <HeaderCell scope="col">Status</HeaderCell>
+                    <HeaderCell scope="col">Sesi</HeaderCell>
+                    <HeaderCell scope="col">Login terakhir</HeaderCell>
+                    <HeaderCell scope="col">Aksi</HeaderCell>
+                  </Row>
+                </THead>
+                <TBody>
+                  {penggunaPlatform.map((item) => (
+                    <BarisPenggunaPlatform idSaya={user.id} key={item.id} pengguna={item} />
+                  ))}
+                </TBody>
+              </Table>
+            </TableScroll>
+          )}
+        </PlatformCard>
+      ) : (
+        <PlatformCard
+          description="Cari akun desa mana pun, lalu nonaktifkan, reset sandi, atau cabut sesinya tanpa membuka konsol desa."
+          title="Direktori pengguna desa"
+        >
+          <SearchToolbar
+            action="/super-admin/pengguna"
+            filters={[
+              {
+                name: "desa",
+                label: "Desa",
+                defaultValue: desaParam,
+                options: [
+                  { value: "", label: "Semua desa" },
+                  ...desa.map((item) => ({
+                    value: String(item.id),
+                    label: item.name || `Desa #${item.id}`,
+                  })),
+                ],
+              },
+            ]}
+            resetHref={adaFilterDesa ? "/super-admin/pengguna?tab=desa" : undefined}
+            search={{
+              name: "q",
+              label: "Cari nama, email, username, atau desa",
+              placeholder: "Cari nama, email, username, atau desa...",
+              defaultValue: kataKunci,
+              maxLength: 120,
+            }}
+          >
+            <input name="tab" type="hidden" value="desa" />
+          </SearchToolbar>
+
+          {penggunaDesa.length === 0 ? (
+            <EmptyState
+              description={
+                adaFilterDesa
+                  ? "Coba ubah filter atau kata kunci."
+                  : "Belum ada akun desa terdaftar."
+              }
+              title="Tidak ada pengguna desa"
+            />
+          ) : (
+            <TableScroll frame>
+              <Table>
+                <THead>
+                  <Row>
+                    <HeaderCell scope="col">Nama</HeaderCell>
+                    <HeaderCell scope="col">Username</HeaderCell>
+                    <HeaderCell scope="col">Desa</HeaderCell>
+                    <HeaderCell scope="col">Role</HeaderCell>
+                    <HeaderCell scope="col">Status</HeaderCell>
+                    <HeaderCell scope="col">Sesi</HeaderCell>
+                    <HeaderCell scope="col">Login terakhir</HeaderCell>
+                    <HeaderCell scope="col">Aksi</HeaderCell>
+                  </Row>
+                </THead>
+                <TBody>
+                  {penggunaDesa.map((item) => (
+                    <BarisPenggunaDesa key={item.id} pengguna={item} />
+                  ))}
+                </TBody>
+              </Table>
+            </TableScroll>
+          )}
+        </PlatformCard>
+      )}
     </>
   );
 }

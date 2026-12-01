@@ -8,6 +8,7 @@ const state = vi.hoisted(() => ({
   daftarDesaSuperAdmin: vi.fn(),
   daftarSemuaDomain: vi.fn(),
   daftarPenggunaPlatform: vi.fn(),
+  ambilKesehatanPlatform: vi.fn(),
   ambilAuditPlatform: vi.fn(),
   redirect: vi.fn((tujuan: string) => {
     throw Object.assign(new Error("NEXT_REDIRECT"), {
@@ -32,14 +33,18 @@ vi.mock("@/features/multi-desa/application/provisioning-use-cases", () => ({
   daftarDesaSuperAdmin: state.daftarDesaSuperAdmin,
 }));
 
-// Halaman memuat domain dan pengguna platform lewat use case terpisah; tanpa
-// mock ini test akan menyentuh database sungguhan.
+// Halaman memuat domain, pengguna platform, kesehatan, dan audit lewat use
+// case terpisah; tanpa mock ini test akan menyentuh database sungguhan.
 vi.mock("@/features/multi-desa/application/kelola-desa-use-cases", () => ({
   daftarSemuaDomain: state.daftarSemuaDomain,
 }));
 
 vi.mock("@/features/multi-desa/application/pengguna-platform-use-cases", () => ({
   daftarPenggunaPlatform: state.daftarPenggunaPlatform,
+}));
+
+vi.mock("@/features/multi-desa/application/kesehatan-platform-use-cases", () => ({
+  ambilKesehatanPlatform: state.ambilKesehatanPlatform,
 }));
 
 vi.mock("@/features/multi-desa/application/audit-platform-use-cases", () => ({
@@ -52,29 +57,163 @@ const desa = [
     name: "Desa Sukamaju",
     slug: "sukamaju",
     code: "1207012001",
-    domain: "sukamaju.localhost",
+    domain: "sukamaju.example.id",
     district: "Cibadak",
+    regency: "Sukabumi",
     active: true,
     kuotaMediaMb: 100,
-    tema: "tegar",
-    temaNama: "Tegar",
+    tema: "arunika",
+    temaNama: "Arunika",
     temaVersi: "1.0.0",
     pengguna: 4,
     penduduk: 120,
     jenisSurat: 3,
     createdAt: new Date("2026-01-01"),
     nonaktifSejak: null,
-    purgedAt: null,
-    adaEksporBerlaku: false,
+  },
+  {
+    id: 2,
+    name: "Desa Mekarsari",
+    slug: "mekarsari",
+    code: "1207012002",
+    domain: null,
+    district: "Cibadak",
+    regency: "Sukabumi",
+    active: false,
+    kuotaMediaMb: null,
+    tema: null,
+    temaNama: null,
+    temaVersi: null,
+    pengguna: 3,
+    penduduk: 80,
+    jenisSurat: 1,
+    createdAt: new Date("2026-01-15"),
+    nonaktifSejak: new Date("2026-02-01"),
   },
 ];
+
+const domain = [
+  {
+    id: 1,
+    villageId: 1,
+    domain: "sukamaju.example.id",
+    isPrimary: true,
+    createdAt: new Date("2026-01-02"),
+  },
+  {
+    id: 2,
+    villageId: 1,
+    domain: "www.sukamaju.example.id",
+    isPrimary: false,
+    createdAt: new Date("2026-01-03"),
+  },
+];
+
+const penggunaPlatform = [
+  {
+    id: "platform-1",
+    name: "Operator Satu",
+    email: "operator@example.id",
+    username: "operator",
+    roleName: "Super Admin",
+    roleSlug: "super-admin",
+    active: true,
+    mustChangePin: false,
+    lastLoginAt: new Date("2026-02-09"),
+    createdAt: new Date("2026-01-01"),
+    sesiAktif: 1,
+  },
+  {
+    id: "platform-2",
+    name: "Operator Dua",
+    email: "operator2@example.id",
+    username: "operator2",
+    roleName: "Super Admin",
+    roleSlug: "super-admin",
+    active: false,
+    mustChangePin: false,
+    lastLoginAt: null,
+    createdAt: new Date("2026-01-05"),
+    sesiAktif: 0,
+  },
+];
+
+const kesehatanSehat = {
+  basisData: { terhubung: true, latensiMs: 12, error: null },
+  tenant: { total: 2, aktif: 1, nonaktif: 1, siapPurge: 0, tanpaDomain: 1, tanpaTema: 1 },
+  domain: {
+    total: 2,
+    sslAktif: 2,
+    sslSegeraExpired: 0,
+    sslBermasalah: 0,
+    sslBelumDiperiksa: 0,
+    dnsNormal: 2,
+    dnsBermasalah: 0,
+    dnsBelumDiperiksa: 0,
+  },
+  integrasi: { baseDomain: "example.id", emailAktif: true, tteAktif: false },
+  perhatian: [],
+  kuota: [],
+};
+
+function barisAudit(
+  id: number,
+  actorName: string | null,
+  event: string,
+  villageName: string | null,
+) {
+  return {
+    id,
+    villageId: villageName === null ? null : 1,
+    actorId: "platform-1",
+    actorName,
+    event,
+    resource: "villages",
+    resourceId: "1",
+    ipAddress: null,
+    userAgent: null,
+    details: null,
+    createdAt: new Date("2026-02-10"),
+    villageName,
+  };
+}
+
+const auditEnamBaris = {
+  rows: [
+    barisAudit(1, "Aktor Satu", "auth.login.success", "Desa Sukamaju"),
+    barisAudit(2, "Aktor Dua", "database.backup", null),
+    barisAudit(3, "Aktor Tiga", "surat.create", "Desa Sukamaju"),
+    barisAudit(4, "Aktor Empat", "auth.login.failure", "Desa Mekarsari"),
+    barisAudit(5, "Aktor Lima", "database.restore", null),
+    barisAudit(6, "Aktor Keenam", "surat.verify", "Desa Sukamaju"),
+  ],
+  total: 6,
+  page: 1,
+  pageSize: 25,
+  pageCount: 1,
+};
+
+function aturDataNormal() {
+  state.requireSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
+  state.daftarDesaSuperAdmin.mockResolvedValue(desa);
+  state.daftarSemuaDomain.mockResolvedValue(domain);
+  state.daftarPenggunaPlatform.mockResolvedValue(penggunaPlatform);
+  state.ambilKesehatanPlatform.mockResolvedValue(kesehatanSehat);
+  state.ambilAuditPlatform.mockResolvedValue(auditEnamBaris);
+}
+
+async function muatHalaman() {
+  const { default: SuperAdminPage } = await import("./page");
+  // Halaman adalah async server component; render pohon yang sudah resolve.
+  return renderToStaticMarkup(await SuperAdminPage());
+}
 
 describe("SuperAdminPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it("menampilkan halaman 403 tanpa memuat data tenant untuk Admin Desa", async () => {
+  it("menampilkan halaman 403 tanpa memuat data untuk Admin Desa", async () => {
     state.requireSuperAdmin.mockRejectedValue(
       buatKesalahanForbidden("Hanya super admin yang boleh mengelola desa."),
     );
@@ -84,51 +223,62 @@ describe("SuperAdminPage", () => {
     expect(state.forbidden).toHaveBeenCalledOnce();
     expect(state.redirect).not.toHaveBeenCalled();
     expect(state.daftarDesaSuperAdmin).not.toHaveBeenCalled();
+    expect(state.ambilKesehatanPlatform).not.toHaveBeenCalled();
+    expect(state.ambilAuditPlatform).not.toHaveBeenCalled();
   });
 
-  it("mengalihkan pengguna tanpa sesi ke halaman masuk", async () => {
+  it("mengalihkan pengguna tanpa sesi ke halaman masuk admin", async () => {
     state.requireSuperAdmin.mockRejectedValue(unauthenticated());
     const { default: SuperAdminPage } = await import("./page");
 
     await expect(SuperAdminPage()).rejects.toThrow("NEXT_REDIRECT");
-    expect(state.redirect).toHaveBeenCalledWith("/masuk");
+    expect(state.redirect).toHaveBeenCalledWith("/masuk-admin");
     expect(state.forbidden).not.toHaveBeenCalled();
     expect(state.daftarDesaSuperAdmin).not.toHaveBeenCalled();
   });
 
-  it("tidak menampilkan baris perhatian yang hitungannya nol", async () => {
-    state.requireSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
-    state.daftarDesaSuperAdmin.mockResolvedValue(desa);
-    state.daftarSemuaDomain.mockResolvedValue([
-      { id: 1, villageId: 1, domain: "sukamaju.localhost", isPrimary: true },
-    ]);
-    state.daftarPenggunaPlatform.mockResolvedValue([]);
-    state.ambilAuditPlatform.mockResolvedValue({
-      rows: [],
-      total: 0,
-      page: 1,
-      pageSize: 25,
-      pageCount: 1,
-    });
-    const { default: SuperAdminPage } = await import("./page");
+  it("menampilkan statistik, kesehatan, dan aktivitas terbaru", async () => {
+    aturDataNormal();
+    const html = await muatHalaman();
 
-    // Halaman adalah async server component; render pohon yang sudah resolve.
-    const html = renderToStaticMarkup(await SuperAdminPage());
+    expect(html).toContain("Ringkasan");
+    expect(html).toContain("Desa");
+    expect(html).toContain("Domain");
+    expect(html).toContain("Pengguna platform");
+    expect(html).toContain("Pengguna desa");
+    expect(html).toContain("1 aktif");
+    expect(html).toContain("1 domain utama");
+    expect(html).toContain("di 2 desa");
+    expect(html).toContain('ui-stat-value">7<');
 
-    expect(html).not.toContain("desa tanpa domain");
-    expect(html).toContain("Tidak ada tindakan tertunda");
-    expect(html).toContain("Ringkasan tema publik");
-    expect(html).not.toContain("Tema paling populer");
-    expect(html).toContain("Distribusi tenant per kecamatan");
-    expect(html).toContain("Cibadak");
+    expect(html).toContain("Kesehatan platform");
+    expect(html).toContain("Terhubung");
+    expect(html).toContain("12 ms");
+    expect(html).toContain("SSL aktif");
+    expect(html).toContain("2 dari 2");
+    expect(html).toContain("DNS normal");
+    expect(html).toContain("Semua sertifikat aktif");
+
+    expect(html).toContain("Aktivitas terbaru");
+    expect(html).toContain("Login berhasil");
+    expect(html).toContain("Backup basis data");
+    expect(html).toContain("Aktor Satu");
     expect(html).toContain("Desa Sukamaju");
+    expect(html).toContain("Platform");
+    expect(html).toContain("10 Februari 2026");
+    expect(html).toContain('href="/super-admin/audit"');
   });
 
-  it("memuat ringkasan tenant, domain, dan pengguna platform setelah guard lolos", async () => {
-    state.requireSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
-    state.daftarDesaSuperAdmin.mockResolvedValue(desa);
-    state.daftarSemuaDomain.mockResolvedValue([]);
-    state.daftarPenggunaPlatform.mockResolvedValue([]);
+  it("hanya menampilkan lima aktivitas terbaru", async () => {
+    aturDataNormal();
+    const html = await muatHalaman();
+
+    expect(html).toContain("Aktor Lima");
+    expect(html).not.toContain("Aktor Keenam");
+  });
+
+  it("menampilkan keadaan kosong saat belum ada aktivitas", async () => {
+    aturDataNormal();
     state.ambilAuditPlatform.mockResolvedValue({
       rows: [],
       total: 0,
@@ -136,75 +286,29 @@ describe("SuperAdminPage", () => {
       pageSize: 25,
       pageCount: 1,
     });
-    const { default: SuperAdminPage } = await import("./page");
+    const html = await muatHalaman();
 
-    await expect(SuperAdminPage()).resolves.toBeDefined();
-    expect(state.forbidden).not.toHaveBeenCalled();
-    expect(state.redirect).not.toHaveBeenCalled();
-    expect(state.daftarDesaSuperAdmin).toHaveBeenCalledOnce();
-    expect(state.daftarSemuaDomain).toHaveBeenCalledOnce();
-    expect(state.daftarPenggunaPlatform).toHaveBeenCalledOnce();
-    expect(state.ambilAuditPlatform).toHaveBeenCalledOnce();
+    expect(html).toContain("Belum ada aktivitas tercatat");
+    expect(html).not.toContain("<table");
   });
 
-  it("menjumlahkan pengguna desa dan akun platform pada KPI total pengguna", async () => {
-    state.requireSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
-    state.daftarDesaSuperAdmin.mockResolvedValue(desa);
-    state.daftarSemuaDomain.mockResolvedValue([
-      { id: 1, villageId: 1, domain: "sukamaju.localhost", isPrimary: true },
-    ]);
-    state.daftarPenggunaPlatform.mockResolvedValue([
-      { id: "platform-1", roleSlug: "super-admin" },
-      { id: "platform-2", roleSlug: "super-admin" },
-    ]);
-    state.ambilAuditPlatform.mockResolvedValue({
-      rows: [],
-      total: 0,
-      page: 1,
-      pageSize: 25,
-      pageCount: 1,
-    });
-    const { default: SuperAdminPage } = await import("./page");
-
-    const html = renderToStaticMarkup(await SuperAdminPage());
-
-    expect(html).toContain("Total pengguna");
-    expect(html).toContain("4 desa · 2 platform");
-  });
-
-  it("menautkan desa nonaktif dan siap purge ke daftar tenant yang sudah terfilter", async () => {
-    state.requireSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
-    state.daftarDesaSuperAdmin.mockResolvedValue([
-      desa[0],
-      {
-        ...desa[0],
-        id: 2,
-        name: "Desa Tertunda",
-        active: false,
-        nonaktifSejak: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
+  it("menandai kondisi bermasalah pada kartu kesehatan", async () => {
+    aturDataNormal();
+    state.ambilKesehatanPlatform.mockResolvedValue({
+      ...kesehatanSehat,
+      basisData: { terhubung: false, latensiMs: null, error: "koneksi ditolak" },
+      domain: {
+        ...kesehatanSehat.domain,
+        sslAktif: 1,
+        sslBermasalah: 1,
+        dnsNormal: 1,
+        dnsBermasalah: 1,
       },
-      {
-        ...desa[0],
-        id: 3,
-        name: "Desa Siap Purge",
-        active: false,
-        nonaktifSejak: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000),
-      },
-    ]);
-    state.daftarSemuaDomain.mockResolvedValue([]);
-    state.daftarPenggunaPlatform.mockResolvedValue([]);
-    state.ambilAuditPlatform.mockResolvedValue({
-      rows: [],
-      total: 0,
-      page: 1,
-      pageSize: 25,
-      pageCount: 1,
     });
-    const { default: SuperAdminPage } = await import("./page");
+    const html = await muatHalaman();
 
-    const html = renderToStaticMarkup(await SuperAdminPage());
-
-    expect(html).toContain('href="/super-admin/tenant?status=nonaktif"');
-    expect(html).toContain('href="/super-admin/tenant?status=siap-purge"');
+    expect(html).toContain("Gagal");
+    expect(html).toContain("koneksi ditolak");
+    expect(html).toContain("1 bermasalah");
   });
 });

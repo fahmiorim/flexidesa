@@ -1,29 +1,22 @@
 import type { Metadata } from "next";
 
 import { ButtonLink } from "@/components/ui/button-link";
-import { SecondaryText } from "@/components/ui/secondary-text";
+import { StatIcon } from "@/components/ui/stat-icon";
 import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/components/ui/table";
 import { ambilAuditPlatform } from "@/features/multi-desa/application/audit-platform-use-cases";
 import { daftarSemuaDomain } from "@/features/multi-desa/application/kelola-desa-use-cases";
+import { ambilKesehatanPlatform } from "@/features/multi-desa/application/kesehatan-platform-use-cases";
 import { daftarPenggunaPlatform } from "@/features/multi-desa/application/pengguna-platform-use-cases";
 import { daftarDesaSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
-import { hariMenujuPurge, statusRetensi } from "@/features/multi-desa/domain/lifecycle-tenant";
 import {
-  distribusiKecamatan,
-  distribusiTema,
-} from "@/features/multi-desa/domain/ringkasan-platform";
-import { hitungTrenTenant } from "@/features/multi-desa/domain/tren-tenant";
-import {
-  PlatformBarList,
   PlatformCard,
   PlatformEmpty,
   PlatformPageHeader,
   PlatformStat,
   PlatformStatGrid,
-  PlatformStatus,
-  PlatformTrend,
 } from "@/features/multi-desa/presentation/platform-ui";
 import { AUDIT_EVENT_LABELS, type AuditEvent } from "@/features/pengaturan/audit/domain/audit";
+import { formatNumber, formatTanggal } from "@/lib/format-tanggal";
 
 import { pastikanSuperAdmin } from "./guard";
 
@@ -32,370 +25,165 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const tanggal = new Intl.DateTimeFormat("id-ID", { dateStyle: "medium" });
-const waktu = new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short" });
-const angka = new Intl.NumberFormat("id-ID");
-
 export default async function SuperAdminPage() {
   await pastikanSuperAdmin();
 
-  const [desa, domain, penggunaPlatform, audit] = await Promise.all([
+  const [desa, domain, penggunaPlatform, kesehatan, audit] = await Promise.all([
     daftarDesaSuperAdmin(),
     daftarSemuaDomain(),
     daftarPenggunaPlatform(),
+    ambilKesehatanPlatform(),
     ambilAuditPlatform({ page: 1 }),
   ]);
 
-  const rows = desa.map((item) => ({
-    ...item,
-    statusRetensi: statusRetensi(item),
-    hariMenujuPurge: hariMenujuPurge(item),
-  }));
-
-  const totalAktif = rows.filter((item) => item.active).length;
-  const totalPenggunaDesa = rows.reduce((total, item) => total + item.pengguna, 0);
-  const totalPengguna = totalPenggunaDesa + penggunaPlatform.length;
-  const tema = distribusiTema(rows, 5);
-  const kecamatan = distribusiKecamatan(rows, 5);
-  const desaBerdomain = new Set(domain.map((item) => item.villageId)).size;
-  const desaTanpaDomain = rows.length - desaBerdomain;
-  const siapPurge = rows.filter((item) => item.statusRetensi === "siap-purge");
-  const nonaktif = rows.filter((item) => !item.active && item.statusRetensi !== "sudah-purge");
-  const terbaru = [...rows]
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    .slice(0, 5);
-  const aktivitas = audit.rows.slice(0, 6);
-  const persentaseAktif = rows.length > 0 ? Math.round((totalAktif / rows.length) * 100) : 0;
-  const tren = hitungTrenTenant(rows, new Date(), 6);
-  const baruBulanIni = tren[tren.length - 1]?.jumlah ?? 0;
-
-  // Baris bernilai nol hanya menambah tinggi halaman tanpa memberi tindakan,
-  // jadi panel hanya menampilkan kondisi yang benar-benar perlu ditangani.
-  const perhatian: {
-    kunci: string;
-    judul: string;
-    keterangan: string;
-    href: string;
-    aksi: string;
-  }[] = [];
-
-  if (desaTanpaDomain > 0) {
-    perhatian.push({
-      kunci: "domain",
-      judul: `${angka.format(desaTanpaDomain)} desa tanpa domain`,
-      keterangan: "Tenant hanya dapat diakses lewat alamat bawaan sampai domain ditambahkan.",
-      href: "/super-admin/domain",
-      aksi: "Atur domain",
-    });
-  }
-  if (nonaktif.length > 0) {
-    perhatian.push({
-      kunci: "nonaktif",
-      judul: `${angka.format(nonaktif.length)} desa nonaktif`,
-      keterangan: "Masa tenggang retensi berjalan otomatis; data dapat di-purge setelah selesai.",
-      href: "/super-admin/tenant?status=nonaktif",
-      aksi: "Tinjau tenant",
-    });
-  }
-  if (siapPurge.length > 0) {
-    perhatian.push({
-      kunci: "purge",
-      judul: `${angka.format(siapPurge.length)} desa siap purge`,
-      keterangan: "Pastikan ekspor data masih berlaku sebelum menjalankan purge permanen.",
-      href: "/super-admin/tenant?status=siap-purge",
-      aksi: "Buka konsol tenant",
-    });
-  }
-  const penggunaTanpaRole = penggunaPlatform.filter((item) => item.roleSlug === null).length;
-  if (penggunaTanpaRole > 0) {
-    perhatian.push({
-      kunci: "role-platform",
-      judul: `${angka.format(penggunaTanpaRole)} akun platform tanpa role`,
-      keterangan: "Akun tanpa role tidak dapat membuka konsol; tetapkan role platform yang sah.",
-      href: "/super-admin/pengguna",
-      aksi: "Tinjau akses",
-    });
-  }
+  const totalAktif = desa.filter((item) => item.active).length;
+  const totalPenggunaDesa = desa.reduce((total, item) => total + item.pengguna, 0);
+  const domainUtama = domain.filter((item) => item.isPrimary).length;
+  const penggunaAktif = penggunaPlatform.filter((item) => item.active).length;
+  const aktivitas = audit.rows.slice(0, 5);
+  const domainSehat = kesehatan.domain;
+  const basisData = kesehatan.basisData;
 
   return (
     <>
-      <PlatformPageHeader
-        actions={
-          <>
-            <ButtonLink variant="secondary" href="/super-admin/audit">
-              Lihat audit
-            </ButtonLink>
-            <ButtonLink variant="primary" href="/super-admin/tenant">
-              Kelola tenant
-            </ButtonLink>
-          </>
-        }
-        path="/super-admin"
-      />
-      <PlatformStatGrid columns={6}>
+      <PlatformPageHeader path="/super-admin" />
+      <PlatformStatGrid columns={4}>
         <PlatformStat
           icon={
-            <>
+            <StatIcon>
               <path d="M3.5 20.5V9.2L9 6.3v14.2" />
               <path d="M9 20.5h11.5V11l-6-3.2" />
               <path d="M6 11.4h.01M6 14.8h.01M6 18.2h.01" />
               <path d="M12.5 12.2h.01M12.5 15.4h.01M12.5 18.6h.01M16 12.2h.01M16 15.4h.01" />
-            </>
+            </StatIcon>
           }
-          label="Total desa"
-          note={`${angka.format(totalAktif)} desa aktif`}
+          label="Desa"
+          note={`${formatNumber(totalAktif)} aktif`}
           tone="ungu"
-          value={angka.format(rows.length)}
+          value={formatNumber(desa.length)}
         />
         <PlatformStat
           icon={
-            <>
-              <circle cx="12" cy="12" r="8.4" />
-              <path d="m8.4 12 2.4 2.4 4.8-5" />
-            </>
-          }
-          label="Desa aktif"
-          note={`${angka.format(persentaseAktif)}% dari total tenant`}
-          tone="hijau"
-          value={angka.format(totalAktif)}
-        />
-        <PlatformStat
-          icon={
-            <>
-              <circle cx="12" cy="12" r="8.4" />
-              <path d="M10 8.6v6.8M14 8.6v6.8" />
-            </>
-          }
-          label="Desa nonaktif"
-          note={`${angka.format(siapPurge.length)} siap purge`}
-          tone="merah"
-          value={angka.format(nonaktif.length)}
-        />
-        <PlatformStat
-          icon={
-            <>
+            <StatIcon>
               <circle cx="12" cy="12" r="8.4" />
               <path d="M3.6 12h16.8" />
               <path d="M12 3.6c2.4 2.4 3.6 5.2 3.6 8.4s-1.2 6-3.6 8.4c-2.4-2.4-3.6-5.2-3.6-8.4s1.2-6 3.6-8.4" />
-            </>
+            </StatIcon>
           }
-          label="Domain terdaftar"
-          note={`${angka.format(desaTanpaDomain)} desa belum berdomain`}
+          label="Domain"
+          note={`${formatNumber(domainUtama)} domain utama`}
           tone="biru"
-          value={angka.format(domain.length)}
+          value={formatNumber(domain.length)}
         />
         <PlatformStat
           icon={
-            <>
+            <StatIcon>
               <circle cx="9" cy="8" r="3.2" />
               <path d="M2.8 20a6.2 6.2 0 0 1 12.4 0" />
               <path d="M16.4 5.6a3.2 3.2 0 0 1 0 6.4" />
               <path d="M18.3 14.4a6.2 6.2 0 0 1 3.1 5.6" />
-            </>
+            </StatIcon>
           }
-          label="Total pengguna"
-          note={`${angka.format(totalPenggunaDesa)} desa · ${angka.format(penggunaPlatform.length)} platform`}
+          label="Pengguna platform"
+          note={`${formatNumber(penggunaAktif)} aktif`}
+          tone="hijau"
+          value={formatNumber(penggunaPlatform.length)}
+        />
+        <PlatformStat
+          icon={
+            <StatIcon>
+              <circle cx="12" cy="8" r="3.6" />
+              <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0" />
+            </StatIcon>
+          }
+          label="Pengguna desa"
+          note={`di ${formatNumber(desa.length)} desa`}
           tone="oranye"
-          value={angka.format(totalPengguna)}
+          value={formatNumber(totalPenggunaDesa)}
         />
       </PlatformStatGrid>
 
-      <div className="platform-dashboard-secondary">
-        <PlatformCard
-          actions={
-            <ButtonLink variant="secondary" href="/super-admin/template">
-              Kelola tema
-            </ButtonLink>
-          }
-          description="Pilihan tema publik yang benar-benar dipakai tenant saat ini."
-          title="Ringkasan tema publik"
-        >
-          <div className="platform-summary-grid">
-            <div>
-              <span>Tema aktif</span>
-              <strong>{angka.format(tema.temaUnik)}</strong>
-              <small>slug berbeda digunakan</small>
-            </div>
-            <div>
-              <span>Desa bertema</span>
-              <strong>{angka.format(tema.bertema)}</strong>
-              <small>
-                {tema.total > 0 ? Math.round((tema.bertema / tema.total) * 100) : 0}% dari total
-                tenant
-              </small>
-            </div>
-            <div className={tema.tanpaTema > 0 ? "is-attention" : undefined}>
-              <span>Belum bertema</span>
-              <strong>{angka.format(tema.tanpaTema)}</strong>
-              <small>perlu memilih tema</small>
-            </div>
+      <PlatformCard
+        description="Koneksi basis data serta kondisi SSL dan DNS seluruh domain."
+        title="Kesehatan platform"
+      >
+        <div className="platform-summary-grid">
+          <div className={basisData.terhubung ? undefined : "is-attention"}>
+            <span>Basis data</span>
+            <strong>{basisData.terhubung ? "Terhubung" : "Gagal"}</strong>
+            <small>
+              {basisData.latensiMs !== null
+                ? `${formatNumber(basisData.latensiMs)} ms`
+                : (basisData.error ?? "—")}
+            </small>
           </div>
-        </PlatformCard>
-      </div>
-
-      <div className="platform-dashboard-grid">
-        <div className="platform-dashboard-main">
-          <PlatformCard
-            actions={
-              <ButtonLink variant="secondary" href="/super-admin/tenant">
-                Semua tenant
-              </ButtonLink>
-            }
-            description="Pendaftaran tenant kumulatif enam bulan terakhir, dihitung dari tanggal tenant dibuat."
-            title="Pertumbuhan tenant"
-          >
-            <div className="platform-trend-summary">
-              <div>
-                <span>Total tenant</span>
-                <strong>{angka.format(rows.length)}</strong>
-              </div>
-              <div>
-                <span>Baru bulan ini</span>
-                <strong>+{angka.format(baruBulanIni)}</strong>
-              </div>
-              <div>
-                <span>Desa aktif</span>
-                <strong>{angka.format(persentaseAktif)}%</strong>
-              </div>
-            </div>
-            <PlatformTrend points={tren} />
-          </PlatformCard>
-
-          <PlatformCard
-            actions={
-              <ButtonLink variant="secondary" href="/super-admin/tenant">
-                Kelola semua tenant
-              </ButtonLink>
-            }
-            description="Lima desa yang paling akhir didaftarkan."
-            flush
-            title="Tenant terbaru"
-          >
-            {terbaru.length > 0 ? (
-              <TableScroll>
-                <Table>
-                  <THead>
-                    <Row>
-                      <HeaderCell scope="col">Desa</HeaderCell>
-                      <HeaderCell scope="col">Domain</HeaderCell>
-                      <HeaderCell scope="col">Pengguna</HeaderCell>
-                      <HeaderCell scope="col">Penduduk</HeaderCell>
-                      <HeaderCell scope="col">Terdaftar</HeaderCell>
-                      <HeaderCell scope="col">Status</HeaderCell>
-                    </Row>
-                  </THead>
-                  <TBody>
-                    {terbaru.map((item) => (
-                      <Row key={item.id}>
-                        <Cell>
-                          <strong>{item.name || "Tanpa nama"}</strong>
-                          <SecondaryText>Kode: {item.code || "—"}</SecondaryText>
-                        </Cell>
-                        <Cell>{item.domain || <SecondaryText>Belum diatur</SecondaryText>}</Cell>
-                        <Cell>{angka.format(item.pengguna)}</Cell>
-                        <Cell>{angka.format(item.penduduk)}</Cell>
-                        <Cell>{tanggal.format(new Date(item.createdAt))}</Cell>
-                        <Cell>
-                          <PlatformStatus
-                            aktif={item.active}
-                            label={item.active ? "Aktif" : "Nonaktif"}
-                          />
-                        </Cell>
-                      </Row>
-                    ))}
-                  </TBody>
-                </Table>
-              </TableScroll>
-            ) : (
-              <PlatformEmpty
-                action={
-                  <ButtonLink variant="primary" href="/super-admin/tenant">
-                    Daftarkan desa pertama
-                  </ButtonLink>
-                }
-                description="Mulai dengan membuat tenant desa, lalu tetapkan domain dan administrator desanya."
-                title="Belum ada tenant desa"
-              />
-            )}
-          </PlatformCard>
+          <div className={domainSehat.sslBermasalah > 0 ? "is-attention" : undefined}>
+            <span>SSL aktif</span>
+            <strong>
+              {formatNumber(domainSehat.sslAktif)} dari {formatNumber(domainSehat.total)}
+            </strong>
+            <small>
+              {domainSehat.sslBermasalah > 0
+                ? `${formatNumber(domainSehat.sslBermasalah)} bermasalah`
+                : domainSehat.sslSegeraExpired > 0
+                  ? `${formatNumber(domainSehat.sslSegeraExpired)} segera kedaluwarsa`
+                  : "Semua sertifikat aktif"}
+            </small>
+          </div>
+          <div className={domainSehat.dnsBermasalah > 0 ? "is-attention" : undefined}>
+            <span>DNS normal</span>
+            <strong>
+              {formatNumber(domainSehat.dnsNormal)} dari {formatNumber(domainSehat.total)}
+            </strong>
+            <small>
+              {domainSehat.dnsBermasalah > 0
+                ? `${formatNumber(domainSehat.dnsBermasalah)} bermasalah`
+                : "Semua domain mengarah benar"}
+            </small>
+          </div>
         </div>
-        <div className="platform-dashboard-side">
-          <PlatformCard
-            description="Sebaran tenant berdasarkan kecamatan yang tercatat pada profil desa."
-            title="Distribusi tenant per kecamatan"
-          >
-            <PlatformBarList
-              items={kecamatan.items}
-              labelKosong="Belum ada desa dengan data kecamatan. Lengkapi profil desa agar sebaran dapat ditampilkan."
-            />
-            {kecamatan.tanpaKecamatan > 0 && kecamatan.items.length > 0 ? (
-              <p className="platform-distribution-note">
-                {angka.format(kecamatan.tanpaKecamatan)} desa belum mengisi kecamatan.
-              </p>
-            ) : null}
-          </PlatformCard>
+      </PlatformCard>
 
-          <PlatformCard
-            description="Kondisi tenant yang membutuhkan tindakan operator."
-            title="Perlu perhatian"
-          >
-            {perhatian.length > 0 ? (
-              <ul className="platform-attention-list">
-                {perhatian.map((baris) => (
-                  <li key={baris.kunci}>
-                    <div>
-                      <strong>{baris.judul}</strong>
-                      <p>{baris.keterangan}</p>
-                    </div>
-                    <ButtonLink variant="secondary" href={baris.href}>
-                      {baris.aksi}
-                    </ButtonLink>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <PlatformEmpty
-                description="Semua tenant berdomain, berstatus aktif, dan tidak ada data yang menunggu purge."
-                title="Tidak ada tindakan tertunda"
-              />
-            )}
-          </PlatformCard>
-
-          <PlatformCard
-            actions={
-              <ButtonLink variant="secondary" href="/super-admin/audit">
-                Semua aktivitas
-              </ButtonLink>
-            }
-            description="Peristiwa terakhir lintas desa dan platform."
-            title="Aktivitas terbaru"
-          >
-            {aktivitas.length > 0 ? (
-              <ul className="platform-activity">
+      <PlatformCard
+        actions={
+          <ButtonLink variant="secondary" href="/super-admin/audit">
+            Semua aktivitas
+          </ButtonLink>
+        }
+        description="Peristiwa terakhir lintas desa dan platform."
+        flush
+        title="Aktivitas terbaru"
+      >
+        {aktivitas.length > 0 ? (
+          <TableScroll>
+            <Table>
+              <THead>
+                <Row>
+                  <HeaderCell scope="col">Waktu</HeaderCell>
+                  <HeaderCell scope="col">Aktor</HeaderCell>
+                  <HeaderCell scope="col">Aksi</HeaderCell>
+                  <HeaderCell scope="col">Desa</HeaderCell>
+                </Row>
+              </THead>
+              <TBody>
                 {aktivitas.map((baris) => (
-                  <li key={baris.id}>
-                    <span aria-hidden="true" className="platform-activity-dot" />
-                    <div>
-                      <strong>
-                        {AUDIT_EVENT_LABELS[baris.event as AuditEvent] ?? baris.event}
-                      </strong>
-                      <span className="platform-activity-meta">
-                        {baris.actorName ?? "Sistem"} · {baris.villageName ?? "Platform"} ·{" "}
-                        {waktu.format(new Date(baris.createdAt))}
-                      </span>
-                    </div>
-                  </li>
+                  <Row key={baris.id}>
+                    <Cell>{formatTanggal(baris.createdAt)}</Cell>
+                    <Cell>{baris.actorName ?? "Sistem"}</Cell>
+                    <Cell>{AUDIT_EVENT_LABELS[baris.event as AuditEvent] ?? baris.event}</Cell>
+                    <Cell>{baris.villageName ?? "Platform"}</Cell>
+                  </Row>
                 ))}
-              </ul>
-            ) : (
-              <PlatformEmpty
-                description="Setelah operator melakukan perubahan, jejaknya akan muncul di sini."
-                title="Belum ada aktivitas tercatat"
-              />
-            )}
-          </PlatformCard>
-        </div>
-      </div>
+              </TBody>
+            </Table>
+          </TableScroll>
+        ) : (
+          <PlatformEmpty
+            description="Setelah operator melakukan perubahan, jejaknya akan muncul di sini."
+            title="Belum ada aktivitas tercatat"
+          />
+        )}
+      </PlatformCard>
     </>
   );
 }

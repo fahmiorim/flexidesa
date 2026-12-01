@@ -5,7 +5,8 @@
  * platform memakai `villageId === null` dan tidak memiliki baris modul. Karena
  * itu menu platform ditulis eksplisit di sini: setiap tautan dijamin menunjuk
  * halaman yang benar-benar ada, dan urutannya mengikuti alur kerja operator
- * (ringkasan → tenant → domain → akses → audit → template → pengaturan).
+ * (ringkasan → desa → domain → tema → pengguna → audit → sistem). Konsol ini
+ * sengaja ramping: tujuh bagian inti tanpa submenu, tanpa paket langganan.
  *
  * `grup` dipakai sidebar untuk mengelompokkan item (jarak antar kelompok);
  * label grup tidak dicetak. Nilainya harus berurutan agar item satu kelompok
@@ -36,69 +37,12 @@ interface MenuPlatformItem {
 
 export const MENU_PLATFORM: readonly MenuPlatformItem[] = [
   { href: "/super-admin", label: "Ringkasan", icon: "▦", grup: "Ringkasan" },
-  {
-    href: "/super-admin/tenant",
-    label: "Tenant",
-    icon: "⌂",
-    grup: "Desa & Tenant",
-  },
-  {
-    href: "/super-admin/paket",
-    label: "Paket Langganan",
-    icon: "▤",
-    grup: "Desa & Tenant",
-    submenu: [
-      { href: "/super-admin/paket", label: "Katalog paket" },
-      { href: "/super-admin/paket/tenant", label: "Paket tenant" },
-    ],
-  },
-  {
-    href: "/super-admin/domain",
-    label: "Domain",
-    icon: "⇄",
-    grup: "Desa & Tenant",
-  },
-  {
-    href: "/super-admin/template",
-    label: "Template Website",
-    icon: "◫",
-    grup: "Desa & Tenant",
-    submenu: [
-      { href: "/super-admin/template", label: "Katalog template" },
-      { href: "/super-admin/template/penggunaan", label: "Penggunaan & pembaruan" },
-    ],
-  },
-  {
-    href: "/super-admin/pengguna",
-    label: "Akun Platform",
-    icon: "☺",
-    grup: "Akses & Audit",
-  },
-  {
-    href: "/super-admin/pengguna-desa",
-    label: "Pengguna Desa",
-    icon: "☷",
-    grup: "Akses & Audit",
-  },
-  { href: "/super-admin/audit", label: "Audit Trail", icon: "≡", grup: "Akses & Audit" },
-  {
-    href: "/super-admin/keamanan",
-    label: "Keamanan Akun",
-    icon: "⚿",
-    grup: "Akses & Audit",
-  },
-  {
-    href: "/super-admin/kesehatan",
-    label: "Kesehatan Sistem",
-    icon: "✚",
-    grup: "Operasional",
-  },
-  {
-    href: "/super-admin/backup",
-    label: "Backup & Restore",
-    icon: "⤓",
-    grup: "Operasional",
-  },
+  { href: "/super-admin/desa", label: "Desa", icon: "⌂", grup: "Desa" },
+  { href: "/super-admin/domain", label: "Domain", icon: "⇄", grup: "Desa" },
+  { href: "/super-admin/tema", label: "Tema", icon: "◫", grup: "Katalog" },
+  { href: "/super-admin/pengguna", label: "Pengguna", icon: "☺", grup: "Akses" },
+  { href: "/super-admin/audit", label: "Audit", icon: "≡", grup: "Akses" },
+  { href: "/super-admin/sistem", label: "Sistem", icon: "✚", grup: "Sistem" },
 ] as const;
 
 /**

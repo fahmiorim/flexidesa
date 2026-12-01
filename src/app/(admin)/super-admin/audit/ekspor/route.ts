@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { eksporAuditPlatform } from "@/features/multi-desa/application/audit-platform-use-cases";
+import { requireSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
 import { AUDIT_EVENT_LABELS, type AuditEvent } from "@/features/pengaturan/audit/domain/audit";
 import { toCsv } from "@/lib/csv";
 import { isAppError } from "@/lib/errors";
@@ -13,13 +14,14 @@ import { isAppError } from "@/lib/errors";
  * Data pribadi tidak pernah masuk laporan: hanya aktor, peristiwa, desa, dan
  * metadata teknis.
  */
-
 function label(event: string): string {
   return event in AUDIT_EVENT_LABELS ? AUDIT_EVENT_LABELS[event as AuditEvent] : event;
 }
 
 export async function GET(request: Request) {
   try {
+    await requireSuperAdmin();
+
     const { searchParams } = new URL(request.url);
     const { rows, terpotong } = await eksporAuditPlatform({
       search: searchParams.get("q"),

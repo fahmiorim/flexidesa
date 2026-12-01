@@ -1,106 +1,184 @@
+import { createElement, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { forbidden as buatKesalahanForbidden } from "@/lib/errors";
+import Page from "./page";
 
 const state = vi.hoisted(() => ({
   requireSuperAdmin: vi.fn(),
   daftarPenggunaPlatform: vi.fn(),
-  forbidden: vi.fn(() => {
-    throw Object.assign(new Error("NEXT_HTTP_ERROR_FALLBACK;403"), {
-      digest: "NEXT_HTTP_ERROR_FALLBACK;403",
-    });
-  }),
-}));
-
-vi.mock("next/navigation", () => ({
-  redirect: vi.fn(),
-  forbidden: state.forbidden,
-  usePathname: () => "/super-admin/pengguna",
-  useRouter: () => ({ refresh: vi.fn() }),
-}));
-
-// PageHeading mem-portal isinya ke slot top bar (null saat SSR), sehingga
-// aksi header tidak muncul pada markup statis. Mock ini merender children
-// langsung agar aksi header ikut terverifikasi.
-vi.mock("@/components/shell/page-heading", () => ({
-  PAGE_HEADING_SLOT_ID: "admin-topbar-heading",
-  PageHeading: ({
-    judul,
-    isiJudul,
-    aksi,
-  }: {
-    judul?: string;
-    isiJudul?: React.ReactNode;
-    aksi?: React.ReactNode;
-  }) => [isiJudul ?? judul, aksi],
+  daftarPenggunaDesa: vi.fn(),
+  daftarDesaSuperAdmin: vi.fn(),
+  buatPenggunaAction: vi.fn(),
+  ubahStatusPenggunaAction: vi.fn(),
+  resetSandiPenggunaAction: vi.fn(),
+  cabutSesiPenggunaAction: vi.fn(),
+  ubahStatusPenggunaDesaAction: vi.fn(),
+  resetSandiPenggunaDesaAction: vi.fn(),
+  cabutSesiPenggunaDesaAction: vi.fn(),
 }));
 
 vi.mock("@/features/multi-desa/application/provisioning-use-cases", () => ({
   requireSuperAdmin: state.requireSuperAdmin,
+  daftarDesaSuperAdmin: state.daftarDesaSuperAdmin,
 }));
 
 vi.mock("@/features/multi-desa/application/pengguna-platform-use-cases", () => ({
   daftarPenggunaPlatform: state.daftarPenggunaPlatform,
 }));
 
-// Server Action diimpor halaman dari folder route; mock agar test tidak
-// memuat next/cache dan use case yang menyentuh database.
-vi.mock("./actions", () => ({
-  buatPenggunaAction: vi.fn(),
-  cabutSesiPenggunaAction: vi.fn(),
-  resetSandiPenggunaAction: vi.fn(),
-  ubahStatusPenggunaAction: vi.fn(),
+vi.mock("@/features/multi-desa/application/pengguna-desa-use-cases", () => ({
+  daftarPenggunaDesa: state.daftarPenggunaDesa,
 }));
 
-const pengguna = {
-  id: "platform-1",
-  name: "Pengelola Platform",
-  email: "pengelola@contoh.id",
-  username: "pengelola",
-  roleName: "Super Admin",
-  roleSlug: "super-admin",
-  active: true,
-  lastLoginAt: null,
-  createdAt: new Date("2026-01-01"),
-  sesiAktif: 1,
-};
+vi.mock("./actions", () => ({
+  buatPenggunaAction: state.buatPenggunaAction,
+  ubahStatusPenggunaAction: state.ubahStatusPenggunaAction,
+  resetSandiPenggunaAction: state.resetSandiPenggunaAction,
+  cabutSesiPenggunaAction: state.cabutSesiPenggunaAction,
+  ubahStatusPenggunaDesaAction: state.ubahStatusPenggunaDesaAction,
+  resetSandiPenggunaDesaAction: state.resetSandiPenggunaDesaAction,
+  cabutSesiPenggunaDesaAction: state.cabutSesiPenggunaDesaAction,
+}));
+
+vi.mock("@/features/multi-desa/presentation/platform-ui", () => ({
+  PlatformPageHeader: ({ path }: { path: string }) => `data-path=${path}`,
+  PlatformCard: ({
+    title,
+    description,
+    actions,
+    children,
+  }: {
+    title?: string;
+    description?: string;
+    actions?: React.ReactNode;
+    children?: React.ReactNode;
+  }) => createElement(Fragment, null, title, description, actions, children),
+}));
+
+vi.mock("@/components/ui/form-dialog", () => ({
+  FormDialog: ({ label }: { label: string }) => label,
+}));
+
+const platformUji = [
+  {
+    id: "plat-1",
+    name: "Admin Platform",
+    email: "admin@platform.test",
+    username: "adminplat",
+    roleName: "Super Admin",
+    roleSlug: "super-admin",
+    active: true,
+    mustChangePin: false,
+    lastLoginAt: new Date("2026-11-30T10:00:00"),
+    createdAt: new Date("2026-11-01T09:00:00"),
+    sesiAktif: 2,
+  },
+  {
+    id: "plat-2",
+    name: "Operator Kedua",
+    email: "operator@platform.test",
+    username: "operator2",
+    roleName: "Super Admin",
+    roleSlug: "super-admin",
+    active: false,
+    mustChangePin: false,
+    lastLoginAt: null,
+    createdAt: new Date("2026-11-02T09:00:00"),
+    sesiAktif: 0,
+  },
+] as never;
+
+const desaUji = [
+  {
+    id: "desa-1",
+    name: "Admin Desa Suka Maju",
+    email: "admin@sukamaju.test",
+    username: "adminsuka",
+    villageId: 7,
+    villageName: "Suka Maju",
+    villageSlug: "suka-maju",
+    roleName: "Administrator",
+    roleSlug: "administrator",
+    active: true,
+    mustChangePin: false,
+    lastLoginAt: new Date("2026-11-29T08:00:00"),
+    createdAt: new Date("2026-11-05T09:00:00"),
+    sesiAktif: 1,
+  },
+] as never;
+
+const desaDaftar = [{ id: 7, name: "Suka Maju", slug: "suka-maju" }] as never;
+
+function siapkanData() {
+  state.requireSuperAdmin.mockResolvedValue({ id: "plat-1" });
+  state.daftarPenggunaPlatform.mockResolvedValue(platformUji);
+  state.daftarPenggunaDesa.mockResolvedValue(desaUji);
+  state.daftarDesaSuperAdmin.mockResolvedValue(desaDaftar);
+}
 
 describe("SuperAdminPenggunaPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    siapkanData();
   });
 
-  it("menolak pengguna yang bukan pengelola platform", async () => {
-    state.requireSuperAdmin.mockRejectedValue(
-      buatKesalahanForbidden("Hanya super admin yang boleh mengelola desa."),
+  it("menampilkan akun platform beserta aksi dan menandai akun sendiri", async () => {
+    const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({}) }));
+
+    expect(state.requireSuperAdmin).toHaveBeenCalled();
+    expect(html).toContain("data-path=/super-admin/pengguna");
+    expect(html).toContain("Akun pengelola platform");
+    expect(html).toContain("Admin Platform");
+    expect(html).toContain("admin@platform.test");
+    expect(html).toContain("Operator Kedua");
+    expect(html).toContain("Akun Anda");
+    expect(html).toContain("Nonaktifkan");
+    expect(html).toContain("Aktifkan");
+    expect(html).toContain("Reset sandi");
+    expect(html).toContain("Cabut sesi");
+    expect(html).toContain("Tambah Akun Platform");
+    expect(html).toContain('href="/super-admin/pengguna?tab=desa"');
+    expect(html).not.toContain("Admin Desa Suka Maju");
+    expect(state.daftarPenggunaDesa).toHaveBeenCalledWith({
+      q: undefined,
+      villageId: undefined,
+    });
+  });
+
+  it("menampilkan pengguna desa dengan filter desa dan kata kunci", async () => {
+    const html = renderToStaticMarkup(
+      await Page({ searchParams: Promise.resolve({ tab: "desa", desa: "7", q: "suka" }) }),
     );
-    const { default: Page } = await import("./page");
 
-    await expect(Page()).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;403");
-    expect(state.daftarPenggunaPlatform).not.toHaveBeenCalled();
+    expect(html).toContain("Direktori pengguna desa");
+    expect(html).toContain("Admin Desa Suka Maju");
+    expect(html).toContain("Suka Maju");
+    expect(html).toContain("#7");
+    expect(html).toContain("Nonaktifkan");
+    expect(html).toContain("Reset sandi");
+    expect(html).toContain("Cabut sesi");
+    expect(html).toContain("Bersihkan");
+    expect(html).not.toContain("Admin Platform");
+    expect(state.daftarPenggunaDesa).toHaveBeenCalledWith({ q: "suka", villageId: 7 });
   });
 
-  it("menempatkan penambahan pengguna platform di dialog, bukan form yang menetap", async () => {
-    state.requireSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
-    state.daftarPenggunaPlatform.mockResolvedValue([pengguna]);
-    const { default: Page } = await import("./page");
-
-    const html = renderToStaticMarkup(await Page());
-
-    expect(html).toContain("Tambah pengguna platform");
-    expect(html).toContain('class="platform-dialog"');
-    expect(html).toContain("Sandi awal");
-    expect(html).not.toContain("platform-create");
-  });
-
-  it("mengarahkan penambahan akun pertama ke tombol di kepala kartu", async () => {
-    state.requireSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
+  it("menampilkan empty state saat tidak ada akun platform", async () => {
     state.daftarPenggunaPlatform.mockResolvedValue([]);
-    const { default: Page } = await import("./page");
+    const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({}) }));
 
-    const html = renderToStaticMarkup(await Page());
+    expect(html).toContain("Belum ada akun platform");
+    expect(html).not.toContain("Admin Platform");
+    expect(html).not.toContain("Reset sandi");
+  });
 
-    expect(html).toContain("Belum ada akun platform. Tambahkan pengguna pertama lewat tombol");
+  it("menampilkan empty state pengguna desa saat filter tidak cocok", async () => {
+    state.daftarPenggunaDesa.mockResolvedValue([]);
+    const html = renderToStaticMarkup(
+      await Page({ searchParams: Promise.resolve({ tab: "desa", desa: "7" }) }),
+    );
+
+    expect(html).toContain("Tidak ada pengguna desa");
+    expect(html).toContain("Coba ubah filter atau kata kunci.");
   });
 });

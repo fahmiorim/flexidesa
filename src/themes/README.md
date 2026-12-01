@@ -6,7 +6,7 @@ Theme Engine memisahkan **paket kode tema**, **katalog distribusi**, dan **konfi
 
 - **Paket kode** berada di `src/themes/<slug>/<version>/`: komponen React, CSS, aset, `manifest.json`, dan `config.json`. Paket dikompilasi bersama aplikasi.
 - **Registry** berada di `src/themes/registry.ts`: satu-satunya allowlist yang memetakan pasangan `slug@version` ke komponen yang sudah dikompilasi. Jangan membuat dynamic import dari slug/versi database.
-- **Katalog platform** berada di `website_templates`: metadata, status publikasi, token tampilan, tag, dan riwayat versi. Katalog tidak menyimpan atau mengeksekusi kode React. Paket baru didaftarkan lewat Super Admin → Template, atau lewat skrip idempoten `scripts/platform/tambah-template-<slug>.mjs`; baris katalog harus memakai slug dan versi yang sama dengan `manifest.json` agar registry menemukan komponennya.
+- **Katalog platform** berada di `website_templates`: metadata, status publikasi, token tampilan, tag, dan riwayat versi. Katalog tidak menyimpan atau mengeksekusi kode React. Paket baru didaftarkan lewat skrip idempoten `scripts/platform/tambah-template-<slug>.mjs`; baris katalog harus memakai slug dan versi yang sama dengan `manifest.json` agar registry menemukan komponennya.
 - **Pilihan tenant** disimpan pada baris `theme` per pasangan `villageId + slug`: versi, token, branding, dan subtree `templateOptions`. Satu baris aktif dipilih untuk rendering, sedangkan baris tema nonaktif menyimpan preferensi agar tenant dapat kembali ke tema sebelumnya tanpa kehilangan pengaturan. Data ini tidak boleh dibaca lintas tenant.
 - **Renderer** berada di `src/themes/renderer.tsx`: menyelesaikan tema melalui registry, memvalidasi opsi terhadap konfigurasi paket, lalu merender layout dan surface.
 
@@ -65,7 +65,7 @@ Renderer boleh menggunakan primitive bersama, tetapi susunan dan presentasi visu
 4. Tambahkan import eksplisit serta entri `slug@version` ke `src/themes/registry.ts`.
 5. Tambahkan atau perbarui tes kontrak dan tes isolasi.
 6. Buat preview yang sesuai dengan tampilan aktual paket.
-7. Setelah paket terdaftar dan lolos validasi, buat entri katalog dan publikasikan melalui Super Admin.
+7. Setelah paket terdaftar dan lolos validasi, buat entri katalog dan publikasikan melalui skrip platform.
 8. Distribusikan versi ke tenant yang dipilih setelah memeriksa kompatibilitas dan hasil migrasi opsi.
 
 Jangan mengubah isi versi yang sudah pernah didistribusikan. Perubahan desain yang kompatibel tetap diterbitkan sebagai versi baru agar tenant dapat ditelusuri dan diperbarui secara terkendali. Versi baru wajib sudah tersedia pada registry aplikasi sebelum metadata katalog dapat dinaikkan; katalog tidak boleh menerbitkan referensi ke paket yang belum dikompilasi.
@@ -73,13 +73,13 @@ Jangan mengubah isi versi yang sudah pernah didistribusikan. Perubahan desain ya
 ## Pergantian tema dan penyimpanan opsi
 
 Provisioning tenant merupakan jalur tulis khusus: baris desa, fondasi tenant,
-dan tema bawaan dibuat dalam satu transaksi yang sama. Jika Super Admin memilih
-tema katalog saat membuat tenant, baris tema yang baru dibuat fondasi diperbarui
+dan tema bawaan dibuat dalam satu transaksi yang sama. Jika tema katalog dipilih
+saat membuat tenant, baris tema yang baru dibuat fondasi diperbarui
 sebelum transaksi provisioning di-commit. Karena tenant belum dipublikasikan
 sebelum transaksi selesai, jalur ini tidak memerlukan lock tema terpisah; transaksi
 gagal akan membatalkan pembuatan desa beserta tema awalnya.
 
-Semua jalur pergantian tema (Super Admin maupun Pengaturan Desa) mengunci baris
+Semua jalur pergantian tema (skrip platform maupun Pengaturan Desa) mengunci baris
 induk desa di dalam transaksi sebelum membaca dan mengganti tema aktif. Ini
 menserialisasi perubahan untuk satu tenant dan mencegah dua pergantian bersamaan
 meninggalkan lebih dari satu tema aktif.
@@ -205,7 +205,7 @@ header dan renderer tema utama.
 
 Lapisan token komponen Admin Desa disediakan oleh selector shell
 `[data-desa="true"]` pada `src/app/globals.css`. Selector ini sengaja
-terpisah dari boundary publik `--public-*` dan dari konsol Super Admin.
+terpisah dari boundary publik `--public-*`.
 Komponen admin sebaiknya memakai token semantik berikut, bukan nilai warna
 literal:
 

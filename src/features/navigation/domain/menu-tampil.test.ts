@@ -47,7 +47,6 @@ describe("pathMenu", () => {
 describe("ruteTersedia", () => {
   it("menerima rute admin yang punya halaman", () => {
     expect(ruteTersedia("/beranda")).toBe(true);
-    expect(ruteTersedia("/super-admin")).toBe(true);
     expect(ruteTersedia("/beranda?tab=ringkasan")).toBe(true);
     expect(ruteTersedia("/kependudukan/penduduk")).toBe(true);
     expect(ruteTersedia("/inventaris/123")).toBe(true);
@@ -81,6 +80,23 @@ describe("ruteTersedia", () => {
     expect(ruteTersedia("/kehadiran/persetujuan-izin")).toBe(true);
     expect(ruteTersedia("/kehadiran/alasan-keluar")).toBe(true);
     expect(ruteTersedia("/layanan-surat/persuratan/cetak-surat")).toBe(true);
+    // Konsol Super Admin: tujuh bagian inti beserta rute tambah/detailnya.
+    expect(ruteTersedia("/super-admin")).toBe(true);
+    expect(ruteTersedia("/super-admin/desa")).toBe(true);
+    expect(ruteTersedia("/super-admin/desa/tambah")).toBe(true);
+    expect(ruteTersedia("/super-admin/desa/12")).toBe(true);
+    expect(ruteTersedia("/super-admin/domain")).toBe(true);
+    expect(ruteTersedia("/super-admin/tema")).toBe(true);
+    expect(ruteTersedia("/super-admin/tema/baru")).toBe(true);
+    expect(ruteTersedia("/super-admin/tema/12")).toBe(true);
+    expect(ruteTersedia("/super-admin/pengguna")).toBe(true);
+    expect(ruteTersedia("/super-admin/audit")).toBe(true);
+    expect(ruteTersedia("/super-admin/sistem")).toBe(true);
+    // Rute konsol lama yang dihapus tidak lagi tersedia.
+    expect(ruteTersedia("/super-admin/tenant")).toBe(false);
+    expect(ruteTersedia("/super-admin/template")).toBe(false);
+    expect(ruteTersedia("/super-admin/paket")).toBe(false);
+    expect(ruteTersedia("/super-admin/backup")).toBe(false);
   });
 
   it("menolak rute yang belum punya halaman", () => {

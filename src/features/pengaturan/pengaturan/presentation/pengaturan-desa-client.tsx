@@ -505,9 +505,7 @@ export function PengaturanDesaClient({ initialSection }: { initialSection?: stri
                     ))}
                   </div>
                 ) : (
-                  <div className={styles.empty}>
-                    Belum ada template yang diterbitkan oleh Super Admin.
-                  </div>
+                  <div className={styles.empty}>Belum ada template yang diterbitkan.</div>
                 )}
                 {selectedTemplate && (
                   <div className={styles.actions}>
@@ -553,8 +551,8 @@ export function PengaturanDesaClient({ initialSection }: { initialSection?: stri
                     <p>Informasi, pelayanan, dan transparansi pemerintahan desa.</p>
                   </div>
                   <p className={styles.muted}>
-                    Template berasal dari katalog Super Admin. Tema yang tersedia dan dipublikasikan
-                    dapat dipilih oleh tenant.
+                    Template berasal dari katalog tema. Tema yang tersedia dan dipublikasikan dapat
+                    dipilih oleh tenant.
                   </p>
                 </section>
               </aside>
@@ -637,7 +635,7 @@ export function PengaturanDesaClient({ initialSection }: { initialSection?: stri
               <div className={styles.notice}>
                 Backup ini khusus konfigurasi desa, bukan salinan penuh seluruh transaksi, dokumen,
                 akun, dan media. Backup database penuh dan pemulihan seluruh sistem tetap dikelola
-                Super Admin agar isolasi tenant dan konsistensi relasi tetap terjaga.
+                di luar admin desa agar isolasi tenant dan konsistensi relasi tetap terjaga.
               </div>
               <div className={styles.linkCard}>
                 <strong>Penggunaan penyimpanan media</strong>

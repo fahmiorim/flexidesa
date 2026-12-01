@@ -29,44 +29,41 @@ describe("HEADER_PLATFORM", () => {
 
 describe("headerPlatform", () => {
   it("mengembalikan header rute yang tepat", () => {
-    expect(headerPlatform("/super-admin/audit").title).toBe("Audit Trail");
+    expect(headerPlatform("/super-admin/audit").title).toBe("Audit");
     expect(headerPlatform("/super-admin").title).toBe("Ringkasan");
   });
 
-  it("memberi konteks detail tenant pada sub-rute ber-id", () => {
-    const header = headerPlatform("/super-admin/tenant/12");
-    expect(header.title).toBe("Detail Tenant");
-    expect(header.remah).toEqual([{ label: "Tenant", href: "/super-admin/tenant" }]);
-    expect(headerPlatform("/super-admin/tenant/tambah").title).toBe("Tambah tenant");
+  it("memberi konteks detail desa pada sub-rute ber-id", () => {
+    const header = headerPlatform("/super-admin/desa/12");
+    expect(header.title).toBe("Detail Desa");
+    expect(header.remah).toEqual([{ label: "Desa", href: "/super-admin/desa" }]);
+    expect(headerPlatform("/super-admin/desa/tambah").title).toBe("Tambah desa");
+  });
+
+  it("memberi konteks detail tema pada sub-rute ber-id", () => {
+    const header = headerPlatform("/super-admin/tema/12");
+    expect(header.title).toBe("Detail Tema");
+    expect(header.remah).toEqual([{ label: "Tema", href: "/super-admin/tema" }]);
+    expect(headerPlatform("/super-admin/tema/baru").title).toBe("Tambah tema");
   });
 
   it("memberi remah Domain pada halaman domain", () => {
     expect(headerPlatform("/super-admin/domain").remah).toEqual([{ label: "Domain" }]);
     expect(headerPlatform("/super-admin/domain").title).toBe("Domain");
-    expect(headerPlatform("/super-admin/domain").eyebrow).toBe("Desa & Tenant");
+    expect(headerPlatform("/super-admin/domain").eyebrow).toBe("Desa");
   });
 
-  it("memisahkan remah Tenant dari Domain", () => {
-    expect(headerPlatform("/super-admin/tenant").remah).toEqual([{ label: "Tenant" }]);
-    expect(headerPlatform("/super-admin/tenant").eyebrow).toBe("Desa & Tenant");
-    expect(headerPlatform("/super-admin/domain").eyebrow).toBe("Desa & Tenant");
+  it("memisahkan remah Desa dari Domain", () => {
+    expect(headerPlatform("/super-admin/desa").remah).toEqual([{ label: "Desa" }]);
+    expect(headerPlatform("/super-admin/desa").eyebrow).toBe("Desa");
+    expect(headerPlatform("/super-admin/domain").eyebrow).toBe("Desa");
   });
 
-  it("memakai header Domain untuk rute tambah lama yang dialihkan", () => {
+  it("memakai header Domain untuk sub-rute domain", () => {
     const header = headerPlatform("/super-admin/domain/tambah");
 
     expect(header.title).toBe("Domain");
     expect(header.remah).toEqual([{ label: "Domain" }]);
-  });
-
-  it("menampilkan breadcrumb Detail Domain untuk id domain dinamis", () => {
-    const header = headerPlatform("/super-admin/domain/12");
-
-    expect(header.title).toBe("Detail Domain");
-    expect(header.remah).toEqual([
-      { label: "Domain" },
-      { label: "Domain", href: "/super-admin/domain" },
-    ]);
   });
 
   it("jatuh ke ringkasan untuk pathname yang tidak dikenal", () => {

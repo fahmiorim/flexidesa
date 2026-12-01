@@ -1,0 +1,404 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { ButtonLink } from "@/components/ui/button-link";
+import { CardGrid } from "@/components/ui/card";
+import { ConfirmSubmit } from "@/components/ui/confirm-submit";
+import { DefinitionItem, DefinitionList } from "@/components/ui/definition-list";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/components/ui/table";
+import { statusLifecycleDesa } from "@/features/multi-desa/application/lifecycle-desa-use-cases";
+import { ambilDetailTenant } from "@/features/multi-desa/application/tenant-detail-use-cases";
+import {
+  alasanTidakBolehPurge,
+  type StatusRetensi,
+} from "@/features/multi-desa/domain/lifecycle-tenant";
+import type { HasilEkspor } from "@/features/multi-desa/infrastructure/lifecycle-tenant-repository";
+import { DialogFormTenant } from "@/features/multi-desa/presentation/dialog-form-tenant";
+import { PlatformCard, PlatformPageHeader } from "@/features/multi-desa/presentation/platform-ui";
+import { ResetAksesAdmin } from "@/features/multi-desa/presentation/reset-akses-admin-tenant";
+import { createIdleActionState } from "@/lib/action-state";
+import { isAppError } from "@/lib/errors";
+import { formatNumber, formatTanggal } from "@/lib/format-tanggal";
+
+import { pastikanSuperAdmin } from "../../guard";
+import {
+  eksporDataAction,
+  masukSebagaiAdminAction,
+  purgeAction,
+  resetAdminAction,
+  ubahKuotaAction,
+  ubahStatusAction,
+} from "../actions";
+
+export const metadata: Metadata = {
+  title: "Detail desa",
+  robots: { index: false, follow: false },
+};
+
+const LABEL_RETENSI: Record<StatusRetensi, string> = {
+  aktif: "Aktif",
+  "masa-tenggang": "Masa tenggang",
+  "siap-purge": "Siap purge",
+  "sudah-purge": "Sudah di-purge",
+};
+
+type Props = { params: Promise<{ id: string }> };
+
+export default async function SuperAdminDetailDesaPage({ params }: Props) {
+  await pastikanSuperAdmin();
+
+  const { id } = await params;
+  if (!/^\d{1,9}$/.test(id)) notFound();
+
+  const villageId = Number.parseInt(id, 10);
+  const [data, lifecycle] = await Promise.all([
+    ambilDetailTenant(villageId).catch((error) => {
+      if (isAppError(error) && error.code === "NOT_FOUND") return null;
+      throw error;
+    }),
+    statusLifecycleDesa(villageId).catch((error) => {
+      if (isAppError(error) && error.code === "NOT_FOUND") return null;
+      throw error;
+    }),
+  ]);
+
+  if (!data || !lifecycle) notFound();
+
+  const { desa, domain, paket, pengguna, audit } = data;
+  const alasanPurge = alasanTidakBolehPurge(desa, {
+    adaEksporBerlaku: lifecycle.adaEksporBerlaku,
+  });
+
+  return (
+    <>
+      <PlatformPageHeader
+        backHref="/super-admin/desa"
+        backLabel="Desa"
+        judul={desa.name ?? `Desa #${villageId}`}
+        path={`/super-admin/desa/${villageId}`}
+      />
+
+      <PlatformCard title="Profil desa">
+        <DefinitionList>
+          <DefinitionItem label="Nama desa">{desa.name ?? "—"}</DefinitionItem>
+          <DefinitionItem label="Slug">{desa.slug ?? "—"}</DefinitionItem>
+          <DefinitionItem label="Kode desa">{desa.code ?? "—"}</DefinitionItem>
+          <DefinitionItem label="Domain utama">{desa.domain ?? "—"}</DefinitionItem>
+          <DefinitionItem label="Kecamatan">{desa.district ?? "—"}</DefinitionItem>
+          <DefinitionItem label="Kabupaten">{desa.regency ?? "—"}</DefinitionItem>
+          <DefinitionItem label="Tema aktif">
+            {desa.temaNama ? `${desa.temaNama} (v${desa.temaVersi ?? "?"})` : "—"}
+          </DefinitionItem>
+          <DefinitionItem label="Paket">
+            {paket ? `${paket.nama ?? paket.slug} (v${paket.versi ?? "?"})` : "—"}
+          </DefinitionItem>
+          <DefinitionItem label="Status">
+            <StatusBadge tone={desa.active ? "success" : "warning"}>
+              {desa.active ? "Aktif" : "Nonaktif"}
+            </StatusBadge>{" "}
+            {LABEL_RETENSI[data.statusRetensi]}
+          </DefinitionItem>
+          <DefinitionItem label="Kuota media">
+            {desa.kuotaMediaMb === null ? "Tanpa batas" : `${formatNumber(desa.kuotaMediaMb)} MB`}
+          </DefinitionItem>
+          <DefinitionItem label="Pengguna">{formatNumber(desa.pengguna)}</DefinitionItem>
+          <DefinitionItem label="Penduduk">{formatNumber(desa.penduduk)}</DefinitionItem>
+          <DefinitionItem label="Jenis surat">{formatNumber(desa.jenisSurat)}</DefinitionItem>
+          <DefinitionItem label="Terdaftar">{formatTanggal(desa.createdAt)}</DefinitionItem>
+        </DefinitionList>
+      </PlatformCard>
+
+      <CardGrid columns={2}>
+        <PlatformCard title="Status & kuota">
+          <DefinitionList>
+            <DefinitionItem label="Status operasional">
+              {desa.active ? "Aktif" : "Nonaktif"}
+            </DefinitionItem>
+            <DefinitionItem label="Kuota media">
+              {desa.kuotaMediaMb === null ? "Tanpa batas" : `${formatNumber(desa.kuotaMediaMb)} MB`}
+            </DefinitionItem>
+          </DefinitionList>
+          <div className="platform-dialog-actions">
+            <DialogFormTenant
+              aksi={ubahStatusAction}
+              deskripsi="Menonaktifkan desa memulai masa tenggang retensi 90 hari; mengaktifkan kembali meresetnya."
+              judul="Ubah status desa"
+              labelPemicu="Ubah status"
+              labelSubmit="Simpan status"
+              stateAwal={createIdleActionState<{ active: boolean }>()}
+            >
+              <input type="hidden" name="villageId" value={villageId} />
+              <label className="form-field">
+                <span className="form-label">Status desa</span>
+                <select className="form-input" defaultValue={String(desa.active)} name="active">
+                  <option value="true">Aktif</option>
+                  <option value="false">Nonaktif</option>
+                </select>
+              </label>
+            </DialogFormTenant>
+            <DialogFormTenant
+              aksi={ubahKuotaAction}
+              deskripsi="Kuota membatasi total berkas media yang dapat diunggah desa."
+              judul="Ubah kuota media"
+              labelPemicu="Ubah kuota"
+              labelSubmit="Simpan kuota"
+              stateAwal={createIdleActionState<{ kuotaMediaMb: number | null }>()}
+            >
+              <input type="hidden" name="villageId" value={villageId} />
+              <label className="form-field">
+                <span className="form-label">Kuota media (MB)</span>
+                <input
+                  className="form-input"
+                  defaultValue={desa.kuotaMediaMb ?? ""}
+                  min={1}
+                  name="kuotaMediaMb"
+                  placeholder="Kosongkan untuk tanpa batas"
+                  type="number"
+                />
+              </label>
+            </DialogFormTenant>
+          </div>
+        </PlatformCard>
+
+        <PlatformCard title="Akses administrator">
+          <ResetAksesAdmin aksi={resetAdminAction} villageId={villageId} />
+          <form
+            action={async (formData) => {
+              await masukSebagaiAdminAction(
+                createIdleActionState<{ villageId: number; targetUserId: string }>(),
+                formData,
+              );
+            }}
+          >
+            <input type="hidden" name="villageId" value={villageId} />
+            <ConfirmSubmit
+              message="Masuk sebagai administrator desa ini? Sesi super admin akan beralih ke admin desa sampai keluar dari impersonasi."
+              variant="secondary"
+            >
+              Masuk sebagai admin desa
+            </ConfirmSubmit>
+            <span className="form-help">
+              Dipakai untuk membantu desa dari dalam akun administratornya.
+            </span>
+          </form>
+        </PlatformCard>
+      </CardGrid>
+
+      <PlatformCard
+        actions={
+          <ButtonLink href="/super-admin/domain" variant="secondary">
+            Kelola domain
+          </ButtonLink>
+        }
+        title="Domain"
+      >
+        {domain.length === 0 ? (
+          <p className="form-help">Desa ini belum punya domain alias.</p>
+        ) : (
+          <TableScroll>
+            <Table>
+              <THead>
+                <Row>
+                  <HeaderCell>Domain</HeaderCell>
+                  <HeaderCell>Peran</HeaderCell>
+                  <HeaderCell>Dibuat</HeaderCell>
+                </Row>
+              </THead>
+              <TBody>
+                {domain.map((item) => (
+                  <Row key={item.id}>
+                    <Cell strong>{item.domain}</Cell>
+                    <Cell>
+                      {item.isPrimary ? (
+                        <StatusBadge tone="success">Utama</StatusBadge>
+                      ) : (
+                        <StatusBadge tone="neutral">Alias</StatusBadge>
+                      )}
+                    </Cell>
+                    <Cell>{formatTanggal(item.createdAt)}</Cell>
+                  </Row>
+                ))}
+              </TBody>
+            </Table>
+          </TableScroll>
+        )}
+      </PlatformCard>
+
+      <PlatformCard
+        actions={
+          <ButtonLink href="/super-admin/pengguna" variant="secondary">
+            Kelola pengguna
+          </ButtonLink>
+        }
+        title="Pengguna desa"
+      >
+        {pengguna.length === 0 ? (
+          <p className="form-help">Desa ini belum punya pengguna.</p>
+        ) : (
+          <TableScroll>
+            <Table>
+              <THead>
+                <Row>
+                  <HeaderCell>Nama</HeaderCell>
+                  <HeaderCell>Username</HeaderCell>
+                  <HeaderCell>Peran</HeaderCell>
+                  <HeaderCell>Status</HeaderCell>
+                  <HeaderCell numeric>Sesi aktif</HeaderCell>
+                  <HeaderCell>Login terakhir</HeaderCell>
+                </Row>
+              </THead>
+              <TBody>
+                {pengguna.map((item) => (
+                  <Row key={item.id}>
+                    <Cell strong>{item.name}</Cell>
+                    <Cell>{item.username ?? item.email}</Cell>
+                    <Cell>{item.roleName ?? "—"}</Cell>
+                    <Cell>
+                      <StatusBadge tone={item.active ? "success" : "warning"}>
+                        {item.active ? "Aktif" : "Nonaktif"}
+                      </StatusBadge>
+                    </Cell>
+                    <Cell numeric>{formatNumber(item.sesiAktif)}</Cell>
+                    <Cell>{formatTanggal(item.lastLoginAt)}</Cell>
+                  </Row>
+                ))}
+              </TBody>
+            </Table>
+          </TableScroll>
+        )}
+      </PlatformCard>
+
+      <CardGrid columns={2}>
+        <PlatformCard title="Retensi & data">
+          <DefinitionList>
+            <DefinitionItem label="Status retensi">
+              {LABEL_RETENSI[lifecycle.status]}
+            </DefinitionItem>
+            <DefinitionItem label="Nonaktif sejak">
+              {formatTanggal(lifecycle.nonaktifSejak)}
+            </DefinitionItem>
+            <DefinitionItem label="Purge dalam">
+              {lifecycle.hariMenujuPurge === null
+                ? "—"
+                : `${formatNumber(lifecycle.hariMenujuPurge)} hari`}
+            </DefinitionItem>
+            <DefinitionItem label="Ekspor berlaku">
+              {lifecycle.adaEksporBerlaku ? "Ya" : "Belum ada"}
+            </DefinitionItem>
+          </DefinitionList>
+
+          <h4>Ekspor data</h4>
+          <p className="form-help">
+            Ekspor wajib dibuat sebelum purge dan berlaku 30 hari. Berkas tidak memuat sandi atau
+            token.
+          </p>
+          <DialogFormTenant
+            aksi={eksporDataAction}
+            deskripsi="Seluruh data desa diekspor ke berkas JSON."
+            judul="Ekspor data desa"
+            labelPemicu="Buat ekspor data"
+            labelSubmit="Buat ekspor"
+            nonaktif={lifecycle.status === "sudah-purge"}
+            pesanSukses={(hasil) => (
+              <p className="form-help">
+                Berkas: <code>{hasil.berkas}</code> · {formatNumber(hasil.ukuranByte)} byte ·
+                berlaku sampai {formatTanggal(hasil.kedaluwarsaPada)}
+              </p>
+            )}
+            stateAwal={createIdleActionState<HasilEkspor>()}
+            tutupSetelahSukses={false}
+          >
+            <input type="hidden" name="villageId" value={villageId} />
+          </DialogFormTenant>
+
+          <h4>Purge permanen</h4>
+          <p className="form-help">
+            Menghapus seluruh data desa dan media. Yang tersisa hanya tombstone desa/domain,
+            statistik agregat, catatan ekspor, dan audit log. Tindakan ini tidak dapat dibatalkan.
+          </p>
+          {lifecycle.status === "sudah-purge" ? (
+            <p className="alert alert-info" role="status">
+              Data desa ini sudah di-purge
+              {lifecycle.purgedAt ? ` pada ${formatTanggal(lifecycle.purgedAt)}` : ""}.
+            </p>
+          ) : alasanPurge ? (
+            <p className="form-help">{alasanPurge}</p>
+          ) : (
+            <DialogFormTenant
+              aksi={purgeAction}
+              deskripsi="Data desa, pengguna, penduduk, dan media akan dihapus permanen. Tindakan ini tidak dapat dibatalkan."
+              judul="Purge data desa"
+              kelasPemicu="button button-danger"
+              kelasSubmit="button button-danger"
+              labelPemicu="Purge data desa"
+              labelPending="Mem-purge..."
+              labelSubmit="Purge permanen"
+              pesanSukses={(hasil) => (
+                <p className="form-help">
+                  {formatNumber(hasil.jumlahBarisDihapus)} baris pada{" "}
+                  {formatNumber(hasil.tabelDiproses)} tabel dihapus.
+                  {hasil.mediaDihapus
+                    ? " Media desa juga dihapus."
+                    : " Tidak ada media yang perlu dihapus."}
+                </p>
+              )}
+              stateAwal={createIdleActionState<{
+                jumlahBarisDihapus: number;
+                tabelDiproses: number;
+                mediaDihapus: boolean;
+              }>()}
+              tutupSetelahSukses={false}
+            >
+              <input type="hidden" name="villageId" value={villageId} />
+              <label className="form-field">
+                <span className="form-label">Ketik slug desa: {desa.slug ?? "—"}</span>
+                <input
+                  autoComplete="off"
+                  className="form-input"
+                  name="konfirmasi"
+                  placeholder={desa.slug ?? ""}
+                  required
+                />
+              </label>
+            </DialogFormTenant>
+          )}
+        </PlatformCard>
+
+        <PlatformCard
+          actions={
+            <ButtonLink href="/super-admin/audit" variant="secondary">
+              Lihat semua
+            </ButtonLink>
+          }
+          title="Aktivitas terakhir"
+        >
+          {audit.rows.length === 0 ? (
+            <p className="form-help">Belum ada aktivitas tercatat untuk desa ini.</p>
+          ) : (
+            <TableScroll>
+              <Table>
+                <THead>
+                  <Row>
+                    <HeaderCell>Waktu</HeaderCell>
+                    <HeaderCell>Peristiwa</HeaderCell>
+                    <HeaderCell>Aktor</HeaderCell>
+                  </Row>
+                </THead>
+                <TBody>
+                  {audit.rows.slice(0, 5).map((item) => (
+                    <Row key={item.id}>
+                      <Cell>{formatTanggal(item.createdAt)}</Cell>
+                      <Cell>{item.event}</Cell>
+                      <Cell>{item.actorName ?? "—"}</Cell>
+                    </Row>
+                  ))}
+                </TBody>
+              </Table>
+            </TableScroll>
+          )}
+        </PlatformCard>
+      </CardGrid>
+    </>
+  );
+}

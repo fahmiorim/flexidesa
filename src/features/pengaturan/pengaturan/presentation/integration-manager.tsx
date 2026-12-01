@@ -243,7 +243,7 @@ export function IntegrationManager() {
           <span>
             {tte?.passwordTersedia
               ? "Passphrase server tersedia."
-              : "Passphrase TTE belum disetel oleh Super Admin."}
+              : "Passphrase TTE belum disetel."}
           </span>
         </div>
       </section>

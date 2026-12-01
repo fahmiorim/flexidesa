@@ -1,63 +1,73 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { AppError } from "@/lib/errors";
+import { formatTanggal } from "@/lib/format-tanggal";
+
+import {
+  hapusDomainAction,
+  jadikanUtamaAction,
+  periksaSemuaDomainAction,
+  periksaUlangDomainAction,
+  tambahDomainAction,
+} from "./actions";
+import SuperAdminDomainPage from "./page";
+
 const state = vi.hoisted(() => ({
-  pastikanSuperAdmin: vi.fn(),
+  requireSuperAdmin: vi.fn(),
   daftarDesaSuperAdmin: vi.fn(),
   daftarSemuaDomain: vi.fn(),
   daftarPemeriksaanDomain: vi.fn(),
-  periksaSslMassalAction: vi.fn(),
-  periksaDnsMassalAction: vi.fn(),
-  tambahDomainAction: vi.fn(),
-  periksaDnsDomainAction: vi.fn(),
-  periksaSslDomainAction: vi.fn(),
+  tambahDomain: vi.fn(),
+  hapusDomain: vi.fn(),
+  jadikanDomainUtamaDesa: vi.fn(),
+  periksaDnsSatuDomain: vi.fn(),
+  periksaSslSatuDomain: vi.fn(),
+  periksaDnsSemuaDomain: vi.fn(),
+  periksaSslSemuaDomain: vi.fn(),
+  revalidatePath: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: vi.fn() }),
 }));
 
-// PageHeading mem-portal isinya ke slot top bar (null saat SSR), sehingga
-// tombol aksi header tidak muncul pada markup statis. Mock ini merender
-// children langsung agar aksi header ikut terverifikasi.
+vi.mock("next/cache", () => ({
+  revalidatePath: state.revalidatePath,
+}));
+
+// PageHeading mem-portal judulnya ke slot top bar (null saat SSR), sehingga
+// judul tidak muncul pada markup statis. Mock ini merender children langsung
+// agar judul dan deskripsi ikut terverifikasi.
 vi.mock("@/components/shell/page-heading", () => ({
   PAGE_HEADING_SLOT_ID: "admin-topbar-heading",
-  PageHeading: ({
-    judul,
-    isiJudul,
-    aksi,
-  }: {
-    judul?: string;
-    isiJudul?: React.ReactNode;
-    aksi?: React.ReactNode;
-  }) => [isiJudul ?? judul, aksi],
-}));
-
-vi.mock("../guard", () => ({
-  pastikanSuperAdmin: state.pastikanSuperAdmin,
-}));
-
-vi.mock("../actions", () => ({
-  periksaSslMassalAction: state.periksaSslMassalAction,
-  periksaDnsMassalAction: state.periksaDnsMassalAction,
-  tambahDomainAction: state.tambahDomainAction,
-  periksaDnsDomainAction: state.periksaDnsDomainAction,
-  periksaSslDomainAction: state.periksaSslDomainAction,
+  // `aksi` header halaman ini selalu kosong (tombol ada di toolbar halaman),
+  // jadi cukup kembalikan judulnya.
+  PageHeading: ({ judul, isiJudul }: { judul?: string; isiJudul?: React.ReactNode }) =>
+    isiJudul ?? judul,
 }));
 
 vi.mock("@/features/multi-desa/application/provisioning-use-cases", () => ({
+  requireSuperAdmin: state.requireSuperAdmin,
   daftarDesaSuperAdmin: state.daftarDesaSuperAdmin,
 }));
 
 vi.mock("@/features/multi-desa/application/kelola-desa-use-cases", () => ({
   daftarSemuaDomain: state.daftarSemuaDomain,
+  tambahDomain: state.tambahDomain,
+  hapusDomain: state.hapusDomain,
+  jadikanDomainUtamaDesa: state.jadikanDomainUtamaDesa,
 }));
 
 vi.mock("@/features/multi-desa/application/pemantauan-domain-use-cases", () => ({
   daftarPemeriksaanDomain: state.daftarPemeriksaanDomain,
+  periksaDnsSatuDomain: state.periksaDnsSatuDomain,
+  periksaSslSatuDomain: state.periksaSslSatuDomain,
+  periksaDnsSemuaDomain: state.periksaDnsSemuaDomain,
+  periksaSslSemuaDomain: state.periksaSslSemuaDomain,
 }));
 
-const desaDasar = {
+const desaSukamaju = {
   id: 1,
   name: "Desa Sukamaju",
   slug: "sukamaju",
@@ -66,182 +76,264 @@ const desaDasar = {
   district: "Cibadak",
   active: true,
   kuotaMediaMb: null,
-  tema: "tegar",
-  temaNama: "Tegar",
-  temaVersi: "1.0.0",
+  tema: null,
+  temaNama: null,
+  temaVersi: null,
   pengguna: 1,
   penduduk: 10,
   jenisSurat: 0,
-  createdAt: new Date("2026-01-01"),
+  createdAt: new Date("2026-01-01T10:00:00+07:00"),
   nonaktifSejak: null,
-  purgedAt: null,
-  adaEksporBerlaku: false,
 };
 
-const domainDasar = {
+const domainUtama = {
   id: 1,
   villageId: 1,
-  domain: "sukamaju.localhost",
+  domain: "sukamaju.go.id",
   isPrimary: true,
-  createdAt: new Date("2026-01-02"),
+  createdAt: new Date("2026-01-02T10:00:00+07:00"),
 };
 
-const sslDasar = {
-  domainId: 1,
-  status: "aktif" as const,
-  validFrom: new Date("2026-10-14"),
-  validTo: new Date("2027-01-12"),
-  issuer: "Let's Encrypt",
-  error: null,
-  checkedAt: new Date("2026-11-20"),
+const domainAlias = {
+  id: 2,
+  villageId: 1,
+  domain: "sukamaju.desa.id",
+  isPrimary: false,
+  createdAt: new Date("2026-02-03T10:00:00+07:00"),
 };
 
-const dnsDasar = {
+const dnsNormal = {
   domainId: 1,
   status: "normal" as const,
   addresses: ["103.10.20.30"],
   error: null,
-  checkedAt: new Date("2026-11-20"),
+  checkedAt: new Date("2026-11-20T10:00:00+07:00"),
 };
+
+const sslAktif = {
+  domainId: 1,
+  status: "aktif" as const,
+  validFrom: new Date("2026-10-14T10:00:00+07:00"),
+  validTo: new Date("2027-01-12T10:00:00+07:00"),
+  issuer: "Let's Encrypt",
+  error: null,
+  checkedAt: new Date("2026-11-20T10:00:00+07:00"),
+};
+
+function jumlahKemunculan(teks: string, jarum: string): number {
+  return teks.split(jarum).length - 1;
+}
 
 describe("SuperAdminDomainPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    state.requireSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
+    state.daftarDesaSuperAdmin.mockResolvedValue([desaSukamaju]);
+    state.daftarSemuaDomain.mockResolvedValue([]);
     state.daftarPemeriksaanDomain.mockResolvedValue({ ssl: [], dns: [] });
   });
 
   it("menolak pengguna yang bukan pengelola platform", async () => {
-    state.pastikanSuperAdmin.mockRejectedValue(
+    state.requireSuperAdmin.mockRejectedValue(
       Object.assign(new Error("NEXT_HTTP_ERROR_FALLBACK;403"), {
         digest: "NEXT_HTTP_ERROR_FALLBACK;403",
       }),
     );
-    const { default: Page } = await import("./page");
 
-    await expect(Page({ searchParams: Promise.resolve({}) })).rejects.toThrow(
-      "NEXT_HTTP_ERROR_FALLBACK;403",
-    );
+    await expect(SuperAdminDomainPage()).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;403");
     expect(state.daftarDesaSuperAdmin).not.toHaveBeenCalled();
     expect(state.daftarSemuaDomain).not.toHaveBeenCalled();
     expect(state.daftarPemeriksaanDomain).not.toHaveBeenCalled();
   });
 
-  it("menampilkan KPI, tombol pemeriksaan, dan status DNS/SSL dari cache nyata", async () => {
-    state.pastikanSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
+  it("menampilkan tabel domain dengan status DNS/SSL dan aksi per baris", async () => {
     state.daftarDesaSuperAdmin.mockResolvedValue([
-      desaDasar,
-      { ...desaDasar, id: 2, name: "Desa Cibadak", slug: "cibadak" },
+      desaSukamaju,
+      { ...desaSukamaju, id: 2, name: "Desa Cibadak", slug: "cibadak" },
     ]);
-    state.daftarSemuaDomain.mockResolvedValue([
-      domainDasar,
-      {
-        id: 2,
-        villageId: 1,
-        domain: "sukamaju.go.id",
-        isPrimary: false,
-        createdAt: new Date("2026-02-03"),
-      },
-    ]);
+    state.daftarSemuaDomain.mockResolvedValue([domainUtama, domainAlias]);
     state.daftarPemeriksaanDomain.mockResolvedValue({
       ssl: [
-        sslDasar,
+        sslAktif,
         {
-          ...sslDasar,
+          ...sslAktif,
           domainId: 2,
-          status: "segera-expired",
-          validTo: new Date(Date.now() + 9 * 24 * 60 * 60 * 1000),
+          status: "segera-expired" as const,
+          validTo: new Date("2026-12-05T10:00:00+07:00"),
+          checkedAt: new Date("2026-11-21T10:00:00+07:00"),
         },
       ],
       dns: [
-        dnsDasar,
-        { ...dnsDasar, domainId: 2, status: "bermasalah", addresses: [], error: "NXDOMAIN" },
+        dnsNormal,
+        {
+          ...dnsNormal,
+          domainId: 2,
+          status: "bermasalah" as const,
+          addresses: [],
+          error: "Domain belum mengarah ke server platform.",
+          checkedAt: new Date("2026-11-21T10:00:00+07:00"),
+        },
       ],
     });
-    const { default: Page } = await import("./page");
 
-    const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({}) }));
+    const markup = renderToStaticMarkup(await SuperAdminDomainPage());
 
-    expect(state.daftarDesaSuperAdmin).toHaveBeenCalledOnce();
-    expect(state.daftarSemuaDomain).toHaveBeenCalledOnce();
-    expect(state.daftarPemeriksaanDomain).toHaveBeenCalledOnce();
-    expect(html).toContain("Tenant");
-    expect(html).toContain("Cek SSL massal");
-    expect(html).toContain("Cek DNS massal");
-    expect(html).toContain("Kelola tenant");
-    expect(html).toContain('href="/super-admin/tenant"');
-    expect(html).not.toContain("Total Domain");
-    expect(html).toContain("Semua Kecamatan");
-    expect(html).toContain("Semua Jenis Domain");
-    expect(html).toContain("Semua Status");
-    expect(html).toContain("Semua SSL");
-    expect(html).toContain("ui-toolbar");
-    expect(html).toContain("ui-table domain-table");
-    expect(html).toContain("Status DNS");
-    expect(html).toContain("Status SSL");
-    expect(html).toContain("Masa Berlaku SSL");
-    expect(html).toContain("Domain Utama");
-    expect(html).toContain("Desa Sukamaju");
-    expect(html).toContain("sukamaju.localhost");
-    expect(html).toContain("sukamaju.go.id");
-    expect(html).toContain("Subdomain");
-    expect(html).toContain("Custom");
-    expect(html).toContain("Normal");
-    expect(html).toContain("Segera expired");
-    expect(html).toContain("Detail domain sukamaju.localhost");
-    expect(html).toContain('href="/super-admin/domain/1"');
+    expect(markup).toContain("<h1>Domain</h1>");
+    expect(markup).toContain("Kelola domain dan alamat website publik seluruh desa");
+    expect(markup).toContain("Desa Sukamaju");
+    expect(markup).toContain("sukamaju.go.id");
+    expect(markup).toContain("sukamaju.desa.id");
+    expect(markup).toContain("Utama");
+    expect(markup).toContain("Alias");
+    expect(markup).toContain("Normal");
+    expect(markup).toContain("Bermasalah");
+    expect(markup).toContain("Domain belum mengarah ke server platform.");
+    expect(markup).toContain("Aktif");
+    expect(markup).toContain("Segera expired");
+    expect(markup).toContain(
+      `Berlaku s.d. ${formatTanggal(new Date("2027-01-12T10:00:00+07:00"))}`,
+    );
+    expect(markup).toContain(formatTanggal(new Date("2026-11-21T10:00:00+07:00")));
+    expect(markup).toContain("Periksa semua");
+    expect(markup).toContain("Tambah domain");
+    expect(markup).toContain(">Desa Cibadak</option>");
+    // Periksa ulang ada di setiap baris; jadikan utama dan hapus hanya untuk alias.
+    expect(jumlahKemunculan(markup, ">Periksa ulang</button>")).toBe(2);
+    expect(jumlahKemunculan(markup, ">Jadikan utama</button>")).toBe(1);
+    expect(jumlahKemunculan(markup, ">Hapus</button>")).toBe(1);
+    expect(markup).toContain("Hapus domain?");
   });
 
-  it("menandai domain yang belum diperiksa tanpa menganggapnya aktif", async () => {
-    state.pastikanSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
-    state.daftarDesaSuperAdmin.mockResolvedValue([desaDasar]);
-    state.daftarSemuaDomain.mockResolvedValue([domainDasar]);
-    const { default: Page } = await import("./page");
+  it("menampilkan status belum diperiksa dan tanda pisah saat belum ada hasil", async () => {
+    state.daftarSemuaDomain.mockResolvedValue([domainUtama]);
 
-    const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({}) }));
+    const markup = renderToStaticMarkup(await SuperAdminDomainPage());
 
-    expect(html).toContain("Belum diperiksa");
-    expect(html).not.toContain("Let&#x27;s Encrypt");
+    expect(markup).toContain("Belum diperiksa");
+    expect(markup).toContain("<td>—</td>");
   });
 
-  it("memfilter domain dari query pencarian top bar", async () => {
-    state.pastikanSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
-    state.daftarDesaSuperAdmin.mockResolvedValue([
-      desaDasar,
-      { ...desaDasar, id: 2, name: "Desa Cibadak", slug: "cibadak" },
-    ]);
-    state.daftarSemuaDomain.mockResolvedValue([
-      domainDasar,
-      { ...domainDasar, id: 2, villageId: 2, domain: "cibadak.localhost", isPrimary: false },
-    ]);
-    const { default: Page } = await import("./page");
+  it("menampilkan keadaan kosong saat belum ada domain", async () => {
+    const markup = renderToStaticMarkup(await SuperAdminDomainPage());
 
-    const html = renderToStaticMarkup(
-      await Page({ searchParams: Promise.resolve({ q: "cibadak" }) }),
+    expect(markup).toContain("Belum ada domain");
+    expect(markup).toContain("Tambah domain");
+    expect(markup).not.toContain("<table");
+  });
+});
+
+describe("Server Action domain", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    state.requireSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
+  });
+
+  function formulir(entri: Record<string, string>): FormData {
+    const data = new FormData();
+    for (const [nama, nilai] of Object.entries(entri)) data.set(nama, nilai);
+    return data;
+  }
+
+  it("tambahDomainAction memetakan formulir, menyimpan, dan menyegarkan halaman", async () => {
+    state.tambahDomain.mockResolvedValue({ id: 9 });
+
+    const hasil = await tambahDomainAction(
+      { status: "idle" },
+      formulir({ villageId: "1", domain: "sukamaju.go.id" }),
     );
 
-    expect(html).toContain("Menampilkan 1 dari 2 domain");
-    expect(html).toContain("cibadak.localhost");
-    expect(html).not.toContain("sukamaju.localhost");
+    expect(hasil).toEqual({ status: "success", message: "Domain ditambahkan.", data: null });
+    expect(state.requireSuperAdmin).toHaveBeenCalled();
+    expect(state.tambahDomain).toHaveBeenCalledWith({
+      villageId: "1",
+      domain: "sukamaju.go.id",
+    });
+    expect(state.revalidatePath).toHaveBeenCalledWith("/super-admin/domain");
+    expect(state.revalidatePath).toHaveBeenCalledWith("/super-admin");
   });
 
-  it("membagi daftar domain menjadi sepuluh baris per halaman", async () => {
-    state.pastikanSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
-    state.daftarDesaSuperAdmin.mockResolvedValue([desaDasar]);
-    state.daftarSemuaDomain.mockResolvedValue(
-      Array.from({ length: 11 }, (_, index) => ({
-        ...domainDasar,
-        id: index + 1,
-        domain: `desa-${String(index + 1).padStart(2, "0")}.localhost`,
-      })),
+  it("tambahDomainAction meneruskan pesan galat aplikasi", async () => {
+    state.tambahDomain.mockRejectedValue(new AppError("CONFLICT", "Domain sudah dipakai."));
+
+    const hasil = await tambahDomainAction(
+      { status: "idle" },
+      formulir({ villageId: "1", domain: "sukamaju.go.id" }),
     );
-    const { default: Page } = await import("./page");
 
-    const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({}) }));
+    expect(hasil).toEqual({ status: "error", message: "Domain sudah dipakai." });
+    expect(state.revalidatePath).not.toHaveBeenCalled();
+  });
 
-    expect(html).toContain("Menampilkan 1–10 dari 11 domain");
-    expect(html).toContain("ui-pagination");
-    expect(html).toContain('aria-label="Halaman 1"');
-    expect(html).toContain("desa-10.localhost");
-    expect(html).not.toContain("desa-11.localhost");
+  it("hapusDomainAction memakai id dari DialogHapus dan villageId yang diikat", async () => {
+    const hasil = await hapusDomainAction(1, { status: "idle" }, formulir({ id: "2" }));
+
+    expect(hasil).toEqual({ status: "success", message: "Domain dihapus.", data: null });
+    expect(state.hapusDomain).toHaveBeenCalledWith({ villageId: 1, domainId: "2" });
+    expect(state.revalidatePath).toHaveBeenCalledWith("/super-admin/domain");
+  });
+
+  it("jadikanUtamaAction memetakan villageId dan domainId", async () => {
+    const hasil = await jadikanUtamaAction(1, formulir({ domainId: "2" }));
+
+    expect(hasil).toEqual({ status: "success", message: "Domain utama diperbarui.", data: null });
+    expect(state.jadikanDomainUtamaDesa).toHaveBeenCalledWith({ villageId: 1, domainId: "2" });
+    expect(state.revalidatePath).toHaveBeenCalledWith("/super-admin/domain");
+  });
+
+  it("periksaUlangDomainAction memeriksa DNS dan SSL lalu merangkum hasilnya", async () => {
+    state.periksaDnsSatuDomain.mockResolvedValue(dnsNormal);
+    state.periksaSslSatuDomain.mockResolvedValue(sslAktif);
+
+    const hasil = await periksaUlangDomainAction(1, new FormData());
+
+    expect(hasil).toEqual({
+      status: "success",
+      message: "Pemeriksaan selesai: DNS normal, SSL aktif.",
+      data: null,
+    });
+    expect(state.periksaDnsSatuDomain).toHaveBeenCalledWith(1);
+    expect(state.periksaSslSatuDomain).toHaveBeenCalledWith(1);
+    expect(state.revalidatePath).toHaveBeenCalledWith("/super-admin/domain");
+  });
+
+  it("periksaUlangDomainAction menandai peringatan bila ada yang bermasalah", async () => {
+    state.periksaDnsSatuDomain.mockResolvedValue({
+      ...dnsNormal,
+      status: "bermasalah" as const,
+      error: "Domain belum mengarah ke server platform.",
+    });
+    state.periksaSslSatuDomain.mockResolvedValue(sslAktif);
+
+    const hasil = await periksaUlangDomainAction(1, new FormData());
+
+    expect(hasil).toEqual({
+      status: "success",
+      message: "Pemeriksaan selesai: DNS Domain belum mengarah ke server platform., SSL aktif.",
+      data: null,
+      tone: "warning",
+    });
+  });
+
+  it("periksaSemuaDomainAction merangkum hasil massal DNS dan SSL", async () => {
+    state.periksaDnsSemuaDomain.mockResolvedValue({ diperiksa: 2, normal: 1, bermasalah: 1 });
+    state.periksaSslSemuaDomain.mockResolvedValue({
+      diperiksa: 2,
+      aktif: 1,
+      segeraExpired: 1,
+      bermasalah: 0,
+    });
+
+    const hasil = await periksaSemuaDomainAction(new FormData());
+
+    expect(hasil).toEqual({
+      status: "success",
+      message:
+        "Pemeriksaan selesai: DNS 1 normal, 1 bermasalah; SSL 1 aktif, 1 segera expired, 0 bermasalah.",
+      data: null,
+      tone: "warning",
+    });
+    expect(state.periksaDnsSemuaDomain).toHaveBeenCalled();
+    expect(state.periksaSslSemuaDomain).toHaveBeenCalled();
+    expect(state.revalidatePath).toHaveBeenCalledWith("/super-admin/domain");
   });
 });

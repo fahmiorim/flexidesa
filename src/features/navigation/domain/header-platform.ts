@@ -28,102 +28,55 @@ export const HEADER_PLATFORM: Readonly<Record<string, HeaderPlatform>> = {
   "/super-admin": {
     eyebrow: "Konsol platform",
     title: "Ringkasan",
-    description: "Pantau tenant desa, domain, akses platform, dan retensi data dalam satu tempat.",
+    description: "Pantau desa, domain, tema, pengguna, dan aktivitas platform dalam satu tempat.",
   },
-  "/super-admin/tenant": {
-    eyebrow: "Desa & Tenant",
-    title: "Tenant",
-    description:
-      "Kelola status, kuota media, domain, akses administrator, ekspor, dan purge tiap desa.",
-    remah: [{ label: "Tenant" }],
+  "/super-admin/desa": {
+    eyebrow: "Desa",
+    title: "Desa",
+    description: "Kelola desa: status, kuota media, domain, akses administrator, dan ekspor data.",
+    remah: [{ label: "Desa" }],
   },
-  "/super-admin/tenant/tambah": {
-    eyebrow: "Tenant",
-    title: "Tambah tenant",
-    description:
-      "Daftarkan desa baru, siapkan alamat domain, pilih template website dan paket langganan, lalu buat akun administratornya.",
-    remah: [{ label: "Tenant", href: "/super-admin/tenant" }],
+  "/super-admin/desa/tambah": {
+    eyebrow: "Desa",
+    title: "Tambah desa",
+    description: "Daftarkan desa baru beserta domain dan akun administratornya.",
+    remah: [{ label: "Desa", href: "/super-admin/desa" }],
   },
   "/super-admin/domain": {
-    eyebrow: "Desa & Tenant",
+    eyebrow: "Desa",
     title: "Domain",
-    description:
-      "Kelola domain dan alamat website publik seluruh desa/tenant pada platform FlexiDesa.",
+    description: "Kelola domain dan alamat website publik seluruh desa beserta status DNS dan SSL.",
     remah: [{ label: "Domain" }],
   },
+  "/super-admin/tema": {
+    eyebrow: "Katalog",
+    title: "Tema",
+    description:
+      "Katalog tema website: token tampilan, status publikasi, dan penggunaan tiap desa.",
+  },
+  "/super-admin/tema/baru": {
+    eyebrow: "Katalog",
+    title: "Tambah tema",
+    description:
+      "Buat metadata tema baru dari token tampilan yang tervalidasi. Tema tersimpan sebagai draf sampai diterbitkan.",
+  },
   "/super-admin/pengguna": {
-    eyebrow: "Akses & Audit",
-    title: "Akun Platform",
+    eyebrow: "Akses",
+    title: "Pengguna",
     description:
-      "Akun yang tidak terikat desa dan hanya mengelola platform. Akun administrator desa dikelola dari konsol tenant, bukan di sini.",
-  },
-  "/super-admin/pengguna-desa": {
-    eyebrow: "Akses & Audit",
-    title: "Pengguna Desa",
-    description:
-      "Direktori akun pengguna desa lintas tenant: cari akun, nonaktifkan, reset sandi, dan cabut sesi dengan jejak audit.",
-  },
-  "/super-admin/keamanan": {
-    eyebrow: "Akses & Audit",
-    title: "Keamanan Akun",
-    description:
-      "Ubah password akun platform Anda dan atur autentikasi dua faktor untuk melindungi akses konsol.",
-  },
-  "/super-admin/kesehatan": {
-    eyebrow: "Operasional",
-    title: "Kesehatan Sistem",
-    description:
-      "Ringkasan kondisi basis data, sertifikat SSL, DNS, dan kesiapan tenant dari pemeriksaan terakhir.",
-    remah: [{ label: "Operasional" }],
+      "Akun platform dan pengguna desa: tambah akun platform, nonaktifkan, reset sandi, dan cabut sesi.",
   },
   "/super-admin/audit": {
-    eyebrow: "Akses & Audit",
-    title: "Audit Trail",
+    eyebrow: "Akses",
+    title: "Audit",
     description:
       "Rekaman aksi sensitif dari seluruh desa dan tingkat platform: aktor, waktu, alamat IP, dan sumber daya yang berubah.",
   },
-  "/super-admin/template": {
-    eyebrow: "Desa & Tenant",
-    title: "Template Website",
-    description:
-      "Katalog tema website: token tampilan, status publikasi, penggunaan tenant, dan distribusi versi. Unggahan kode atau paket ZIP tidak termasuk.",
-  },
-  "/super-admin/template/baru": {
-    eyebrow: "Template Website",
-    title: "Tambah template",
-    description:
-      "Buat metadata tema baru dari token tampilan yang tervalidasi. Template tersimpan sebagai draf sampai diterbitkan.",
-  },
-  "/super-admin/template/penggunaan": {
-    eyebrow: "Template Website",
-    title: "Penggunaan & pembaruan",
-    description:
-      "Lihat tenant yang memakai setiap tema dan kirim versi terbaru hanya kepada tenant yang memakai slug template tersebut.",
-  },
-  "/super-admin/paket": {
-    eyebrow: "Desa & Tenant",
-    title: "Paket Langganan",
-    description: "Atur modul setiap paket dan tentukan kapan versi terbit berlaku bagi tenant.",
-  },
-  "/super-admin/paket/baru": {
-    eyebrow: "Paket Langganan",
-    title: "Buat paket",
-    description: "Tambahkan paket baru beserta draf pertama daftar fiturnya.",
-    remah: [{ label: "Paket Langganan", href: "/super-admin/paket" }],
-  },
-  "/super-admin/paket/tenant": {
-    eyebrow: "Paket Langganan",
-    title: "Paket tenant",
-    description:
-      "Tetapkan paket terbit kepada desa; modul di luar paket akan dibatasi tanpa menghapus datanya.",
-    remah: [{ label: "Paket Langganan", href: "/super-admin/paket" }],
-  },
-  "/super-admin/backup": {
-    eyebrow: "Operasional",
-    title: "Backup & Restore",
-    description:
-      "Unduh salinan basis data platform atau pulihkan dari berkas SQL. Restore mengganti seluruh basis data dan memengaruhi semua desa.",
-    remah: [{ label: "Operasional" }],
+  "/super-admin/sistem": {
+    eyebrow: "Sistem",
+    title: "Sistem",
+    description: "Kesehatan basis data, SSL, dan DNS, serta jadwal backup dan pemulihan sistem.",
+    remah: [{ label: "Sistem" }],
   },
 };
 
@@ -132,33 +85,31 @@ const BAWAAN = HEADER_PLATFORM["/super-admin"] as HeaderPlatform;
 /**
  * Header untuk pathname aktif.
  *
- * Sub-rute memakai header menu induknya (mis. `/super-admin/tenant/12` memakai
- * header `/super-admin/tenant`). Pathname yang tidak dikenal memakai ringkasan
+ * Sub-rute memakai header menu induknya (mis. `/super-admin/desa/12` memakai
+ * header `/super-admin/desa`). Pathname yang tidak dikenal memakai ringkasan
  * agar top bar tidak pernah kosong.
  */
 export function headerPlatform(pathname: string): HeaderPlatform {
   const persis = HEADER_PLATFORM[pathname];
   if (persis) return persis;
 
-  // Detail domain memakai id dinamis; top bar tetap menampilkan konteks
-  // "Desa & Domain → Detail Domain" tanpa menambah entri per id.
-  if (/^\/super-admin\/domain\/\d+$/.test(pathname)) {
+  // Detail desa (`/super-admin/desa/12`) memakai konteks menu Desa.
+  if (/^\/super-admin\/desa\/\d+$/.test(pathname)) {
     return {
-      eyebrow: "Desa & Tenant",
-      title: "Detail Domain",
-      description: "Informasi dan pengaturan domain, DNS, SSL, serta riwayat perubahan.",
-      remah: [{ label: "Domain" }, { label: "Domain", href: "/super-admin/domain" }],
+      eyebrow: "Desa",
+      title: "Detail Desa",
+      description: "Profil desa, domain, pengguna, kuota, dan riwayat audit desa.",
+      remah: [{ label: "Desa", href: "/super-admin/desa" }],
     };
   }
 
-  // Detail tenant (`/super-admin/tenant/12`) memakai konteks menu Tenant.
-  if (/^\/super-admin\/tenant\/\d+$/.test(pathname)) {
+  // Detail tema (`/super-admin/tema/12`) memakai konteks menu Tema.
+  if (/^\/super-admin\/tema\/\d+$/.test(pathname)) {
     return {
-      eyebrow: "Tenant",
-      title: "Detail Tenant",
-      description:
-        "Profil desa, domain, paket langganan, pengguna, kuota, dan riwayat audit tenant.",
-      remah: [{ label: "Tenant", href: "/super-admin/tenant" }],
+      eyebrow: "Katalog",
+      title: "Detail Tema",
+      description: "Token tampilan, versi, status publikasi, dan desa yang memakai tema ini.",
+      remah: [{ label: "Tema", href: "/super-admin/tema" }],
     };
   }
 

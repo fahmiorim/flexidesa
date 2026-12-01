@@ -52,7 +52,6 @@ describe("rute publik", () => {
     const rutePublik = [
       "/masuk",
       "/masuk-admin",
-      "/super-admin-login",
       "/two-factor",
       "/agenda",
       "/pengumuman",

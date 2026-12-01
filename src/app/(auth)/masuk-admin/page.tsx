@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { LoginForm } from "@/app/(auth)/masuk/login-form";
-import { hostPlatformEksplisit } from "@/features/info-desa/desa/application/platform-host";
 import { getIdentitasFromRequest } from "@/features/info-desa/desa/application/resolve-village";
-import { adalahHostPlatform } from "@/features/info-desa/desa/domain/host";
 import { urlMediaDesa } from "@/features/info-desa/publik/application/media-url";
 import { isSuperAdminUser } from "@/features/multi-desa/application/provisioning-use-cases";
 import { getCurrentUser } from "@/lib/dal";
@@ -24,12 +21,6 @@ export const metadata: Metadata = {
 type SearchParams = Promise<{ next?: string | string[] }>;
 
 export default async function AdminLoginPage({ searchParams }: { searchParams: SearchParams }) {
-  // Host platform tidak memiliki tenant desa; administrator platform memakai
-  // halaman masuk tersendiri.
-  if (adalahHostPlatform((await headers()).get("host"), hostPlatformEksplisit)) {
-    redirect("/super-admin-login");
-  }
-
   const [user, desa] = await Promise.all([getCurrentUser(), getIdentitasFromRequest()]);
   const params = await searchParams;
   const nextPath = safeNextPath(params.next);
@@ -39,7 +30,11 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: S
 
   if (user) {
     if (user.residentId !== null) redirect("/layanan-mandiri");
-    if (user.villageId === null && (await isSuperAdminUser(user))) redirect("/super-admin");
+    // Super admin masuk lewat halaman yang sama; arahkan ke konsol, bukan
+    // beranda desa. Tautan dalam konsol (`next=/super-admin/...`) dihormati.
+    if (user.villageId === null && (await isSuperAdminUser(user))) {
+      redirect(nextPath.startsWith("/super-admin") ? nextPath : "/super-admin");
+    }
     redirect(nextPath);
   }
 

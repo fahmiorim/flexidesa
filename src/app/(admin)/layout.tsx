@@ -5,18 +5,19 @@ import { AdminSidebar } from "@/components/shell/admin-sidebar";
 import { AdminTopbar } from "@/components/shell/admin-topbar";
 import { ImpersonationBanner } from "@/components/shell/impersonation-banner";
 import { getNamaDesaUseCase } from "@/features/info-desa/desa/application/use-cases";
+import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { getKonteksImpersonasi } from "@/features/multi-desa/application/impersonasi-use-cases";
 import { isSuperAdminUser } from "@/features/multi-desa/application/provisioning-use-cases";
-import { keluarImpersonasiAction } from "@/app/(admin)/super-admin/pengguna-desa/actions";
 import { getMenuForUser } from "@/features/navigation/application/get-menu";
 import {
   DEFAULT_RESOURCE,
   hasPermission,
 } from "@/features/pengaturan/rbac/application/authorization";
 import { verifySession } from "@/lib/dal";
-import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { resolveTema } from "@/themes/registry";
 import { validasiOpsiTenant, warnaDasarDari } from "@/themes/types";
+
+import { keluarImpersonasiAction } from "./super-admin/actions";
 
 export default async function AdminLayout({ children }: Readonly<{ children: ReactNode }>) {
   const user = await verifySession("/masuk-admin");
@@ -26,9 +27,13 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
   }
 
   const isPlatformAdmin = await isSuperAdminUser(user);
+
+  // Akun platform masuk ke konsol Super Admin; akun tanpa desa lainnya
+  // tidak memiliki area admin.
   if (user.villageId === null && !isPlatformAdmin) {
     redirect("/masuk-admin");
   }
+  const villageId = user.villageId;
 
   const canReadDashboard = hasPermission(user.permissions, DEFAULT_RESOURCE, "read");
   if (!canReadDashboard) {
@@ -36,11 +41,11 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
   }
 
   const [villageName, menu, konteksImpersonasi, activeTheme] = await Promise.all([
-    user.villageId === null ? Promise.resolve(null) : getNamaDesaUseCase(user.villageId),
+    villageId === null ? Promise.resolve(null) : getNamaDesaUseCase(villageId),
     getMenuForUser(user),
     getKonteksImpersonasi().catch(() => null),
-    !isPlatformAdmin && user.villageId !== null
-      ? muatTemaPublik(user.villageId).catch(() => null)
+    !isPlatformAdmin && villageId !== null
+      ? muatTemaPublik(villageId).catch(() => null)
       : Promise.resolve(null),
   ]);
 
@@ -51,7 +56,7 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
   const themeOptions = themeDefinition
     ? validasiOpsiTenant(themeDefinition.opsi, activeTheme?.templateOptions ?? null)
     : null;
-  const tenantBrand = themeOptions ? warnaDasarDari(themeOptions) ?? activeTheme?.primary : null;
+  const tenantBrand = themeOptions ? (warnaDasarDari(themeOptions) ?? activeTheme?.primary) : null;
   const tenantThemeStyle: CSSProperties | undefined =
     !isPlatformAdmin && tenantBrand
       ? ({ "--tenant-brand": tenantBrand } as CSSProperties)
@@ -70,11 +75,14 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
         data-konsol={isPlatformAdmin ? "platform" : undefined}
         data-desa={isPlatformAdmin ? undefined : "true"}
       >
-        <AdminTopbar isPlatformAdmin={isPlatformAdmin} name={user.name} />
-        {konteksImpersonasi ? (
-          <ImpersonationBanner aksiKeluar={keluarImpersonasiAction} konteks={konteksImpersonasi} />
-        ) : null}
+        <AdminTopbar name={user.name} isPlatformAdmin={isPlatformAdmin} />
         <main className="admin-content">
+          {konteksImpersonasi ? (
+            <ImpersonationBanner
+              konteks={konteksImpersonasi}
+              aksiKeluar={keluarImpersonasiAction}
+            />
+          ) : null}
           <div className="admin-page">{children}</div>
         </main>
       </div>

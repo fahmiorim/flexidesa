@@ -75,7 +75,7 @@ export default async function WebsiteSettingsPage() {
             <div className="website-details" id="domain">
               <div>
                 <dt>Domain utama</dt>
-                <dd>{desa?.domain ?? "Belum dipetakan oleh Super Admin"}</dd>
+                <dd>{desa?.domain ?? "Belum dipetakan"}</dd>
               </div>
               <div>
                 <dt>URL publik</dt>
@@ -91,7 +91,7 @@ export default async function WebsiteSettingsPage() {
               </div>
             </div>
             <p className="website-hint">
-              Domain dan SSL dikelola Super Admin; admin desa hanya mengubah alamat profil.
+              Domain dan SSL dikelola di luar admin desa; admin desa hanya mengubah alamat profil.
             </p>
           </WebsiteSection>
         </div>
@@ -104,7 +104,7 @@ export default async function WebsiteSettingsPage() {
                 <small>
                   {domain
                     ? "Domain utama telah dipetakan."
-                    : "Hubungi Super Admin untuk pemetaan domain."}
+                    : "Hubungi pengelola sistem untuk pemetaan domain."}
                 </small>
               </div>
             </div>

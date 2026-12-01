@@ -240,7 +240,7 @@ export default async function WebsiteDashboardPage() {
                   <strong>
                     {domain ? "Domain website tersedia" : "Domain website belum dipetakan"}
                   </strong>
-                  <small>{domain ?? "Minta Super Admin mengatur domain tenant."}</small>
+                  <small>{domain ?? "Domain dipetakan oleh pengelola sistem."}</small>
                 </p>
               </div>
               <div>

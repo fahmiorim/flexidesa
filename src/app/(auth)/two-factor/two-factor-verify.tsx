@@ -43,13 +43,7 @@ export function TwoFactorVerify({ method: initialMethod }: { method: "totp" | "o
       }
       const session = await authClient.getSession();
       const account = session.data?.user;
-      window.location.assign(
-        account?.residentId
-          ? "/layanan-mandiri"
-          : account?.villageId === null
-            ? "/super-admin"
-            : "/beranda",
-      );
+      window.location.assign(account?.residentId ? "/layanan-mandiri" : "/beranda");
     } catch {
       setError("Verifikasi tidak dapat dilakukan. Coba lagi.");
     } finally {

@@ -13,16 +13,17 @@ import {
   PlatformPageHeader,
 } from "@/features/multi-desa/presentation/platform-ui";
 import { AUDIT_EVENT_LABELS, type AuditEvent } from "@/features/pengaturan/audit/domain/audit";
+import { formatNumber, formatTanggal } from "@/lib/format-tanggal";
 
 import { pastikanSuperAdmin } from "../guard";
 
 export const metadata: Metadata = {
-  title: "Audit Trail",
+  title: "Audit",
   robots: { index: false, follow: false },
 };
 
-const waktu = new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short" });
-const angka = new Intl.NumberFormat("id-ID");
+/** Jam (HH:mm) untuk kolom waktu; tanggalnya memakai `formatTanggal`. */
+const jam = new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit" });
 
 function labelPeristiwa(event: string): string {
   return event in AUDIT_EVENT_LABELS ? AUDIT_EVENT_LABELS[event as AuditEvent] : event;
@@ -80,8 +81,8 @@ export default async function SuperAdminAuditPage({
         actions={
           <div className="platform-card-actions">
             <span className="tenant-result-count">
-              {angka.format(data.total)} peristiwa · halaman {angka.format(data.page)}/
-              {angka.format(data.pageCount)}
+              {formatNumber(data.total)} peristiwa · halaman {formatNumber(data.page)}/
+              {formatNumber(data.pageCount)}
             </span>
             <ButtonLink variant="secondary" download href={tautanEkspor}>
               Unduh CSV
@@ -135,42 +136,29 @@ export default async function SuperAdminAuditPage({
                   <Row>
                     <HeaderCell scope="col">Waktu</HeaderCell>
                     <HeaderCell scope="col">Aktor</HeaderCell>
-                    <HeaderCell scope="col">Peristiwa</HeaderCell>
-                    <HeaderCell scope="col">Resource</HeaderCell>
+                    <HeaderCell scope="col">Aksi</HeaderCell>
                     <HeaderCell scope="col">Desa</HeaderCell>
                     <HeaderCell scope="col">IP</HeaderCell>
-                    <HeaderCell scope="col">Detail</HeaderCell>
+                    <HeaderCell scope="col">Sumber daya</HeaderCell>
                   </Row>
                 </THead>
                 <TBody>
                   {data.rows.map((item) => (
                     <Row key={item.id}>
-                      <Cell>{waktu.format(new Date(item.createdAt))}</Cell>
                       <Cell>
-                        {item.actorName ?? <SecondaryText>Sistem</SecondaryText>}
-                        {item.actorId ? (
-                          <SecondaryText>{item.actorId.slice(0, 8)}</SecondaryText>
-                        ) : null}
+                        {formatTanggal(item.createdAt)}
+                        <SecondaryText>{jam.format(new Date(item.createdAt))}</SecondaryText>
                       </Cell>
+                      <Cell>{item.actorName ?? <SecondaryText>Sistem</SecondaryText>}</Cell>
                       <Cell>
                         <strong>{labelPeristiwa(item.event)}</strong>
                         <SecondaryText>{item.event}</SecondaryText>
                       </Cell>
-                      <Cell>
-                        {item.resource}
-                        {item.resourceId ? <SecondaryText>#{item.resourceId}</SecondaryText> : null}
-                      </Cell>
                       <Cell>{item.villageName ?? <SecondaryText>Platform</SecondaryText>}</Cell>
                       <Cell>{item.ipAddress ?? <SecondaryText>—</SecondaryText>}</Cell>
                       <Cell>
-                        {item.details ? (
-                          <details>
-                            <summary>Lihat</summary>
-                            <code className="platform-detail">{item.details}</code>
-                          </details>
-                        ) : (
-                          <SecondaryText>—</SecondaryText>
-                        )}
+                        {item.resource}
+                        {item.resourceId ? <SecondaryText>#{item.resourceId}</SecondaryText> : null}
                       </Cell>
                     </Row>
                   ))}
@@ -201,7 +189,7 @@ export default async function SuperAdminAuditPage({
             pageCount={data.pageCount}
             summary={
               <span>
-                Halaman {angka.format(data.page)} / {angka.format(data.pageCount)}
+                Halaman {formatNumber(data.page)} / {formatNumber(data.pageCount)}
               </span>
             }
           />

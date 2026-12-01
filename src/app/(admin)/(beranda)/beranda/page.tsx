@@ -140,9 +140,8 @@ function ikonAktivitas(event: string) {
 export default async function AdminHomePage() {
   const user = await verifySession();
 
-  if (await isSuperAdminUser(user)) {
-    redirect("/super-admin");
-  }
+  // Super Admin tidak punya beranda desa; arahkan ke konsol platform.
+  if (await isSuperAdminUser(user)) redirect("/super-admin");
 
   const villageId = user.villageId;
   const bolehPenduduk = hasPermission(user.permissions, RESOURCES.penduduk, "read");
