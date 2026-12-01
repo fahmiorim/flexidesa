@@ -1,22 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
-import { ButtonLink } from "@/components/ui/button-link";
-import { SecondaryText } from "@/components/ui/secondary-text";
-import { StatIcon } from "@/components/ui/stat-icon";
-import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/components/ui/table";
 import { ambilAuditPlatform } from "@/features/multi-desa/application/audit-platform-use-cases";
 import { daftarSemuaDomain } from "@/features/multi-desa/application/kelola-desa-use-cases";
 import { ambilKesehatanPlatform } from "@/features/multi-desa/application/kesehatan-platform-use-cases";
 import { daftarPenggunaPlatform } from "@/features/multi-desa/application/pengguna-platform-use-cases";
 import { daftarDesaSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
 import { statusRetensi } from "@/features/multi-desa/domain/lifecycle-tenant";
-import {
-  PlatformCard,
-  PlatformEmpty,
-  PlatformPageHeader,
-  PlatformStat,
-  PlatformStatGrid,
-} from "@/features/multi-desa/presentation/platform-ui";
 import { AUDIT_EVENT_LABELS, type AuditEvent } from "@/features/pengaturan/audit/domain/audit";
 import { formatNumber, formatTanggal } from "@/lib/format-tanggal";
 
@@ -35,12 +25,14 @@ type BarisPerhatian = {
   aksi: string;
 };
 
-/** Nama desa ringkas: maksimal 3 nama, lalu "dan N lainnya". */
 function daftarNama(items: readonly { name: string | null; id: number }[]): string {
   const nama = items.slice(0, 3).map((item) => item.name ?? `Desa #${item.id}`);
   if (items.length > 3) nama.push(`dan ${formatNumber(items.length - 3)} lainnya`);
   return nama.join(", ");
 }
+
+const panel = "rounded-xl border border-slate-200 bg-white shadow-sm";
+const linkButton = "inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50";
 
 export default async function SuperAdminPage() {
   await pastikanSuperAdmin();
@@ -61,8 +53,6 @@ export default async function SuperAdminPage() {
   const domainSehat = kesehatan.domain;
   const basisData = kesehatan.basisData;
 
-  // Hal yang butuh tindakan, dari data yang sudah dimuat halaman ini.
-  // Desa yang sudah di-purge tidak dihitung: tidak ada tindakan tersisa.
   const domainMilikDesa = new Set(domain.map((item) => item.villageId));
   const desaHidup = desa.filter((item) => statusRetensi(item) !== "sudah-purge");
   const siapPurge = desaHidup.filter((item) => statusRetensi(item) === "siap-purge");
@@ -71,234 +61,167 @@ export default async function SuperAdminPage() {
   const tanpaTema = desaHidup.filter((item) => !item.tema);
 
   const perhatian: BarisPerhatian[] = [
-    // Gangguan basis data paling mendesak, lalu siklus hidup tenant, lalu
-    // SSL/DNS, lalu kelengkapan desa.
     ...kesehatan.perhatian.filter((item) => item.kunci === "basis-data"),
     ...(siapPurge.length > 0
-      ? [
-          {
-            kunci: "siap-purge",
-            judul: `${formatNumber(siapPurge.length)} desa siap di-purge`,
-            keterangan: `Masa tenggang 90 hari sudah habis: ${daftarNama(siapPurge)}.`,
-            href: "/super-admin/desa",
-            aksi: "Lihat desa",
-          },
-        ]
+      ? [{
+          kunci: "siap-purge",
+          judul: `${formatNumber(siapPurge.length)} desa siap di-purge`,
+          keterangan: `Masa tenggang 90 hari sudah habis: ${daftarNama(siapPurge)}.`,
+          href: "/super-admin/desa",
+          aksi: "Lihat desa",
+        }]
       : []),
     ...kesehatan.perhatian.filter((item) => item.kunci !== "basis-data"),
     ...(nonaktif.length > 0
-      ? [
-          {
-            kunci: "nonaktif",
-            judul: `${formatNumber(nonaktif.length)} desa nonaktif`,
-            keterangan: daftarNama(nonaktif),
-            href: "/super-admin/desa",
-            aksi: "Lihat desa",
-          },
-        ]
+      ? [{
+          kunci: "nonaktif",
+          judul: `${formatNumber(nonaktif.length)} desa nonaktif`,
+          keterangan: daftarNama(nonaktif),
+          href: "/super-admin/desa",
+          aksi: "Lihat desa",
+        }]
       : []),
     ...(tanpaDomain.length > 0
-      ? [
-          {
-            kunci: "tanpa-domain",
-            judul: `${formatNumber(tanpaDomain.length)} desa tanpa domain`,
-            keterangan: `${daftarNama(tanpaDomain)} — website desa belum bisa diakses lewat domain sendiri.`,
-            href: "/super-admin/domain",
-            aksi: "Kelola domain",
-          },
-        ]
+      ? [{
+          kunci: "tanpa-domain",
+          judul: `${formatNumber(tanpaDomain.length)} desa tanpa domain`,
+          keterangan: `${daftarNama(tanpaDomain)} — website desa belum bisa diakses lewat domain sendiri.`,
+          href: "/super-admin/domain",
+          aksi: "Kelola domain",
+        }]
       : []),
     ...(tanpaTema.length > 0
-      ? [
-          {
-            kunci: "tanpa-tema",
-            judul: `${formatNumber(tanpaTema.length)} desa tanpa tema`,
-            keterangan: `${daftarNama(tanpaTema)} — website memakai tampilan bawaan.`,
-            href: "/super-admin/tema",
-            aksi: "Lihat tema",
-          },
-        ]
+      ? [{
+          kunci: "tanpa-tema",
+          judul: `${formatNumber(tanpaTema.length)} desa tanpa tema`,
+          keterangan: `${daftarNama(tanpaTema)} — website memakai tampilan bawaan.`,
+          href: "/super-admin/tema",
+          aksi: "Lihat tema",
+        }]
       : []),
   ];
 
+  const stats = [
+    { label: "Total desa", value: desa.length, note: `${formatNumber(totalAktif)} aktif`, href: "/super-admin/desa", icon: "▦" },
+    { label: "Total domain", value: domain.length, note: `${formatNumber(domainUtama)} domain utama`, href: "/super-admin/domain", icon: "◎" },
+    { label: "Pengguna platform", value: penggunaPlatform.length, note: `${formatNumber(penggunaAktif)} aktif`, href: "/super-admin/pengguna", icon: "♙" },
+    { label: "Pengguna desa", value: totalPenggunaDesa, note: `tersebar di ${formatNumber(desa.length)} desa`, href: "/super-admin/pengguna?tab=desa", icon: "♧" },
+  ];
+
   return (
-    <>
-      <PlatformPageHeader path="/super-admin" />
-      <PlatformStatGrid columns={4}>
-        <PlatformStat
-          icon={
-            <StatIcon>
-              <path d="M3.5 20.5V9.2L9 6.3v14.2" />
-              <path d="M9 20.5h11.5V11l-6-3.2" />
-              <path d="M6 11.4h.01M6 14.8h.01M6 18.2h.01" />
-              <path d="M12.5 12.2h.01M12.5 15.4h.01M12.5 18.6h.01M16 12.2h.01M16 15.4h.01" />
-            </StatIcon>
-          }
-          label="Desa"
-          note={`${formatNumber(totalAktif)} aktif`}
-          tone="ungu"
-          value={formatNumber(desa.length)}
-        />
-        <PlatformStat
-          icon={
-            <StatIcon>
-              <circle cx="12" cy="12" r="8.4" />
-              <path d="M3.6 12h16.8" />
-              <path d="M12 3.6c2.4 2.4 3.6 5.2 3.6 8.4s-1.2 6-3.6 8.4c-2.4-2.4-3.6-5.2-3.6-8.4s1.2-6 3.6-8.4" />
-            </StatIcon>
-          }
-          label="Domain"
-          note={`${formatNumber(domainUtama)} domain utama`}
-          tone="biru"
-          value={formatNumber(domain.length)}
-        />
-        <PlatformStat
-          icon={
-            <StatIcon>
-              <circle cx="9" cy="8" r="3.2" />
-              <path d="M2.8 20a6.2 6.2 0 0 1 12.4 0" />
-              <path d="M16.4 5.6a3.2 3.2 0 0 1 0 6.4" />
-              <path d="M18.3 14.4a6.2 6.2 0 0 1 3.1 5.6" />
-            </StatIcon>
-          }
-          label="Pengguna platform"
-          note={`${formatNumber(penggunaAktif)} aktif`}
-          tone="hijau"
-          value={formatNumber(penggunaPlatform.length)}
-        />
-        <PlatformStat
-          icon={
-            <StatIcon>
-              <circle cx="12" cy="8" r="3.6" />
-              <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0" />
-            </StatIcon>
-          }
-          label="Pengguna desa"
-          note={`di ${formatNumber(desa.length)} desa`}
-          tone="oranye"
-          value={formatNumber(totalPenggunaDesa)}
-        />
-      </PlatformStatGrid>
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-sm font-semibold text-blue-700">Dashboard</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">Ringkasan platform</h1>
+          <p className="mt-1 text-sm text-slate-500">Pantau tenant, domain, pengguna, dan kondisi layanan FlexiDesa.</p>
+        </div>
+        <Link className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700" href="/super-admin/desa/tambah">
+          + Tambah desa
+        </Link>
+      </div>
 
-      <PlatformCard
-        description="Hal yang butuh tindakan sekarang, diurutkan dari yang paling mendesak."
-        title="Perlu perhatian"
-      >
-        {perhatian.length > 0 ? (
-          <TableScroll>
-            <Table>
-              <THead>
-                <Row>
-                  <HeaderCell scope="col">Temuan</HeaderCell>
-                  <HeaderCell scope="col">Aksi</HeaderCell>
-                </Row>
-              </THead>
-              <TBody>
-                {perhatian.map((item) => (
-                  <Row key={item.kunci}>
-                    <Cell>
-                      <strong>{item.judul}</strong>
-                      <SecondaryText>{item.keterangan}</SecondaryText>
-                    </Cell>
-                    <Cell>
-                      <ButtonLink href={item.href} variant="secondary">
-                        {item.aksi}
-                      </ButtonLink>
-                    </Cell>
-                  </Row>
-                ))}
-              </TBody>
-            </Table>
-          </TableScroll>
+      <section aria-label="Statistik platform" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {stats.map((item) => (
+          <Link className={`${panel} group p-5 transition hover:border-blue-300 hover:shadow-md`} href={item.href} key={item.label}>
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-sm font-medium text-slate-500">{item.label}</p>
+                <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900">{formatNumber(item.value)}</p>
+                <p className="mt-1 text-xs text-slate-500">{item.note}</p>
+              </div>
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-xl text-blue-700">{item.icon}</span>
+            </div>
+          </Link>
+        ))}
+      </section>
+
+      <section className={panel}>
+        <div className="flex flex-col gap-1 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-semibold text-slate-900">Perlu perhatian</h2>
+            <p className="text-sm text-slate-500">Temuan yang mungkin membutuhkan tindakan operator.</p>
+          </div>
+          <span className={`w-fit rounded-full px-2.5 py-1 text-xs font-semibold ${perhatian.length ? "bg-amber-100 text-amber-800" : "bg-green-100 text-green-800"}`}>
+            {formatNumber(perhatian.length)} temuan
+          </span>
+        </div>
+        {perhatian.length ? (
+          <ul className="divide-y divide-slate-100">
+            {perhatian.map((item) => (
+              <li className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" key={item.kunci}>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-slate-800">{item.judul}</p>
+                  <p className="mt-1 text-sm text-slate-500">{item.keterangan}</p>
+                </div>
+                <Link className={linkButton} href={item.href}>{item.aksi}</Link>
+              </li>
+            ))}
+          </ul>
         ) : (
-          <PlatformEmpty
-            description="Semua desa aktif, lengkap domain dan temanya, dan tidak ada gangguan SSL, DNS, atau basis data."
-            title="Tidak ada yang perlu perhatian"
-          />
+          <p className="px-5 py-8 text-center text-sm text-slate-500">Tidak ada temuan yang memerlukan perhatian saat ini.</p>
         )}
-      </PlatformCard>
+      </section>
 
-      <PlatformCard
-        description="Koneksi basis data serta kondisi SSL dan DNS seluruh domain."
-        title="Kesehatan platform"
-      >
-        <div className="platform-summary-grid">
-          <div className={basisData.terhubung ? undefined : "is-attention"}>
-            <span>Basis data</span>
-            <strong>{basisData.terhubung ? "Terhubung" : "Gagal"}</strong>
-            <small>
-              {basisData.latensiMs !== null
-                ? `${formatNumber(basisData.latensiMs)} ms`
-                : (basisData.error ?? "—")}
-            </small>
+      <section className={panel}>
+        <div className="border-b border-slate-200 px-5 py-4">
+          <h2 className="font-semibold text-slate-900">Kesehatan platform</h2>
+          <p className="text-sm text-slate-500">Ringkasan koneksi database, sertifikat SSL, dan DNS.</p>
+        </div>
+        <div className="grid grid-cols-1 divide-y divide-slate-100 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="p-5">
+            <p className="text-sm text-slate-500">Basis data</p>
+            <p className="mt-2 text-lg font-semibold text-slate-900">{basisData.terhubung ? "Terhubung" : "Gagal terhubung"}</p>
+            <p className="mt-1 text-xs text-slate-500">{basisData.latensiMs !== null ? `${formatNumber(basisData.latensiMs)} ms` : (basisData.error ?? "Tidak ada informasi")}</p>
           </div>
-          <div className={domainSehat.sslBermasalah > 0 ? "is-attention" : undefined}>
-            <span>SSL aktif</span>
-            <strong>
-              {formatNumber(domainSehat.sslAktif)} dari {formatNumber(domainSehat.total)}
-            </strong>
-            <small>
-              {domainSehat.sslBermasalah > 0
-                ? `${formatNumber(domainSehat.sslBermasalah)} bermasalah`
-                : domainSehat.sslSegeraExpired > 0
-                  ? `${formatNumber(domainSehat.sslSegeraExpired)} segera kedaluwarsa`
-                  : "Semua sertifikat aktif"}
-            </small>
+          <div className="p-5">
+            <p className="text-sm text-slate-500">SSL aktif</p>
+            <p className="mt-2 text-lg font-semibold text-slate-900">{formatNumber(domainSehat.sslAktif)} / {formatNumber(domainSehat.total)}</p>
+            <p className="mt-1 text-xs text-slate-500">{domainSehat.sslBermasalah > 0 ? `${formatNumber(domainSehat.sslBermasalah)} bermasalah` : domainSehat.sslSegeraExpired > 0 ? `${formatNumber(domainSehat.sslSegeraExpired)} segera kedaluwarsa` : "Semua sertifikat aktif"}</p>
           </div>
-          <div className={domainSehat.dnsBermasalah > 0 ? "is-attention" : undefined}>
-            <span>DNS normal</span>
-            <strong>
-              {formatNumber(domainSehat.dnsNormal)} dari {formatNumber(domainSehat.total)}
-            </strong>
-            <small>
-              {domainSehat.dnsBermasalah > 0
-                ? `${formatNumber(domainSehat.dnsBermasalah)} bermasalah`
-                : "Semua domain mengarah benar"}
-            </small>
+          <div className="p-5">
+            <p className="text-sm text-slate-500">DNS normal</p>
+            <p className="mt-2 text-lg font-semibold text-slate-900">{formatNumber(domainSehat.dnsNormal)} / {formatNumber(domainSehat.total)}</p>
+            <p className="mt-1 text-xs text-slate-500">{domainSehat.dnsBermasalah > 0 ? `${formatNumber(domainSehat.dnsBermasalah)} bermasalah` : "Semua domain mengarah benar"}</p>
           </div>
         </div>
-      </PlatformCard>
+      </section>
 
-      <PlatformCard
-        actions={
-          <ButtonLink variant="secondary" href="/super-admin/audit">
-            Semua aktivitas
-          </ButtonLink>
-        }
-        description="Peristiwa terakhir lintas desa dan platform."
-        flush
-        title="Aktivitas terbaru"
-      >
-        {aktivitas.length > 0 ? (
-          <TableScroll>
-            <Table>
-              <THead>
-                <Row>
-                  <HeaderCell scope="col">Waktu</HeaderCell>
-                  <HeaderCell scope="col">Aktor</HeaderCell>
-                  <HeaderCell scope="col">Aksi</HeaderCell>
-                  <HeaderCell scope="col">Desa</HeaderCell>
-                </Row>
-              </THead>
-              <TBody>
+      <section className={panel}>
+        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
+          <div>
+            <h2 className="font-semibold text-slate-900">Aktivitas terbaru</h2>
+            <p className="text-sm text-slate-500">Peristiwa terakhir lintas desa dan platform.</p>
+          </div>
+          <Link className="text-sm font-semibold text-blue-700 hover:text-blue-800" href="/super-admin/audit">Lihat semua →</Link>
+        </div>
+        {aktivitas.length ? (
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <tr>
+                  <th className="px-5 py-3 font-semibold">Waktu</th>
+                  <th className="px-5 py-3 font-semibold">Aktor</th>
+                  <th className="px-5 py-3 font-semibold">Aktivitas</th>
+                  <th className="px-5 py-3 font-semibold">Desa</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
                 {aktivitas.map((baris) => (
-                  <Row key={baris.id}>
-                    <Cell>{formatTanggal(baris.createdAt)}</Cell>
-                    <Cell>{baris.actorName ?? "Sistem"}</Cell>
-                    <Cell>{AUDIT_EVENT_LABELS[baris.event as AuditEvent] ?? baris.event}</Cell>
-                    <Cell>{baris.villageName ?? "Platform"}</Cell>
-                  </Row>
+                  <tr className="hover:bg-slate-50" key={baris.id}>
+                    <td className="whitespace-nowrap px-5 py-3 text-slate-500">{formatTanggal(baris.createdAt)}</td>
+                    <td className="px-5 py-3 font-medium text-slate-800">{baris.actorName ?? "Sistem"}</td>
+                    <td className="px-5 py-3 text-slate-700">{AUDIT_EVENT_LABELS[baris.event as AuditEvent] ?? baris.event}</td>
+                    <td className="px-5 py-3 text-slate-600">{baris.villageName ?? "Platform"}</td>
+                  </tr>
                 ))}
-              </TBody>
-            </Table>
-          </TableScroll>
+              </tbody>
+            </table>
+          </div>
         ) : (
-          <PlatformEmpty
-            description="Setelah operator melakukan perubahan, jejaknya akan muncul di sini."
-            title="Belum ada aktivitas tercatat"
-          />
+          <p className="px-5 py-8 text-center text-sm text-slate-500">Belum ada aktivitas tercatat.</p>
         )}
-      </PlatformCard>
-    </>
+      </section>
+    </div>
   );
 }
