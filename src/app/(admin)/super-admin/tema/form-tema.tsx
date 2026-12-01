@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
-import { FormField } from "@/components/ui/form-field";
+import { FormField } from "@/components/ui/grid gap-1.5";
 import {
   KATEGORI_TEMPLATE,
   LABEL_KATEGORI_TEMPLATE,
@@ -219,11 +219,11 @@ export function FormTema({
           </div>
         </div>
         <div className="p-5 grid gap-4">
-          <div className="template-color-grid">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {WARNA_TOKEN.map(([kunci, label]) => (
-              <label className="form-field" key={kunci}>
+              <label className="grid gap-1.5" key={kunci}>
                 <span className="text-sm font-medium text-slate-700">{label}</span>
-                <span className="template-color-field">
+                <span className="grid gap-1.5">
                   <input
                     aria-label={label}
                     onChange={(event) => ubahToken(kunci, event.target.value)}
@@ -343,16 +343,16 @@ export function FormTema({
       <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="p-5 grid gap-4">
           {state.status === "error" ? (
-            <p className="alert alert-error" role="alert">
+            <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
               {state.message}
             </p>
           ) : null}
           {state.status === "success" ? (
-            <p className="alert alert-info" role="status">
+            <p className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800" role="status">
               {state.message}
             </p>
           ) : null}
-          <div className="ui-toolbar-actions">
+          <div className="flex flex-wrap items-center gap-2">
             <Button loading={pending} type="submit">
               {pending
                 ? "Menyimpan..."
