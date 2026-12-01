@@ -300,7 +300,7 @@ export default async function SuperAdminSistemPage({
             checkbox wajib berada sebelum input berkas.
           */}
           <FormField
-            containerClassName="grid gap-1.5-full"
+            containerClassName="md:col-span-2"
             id="konfirmasi"
             kind="checkbox"
             label="Saya memahami restore mengganti seluruh basis data dan memengaruhi semua desa."
@@ -310,7 +310,7 @@ export default async function SuperAdminSistemPage({
           />
           <FormField
             accept=".sql,.sql.gz"
-            containerClassName="grid gap-1.5-full"
+            containerClassName="md:col-span-2"
             helpText={`Hanya .sql atau .sql.gz, maksimum ${batasMb} MB.`}
             id="berkas"
             kind="file"
