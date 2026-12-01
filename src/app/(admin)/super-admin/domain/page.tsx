@@ -26,9 +26,9 @@ import { formatTanggal } from "@/lib/format-tanggal";
 import { pastikanSuperAdmin } from "../guard";
 import {
   hapusDomainAction,
-  jadikanUtamaAction,
-  periksaSemuaDomainAction,
-  periksaUlangDomainAction,
+  jadikanUtamaFormAction,
+  periksaSemuaDomainFormAction,
+  periksaUlangDomainFormAction,
   tambahDomainAction,
 } from "./actions";
 
@@ -108,11 +108,7 @@ export default async function SuperAdminDomainPage() {
       <PlatformPageHeader path="/super-admin/domain" />
 
       <div className="ui-toolbar-actions">
-        <form
-          action={async (formData) => {
-            await periksaSemuaDomainAction(formData);
-          }}
-        >
+        <form action={periksaSemuaDomainFormAction}>
           <Button type="submit" variant="secondary">
             Periksa semua
           </Button>
@@ -205,22 +201,14 @@ export default async function SuperAdminDomainPage() {
                     <Cell>{terakhirDiperiksa(row.dns, row.ssl)}</Cell>
                     <Cell>
                       <div className="ui-toolbar-actions">
-                        <form
-                          action={async (formData) => {
-                            await periksaUlangDomainAction(row.id, formData);
-                          }}
-                        >
+                        <form action={periksaUlangDomainFormAction.bind(null, row.id)}>
                           <Button size="sm" type="submit" variant="secondary">
                             Periksa ulang
                           </Button>
                         </form>
                         {row.isPrimary ? null : (
                           <>
-                            <form
-                              action={async (formData) => {
-                                await jadikanUtamaAction(row.villageId, formData);
-                              }}
-                            >
+                            <form action={jadikanUtamaFormAction.bind(null, row.villageId)}>
                               <input name="domainId" type="hidden" value={row.id} />
                               <Button size="sm" type="submit" variant="ghost">
                                 Jadikan utama

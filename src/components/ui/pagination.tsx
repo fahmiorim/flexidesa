@@ -20,14 +20,19 @@ function nomorHalaman(aktif: number, total: number): (number | "elipsis")[] {
 /**
  * Pagination bersama.
  *
- * Dua mode: tautan (`hrefForPage`, untuk form GET server-side) atau klik
- * (`onPageChange`, untuk konsol client-side). Halaman tidak boleh menulis
- * kontrol pagination sendiri.
+ * Dua mode: tautan (`hrefBase` + `hrefQuery`, untuk form GET server-side)
+ * atau klik (`onPageChange`, untuk konsol client-side). Halaman tidak boleh
+ * menulis kontrol pagination sendiri.
+ *
+ * Mode tautan memakai string, bukan fungsi: komponen ini `"use client"`,
+ * jadi fungsi dari Server Component tidak bisa dikirim sebagai prop —
+ * halaman Audit sempat 500 karena prop fungsi pembuat tautan yang lama.
  */
 export function Pagination({
   page,
   pageCount,
-  hrefForPage,
+  hrefBase,
+  hrefQuery,
   onPageChange,
   summary,
   pageSize,
@@ -35,7 +40,10 @@ export function Pagination({
 }: {
   page: number;
   pageCount: number;
-  hrefForPage?: (page: number) => string;
+  /** Path tanpa query, mis. "/super-admin/audit". */
+  hrefBase?: string;
+  /** Query filter tanpa `page` dan tanpa "?" di depan, mis. "q=cari&desa=3". */
+  hrefQuery?: string;
   onPageChange?: (page: number) => void;
   summary?: ReactNode;
   pageSize?: ReactNode;
@@ -44,9 +52,16 @@ export function Pagination({
   if (pageCount <= 1 && !pageSize) return null;
   const halamanAktif = Math.min(Math.max(page, 1), Math.max(pageCount, 1));
 
+  /** Tautan halaman, meniru aturan lama: halaman 1 tanpa `page`, filter dipertahankan. */
+  const tautanHalaman = (target: number): string => {
+    if (!hrefBase) return "";
+    if (target <= 1) return hrefQuery ? `${hrefBase}?${hrefQuery}` : hrefBase;
+    return hrefQuery ? `${hrefBase}?${hrefQuery}&page=${target}` : `${hrefBase}?page=${target}`;
+  };
+
   const kontrol = (target: number, isi: ReactNode, ariaLabel: string, nonaktif: boolean) => {
     const className = `ui-page-button${target === halamanAktif ? " is-active" : ""}`;
-    if (hrefForPage) {
+    if (hrefBase) {
       if (nonaktif) {
         return (
           <span aria-disabled="true" className={className} key={ariaLabel}>
@@ -59,7 +74,7 @@ export function Pagination({
           aria-current={target === halamanAktif ? "page" : undefined}
           aria-label={ariaLabel}
           className={className}
-          href={hrefForPage(target)}
+          href={tautanHalaman(target)}
           key={ariaLabel}
         >
           {isi}

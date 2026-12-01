@@ -128,3 +128,29 @@ export async function periksaSemuaDomainAction(_formData: FormData): Promise<Act
     return toErrorState(error);
   }
 }
+
+/**
+ * Pembungkus form untuk tiga aksi di atas.
+ *
+ * Ketiganya dipakai sebagai `action` form polos (tanpa `useActionState`),
+ * jadi hasil `ActionState`-nya tidak dibaca halaman. Prop `action` form
+ * hanya menerima `(formData) => void | Promise<void>`; pembungkus ini
+ * membuang hasil tersebut agar aksinya bisa dikirim langsung sebagai
+ * referensi Server Action (atau `.bind()`), tanpa arrow function inline
+ * di halaman — arrow function yang menutup variabel baris tidak bisa
+ * dikompilasi jadi Server Action dan sempat membuat halaman ini 500.
+ */
+export async function periksaSemuaDomainFormAction(formData: FormData): Promise<void> {
+  await periksaSemuaDomainAction(formData);
+}
+
+export async function periksaUlangDomainFormAction(
+  domainId: number,
+  formData: FormData,
+): Promise<void> {
+  await periksaUlangDomainAction(domainId, formData);
+}
+
+export async function jadikanUtamaFormAction(villageId: number, formData: FormData): Promise<void> {
+  await jadikanUtamaAction(villageId, formData);
+}

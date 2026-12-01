@@ -63,13 +63,6 @@ export default async function SuperAdminAuditPage({
     return query.toString();
   };
 
-  const tautan = (halaman = 1): string => {
-    const query = new URLSearchParams(queryFilter());
-    if (halaman > 1) query.set("page", String(halaman));
-    const suffix = query.toString();
-    return suffix ? `/super-admin/audit?${suffix}` : "/super-admin/audit";
-  };
-
   const filter = queryFilter();
   const tautanEkspor = `/super-admin/audit/ekspor${filter ? `?${filter}` : ""}`;
   const adaFilter = filter.length > 0;
@@ -184,7 +177,8 @@ export default async function SuperAdminAuditPage({
           )}
 
           <Pagination
-            hrefForPage={tautan}
+            hrefBase="/super-admin/audit"
+            hrefQuery={filter || undefined}
             page={data.page}
             pageCount={data.pageCount}
             summary={
