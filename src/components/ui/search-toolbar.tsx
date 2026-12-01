@@ -9,16 +9,9 @@ interface FilterOpsi {
   label: string;
   options: readonly { value: string; label: string }[];
   defaultValue?: string;
-  /** Label aksesibel; bawaan memakai `label`. */
   ariaLabel?: string;
 }
 
-/**
- * Bilah pencarian + filter bersama untuk form GET server-side.
- *
- * Field di dalam memakai `FormField`, tombol memakai `Button`/`ButtonLink`.
- * Halaman tidak boleh menulis `<input>`/`<select>` pencarian sendiri.
- */
 export function SearchToolbar({
   action,
   search,
@@ -28,24 +21,17 @@ export function SearchToolbar({
   children,
 }: {
   action: string;
-  search?: {
-    name: string;
-    label: string;
-    placeholder?: string;
-    defaultValue?: string;
-    maxLength?: number;
-  };
+  search?: { name: string; label: string; placeholder?: string; defaultValue?: string; maxLength?: number };
   filters?: readonly FilterOpsi[];
   submitLabel?: string;
   resetHref?: string;
   children?: ReactNode;
 }) {
   return (
-    <form action={action} className="ui-toolbar" method="get" role="search">
+    <form action={action} className="mb-5 flex flex-col gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:flex-wrap sm:items-end" method="get" role="search">
       {search ? (
         <FormField
-          className="ui-toolbar-search"
-          containerClassName="ui-toolbar-search"
+          containerClassName="min-w-0 flex-1 sm:min-w-64"
           defaultValue={search.defaultValue}
           id={search.name}
           label={search.label}
@@ -57,11 +43,10 @@ export function SearchToolbar({
       ) : null}
       {filters.map((filter) => (
         <FormField
-          key={filter.name}
-          className="ui-toolbar-filter"
-          containerClassName="ui-toolbar-filter"
+          containerClassName="min-w-0 sm:min-w-44"
           defaultValue={filter.defaultValue}
           id={filter.name}
+          key={filter.name}
           kind="select"
           label={filter.label}
           name={filter.name}
@@ -69,15 +54,9 @@ export function SearchToolbar({
         />
       ))}
       {children}
-      <div className="ui-toolbar-actions">
-        <Button type="submit" variant="primary">
-          {submitLabel}
-        </Button>
-        {resetHref ? (
-          <ButtonLink href={resetHref} variant="secondary">
-            Bersihkan
-          </ButtonLink>
-        ) : null}
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="submit" variant="primary">{submitLabel}</Button>
+        {resetHref ? <ButtonLink href={resetHref} variant="secondary">Bersihkan</ButtonLink> : null}
       </div>
     </form>
   );
