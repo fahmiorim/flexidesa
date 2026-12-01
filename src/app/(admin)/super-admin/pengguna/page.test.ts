@@ -165,6 +165,24 @@ describe("SuperAdminPenggunaPage", () => {
     expect(state.daftarPenggunaDesaTerpaginasi).toHaveBeenCalledWith({ q: "suka", villageId: 7, aktif: "semua", page: 1 });
   });
 
+  it("menerapkan filter status dan mempertahankan filter pada pagination", async () => {
+    state.daftarPenggunaDesaTerpaginasi.mockResolvedValue({ rows: desaUji, total: 62 });
+    const html = renderToStaticMarkup(
+      await Page({ searchParams: Promise.resolve({ tab: "desa", aktif: "nonaktif", page: "2" }) }),
+    );
+
+    expect(state.daftarPenggunaDesaTerpaginasi).toHaveBeenCalledWith({
+      q: undefined,
+      villageId: undefined,
+      aktif: "nonaktif",
+      page: 2,
+    });
+    expect(html).toContain("Status akun");
+    expect(html).toContain("25 data per halaman");
+    expect(html).toContain("href=\"/super-admin/pengguna?tab=desa&amp;aktif=nonaktif&amp;page=1\"");
+    expect(html).toContain("href=\"/super-admin/pengguna?tab=desa&amp;aktif=nonaktif&amp;page=3\"");
+  });
+
   it("menampilkan empty state saat tidak ada akun platform", async () => {
     state.daftarPenggunaPlatform.mockResolvedValue([]);
     const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({}) }));
