@@ -141,6 +141,7 @@ export function FormDistribusiTemplate({
         <div className="flex flex-wrap items-center gap-2">
           <button
             className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={pending}
             onClick={() =>
               setDipilih(
                 tertinggal.length > 0
@@ -152,7 +153,7 @@ export function FormDistribusiTemplate({
           >
             Pilih semua
           </button>
-          <button className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60" onClick={() => setDipilih([])} type="button">
+          <button className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60" disabled={pending} onClick={() => setDipilih([])} type="button">
             Kosongkan
           </button>
         </div>
@@ -179,6 +180,7 @@ export function FormDistribusiTemplate({
                   <input
                     aria-label={`Pilih ${item.namaDesa ?? "desa"}`}
                     checked={dipilih.includes(item.villageId)}
+                    disabled={pending}
                     name="villageIds"
                     onChange={(event) =>
                       setDipilih((sebelum) =>
@@ -270,7 +272,7 @@ export function FormGantiTemplateDesa({
       </p>
       <label className="grid gap-1.5">
         <span className="text-sm font-medium text-slate-700">Desa</span>
-        <select className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" name="villageId" required defaultValue="">
+        <select className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100" disabled={pending} name="villageId" required defaultValue="">
           <option value="" disabled>
             — Pilih desa —
           </option>
