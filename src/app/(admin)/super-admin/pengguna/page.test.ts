@@ -113,7 +113,7 @@ const desaDaftar = [{ id: 7, name: "Suka Maju", slug: "suka-maju" }] as never;
 function siapkanData() {
   state.requireSuperAdmin.mockResolvedValue({ id: "plat-1" });
   state.daftarPenggunaPlatform.mockResolvedValue(platformUji);
-  state.daftarPenggunaDesaTerpaginasi.mockResolvedValue({ rows: desaUji, total: 1 });
+  state.daftarPenggunaDesaTerpaginasi.mockResolvedValue({ rows: desaUji, total: 1, page: 1 });
   state.daftarDesaSuperAdmin.mockResolvedValue(desaDaftar);
 }
 
@@ -166,7 +166,7 @@ describe("SuperAdminPenggunaPage", () => {
   });
 
   it("menerapkan filter status dan mempertahankan filter pada pagination", async () => {
-    state.daftarPenggunaDesaTerpaginasi.mockResolvedValue({ rows: desaUji, total: 62 });
+    state.daftarPenggunaDesaTerpaginasi.mockResolvedValue({ rows: desaUji, total: 62, page: 2 });
     const html = renderToStaticMarkup(
       await Page({ searchParams: Promise.resolve({ tab: "desa", aktif: "nonaktif", page: "2" }) }),
     );
@@ -193,7 +193,7 @@ describe("SuperAdminPenggunaPage", () => {
   });
 
   it("menampilkan empty state pengguna desa saat filter tidak cocok", async () => {
-    state.daftarPenggunaDesaTerpaginasi.mockResolvedValue({ rows: [], total: 0 });
+    state.daftarPenggunaDesaTerpaginasi.mockResolvedValue({ rows: [], total: 0, page: 1 });
     const html = renderToStaticMarkup(
       await Page({ searchParams: Promise.resolve({ tab: "desa", desa: "7" }) }),
     );
