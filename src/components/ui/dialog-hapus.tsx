@@ -158,8 +158,8 @@ function KonfirmasiHapus({
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
           <div>
-            <h2 id={`${dialogId}-judul`}>{judul}</h2>
-            <p>{keterangan}</p>
+            <h2 className="text-lg font-semibold text-slate-900" id={`${dialogId}-judul`}>{judul}</h2>
+            <p className="mt-1 text-sm text-slate-500">{keterangan}</p>
           </div>
           <button
             aria-label="Tutup dialog"
