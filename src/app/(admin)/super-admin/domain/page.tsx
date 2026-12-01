@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { FormDialog } from "@/components/ui/form-dialog";
 import { FormField } from "@/components/ui/form-field";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { TombolPeriksaDomain } from "@/features/multi-desa/presentation/tombol-periksa-domain";
 import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/features/multi-desa/presentation/platform-table";
 import { daftarSemuaDomain } from "@/features/multi-desa/application/kelola-desa-use-cases";
 import { daftarPemeriksaanDomain } from "@/features/multi-desa/application/pemantauan-domain-use-cases";
@@ -27,8 +28,8 @@ import { pastikanSuperAdmin } from "../guard";
 import {
   hapusDomainAction,
   jadikanUtamaFormAction,
-  periksaSemuaDomainFormAction,
-  periksaUlangDomainFormAction,
+  periksaSemuaDomainStateAction,
+  periksaUlangDomainStateAction,
   tambahDomainAction,
 } from "./actions";
 
@@ -108,14 +109,11 @@ export default async function SuperAdminDomainPage() {
       <PlatformPageHeader path="/super-admin/domain" />
 
       <div className="flex flex-wrap items-center gap-2">
-        <form action={periksaSemuaDomainFormAction}>
-          <ConfirmSubmit
-            message="Periksa DNS dan SSL seluruh domain terdaftar? Proses ini dapat memerlukan waktu."
-            variant="secondary"
-          >
-            Periksa semua
-          </ConfirmSubmit>
-        </form>
+        <TombolPeriksaDomain
+          aksi={periksaSemuaDomainStateAction}
+          konfirmasi="Periksa DNS dan SSL seluruh domain terdaftar? Proses ini dapat memerlukan waktu."
+          label="Periksa semua"
+        />
         <FormDialog
           aksi={tambahDomainAction}
           deskripsi="Domain pertama sebuah desa otomatis menjadi domain utama."
@@ -206,15 +204,10 @@ export default async function SuperAdminDomainPage() {
                     <Cell>{terakhirDiperiksa(row.dns, row.ssl)}</Cell>
                     <Cell>
                       <div className="flex flex-wrap items-center gap-2">
-                        <form action={periksaUlangDomainFormAction.bind(null, row.id)}>
-                          <ConfirmSubmit
-                            message={`Periksa ulang DNS dan SSL untuk ${row.domain}?`}
-                            size="sm"
-                            variant="secondary"
-                          >
-                            Periksa ulang
-                          </ConfirmSubmit>
-                        </form>
+                        <TombolPeriksaDomain
+                          aksi={periksaUlangDomainStateAction.bind(null, row.id)}
+                          konfirmasi={`Periksa ulang DNS dan SSL untuk ${row.domain}?`}
+                        />
                         {row.isPrimary ? null : (
                           <>
                             <form action={jadikanUtamaFormAction.bind(null, row.villageId)}>
