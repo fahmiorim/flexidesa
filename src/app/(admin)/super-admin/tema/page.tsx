@@ -92,7 +92,7 @@ export default async function SuperAdminTemaPage() {
                 </TBody>
               </Table>
             </TableScroll>
-            <p className="form-help">Menampilkan {formatNumber(templates.length)} tema.</p>
+            <p className="text-xs text-slate-500">Menampilkan {formatNumber(templates.length)} tema.</p>
           </>
         ) : (
           <EmptyState
