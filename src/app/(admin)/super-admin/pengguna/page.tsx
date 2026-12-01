@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { EmptyState } from "@/components/ui/empty-state";
 import { SearchToolbar } from "@/components/ui/search-toolbar";
-import { HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/components/ui/table";
+import { HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/features/multi-desa/presentation/platform-table";
 import { Tabs } from "@/components/ui/tabs";
 import { daftarPenggunaDesa } from "@/features/multi-desa/application/pengguna-desa-use-cases";
 import { daftarPenggunaPlatform } from "@/features/multi-desa/application/pengguna-platform-use-cases";
