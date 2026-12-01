@@ -140,6 +140,22 @@ export async function periksaSemuaDomainAction(_formData: FormData): Promise<Act
  * di halaman — arrow function yang menutup variabel baris tidak bisa
  * dikompilasi jadi Server Action dan sempat membuat halaman ini 500.
  */
+/** Adapter untuk useActionState agar hasil pemeriksaan dapat ditampilkan di UI. */
+export async function periksaSemuaDomainStateAction(
+  _state: ActionState<null>,
+  formData: FormData,
+): Promise<ActionState<null>> {
+  return periksaSemuaDomainAction(formData);
+}
+
+export async function periksaUlangDomainStateAction(
+  domainId: number,
+  _state: ActionState<null>,
+  formData: FormData,
+): Promise<ActionState<null>> {
+  return periksaUlangDomainAction(domainId, formData);
+}
+
 export async function periksaSemuaDomainFormAction(formData: FormData): Promise<void> {
   await periksaSemuaDomainAction(formData);
 }
