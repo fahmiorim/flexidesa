@@ -143,7 +143,7 @@ export default async function SuperAdminDesaPage() {
                             stateAwal={createIdleActionState<{ name: string }>()}
                           >
                             <input type="hidden" name="villageId" value={item.id} />
-                            <label className="form-field">
+                            <label className="grid gap-1.5">
                               <span className="text-sm font-medium text-slate-700">Nama desa</span>
                               <input
                                 className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
@@ -152,7 +152,7 @@ export default async function SuperAdminDesaPage() {
                                 required
                               />
                             </label>
-                            <label className="form-field">
+                            <label className="grid gap-1.5">
                               <span className="text-sm font-medium text-slate-700">Kecamatan</span>
                               <input
                                 className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
@@ -160,7 +160,7 @@ export default async function SuperAdminDesaPage() {
                                 name="district"
                               />
                             </label>
-                            <label className="form-field">
+                            <label className="grid gap-1.5">
                               <span className="text-sm font-medium text-slate-700">Kabupaten</span>
                               <input
                                 className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
@@ -174,7 +174,7 @@ export default async function SuperAdminDesaPage() {
                               aksi={purgeAction}
                               deskripsi="Data desa, pengguna, penduduk, dan media akan dihapus permanen. Tindakan ini tidak dapat dibatalkan."
                               judul="Purge data desa"
-                              kelasPemicu="button button-danger button-sm"
+                              kelasPemicu="inline-flex min-h-8 items-center justify-center rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700"
                               kelasSubmit="button button-danger"
                               labelPemicu="Hapus"
                               labelPending="Mem-purge..."
@@ -187,7 +187,7 @@ export default async function SuperAdminDesaPage() {
                               tutupSetelahSukses={false}
                             >
                               <input type="hidden" name="villageId" value={item.id} />
-                              <label className="form-field">
+                              <label className="grid gap-1.5">
                                 <span className="text-sm font-medium text-slate-700">
                                   Ketik slug desa: {item.slug ?? "—"}
                                 </span>
@@ -202,7 +202,7 @@ export default async function SuperAdminDesaPage() {
                             </DialogFormTenant>
                           ) : (
                             <button
-                              className="button button-danger button-sm"
+                              className="inline-flex min-h-8 items-center justify-center rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700"
                               disabled
                               title={alasanHapus}
                               type="button"
