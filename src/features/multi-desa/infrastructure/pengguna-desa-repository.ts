@@ -40,18 +40,15 @@ export interface FilterPenggunaDesa {
   /** `true` hanya akun aktif, `false` hanya nonaktif, `undefined` semua. */
   aktif?: boolean;
   limit?: number;
+  offset?: number;
 }
 
-const BATAS_MAKSIMAL = 200;
+const BATAS_MAKSIMAL = 100;
 
-export async function listPenggunaDesa(
-  filter: FilterPenggunaDesa = {},
-): Promise<PenggunaDesaRow[]> {
+function susunSyaratPenggunaDesa(filter: FilterPenggunaDesa) {
   const syarat = [isNotNull(users.villageId)];
-
   if (filter.villageId !== undefined) syarat.push(eq(users.villageId, filter.villageId));
   if (filter.aktif !== undefined) syarat.push(eq(users.active, filter.aktif));
-
   const kataKunci = filter.q?.trim();
   if (kataKunci) {
     const pola = `%${kataKunci}%`;
@@ -63,6 +60,13 @@ export async function listPenggunaDesa(
     );
     if (pencarian) syarat.push(pencarian);
   }
+  return and(...syarat);
+}
+
+export async function listPenggunaDesa(
+  filter: FilterPenggunaDesa = {},
+): Promise<PenggunaDesaRow[]> {
+  const kondisi = susunSyaratPenggunaDesa(filter);
 
   const rows = await db
     .select({
@@ -86,15 +90,27 @@ export async function listPenggunaDesa(
     .from(users)
     .innerJoin(villages, eq(villages.id, users.villageId))
     .leftJoin(roles, eq(users.roleId, roles.id))
-    .where(and(...syarat))
+    .where(kondisi)
     .orderBy(asc(villages.name), asc(users.name))
-    .limit(Math.min(filter.limit ?? BATAS_MAKSIMAL, BATAS_MAKSIMAL));
+    .limit(Math.min(Math.max(filter.limit ?? BATAS_MAKSIMAL, 1), BATAS_MAKSIMAL))
+    .offset(Math.max(0, Math.trunc(filter.offset ?? 0)));
 
   return rows.map((row) => ({
     ...row,
     villageId: row.villageId as number,
     sesiAktif: Number(row.sesiAktif),
   }));
+}
+
+
+/** Hitung total direktori dengan filter yang sama, untuk pagination. */
+export async function hitungTotalPenggunaDesa(filter: FilterPenggunaDesa = {}): Promise<number> {
+  const [row] = await db
+    .select({ jumlah: sql<number>`COUNT(*)` })
+    .from(users)
+    .innerJoin(villages, eq(villages.id, users.villageId))
+    .where(susunSyaratPenggunaDesa(filter));
+  return Number(row?.jumlah ?? 0);
 }
 
 /** Akun desa milik satu tenant, untuk tab Pengguna pada detail tenant. */
