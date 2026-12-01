@@ -79,7 +79,7 @@ export function FormDialog({
 
       <dialog
         aria-labelledby={`${id}-judul`}
-        className="platform-dialog pemerintahan-dialog"
+        className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-slate-200 bg-white p-0 shadow-xl backdrop:bg-slate-950/40"
         onClick={(event) => {
           if (event.target === dialogRef.current) tutupDialog(dialogRef.current);
         }}
@@ -88,14 +88,14 @@ export function FormDialog({
         }}
         ref={dialogRef}
       >
-        <div className="platform-dialog-head">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
           <div>
             <h2 id={`${id}-judul`}>{judul}</h2>
             {deskripsi ? <p>{deskripsi}</p> : null}
           </div>
           <button
             aria-label="Tutup dialog"
-            className="platform-dialog-close"
+            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
             onClick={() => tutupDialog(dialogRef.current)}
             type="button"
           >
@@ -103,10 +103,10 @@ export function FormDialog({
           </button>
         </div>
 
-        <form action={formAction} className="platform-dialog-form pemerintahan-form" ref={formRef}>
+        <form action={formAction} className="grid gap-5 p-5" ref={formRef}>
           {children}
           <PesanDialog state={state} />
-          <div className="platform-dialog-actions">
+          <div className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
             <Button
               variant="secondary"
               onClick={() => tutupDialog(dialogRef.current)}
