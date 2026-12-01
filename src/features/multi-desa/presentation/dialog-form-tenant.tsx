@@ -29,8 +29,8 @@ export function DialogFormTenant<T>({
   labelSubmit,
   labelBatal = "Batal",
   labelPending,
-  kelasPemicu = "button button-secondary",
-  kelasSubmit = "button button-primary",
+  kelasPemicu = "inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50",
+  kelasSubmit = "inline-flex min-h-10 items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50",
   tutupSetelahSukses = true,
   nonaktif = false,
   children,
@@ -77,20 +77,20 @@ export function DialogFormTenant<T>({
 
       <dialog
         aria-labelledby={`${id}-judul`}
-        className="platform-dialog"
+        className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-slate-200 bg-white p-0 shadow-xl backdrop:bg-slate-950/40"
         ref={dialogRef}
         onClick={(event) => {
           if (event.target === dialogRef.current) dialogRef.current.close();
         }}
       >
-        <div className="platform-dialog-head">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
           <div>
             <h2 id={`${id}-judul`}>{judul}</h2>
             {deskripsi ? <p>{deskripsi}</p> : null}
           </div>
           <button
             aria-label="Tutup dialog"
-            className="platform-dialog-close"
+            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
             onClick={() => dialogRef.current?.close()}
             type="button"
           >
@@ -98,15 +98,15 @@ export function DialogFormTenant<T>({
           </button>
         </div>
 
-        <form action={formAction} className="platform-dialog-form form-stack">
+        <form action={formAction} className="grid gap-5 p-5">
           {children}
 
           <PesanDialog state={state} />
 
           {selesai && !tutupSetelahSukses ? (
-            <div className="platform-dialog-actions">
+            <div className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
               <button
-                className="button button-secondary"
+                className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                 onClick={() => dialogRef.current?.close()}
                 type="button"
               >
