@@ -20,6 +20,7 @@ export function Pagination({
   pageCount,
   hrefBase,
   hrefQuery,
+  hrefForPage,
   onPageChange,
   summary,
   pageSize,
@@ -29,6 +30,7 @@ export function Pagination({
   pageCount: number;
   hrefBase?: string;
   hrefQuery?: string;
+  hrefForPage?: (page: number) => string;
   onPageChange?: (page: number) => void;
   summary?: ReactNode;
   pageSize?: ReactNode;
@@ -43,9 +45,9 @@ export function Pagination({
   };
   const kontrol = (target: number, isi: ReactNode, ariaLabel: string, nonaktif: boolean) => {
     const className = `inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-3 text-sm font-medium ${target === halamanAktif ? "border-blue-600 bg-blue-600 text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"} disabled:cursor-not-allowed disabled:opacity-40`;
-    if (hrefBase) {
+    if (hrefForPage || hrefBase) {
       if (nonaktif) return <span aria-disabled="true" className={`${className} opacity-40`} key={ariaLabel}>{isi}</span>;
-      return <Link aria-current={target === halamanAktif ? "page" : undefined} aria-label={ariaLabel} className={className} href={tautanHalaman(target)} key={ariaLabel}>{isi}</Link>;
+      return <Link aria-current={target === halamanAktif ? "page" : undefined} aria-label={ariaLabel} className={className} href={hrefForPage ? hrefForPage(target) : tautanHalaman(target)} key={ariaLabel}>{isi}</Link>;
     }
     return <button aria-current={target === halamanAktif ? "page" : undefined} aria-label={ariaLabel} className={className} disabled={nonaktif} key={ariaLabel} onClick={() => onPageChange?.(target)} type="button">{isi}</button>;
   };
