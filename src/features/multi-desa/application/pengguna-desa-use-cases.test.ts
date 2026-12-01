@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   cabutSesiPenggunaDesaDesa,
   daftarPenggunaDesa,
+  daftarPenggunaDesaTerpaginasi,
   daftarPenggunaSatuDesa,
   jumlahPenggunaDesa,
   resetSandiPenggunaDesaDesa,
@@ -20,6 +21,7 @@ vi.mock("@/features/multi-desa/infrastructure/pengguna-desa-repository", () => (
   listPenggunaDesa: vi.fn(),
   getPenggunaDesa: vi.fn(),
   hitungPenggunaDesa: vi.fn(),
+  hitungTotalPenggunaDesa: vi.fn(),
   setStatusPenggunaDesa: vi.fn(),
   resetSandiPenggunaDesa: vi.fn(),
   cabutSesiPenggunaDesa: vi.fn(),
@@ -97,6 +99,31 @@ describe("daftarPenggunaDesa", () => {
       q: undefined,
       villageId: undefined,
     });
+  });
+});
+
+describe("daftarPenggunaDesaTerpaginasi", () => {
+  it("menerapkan batas halaman, filter status, dan jumlah total", async () => {
+    vi.mocked((await guard()).requireSuperAdmin).mockResolvedValue(platformUser);
+    vi.mocked((await repository()).listPenggunaDesa).mockResolvedValue([penggunaDesa]);
+    vi.mocked((await repository()).hitungTotalPenggunaDesa).mockResolvedValue(62);
+
+    await expect(daftarPenggunaDesaTerpaginasi({ q: "suka", villageId: 3, aktif: "aktif", page: 2 })).resolves.toEqual({
+      rows: [penggunaDesa],
+      total: 62,
+    });
+    expect((await repository()).listPenggunaDesa).toHaveBeenCalledWith({
+      q: "suka", villageId: 3, aktif: true, limit: 25, offset: 25,
+    });
+    expect((await repository()).hitungTotalPenggunaDesa).toHaveBeenCalledWith({
+      q: "suka", villageId: 3, aktif: true,
+    });
+  });
+
+  it("membatasi nomor halaman yang terlalu besar dan menolak akses tanpa Super Admin", async () => {
+    vi.mocked((await guard()).requireSuperAdmin).mockRejectedValue(tolakBukanPlatform());
+    await expect(daftarPenggunaDesaTerpaginasi({ page: 2 })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect((await repository()).listPenggunaDesa).not.toHaveBeenCalled();
   });
 });
 
