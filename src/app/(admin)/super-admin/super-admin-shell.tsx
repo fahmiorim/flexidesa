@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { authClient } from "@/lib/auth-client";
 
@@ -40,7 +40,7 @@ export function SuperAdminShell({
   children,
   name,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   name: string;
 }) {
   const pathname = usePathname();
