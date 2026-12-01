@@ -15,6 +15,8 @@ type Props = {
   deskripsi?: string;
   label: string;
   labelSimpan: string;
+  /** Label tombol simpan ketika Server Action sedang diproses. */
+  labelPending?: string;
   children: ReactNode;
   varian?: ButtonVariant;
   /** Kelas tombol pemicu kustom (mis. CSS module halaman). Deprecated: pakai `varian`. */
@@ -38,6 +40,7 @@ export function FormDialog({
   deskripsi,
   label,
   labelSimpan,
+  labelPending = "Menyimpan...",
   children,
   varian = "primary",
   kelasTombol,
@@ -96,6 +99,7 @@ export function FormDialog({
           <button
             aria-label="Tutup dialog"
             className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            disabled={pending}
             onClick={() => tutupDialog(dialogRef.current)}
             type="button"
           >
@@ -109,13 +113,14 @@ export function FormDialog({
           <div className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
             <Button
               variant="secondary"
+              disabled={pending}
               onClick={() => tutupDialog(dialogRef.current)}
               type="button"
             >
               Batal
             </Button>
             <Button variant="primary" loading={pending} type="submit">
-              {labelSimpan}
+              {pending ? labelPending : labelSimpan}
             </Button>
           </div>
         </form>
