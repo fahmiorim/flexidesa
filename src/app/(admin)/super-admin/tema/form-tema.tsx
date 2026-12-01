@@ -101,8 +101,8 @@ export function FormTema({
       <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="border-b border-slate-200 px-5 py-4">
           <div>
-            <h2>Informasi dasar</h2>
-            <p>Identitas tema yang tampil di katalog dan dipilih desa.</p>
+            <h2 className="font-semibold text-slate-900">Informasi dasar</h2>
+            <p className="mt-1 text-sm text-slate-500">Identitas tema yang tampil di katalog dan dipilih desa.</p>
           </div>
         </div>
         <div className="p-5 grid gap-4">
@@ -214,8 +214,8 @@ export function FormTema({
       <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="border-b border-slate-200 px-5 py-4">
           <div>
-            <h2>Token tampilan</h2>
-            <p>Warna dan susunan bawaan tema; desa dapat menimpa opsi yang diizinkan.</p>
+            <h2 className="font-semibold text-slate-900">Token tampilan</h2>
+            <p className="mt-1 text-sm text-slate-500">Warna dan susunan bawaan tema; desa dapat menimpa opsi yang diizinkan.</p>
           </div>
         </div>
         <div className="p-5 grid gap-4">
