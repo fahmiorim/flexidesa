@@ -33,6 +33,7 @@ export function DialogFormTenant<T>({
   kelasSubmit = "inline-flex min-h-10 items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50",
   tutupSetelahSukses = true,
   nonaktif = false,
+  konfirmasi,
   children,
 }: {
   aksi: (state: ActionState<T>, formData: FormData) => Promise<ActionState<T>>;
@@ -49,6 +50,8 @@ export function DialogFormTenant<T>({
   tutupSetelahSukses?: boolean;
   /** Menonaktifkan tombol pemicu, mis. ketika data tenant sudah di-purge. */
   nonaktif?: boolean;
+  /** Pesan konfirmasi sebelum aksi dikirim. */
+  konfirmasi?: string;
   children?: ReactNode;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -98,7 +101,13 @@ export function DialogFormTenant<T>({
           </button>
         </div>
 
-        <form action={formAction} className="grid gap-5 p-5">
+        <form
+          action={formAction}
+          className="grid gap-5 p-5"
+          onSubmit={(event) => {
+            if (konfirmasi && !window.confirm(konfirmasi)) event.preventDefault();
+          }}
+        >
           {children}
 
           <PesanDialog state={state} />
