@@ -383,8 +383,8 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
               aksi={purgeAction}
               deskripsi="Data desa, pengguna, penduduk, dan media akan dihapus permanen. Tindakan ini tidak dapat dibatalkan."
               judul="Purge data desa"
-              kelasPemicu="button button-danger"
-              kelasSubmit="button button-danger"
+              kelasPemicu="inline-flex min-h-9 items-center justify-center rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+              kelasSubmit="inline-flex min-h-10 items-center justify-center rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
               labelPemicu="Purge data desa"
               labelPending="Mem-purge..."
               labelSubmit="Purge permanen"
