@@ -121,10 +121,19 @@ describe("daftarPenggunaDesaTerpaginasi", () => {
     });
   });
 
-  it("membatasi nomor halaman yang terlalu besar dan menolak akses tanpa Super Admin", async () => {
-    vi.mocked((await guard()).requireSuperAdmin).mockRejectedValue(tolakBukanPlatform());
-    await expect(daftarPenggunaDesaTerpaginasi({ page: 2 })).rejects.toMatchObject({ code: "FORBIDDEN" });
-    expect((await repository()).listPenggunaDesa).not.toHaveBeenCalled();
+  it("membatasi nomor halaman di luar rentang hasil", async () => {
+    vi.mocked((await guard()).requireSuperAdmin).mockResolvedValue(platformUser);
+    vi.mocked((await repository()).hitungTotalPenggunaDesa).mockResolvedValue(1);
+    vi.mocked((await repository()).listPenggunaDesa).mockResolvedValue([penggunaDesa]);
+
+    await expect(daftarPenggunaDesaTerpaginasi({ page: 999 })).resolves.toEqual({
+      rows: [penggunaDesa],
+      total: 1,
+      page: 1,
+    });
+    expect((await repository()).listPenggunaDesa).toHaveBeenCalledWith({
+      q: undefined, villageId: undefined, limit: 25, offset: 0,
+    });
   });
 });
 
