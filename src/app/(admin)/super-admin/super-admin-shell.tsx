@@ -18,7 +18,6 @@ const MENU = [
       { href: "/super-admin/domain", label: "Domain", icon: "◎" },
       { href: "/super-admin/pengguna", label: "Pengguna", icon: "♙" },
       { href: "/super-admin/tema", label: "Template & Tema", icon: "▧" },
-      { href: "/super-admin/modul", label: "Modul & Fitur", icon: "⊞" },
     ],
   },
   {
