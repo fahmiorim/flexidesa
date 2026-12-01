@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
-import { FormField } from "@/components/ui/grid gap-1.5";
+import { FormField } from "@/components/ui/form-field";
 import {
   KATEGORI_TEMPLATE,
   LABEL_KATEGORI_TEMPLATE,
