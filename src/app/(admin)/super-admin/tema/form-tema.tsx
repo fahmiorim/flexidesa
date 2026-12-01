@@ -95,7 +95,17 @@ export function FormTema({
   }
 
   return (
-    <form action={formAction} className="grid gap-4">
+    <form
+      action={formAction}
+      className="grid gap-4"
+      onSubmit={(event) => {
+        if (mode === "ubah" && awal && version !== awal.version) {
+          if (!window.confirm(`Nomor versi berubah dari v${awal.version} menjadi v${version}. Simpan sebagai rilis baru? Tenant yang memakai tema ini perlu menerima distribusi pembaruan.`)) {
+            event.preventDefault();
+          }
+        }
+      }}
+    >
       <input name="id" type="hidden" value={awal?.id ?? ""} />
 
       <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -161,6 +171,7 @@ export function FormTema({
                 label="Versi"
                 maxLength={20}
                 name="version"
+                onChange={(event) => setVersion(event.target.value)}
                 pattern="[0-9]+\.[0-9]+\.[0-9]+"
                 required
               />
