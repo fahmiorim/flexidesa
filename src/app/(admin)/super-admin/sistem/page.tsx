@@ -9,7 +9,7 @@ import { FormField } from "@/components/ui/form-field";
 import { SecondaryText } from "@/components/ui/secondary-text";
 import { StatCard, StatGrid } from "@/components/ui/stat-card";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/components/ui/table";
+import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/features/multi-desa/presentation/platform-table";
 import { daftarBackupTerjadwal } from "@/features/multi-desa/application/backup-jadwal-use-cases";
 import { ambilInfoServer } from "@/features/multi-desa/application/info-server-use-cases";
 import { ambilKesehatanPlatform } from "@/features/multi-desa/application/kesehatan-platform-use-cases";
