@@ -179,7 +179,7 @@ describe("SuperAdminPenggunaPage", () => {
     });
     expect(html).toContain("Status akun");
     expect(html).toContain("25 data per halaman");
-    expect(html).toContain("href=\"/super-admin/pengguna?tab=desa&amp;aktif=nonaktif&amp;page=1\"");
+    expect(html).toContain("href=\"/super-admin/pengguna?tab=desa&amp;aktif=nonaktif\"");
     expect(html).toContain("href=\"/super-admin/pengguna?tab=desa&amp;aktif=nonaktif&amp;page=3\"");
   });
 
