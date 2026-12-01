@@ -94,7 +94,7 @@ function AksiBaris({
 }) {
   return (
     <>
-      <div className="ui-toolbar-actions">
+      <div className="flex flex-wrap items-center gap-2">
         <form action={statusAction}>
           <input name="id" type="hidden" value={pengguna.id} />
           <input name="active" type="hidden" value={pengguna.active ? "false" : "true"} />
@@ -128,7 +128,7 @@ function AksiBaris({
       <Pesan state={resetState} />
       <Pesan state={cabutState} />
       {resetState.status === "success" ? (
-        <p aria-live="polite" className="tenant-secret">
+        <p aria-live="polite" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
           Sandi sementara untuk <strong>{resetState.data.username ?? resetState.data.email}</strong>
           : <code>{resetState.data.sandiSementara}</code>
         </p>
