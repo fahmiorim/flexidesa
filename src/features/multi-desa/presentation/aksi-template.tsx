@@ -54,26 +54,33 @@ export function AksiStatusTemplate({
       : [{ status: "published", label: status === "archived" ? "Terbitkan ulang" : "Terbitkan" }];
 
   return (
-    <div className="template-status-actions">
+    <div className="flex flex-wrap items-center gap-3">
       {berikutnya.map((item) => (
         <form action={formAction} key={item.status}>
           <input name="id" type="hidden" value={id} />
           <input name="status" type="hidden" value={item.status} />
-          <button className="button button-secondary" disabled={pending} type="submit">
+          <button
+            className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={pending}
+            onClick={(event) => {
+              if (!window.confirm(item.status === "archived" ? "Arsipkan tema ini? Tema tidak lagi tersedia untuk dipilih desa baru." : "Terbitkan tema ini agar tersedia untuk dipakai desa?")) event.preventDefault();
+            }}
+            type="submit"
+          >
             {pending ? "Menyimpan..." : item.label}
           </button>
         </form>
       ))}
       {status === "published" && versiTertinggal > 0 ? (
-        <span className="template-warning">{versiTertinggal} tenant tertinggal versi</span>
+        <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">{versiTertinggal} tenant tertinggal versi</span>
       ) : null}
       {state.status === "error" ? (
-        <span className="alert alert-error" role="alert">
+        <span className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
           {state.message}
         </span>
       ) : null}
       {state.status === "success" ? (
-        <span className="alert alert-info" role="status">
+        <span className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800" role="status">
           {state.message}
         </span>
       ) : null}
@@ -107,7 +114,7 @@ export function FormDistribusiTemplate({
 
   if (penggunaan.length === 0) {
     return (
-      <p className="form-help">
+      <p className="text-sm text-slate-500">
         Belum ada tenant yang memakai template ini. Distribusi versi hanya tersedia untuk tenant
         dengan tema aktif yang sama.
       </p>
@@ -115,8 +122,14 @@ export function FormDistribusiTemplate({
   }
 
   return (
-    <form action={formAction} className="template-distribution">
-      <div className="template-distribution-head">
+    <form
+      action={formAction}
+      className="grid gap-4"
+      onSubmit={(event) => {
+        if (!window.confirm(`Kirim pembaruan tema versi ${versi} ke ${dipilih.length} desa terpilih?`)) event.preventDefault();
+      }}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <strong>Kirim pembaruan versi {versi}</strong>
           <p>
@@ -125,9 +138,9 @@ export function FormDistribusiTemplate({
               : "Semua tenant sudah memakai versi ini."}
           </p>
         </div>
-        <div className="ui-toolbar-actions">
+        <div className="flex flex-wrap items-center gap-2">
           <button
-            className="button button-secondary"
+            className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
             onClick={() =>
               setDipilih(
                 tertinggal.length > 0
@@ -139,7 +152,7 @@ export function FormDistribusiTemplate({
           >
             Pilih semua
           </button>
-          <button className="button button-secondary" onClick={() => setDipilih([])} type="button">
+          <button className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60" onClick={() => setDipilih([])} type="button">
             Kosongkan
           </button>
         </div>
@@ -185,9 +198,7 @@ export function FormDistribusiTemplate({
                 <Cell>{item.themeNama}</Cell>
                 <Cell>
                   <span
-                    className={
-                      item.versi === versi ? "template-version" : "template-version is-warning"
-                    }
+                    className={`inline-flex rounded-md px-2 py-1 text-xs font-semibold ${item.versi === versi ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}`}
                   >
                     v{item.versi}
                   </span>
@@ -200,10 +211,10 @@ export function FormDistribusiTemplate({
       </TableScroll>
 
       <input name="id" type="hidden" value={id} />
-      <div className="template-distribution-foot">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 text-sm text-slate-600">
         <span>{dipilih.length} tenant dipilih</span>
         <button
-          className="button button-primary"
+          className="inline-flex min-h-10 items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
           disabled={pending || dipilih.length === 0}
           type="submit"
         >
@@ -212,12 +223,12 @@ export function FormDistribusiTemplate({
       </div>
 
       {state.status === "error" ? (
-        <p className="alert alert-error" role="alert">
+        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
           {state.message}
         </p>
       ) : null}
       {state.status === "success" ? (
-        <p className="alert alert-info" role="status">
+        <p className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800" role="status">
           {state.message}
         </p>
       ) : null}
@@ -246,14 +257,20 @@ export function FormGantiTemplateDesa({
   }, [router, state]);
 
   return (
-    <form action={formAction} className="template-distribution">
-      <p className="form-help">
+    <form
+      action={formAction}
+      className="grid gap-4"
+      onSubmit={(event) => {
+        if (!window.confirm("Terapkan tema ini ke desa yang dipilih? Tampilan website publik desa akan berubah.")) event.preventDefault();
+      }}
+    >
+      <p className="text-sm text-slate-500">
         Terapkan template ini sebagai tema aktif satu desa. Situs publik desa langsung memakai token
         template ini.
       </p>
-      <label className="form-field">
-        <span className="form-label">Desa</span>
-        <select className="form-input" name="villageId" required defaultValue="">
+      <label className="grid gap-1.5">
+        <span className="text-sm font-medium text-slate-700">Desa</span>
+        <select className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" name="villageId" required defaultValue="">
           <option value="" disabled>
             — Pilih desa —
           </option>
@@ -265,16 +282,16 @@ export function FormGantiTemplateDesa({
         </select>
       </label>
       <input name="id" type="hidden" value={id} />
-      <button className="button button-primary" disabled={pending} type="submit">
+      <button className="inline-flex min-h-10 items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60" disabled={pending} type="submit">
         {pending ? "Menerapkan..." : "Terapkan ke desa"}
       </button>
       {state.status === "error" ? (
-        <p className="alert alert-error" role="alert">
+        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
           {state.message}
         </p>
       ) : null}
       {state.status === "success" ? (
-        <p className="alert alert-info" role="status">
+        <p className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800" role="status">
           {state.message}
         </p>
       ) : null}
