@@ -40,6 +40,12 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
     redirect("/masuk-admin");
   }
 
+  // Konsol Super Admin memakai shell Tailwind tersendiri. Layout Admin Desa
+  // tetap memakai komponen dan styling tenant yang sudah ada.
+  if (isPlatformAdmin) {
+    return <div className="min-h-screen bg-slate-50">{children}</div>;
+  }
+
   const [villageName, menu, konteksImpersonasi, activeTheme] = await Promise.all([
     villageId === null ? Promise.resolve(null) : getNamaDesaUseCase(villageId),
     getMenuForUser(user),
