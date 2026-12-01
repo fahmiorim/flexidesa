@@ -99,7 +99,7 @@ export default async function SuperAdminDesaPage() {
                       <Cell strong>
                         <Link href={`/super-admin/desa/${item.id}`}>{item.name ?? "—"}</Link>
                         <br />
-                        <span className="form-help">
+                        <span className="text-xs text-slate-500">
                           {item.code ?? "tanpa kode"}
                           {item.slug ? ` · ${item.slug}` : ""}
                         </span>
@@ -110,19 +110,19 @@ export default async function SuperAdminDesaPage() {
                           {item.active ? "Aktif" : "Nonaktif"}
                         </StatusBadge>
                         {retensi === "masa-tenggang" && hari !== null ? (
-                          <span className="form-help">
+                          <span className="text-xs text-slate-500">
                             <br />
                             Purge dalam {formatNumber(hari)} hari
                           </span>
                         ) : null}
                         {retensi === "siap-purge" ? (
-                          <span className="form-help">
+                          <span className="text-xs text-slate-500">
                             <br />
                             Siap purge
                           </span>
                         ) : null}
                         {retensi === "sudah-purge" ? (
-                          <span className="form-help">
+                          <span className="text-xs text-slate-500">
                             <br />
                             Sudah di-purge
                           </span>
@@ -132,38 +132,38 @@ export default async function SuperAdminDesaPage() {
                       <Cell>{item.temaNama ?? "—"}</Cell>
                       <Cell>{paketPerDesa.get(item.id) ?? "—"}</Cell>
                       <Cell>
-                        <div className="ui-toolbar-actions">
+                        <div className="flex flex-wrap items-center gap-2">
                           <DialogFormTenant
                             aksi={ubahProfilDesaAction}
                             deskripsi="Nama, kecamatan, dan kabupaten desa. Slug, kode desa, dan domain tidak diubah di sini."
                             judul="Ubah profil desa"
-                            kelasPemicu="button button-secondary button-sm"
+                            kelasPemicu="inline-flex min-h-8 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                             labelPemicu="Ubah"
                             labelSubmit="Simpan profil"
                             stateAwal={createIdleActionState<{ name: string }>()}
                           >
                             <input type="hidden" name="villageId" value={item.id} />
                             <label className="form-field">
-                              <span className="form-label">Nama desa</span>
+                              <span className="text-sm font-medium text-slate-700">Nama desa</span>
                               <input
-                                className="form-input"
+                                className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
                                 defaultValue={item.name ?? ""}
                                 name="name"
                                 required
                               />
                             </label>
                             <label className="form-field">
-                              <span className="form-label">Kecamatan</span>
+                              <span className="text-sm font-medium text-slate-700">Kecamatan</span>
                               <input
-                                className="form-input"
+                                className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
                                 defaultValue={item.district ?? ""}
                                 name="district"
                               />
                             </label>
                             <label className="form-field">
-                              <span className="form-label">Kabupaten</span>
+                              <span className="text-sm font-medium text-slate-700">Kabupaten</span>
                               <input
-                                className="form-input"
+                                className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
                                 defaultValue={item.regency ?? ""}
                                 name="regency"
                               />
@@ -188,12 +188,12 @@ export default async function SuperAdminDesaPage() {
                             >
                               <input type="hidden" name="villageId" value={item.id} />
                               <label className="form-field">
-                                <span className="form-label">
+                                <span className="text-sm font-medium text-slate-700">
                                   Ketik slug desa: {item.slug ?? "—"}
                                 </span>
                                 <input
                                   autoComplete="off"
-                                  className="form-input"
+                                  className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
                                   name="konfirmasi"
                                   placeholder={item.slug ?? ""}
                                   required
