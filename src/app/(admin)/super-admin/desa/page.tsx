@@ -175,7 +175,7 @@ export default async function SuperAdminDesaPage() {
                               deskripsi="Data desa, pengguna, penduduk, dan media akan dihapus permanen. Tindakan ini tidak dapat dibatalkan."
                               judul="Purge data desa"
                               kelasPemicu="inline-flex min-h-8 items-center justify-center rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700"
-                              kelasSubmit="button button-danger"
+                              kelasSubmit="inline-flex min-h-10 items-center justify-center rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
                               labelPemicu="Hapus"
                               labelPending="Mem-purge..."
                               labelSubmit="Purge permanen"
