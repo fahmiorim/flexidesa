@@ -95,7 +95,17 @@ function AksiBaris({
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <form action={statusAction}>
+        <form
+          action={statusAction}
+          onSubmit={(event) => {
+            if (
+              pengguna.active &&
+              !window.confirm(`Nonaktifkan akun ${pengguna.id}? Pengguna tidak dapat masuk sampai akun diaktifkan kembali.`)
+            ) {
+              event.preventDefault();
+            }
+          }}
+        >
           <input name="id" type="hidden" value={pengguna.id} />
           <input name="active" type="hidden" value={pengguna.active ? "false" : "true"} />
           <Button
@@ -107,13 +117,35 @@ function AksiBaris({
             {pengguna.active ? "Nonaktifkan" : "Aktifkan"}
           </Button>
         </form>
-        <form action={resetAction}>
+        <form
+          action={resetAction}
+          onSubmit={(event) => {
+            if (
+              !window.confirm(
+                "Reset sandi akun ini? Sandi lama tidak dapat digunakan lagi dan sandi sementara akan ditampilkan setelah proses berhasil.",
+              )
+            ) {
+              event.preventDefault();
+            }
+          }}
+        >
           <input name="id" type="hidden" value={pengguna.id} />
           <Button disabled={resetPending} type="submit" variant="secondary">
             {resetPending ? "Mereset..." : "Reset sandi"}
           </Button>
         </form>
-        <form action={cabutAction}>
+        <form
+          action={cabutAction}
+          onSubmit={(event) => {
+            if (
+              !window.confirm(
+                `Cabut seluruh sesi aktif akun ini (${pengguna.sesiAktif} sesi)? Pengguna harus login kembali.`,
+              )
+            ) {
+              event.preventDefault();
+            }
+          }}
+        >
           <input name="id" type="hidden" value={pengguna.id} />
           <Button
             disabled={cabutPending || pengguna.sesiAktif === 0}
