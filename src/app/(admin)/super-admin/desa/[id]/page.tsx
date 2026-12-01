@@ -189,6 +189,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
           <div className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
             <DialogFormTenant
               aksi={ubahStatusAction}
+              konfirmasi={desa.active ? "Nonaktifkan desa ini? Masa tenggang retensi 90 hari akan dimulai dan layanan publik desa dapat terdampak." : undefined}
               deskripsi="Menonaktifkan desa memulai masa tenggang retensi 90 hari; mengaktifkan kembali meresetnya."
               judul="Ubah status desa"
               labelPemicu="Ubah status"
