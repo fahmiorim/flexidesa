@@ -69,7 +69,7 @@ export function DialogHapus({
       <form action={formAction} className="grid gap-4 p-5">
         <input name="id" type="hidden" value={id} />
         {state.status === "error" ? (
-          <p className="alert alert-error" role="alert">
+          <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
             {state.message}
           </p>
         ) : null}
