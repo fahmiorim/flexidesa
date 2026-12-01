@@ -136,7 +136,7 @@ export default async function SuperAdminDetailTemaPage({ params }: Props) {
           </DefinitionItem>
         </DefinitionList>
 
-        <h3>Token tampilan</h3>
+        <h3 className="font-semibold text-slate-900">Token tampilan</h3>
         <DefinitionList>
           {WARNA_TOKEN.map(([kunci, label]) => (
             <DefinitionItem key={kunci} label={label}>
