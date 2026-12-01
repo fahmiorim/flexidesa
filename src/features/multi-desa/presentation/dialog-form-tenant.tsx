@@ -88,8 +88,8 @@ export function DialogFormTenant<T>({
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
           <div>
-            <h2 id={`${id}-judul`}>{judul}</h2>
-            {deskripsi ? <p>{deskripsi}</p> : null}
+            <h2 className="text-lg font-semibold tracking-tight text-slate-950" id={`${id}-judul`}>{judul}</h2>
+            {deskripsi ? <p className="mt-1 text-sm leading-6 text-slate-600">{deskripsi}</p> : null}
           </div>
           <button
             aria-label="Tutup dialog"
@@ -123,15 +123,15 @@ export function DialogFormTenant<T>({
               </button>
             </div>
           ) : (
-            <div className="platform-dialog-actions">
+            <div className="flex flex-col-reverse justify-end gap-2 border-t border-slate-200 pt-4 sm:flex-row">
               <button
-                className="button button-secondary"
+                className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 onClick={() => dialogRef.current?.close()}
                 type="button"
               >
                 {labelBatal}
               </button>
-              <button className={kelasSubmit} disabled={pending} type="submit">
+              <button className={`${kelasSubmit} disabled:cursor-not-allowed disabled:opacity-50`} disabled={pending} type="submit">
                 {pending ? (labelPending ?? "Menyimpan...") : labelSubmit}
               </button>
             </div>
