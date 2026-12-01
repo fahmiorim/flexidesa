@@ -13,7 +13,7 @@ export function PesanDialog({ state }: { state: ActionState<unknown> }) {
   const error = state.status === "error";
   return (
     <p
-      className={error ? "alert alert-error" : "alert alert-info"}
+      className={error ? "rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" : "rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800"}
       role={error ? "alert" : "status"}
     >
       {state.message}
@@ -24,7 +24,7 @@ export function PesanDialog({ state }: { state: ActionState<unknown> }) {
 export function GalatField({ pesan }: { pesan?: string }) {
   if (!pesan) return null;
   return (
-    <span className="form-help" role="alert">
+    <span className="text-xs font-medium text-red-600" role="alert">
       {pesan}
     </span>
   );
