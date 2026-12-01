@@ -43,7 +43,7 @@ export interface FilterPenggunaDesa {
   offset?: number;
 }
 
-const BATAS_MAKSIMAL = 100;
+const BATAS_MAKSIMAL = 200;
 
 function susunSyaratPenggunaDesa(filter: FilterPenggunaDesa) {
   const syarat = [isNotNull(users.villageId)];
