@@ -107,7 +107,7 @@ export default async function SuperAdminDomainPage() {
     <>
       <PlatformPageHeader path="/super-admin/domain" />
 
-      <div className="ui-toolbar-actions">
+      <div className="flex flex-wrap items-center gap-2">
         <form action={periksaSemuaDomainFormAction}>
           <Button type="submit" variant="secondary">
             Periksa semua
@@ -200,7 +200,7 @@ export default async function SuperAdminDomainPage() {
                     </Cell>
                     <Cell>{terakhirDiperiksa(row.dns, row.ssl)}</Cell>
                     <Cell>
-                      <div className="ui-toolbar-actions">
+                      <div className="flex flex-wrap items-center gap-2">
                         <form action={periksaUlangDomainFormAction.bind(null, row.id)}>
                           <Button size="sm" type="submit" variant="secondary">
                             Periksa ulang
