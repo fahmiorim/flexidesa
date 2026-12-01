@@ -64,7 +64,7 @@ export default async function SuperAdminPenggunaPage({ searchParams }: Props) {
 
   const penggunaDesa = direktoriDesa.rows;
   const jumlahHalaman = Math.max(1, Math.ceil(direktoriDesa.total / 25));
-  const halamanTampil = Math.min(halaman, jumlahHalaman);
+  const halamanTampil = direktoriDesa.page;
   const adaFilterDesa = Boolean(kataKunci || villageId || statusAktif !== "semua");
   const queryDirektori = new URLSearchParams({ tab: "desa" });
   if (kataKunci) queryDirektori.set("q", kataKunci);
