@@ -192,7 +192,7 @@ export default async function SuperAdminSistemPage({
           {terakhir ? formatTanggal(terakhir) : "Belum pernah diperiksa"}
         </p>
 
-        <h3>Perlu perhatian</h3>
+        <h3 className="mb-3 mt-6 font-semibold text-slate-900">Perlu perhatian</h3>
         {kesehatan.perhatian.length > 0 ? (
           <TableScroll>
             <Table>
