@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Pagination } from "@/components/ui/pagination";
 import { SearchToolbar } from "@/components/ui/search-toolbar";
-import { HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/features/multi-desa/presentation/platform-table";
 import { Tabs } from "@/components/ui/tabs";
 import { daftarPenggunaDesaTerpaginasi } from "@/features/multi-desa/application/pengguna-desa-use-cases";
 import { daftarPenggunaPlatform } from "@/features/multi-desa/application/pengguna-platform-use-cases";
 import { daftarDesaSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
+import { HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/features/multi-desa/presentation/platform-table";
 import { PlatformCard, PlatformPageHeader } from "@/features/multi-desa/presentation/platform-ui";
 
 import { pastikanSuperAdmin } from "../guard";
@@ -38,34 +38,42 @@ function satu(nilai: string | string[] | undefined): string {
 
 export default async function SuperAdminPenggunaPage({ searchParams }: Props) {
   const user = await pastikanSuperAdmin();
-
   const params = await searchParams;
+
   const tab = satu(params.tab) === "desa" ? "desa" : "platform";
   const desaParam = satu(params.desa);
   const kataKunci = satu(params.q).slice(0, 120);
-  const statusAktif = ["aktif", "nonaktif"].includes(satu(params.aktif)) ? satu(params.aktif) : "semua";
-  const halaman = /^\\d+$/.test(satu(params.page)) ? Math.max(1, Math.min(100_000, Number(satu(params.page)))) : 1;
+  const statusAktif = ["aktif", "nonaktif"].includes(satu(params.aktif))
+    ? satu(params.aktif)
+    : "semua";
+  const halaman = /^\d+$/.test(satu(params.page))
+    ? Math.max(1, Math.min(100_000, Number(satu(params.page))))
+    : 1;
   const villageId = /^\d{1,9}$/.test(desaParam) ? Number.parseInt(desaParam, 10) : undefined;
 
   const [penggunaPlatform, direktoriDesa, desa] = await Promise.all([
     daftarPenggunaPlatform(),
-    daftarPenggunaDesaTerpaginasi({ q: kataKunci || undefined, villageId, aktif: statusAktif, page: halaman }),
+    daftarPenggunaDesaTerpaginasi({
+      q: kataKunci || undefined,
+      villageId,
+      aktif: statusAktif,
+      page: halaman,
+    }),
     daftarDesaSuperAdmin(),
   ]);
+
   const penggunaDesa = direktoriDesa.rows;
   const jumlahHalaman = Math.max(1, Math.ceil(direktoriDesa.total / 25));
-
+  const halamanTampil = Math.min(halaman, jumlahHalaman);
   const adaFilterDesa = Boolean(kataKunci || villageId || statusAktif !== "semua");
   const queryDirektori = new URLSearchParams({ tab: "desa" });
   if (kataKunci) queryDirektori.set("q", kataKunci);
   if (desaParam) queryDirektori.set("desa", desaParam);
   if (statusAktif !== "semua") queryDirektori.set("aktif", statusAktif);
-  const queryDirektoriTanpaHalaman = queryDirektori.toString();
 
   return (
     <>
       <PlatformPageHeader path="/super-admin/pengguna" />
-
       <Tabs
         active={tab}
         items={[
@@ -91,13 +99,13 @@ export default async function SuperAdminPenggunaPage({ searchParams }: Props) {
               <Table>
                 <THead>
                   <Row>
-                    <HeaderCell scope="col">Nama</HeaderCell>
-                    <HeaderCell scope="col">Username</HeaderCell>
-                    <HeaderCell scope="col">Role</HeaderCell>
-                    <HeaderCell scope="col">Status</HeaderCell>
-                    <HeaderCell scope="col">Sesi</HeaderCell>
-                    <HeaderCell scope="col">Login terakhir</HeaderCell>
-                    <HeaderCell scope="col">Aksi</HeaderCell>
+                    <HeaderCell>Nama</HeaderCell>
+                    <HeaderCell>Username</HeaderCell>
+                    <HeaderCell>Role</HeaderCell>
+                    <HeaderCell>Status</HeaderCell>
+                    <HeaderCell numeric>Sesi</HeaderCell>
+                    <HeaderCell>Login terakhir</HeaderCell>
+                    <HeaderCell>Aksi</HeaderCell>
                   </Row>
                 </THead>
                 <TBody>
@@ -108,13 +116,6 @@ export default async function SuperAdminPenggunaPage({ searchParams }: Props) {
               </Table>
             </TableScroll>
           )}
-          <Pagination
-            hrefBase="/super-admin/pengguna"
-            hrefQuery={queryDirektoriTanpaHalaman}
-            page={Math.min(halaman, jumlahHalaman)}
-            pageCount={jumlahHalaman}
-            summary={`Halaman ${Math.min(halaman, jumlahHalaman)} dari ${jumlahHalaman}`}
-          />
         </PlatformCard>
       ) : (
         <PlatformCard
@@ -136,6 +137,16 @@ export default async function SuperAdminPenggunaPage({ searchParams }: Props) {
                   })),
                 ],
               },
+              {
+                name: "aktif",
+                label: "Status akun",
+                defaultValue: statusAktif,
+                options: [
+                  { value: "semua", label: "Semua status" },
+                  { value: "aktif", label: "Aktif" },
+                  { value: "nonaktif", label: "Nonaktif" },
+                ],
+              },
             ]}
             resetHref={adaFilterDesa ? "/super-admin/pengguna?tab=desa" : undefined}
             search={{
@@ -149,10 +160,13 @@ export default async function SuperAdminPenggunaPage({ searchParams }: Props) {
             <input name="tab" type="hidden" value="desa" />
           </SearchToolbar>
 
-          <div className="mb-3 flex items-center justify-between text-xs text-slate-500">
-            <span>Menampilkan {penggunaDesa.length} dari {direktoriDesa.total} pengguna</span>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span>
+              Menampilkan {penggunaDesa.length} dari {direktoriDesa.total} pengguna
+            </span>
             <span>25 data per halaman</span>
           </div>
+
           {penggunaDesa.length === 0 ? (
             <EmptyState
               description={
@@ -167,14 +181,14 @@ export default async function SuperAdminPenggunaPage({ searchParams }: Props) {
               <Table>
                 <THead>
                   <Row>
-                    <HeaderCell scope="col">Nama</HeaderCell>
-                    <HeaderCell scope="col">Username</HeaderCell>
-                    <HeaderCell scope="col">Desa</HeaderCell>
-                    <HeaderCell scope="col">Role</HeaderCell>
-                    <HeaderCell scope="col">Status</HeaderCell>
-                    <HeaderCell scope="col">Sesi</HeaderCell>
-                    <HeaderCell scope="col">Login terakhir</HeaderCell>
-                    <HeaderCell scope="col">Aksi</HeaderCell>
+                    <HeaderCell>Nama</HeaderCell>
+                    <HeaderCell>Username</HeaderCell>
+                    <HeaderCell>Desa</HeaderCell>
+                    <HeaderCell>Role</HeaderCell>
+                    <HeaderCell>Status</HeaderCell>
+                    <HeaderCell numeric>Sesi</HeaderCell>
+                    <HeaderCell>Login terakhir</HeaderCell>
+                    <HeaderCell>Aksi</HeaderCell>
                   </Row>
                 </THead>
                 <TBody>
@@ -185,6 +199,14 @@ export default async function SuperAdminPenggunaPage({ searchParams }: Props) {
               </Table>
             </TableScroll>
           )}
+
+          <Pagination
+            hrefBase="/super-admin/pengguna"
+            hrefQuery={queryDirektori.toString()}
+            page={halamanTampil}
+            pageCount={jumlahHalaman}
+            summary={`Halaman ${halamanTampil} dari ${jumlahHalaman}`}
+          />
         </PlatformCard>
       )}
     </>
