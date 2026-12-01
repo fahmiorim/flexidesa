@@ -8,6 +8,7 @@ import { DefinitionItem, DefinitionList } from "@/components/ui/definition-list"
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/components/ui/table";
 import { statusLifecycleDesa } from "@/features/multi-desa/application/lifecycle-desa-use-cases";
+import { daftarTemplateWebsite } from "@/features/multi-desa/application/template-website-use-cases";
 import { ambilDetailTenant } from "@/features/multi-desa/application/tenant-detail-use-cases";
 import {
   alasanTidakBolehPurge,
@@ -24,10 +25,12 @@ import { formatNumber, formatTanggal } from "@/lib/format-tanggal";
 import { pastikanSuperAdmin } from "../../guard";
 import {
   eksporDataAction,
+  gantiTemaDesaAction,
   masukSebagaiAdminAction,
   purgeAction,
   resetAdminAction,
   ubahKuotaAction,
+  ubahProfilDesaAction,
   ubahStatusAction,
 } from "../actions";
 
@@ -52,7 +55,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
   if (!/^\d{1,9}$/.test(id)) notFound();
 
   const villageId = Number.parseInt(id, 10);
-  const [data, lifecycle] = await Promise.all([
+  const [data, lifecycle, template] = await Promise.all([
     ambilDetailTenant(villageId).catch((error) => {
       if (isAppError(error) && error.code === "NOT_FOUND") return null;
       throw error;
@@ -61,11 +64,15 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
       if (isAppError(error) && error.code === "NOT_FOUND") return null;
       throw error;
     }),
+    // Daftar tema untuk dialog ganti tema; halaman tetap tampil bila gagal dimuat.
+    daftarTemplateWebsite().catch(() => null),
   ]);
 
   if (!data || !lifecycle) notFound();
 
   const { desa, domain, paket, pengguna, audit } = data;
+  const temaTerbit = (template ?? []).filter((item) => item.status === "published");
+  const temaAktif = temaTerbit.find((item) => item.slug === desa.tema) ?? null;
   const alasanPurge = alasanTidakBolehPurge(desa, {
     adaEksporBerlaku: lifecycle.adaEksporBerlaku,
   });
@@ -107,6 +114,66 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
           <DefinitionItem label="Jenis surat">{formatNumber(desa.jenisSurat)}</DefinitionItem>
           <DefinitionItem label="Terdaftar">{formatTanggal(desa.createdAt)}</DefinitionItem>
         </DefinitionList>
+        <div className="platform-dialog-actions">
+          <DialogFormTenant
+            aksi={ubahProfilDesaAction}
+            deskripsi="Nama, kecamatan, dan kabupaten desa. Slug, kode desa, dan domain tidak diubah di sini."
+            judul="Ubah profil desa"
+            labelPemicu="Ubah profil"
+            labelSubmit="Simpan profil"
+            stateAwal={createIdleActionState<{ name: string }>()}
+          >
+            <input type="hidden" name="villageId" value={villageId} />
+            <label className="form-field">
+              <span className="form-label">Nama desa</span>
+              <input className="form-input" defaultValue={desa.name ?? ""} name="name" required />
+            </label>
+            <label className="form-field">
+              <span className="form-label">Kecamatan</span>
+              <input className="form-input" defaultValue={desa.district ?? ""} name="district" />
+            </label>
+            <label className="form-field">
+              <span className="form-label">Kabupaten</span>
+              <input className="form-input" defaultValue={desa.regency ?? ""} name="regency" />
+            </label>
+          </DialogFormTenant>
+          {temaTerbit.length > 0 ? (
+            <DialogFormTenant
+              aksi={gantiTemaDesaAction}
+              deskripsi={
+                temaAktif
+                  ? `Tema aktif saat ini: ${temaAktif.name} (v${temaAktif.version}). Situs publik desa langsung memakai token tema yang dipilih.`
+                  : "Desa ini belum memakai tema. Situs publik desa langsung memakai token tema yang dipilih."
+              }
+              judul="Ganti tema desa"
+              labelPemicu="Ganti tema"
+              labelSubmit="Terapkan tema"
+              stateAwal={createIdleActionState<{ villageId: number; templateId: number }>()}
+            >
+              <input type="hidden" name="villageId" value={villageId} />
+              <label className="form-field">
+                <span className="form-label">Tema</span>
+                <select
+                  className="form-input"
+                  defaultValue={temaAktif ? String(temaAktif.id) : ""}
+                  name="templateId"
+                  required
+                >
+                  <option value="" disabled>
+                    — Pilih tema —
+                  </option>
+                  {temaTerbit.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name} (v{item.version})
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </DialogFormTenant>
+          ) : (
+            <p className="form-help">Belum ada tema terbit yang dapat diterapkan.</p>
+          )}
+        </div>
       </PlatformCard>
 
       <CardGrid columns={2}>

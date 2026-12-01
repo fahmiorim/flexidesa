@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { ButtonLink } from "@/components/ui/button-link";
+import { SecondaryText } from "@/components/ui/secondary-text";
 import { StatIcon } from "@/components/ui/stat-icon";
 import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/components/ui/table";
 import { ambilAuditPlatform } from "@/features/multi-desa/application/audit-platform-use-cases";
@@ -8,6 +9,7 @@ import { daftarSemuaDomain } from "@/features/multi-desa/application/kelola-desa
 import { ambilKesehatanPlatform } from "@/features/multi-desa/application/kesehatan-platform-use-cases";
 import { daftarPenggunaPlatform } from "@/features/multi-desa/application/pengguna-platform-use-cases";
 import { daftarDesaSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
+import { statusRetensi } from "@/features/multi-desa/domain/lifecycle-tenant";
 import {
   PlatformCard,
   PlatformEmpty,
@@ -24,6 +26,21 @@ export const metadata: Metadata = {
   title: "Ringkasan",
   robots: { index: false, follow: false },
 };
+
+type BarisPerhatian = {
+  kunci: string;
+  judul: string;
+  keterangan: string;
+  href: string;
+  aksi: string;
+};
+
+/** Nama desa ringkas: maksimal 3 nama, lalu "dan N lainnya". */
+function daftarNama(items: readonly { name: string | null; id: number }[]): string {
+  const nama = items.slice(0, 3).map((item) => item.name ?? `Desa #${item.id}`);
+  if (items.length > 3) nama.push(`dan ${formatNumber(items.length - 3)} lainnya`);
+  return nama.join(", ");
+}
 
 export default async function SuperAdminPage() {
   await pastikanSuperAdmin();
@@ -43,6 +60,66 @@ export default async function SuperAdminPage() {
   const aktivitas = audit.rows.slice(0, 5);
   const domainSehat = kesehatan.domain;
   const basisData = kesehatan.basisData;
+
+  // Hal yang butuh tindakan, dari data yang sudah dimuat halaman ini.
+  // Desa yang sudah di-purge tidak dihitung: tidak ada tindakan tersisa.
+  const domainMilikDesa = new Set(domain.map((item) => item.villageId));
+  const desaHidup = desa.filter((item) => statusRetensi(item) !== "sudah-purge");
+  const siapPurge = desaHidup.filter((item) => statusRetensi(item) === "siap-purge");
+  const nonaktif = desaHidup.filter((item) => !item.active);
+  const tanpaDomain = desaHidup.filter((item) => !domainMilikDesa.has(item.id));
+  const tanpaTema = desaHidup.filter((item) => !item.tema);
+
+  const perhatian: BarisPerhatian[] = [
+    // Gangguan basis data paling mendesak, lalu siklus hidup tenant, lalu
+    // SSL/DNS, lalu kelengkapan desa.
+    ...kesehatan.perhatian.filter((item) => item.kunci === "basis-data"),
+    ...(siapPurge.length > 0
+      ? [
+          {
+            kunci: "siap-purge",
+            judul: `${formatNumber(siapPurge.length)} desa siap di-purge`,
+            keterangan: `Masa tenggang 90 hari sudah habis: ${daftarNama(siapPurge)}.`,
+            href: "/super-admin/desa",
+            aksi: "Lihat desa",
+          },
+        ]
+      : []),
+    ...kesehatan.perhatian.filter((item) => item.kunci !== "basis-data"),
+    ...(nonaktif.length > 0
+      ? [
+          {
+            kunci: "nonaktif",
+            judul: `${formatNumber(nonaktif.length)} desa nonaktif`,
+            keterangan: daftarNama(nonaktif),
+            href: "/super-admin/desa",
+            aksi: "Lihat desa",
+          },
+        ]
+      : []),
+    ...(tanpaDomain.length > 0
+      ? [
+          {
+            kunci: "tanpa-domain",
+            judul: `${formatNumber(tanpaDomain.length)} desa tanpa domain`,
+            keterangan: `${daftarNama(tanpaDomain)} — website desa belum bisa diakses lewat domain sendiri.`,
+            href: "/super-admin/domain",
+            aksi: "Kelola domain",
+          },
+        ]
+      : []),
+    ...(tanpaTema.length > 0
+      ? [
+          {
+            kunci: "tanpa-tema",
+            judul: `${formatNumber(tanpaTema.length)} desa tanpa tema`,
+            keterangan: `${daftarNama(tanpaTema)} — website memakai tampilan bawaan.`,
+            href: "/super-admin/tema",
+            aksi: "Lihat tema",
+          },
+        ]
+      : []),
+  ];
 
   return (
     <>
@@ -102,6 +179,44 @@ export default async function SuperAdminPage() {
           value={formatNumber(totalPenggunaDesa)}
         />
       </PlatformStatGrid>
+
+      <PlatformCard
+        description="Hal yang butuh tindakan sekarang, diurutkan dari yang paling mendesak."
+        title="Perlu perhatian"
+      >
+        {perhatian.length > 0 ? (
+          <TableScroll>
+            <Table>
+              <THead>
+                <Row>
+                  <HeaderCell scope="col">Temuan</HeaderCell>
+                  <HeaderCell scope="col">Aksi</HeaderCell>
+                </Row>
+              </THead>
+              <TBody>
+                {perhatian.map((item) => (
+                  <Row key={item.kunci}>
+                    <Cell>
+                      <strong>{item.judul}</strong>
+                      <SecondaryText>{item.keterangan}</SecondaryText>
+                    </Cell>
+                    <Cell>
+                      <ButtonLink href={item.href} variant="secondary">
+                        {item.aksi}
+                      </ButtonLink>
+                    </Cell>
+                  </Row>
+                ))}
+              </TBody>
+            </Table>
+          </TableScroll>
+        ) : (
+          <PlatformEmpty
+            description="Semua desa aktif, lengkap domain dan temanya, dan tidak ada gangguan SSL, DNS, atau basis data."
+            title="Tidak ada yang perlu perhatian"
+          />
+        )}
+      </PlatformCard>
 
       <PlatformCard
         description="Koneksi basis data serta kondisi SSL dan DNS seluruh domain."

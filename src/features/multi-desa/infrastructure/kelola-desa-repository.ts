@@ -292,6 +292,32 @@ export async function setKuotaMediaDesa(
   if (hasil[0].affectedRows === 0) throw notFound("Desa tidak ditemukan.");
 }
 
+/**
+ * Ubah profil desa (nama, kecamatan, kabupaten). Slug, kode desa, dan domain
+ * tidak diubah di sini.
+ *
+ * Keberadaan diperiksa dulu seperti `setStatusDesa`: MySQL melaporkan
+ * `affectedRows = 0` untuk pembaruan tanpa perubahan, yang tidak boleh
+ * disalahartikan sebagai "tidak ditemukan".
+ */
+export async function setProfilDesa(
+  villageId: number,
+  profil: { name: string; district: string | null; regency: string | null },
+): Promise<void> {
+  const [desa] = await db
+    .select({ purgedAt: villages.purgedAt })
+    .from(villages)
+    .where(eq(villages.id, villageId))
+    .limit(1);
+  if (!desa) throw notFound("Desa tidak ditemukan.");
+  if (desa.purgedAt !== null) throw conflict("Desa sudah di-purge; profil tidak dapat diubah.");
+
+  await db
+    .update(villages)
+    .set({ name: profil.name, district: profil.district, regency: profil.regency })
+    .where(and(eq(villages.id, villageId), isNull(villages.purgedAt)));
+}
+
 export interface AdminDesaRow {
   id: string;
   username: string | null;

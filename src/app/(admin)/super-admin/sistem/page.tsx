@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Alert } from "@/components/ui/alert";
 import { ButtonLink } from "@/components/ui/button-link";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
+import { DefinitionItem, DefinitionList } from "@/components/ui/definition-list";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FormField } from "@/components/ui/form-field";
 import { SecondaryText } from "@/components/ui/secondary-text";
@@ -10,6 +11,7 @@ import { StatCard, StatGrid } from "@/components/ui/stat-card";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/components/ui/table";
 import { daftarBackupTerjadwal } from "@/features/multi-desa/application/backup-jadwal-use-cases";
+import { ambilInfoServer } from "@/features/multi-desa/application/info-server-use-cases";
 import { ambilKesehatanPlatform } from "@/features/multi-desa/application/kesehatan-platform-use-cases";
 import { daftarPemeriksaanDomain } from "@/features/multi-desa/application/pemantauan-domain-use-cases";
 import { PlatformCard, PlatformPageHeader } from "@/features/multi-desa/presentation/platform-ui";
@@ -32,6 +34,30 @@ function formatUkuran(ukuranByte: number): string {
   return `${Math.max(1, Math.round(ukuranByte / 1024))} KB`;
 }
 
+/** Memori ringkas: GB bila cukup besar, MB bila masih kecil. */
+function formatMemori(byte: number): string {
+  if (byte >= 1024 ** 3) return `${angka.format(Math.round((byte / 1024 ** 3) * 10) / 10)} GB`;
+  return `${angka.format(Math.round((byte / (1024 * 1024)) * 10) / 10)} MB`;
+}
+
+/** Durasi ringkas: "3 hari 2 jam", "5 jam 12 mnt", "45 dtk". */
+function formatDurasi(detik: number): string {
+  const hari = Math.floor(detik / 86400);
+  const jam = Math.floor((detik % 86400) / 3600);
+  const menit = Math.floor((detik % 3600) / 60);
+  if (hari > 0) return `${angka.format(hari)} hari ${angka.format(jam)} jam`;
+  if (jam > 0) return `${angka.format(jam)} jam ${angka.format(menit)} mnt`;
+  if (menit > 0) return `${angka.format(menit)} mnt`;
+  return `${angka.format(detik)} dtk`;
+}
+
+/** Nada pemakaian: hijau di bawah 75%, oranye sampai 90%, merah di atasnya. */
+function tonePemakaian(persenTerpakai: number): "hijau" | "oranye" | "merah" {
+  if (persenTerpakai >= 90) return "merah";
+  if (persenTerpakai >= 75) return "oranye";
+  return "hijau";
+}
+
 /** Pemeriksaan SSL/DNS terbaru dari cache; `null` bila belum pernah ada. */
 function pemeriksaanTerakhir(
   ssl: readonly { checkedAt: Date }[],
@@ -47,7 +73,8 @@ function pemeriksaanTerakhir(
 }
 
 /**
- * Kesehatan teknis platform dan backup/pemulihan basis data.
+ * Kesehatan teknis platform, info runtime server, dan backup/pemulihan basis
+ * data.
  *
  * Halaman ini hanya membaca status dan memakai API yang sudah ada: unduhan
  * lewat `/api/database/backup`, pemulihan lewat `/api/database/restore`
@@ -62,8 +89,9 @@ export default async function SuperAdminSistemPage({
 }) {
   await pastikanSuperAdmin();
   const { restored } = await searchParams;
-  const [kesehatan, backup, pemeriksaan] = await Promise.all([
+  const [kesehatan, server, backup, pemeriksaan] = await Promise.all([
     ambilKesehatanPlatform(),
+    ambilInfoServer(),
     daftarBackupTerjadwal(),
     daftarPemeriksaanDomain(),
   ]);
@@ -197,6 +225,47 @@ export default async function SuperAdminSistemPage({
             title="Tidak ada temuan"
           />
         )}
+      </PlatformCard>
+
+      <PlatformCard
+        description="Kondisi runtime proses server yang melayani platform saat ini. Angka dibaca langsung dari proses, bukan dari basis data."
+        title="Server"
+      >
+        <StatGrid ariaLabel="Info server" columns={4}>
+          <StatCard
+            label="Memori server"
+            note={`${angka.format(server.memori.persenTerpakai)}% terpakai · ${formatMemori(server.memori.bebasByte)} bebas`}
+            progress={server.memori.persenTerpakai}
+            tone={tonePemakaian(server.memori.persenTerpakai)}
+            value={`${formatMemori(server.memori.terpakaiByte)} dari ${formatMemori(server.memori.totalByte)}`}
+          />
+          <StatCard
+            label="Heap Node.js"
+            note={`${angka.format(server.heap.persenTerpakai)}% dari heap yang dialokasikan`}
+            progress={server.heap.persenTerpakai}
+            tone={tonePemakaian(server.heap.persenTerpakai)}
+            value={`${formatMemori(server.heap.terpakaiByte)} dari ${formatMemori(server.heap.totalByte)}`}
+          />
+          <StatCard
+            label="Uptime proses"
+            note="Sejak proses server terakhir dimulai"
+            tone="hijau"
+            value={formatDurasi(server.uptimeDetik)}
+          />
+          <StatCard
+            label="CPU"
+            note="Inti logis tersedia untuk proses"
+            tone="biru"
+            value={`${angka.format(server.cpu)} inti`}
+          />
+        </StatGrid>
+        <DefinitionList>
+          <DefinitionItem label="Node.js">{server.node}</DefinitionItem>
+          <DefinitionItem label="Sistem operasi">
+            {`${server.sistemOperasi} ${server.rilisSistemOperasi}`}
+          </DefinitionItem>
+          <DefinitionItem label="Arsitektur">{server.arsitektur}</DefinitionItem>
+        </DefinitionList>
       </PlatformCard>
 
       <PlatformCard

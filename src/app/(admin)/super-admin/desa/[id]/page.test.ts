@@ -9,9 +9,12 @@ const state = vi.hoisted(() => ({
   requireSuperAdmin: vi.fn(),
   ambilDetailTenant: vi.fn(),
   statusLifecycleDesa: vi.fn(),
+  daftarTemplateWebsite: vi.fn(),
   buatDesaAction: vi.fn(),
   ubahStatusAction: vi.fn(),
   ubahKuotaAction: vi.fn(),
+  ubahProfilDesaAction: vi.fn(),
+  gantiTemaDesaAction: vi.fn(),
   resetAdminAction: vi.fn(),
   masukSebagaiAdminAction: vi.fn(),
   eksporDataAction: vi.fn(),
@@ -30,12 +33,18 @@ vi.mock("@/features/multi-desa/application/lifecycle-desa-use-cases", () => ({
   statusLifecycleDesa: state.statusLifecycleDesa,
 }));
 
+vi.mock("@/features/multi-desa/application/template-website-use-cases", () => ({
+  daftarTemplateWebsite: state.daftarTemplateWebsite,
+}));
+
 vi.mock("../actions", () => ({
   eksporDataAction: state.eksporDataAction,
+  gantiTemaDesaAction: state.gantiTemaDesaAction,
   masukSebagaiAdminAction: state.masukSebagaiAdminAction,
   purgeAction: state.purgeAction,
   resetAdminAction: state.resetAdminAction,
   ubahKuotaAction: state.ubahKuotaAction,
+  ubahProfilDesaAction: state.ubahProfilDesaAction,
   ubahStatusAction: state.ubahStatusAction,
 }));
 
@@ -143,6 +152,12 @@ const lifecycleAktif = {
   adaEksporBerlaku: false,
 };
 
+const templateTerbit = [
+  { id: 1, slug: "arunika", name: "Arunika", version: "1.0.0", status: "published" },
+  { id: 2, slug: "senja", name: "Senja", version: "1.0.0", status: "published" },
+  { id: 3, slug: "draf-tema", name: "Draf Tema", version: "0.1.0", status: "draft" },
+];
+
 const nonaktifSejak = new Date(Date.now() - 100 * 86_400_000);
 
 const detailSiapPurge = {
@@ -164,6 +179,7 @@ describe("SuperAdminDetailDesaPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     state.requireSuperAdmin.mockResolvedValue({ id: "super-1" });
+    state.daftarTemplateWebsite.mockResolvedValue(templateTerbit);
   });
 
   it("menampilkan profil, domain, pengguna, dan aktivitas desa aktif", async () => {
@@ -179,6 +195,10 @@ describe("SuperAdminDetailDesaPage", () => {
     expect(html).toContain("Arunika (v1.0.0)");
     expect(html).toContain("Ubah status");
     expect(html).toContain("Ubah kuota");
+    expect(html).toContain("Ubah profil");
+    expect(html).toContain("Ganti tema");
+    expect(html).toContain("Senja (v1.0.0)");
+    expect(html).not.toContain("Draf Tema");
     expect(html).toContain("Reset akses admin");
     expect(html).toContain("Masuk sebagai admin desa");
     expect(html).toContain("Admin Desa");
@@ -187,6 +207,17 @@ describe("SuperAdminDetailDesaPage", () => {
     expect(html).not.toContain("Purge data desa");
     expect(html).toContain("desa.status");
     expect(html).toContain("Super Admin");
+  });
+
+  it("menyembunyikan dialog ganti tema bila belum ada tema terbit", async () => {
+    state.ambilDetailTenant.mockResolvedValue(detailAktif);
+    state.statusLifecycleDesa.mockResolvedValue(lifecycleAktif);
+    state.daftarTemplateWebsite.mockResolvedValue([]);
+    const html = renderToStaticMarkup(await Page({ params: Promise.resolve({ id: "1" }) }));
+
+    expect(html).toContain("Ubah profil");
+    expect(html).not.toContain("Ganti tema");
+    expect(html).toContain("Belum ada tema terbit yang dapat diterapkan.");
   });
 
   it("menampilkan dialog purge saat desa siap purge dan sudah ada ekspor", async () => {

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as gate from "@/features/multi-desa/application/provisioning-use-cases";
 import * as repo from "@/features/multi-desa/infrastructure/kelola-desa-repository";
 import * as audit from "@/features/pengaturan/audit/application/audit-use-cases";
+import { AUDIT_EVENTS } from "@/features/pengaturan/audit/domain/audit";
 import { forbidden } from "@/lib/errors";
 
 import {
@@ -10,6 +11,7 @@ import {
   getDetailDesa,
   resetAksesAdminDesa,
   tambahDomain,
+  ubahProfilDesa,
   ubahStatusDesa,
 } from "./kelola-desa-use-cases";
 
@@ -25,6 +27,7 @@ vi.mock("@/features/multi-desa/infrastructure/kelola-desa-repository", () => ({
   listSemuaDomain: vi.fn(),
   resetAdminDesa: vi.fn(),
   setKuotaMediaDesa: vi.fn(),
+  setProfilDesa: vi.fn(),
   setStatusDesa: vi.fn(),
   tambahDomainDesa: vi.fn(),
 }));
@@ -50,6 +53,14 @@ describe("gerbang pengelola platform pada kelola desa", () => {
       code: "FORBIDDEN",
     });
     expect(repo.setStatusDesa).not.toHaveBeenCalled();
+    expect(audit.recordAuditEvent).not.toHaveBeenCalled();
+  });
+
+  it("menolak perubahan profil desa", async () => {
+    await expect(
+      ubahProfilDesa({ villageId: 2, name: "Desa Baru", district: "Kec A", regency: "Kab B" }),
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(repo.setProfilDesa).not.toHaveBeenCalled();
     expect(audit.recordAuditEvent).not.toHaveBeenCalled();
   });
 
@@ -103,5 +114,58 @@ describe("jalur sah kelola desa", () => {
     expect(audit.recordAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({ villageId: 2, resourceId: "15" }),
     );
+  });
+
+  it("mengubah profil desa setelah gerbang lolos dan mencatat audit", async () => {
+    vi.mocked(gate.requireSuperAdmin).mockResolvedValue({
+      id: "u-platform",
+      villageId: null,
+    } as never);
+    vi.mocked(repo.getDesaKelola).mockResolvedValue({ id: 2, name: "Desa Uji" } as never);
+    vi.mocked(repo.setProfilDesa).mockResolvedValue(undefined);
+
+    await expect(
+      ubahProfilDesa({ villageId: 2, name: "Desa Baru", district: "Kec A", regency: "Kab B" }),
+    ).resolves.toEqual({ name: "Desa Baru" });
+    expect(repo.setProfilDesa).toHaveBeenCalledWith(2, {
+      name: "Desa Baru",
+      district: "Kec A",
+      regency: "Kab B",
+    });
+    expect(audit.recordAuditEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ villageId: 2, event: AUDIT_EVENTS.desaProfil }),
+    );
+  });
+
+  it("mengosongkan kecamatan dan kabupaten bila dikirim kosong", async () => {
+    vi.mocked(gate.requireSuperAdmin).mockResolvedValue({
+      id: "u-platform",
+      villageId: null,
+    } as never);
+    vi.mocked(repo.getDesaKelola).mockResolvedValue({ id: 2, name: "Desa Uji" } as never);
+    vi.mocked(repo.setProfilDesa).mockResolvedValue(undefined);
+
+    await expect(
+      ubahProfilDesa({ villageId: 2, name: "Desa Baru", district: "", regency: "" }),
+    ).resolves.toEqual({ name: "Desa Baru" });
+    expect(repo.setProfilDesa).toHaveBeenCalledWith(2, {
+      name: "Desa Baru",
+      district: null,
+      regency: null,
+    });
+  });
+
+  it("menolak nama desa yang terlalu pendek tanpa menyentuh repository", async () => {
+    vi.mocked(gate.requireSuperAdmin).mockResolvedValue({
+      id: "u-platform",
+      villageId: null,
+    } as never);
+
+    await expect(
+      ubahProfilDesa({ villageId: 2, name: "Ab", district: "", regency: "" }),
+    ).rejects.toThrow("Nama desa minimal 3 karakter.");
+    expect(repo.getDesaKelola).not.toHaveBeenCalled();
+    expect(repo.setProfilDesa).not.toHaveBeenCalled();
+    expect(audit.recordAuditEvent).not.toHaveBeenCalled();
   });
 });

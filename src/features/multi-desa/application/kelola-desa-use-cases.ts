@@ -7,6 +7,7 @@ import { requireSuperAdmin } from "@/features/multi-desa/application/provisionin
 import {
   domainDesaSchema,
   kuotaMediaSchema,
+  profilDesaSchema,
   statusDesaSchema,
 } from "@/features/multi-desa/domain/kelola-desa";
 import { buatSandiSementara } from "@/features/multi-desa/domain/sandi-sementara";
@@ -18,6 +19,7 @@ import {
   listSemuaDomain,
   resetAdminDesa as resetAdminDesaRepo,
   setKuotaMediaDesa,
+  setProfilDesa,
   setStatusDesa,
   tambahDomainDesa,
   type AdminDesaRow,
@@ -111,6 +113,41 @@ export async function ubahKuotaMedia(input: unknown): Promise<{ kuotaMediaMb: nu
   });
 
   return { kuotaMediaMb: parsed.kuotaMediaMb };
+}
+
+/**
+ * Ubah profil desa (nama, kecamatan, kabupaten).
+ *
+ * Slug, kode desa, dan domain tidak diubah di sini: slug dipakai konfirmasi
+ * purge, domain dikelola di menu Domain.
+ */
+export async function ubahProfilDesa(input: unknown): Promise<{ name: string }> {
+  const user = await requireSuperAdmin();
+  const parsed = z
+    .object({
+      villageId: villageIdSchema,
+      name: profilDesaSchema.shape.name,
+      district: profilDesaSchema.shape.district,
+      regency: profilDesaSchema.shape.regency,
+    })
+    .parse(input);
+  await pastikanDesaAda(parsed.villageId);
+
+  await setProfilDesa(parsed.villageId, {
+    name: parsed.name,
+    district: parsed.district,
+    regency: parsed.regency,
+  });
+  await recordAuditEvent({
+    villageId: parsed.villageId,
+    actorId: user.id,
+    event: AUDIT_EVENTS.desaProfil,
+    resource: "villages",
+    resourceId: String(parsed.villageId),
+    details: { nama: parsed.name, district: parsed.district, regency: parsed.regency },
+  });
+
+  return { name: parsed.name };
 }
 
 /** Tambah alias domain; domain pertama otomatis menjadi domain utama. */

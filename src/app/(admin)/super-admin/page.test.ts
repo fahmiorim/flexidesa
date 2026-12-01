@@ -70,6 +70,8 @@ const desa = [
     jenisSurat: 3,
     createdAt: new Date("2026-01-01"),
     nonaktifSejak: null,
+    purgedAt: null,
+    adaEksporBerlaku: false,
   },
   {
     id: 2,
@@ -89,6 +91,8 @@ const desa = [
     jenisSurat: 1,
     createdAt: new Date("2026-01-15"),
     nonaktifSejak: new Date("2026-02-01"),
+    purgedAt: null,
+    adaEksporBerlaku: false,
   },
 ];
 
@@ -289,7 +293,9 @@ describe("SuperAdminPage", () => {
     const html = await muatHalaman();
 
     expect(html).toContain("Belum ada aktivitas tercatat");
-    expect(html).not.toContain("<table");
+    // Kolom "Aktor" hanya ada pada tabel aktivitas; kartu "Perlu perhatian"
+    // tetap menampilkan tabelnya sendiri dari data desa fixture.
+    expect(html).not.toContain("Aktor");
   });
 
   it("menandai kondisi bermasalah pada kartu kesehatan", async () => {
@@ -310,5 +316,118 @@ describe("SuperAdminPage", () => {
     expect(html).toContain("Gagal");
     expect(html).toContain("koneksi ditolak");
     expect(html).toContain("1 bermasalah");
+  });
+
+  it("menampilkan panel Perlu perhatian dengan tautan tindakan", async () => {
+    // Tanggal relatif terhadap hari ini agar status retensi deterministik:
+    // 10 hari nonaktif = masa tenggang, 100 hari = siap purge (batas 90 hari).
+    const sekarang = Date.now();
+    const sehari = 24 * 60 * 60 * 1000;
+    const desaPerhatian = [
+      {
+        ...desa[0],
+        id: 10,
+        name: "Desa Tanpa Domain",
+        domain: null,
+        tema: null,
+        temaNama: null,
+        temaVersi: null,
+        active: true,
+        nonaktifSejak: null,
+        purgedAt: null,
+      },
+      {
+        ...desa[0],
+        id: 11,
+        name: "Desa Nonaktif",
+        active: false,
+        nonaktifSejak: new Date(sekarang - 10 * sehari),
+        purgedAt: null,
+      },
+      {
+        ...desa[0],
+        id: 12,
+        name: "Desa Siap Purge",
+        active: false,
+        nonaktifSejak: new Date(sekarang - 100 * sehari),
+        purgedAt: null,
+      },
+      {
+        ...desa[0],
+        id: 13,
+        name: "Desa Sehat",
+        active: true,
+        nonaktifSejak: null,
+        purgedAt: null,
+      },
+    ];
+    const domainPerhatian = [
+      { ...domain[0], id: 5, villageId: 11, domain: "nonaktif.example.id" },
+      { ...domain[0], id: 6, villageId: 13, domain: "sehat.example.id" },
+    ];
+
+    aturDataNormal();
+    state.daftarDesaSuperAdmin.mockResolvedValue(desaPerhatian);
+    state.daftarSemuaDomain.mockResolvedValue(domainPerhatian);
+    state.ambilKesehatanPlatform.mockResolvedValue({
+      ...kesehatanSehat,
+      perhatian: [
+        {
+          kunci: "ssl",
+          judul: "1 domain bermasalah SSL",
+          keterangan: "Sertifikat tidak aktif.",
+          href: "/super-admin/domain",
+          aksi: "Periksa domain",
+        },
+      ],
+    });
+    const html = await muatHalaman();
+
+    expect(html).toContain("Perlu perhatian");
+    expect(html).toContain("1 desa siap di-purge");
+    expect(html).toContain("2 desa nonaktif");
+    expect(html).toContain("2 desa tanpa domain");
+    expect(html).toContain("1 desa tanpa tema");
+    expect(html).toContain("1 domain bermasalah SSL");
+    expect(html).toContain("Desa Tanpa Domain");
+    expect(html).toContain("Desa Nonaktif");
+    expect(html).toContain("Desa Siap Purge");
+    expect(html).not.toContain("Desa Sehat");
+    expect(html).toContain('href="/super-admin/desa"');
+    expect(html).toContain('href="/super-admin/domain"');
+    expect(html).toContain('href="/super-admin/tema"');
+  });
+
+  it("menampilkan keadaan kosong bila tidak ada yang perlu perhatian", async () => {
+    const desaSehatSaja = [
+      {
+        ...desa[0],
+        id: 20,
+        name: "Desa Sehat",
+        active: true,
+        nonaktifSejak: null,
+        purgedAt: null,
+      },
+    ];
+    const domainSehatSaja = [
+      { ...domain[0], id: 5, villageId: 20, domain: "sehat.example.id", isPrimary: true },
+    ];
+
+    aturDataNormal();
+    state.daftarDesaSuperAdmin.mockResolvedValue(desaSehatSaja);
+    state.daftarSemuaDomain.mockResolvedValue(domainSehatSaja);
+    state.ambilKesehatanPlatform.mockResolvedValue({
+      ...kesehatanSehat,
+      tenant: { total: 1, aktif: 1, nonaktif: 0, siapPurge: 0, tanpaDomain: 0, tanpaTema: 0 },
+      perhatian: [],
+    });
+    const html = await muatHalaman();
+
+    expect(html).toContain("Perlu perhatian");
+    expect(html).toContain("Tidak ada yang perlu perhatian");
+    expect(html).not.toContain("tanpa domain");
+    expect(html).not.toContain("tanpa tema");
+    expect(html).not.toContain("desa nonaktif");
+    expect(html).not.toContain("siap di-purge");
   });
 });

@@ -6,6 +6,7 @@ import { forbidden as buatKesalahanForbidden } from "@/lib/errors";
 const state = vi.hoisted(() => ({
   requireSuperAdmin: vi.fn(),
   ambilKesehatanPlatform: vi.fn(),
+  ambilInfoServer: vi.fn(),
   daftarBackupTerjadwal: vi.fn(),
   daftarPemeriksaanDomain: vi.fn(),
   redirect: vi.fn((tujuan: string) => {
@@ -31,6 +32,10 @@ vi.mock("@/features/multi-desa/application/provisioning-use-cases", () => ({
 
 vi.mock("@/features/multi-desa/application/kesehatan-platform-use-cases", () => ({
   ambilKesehatanPlatform: state.ambilKesehatanPlatform,
+}));
+
+vi.mock("@/features/multi-desa/application/info-server-use-cases", () => ({
+  ambilInfoServer: state.ambilInfoServer,
 }));
 
 vi.mock("@/features/multi-desa/application/backup-jadwal-use-cases", () => ({
@@ -90,6 +95,26 @@ const pemeriksaanDasar = {
   ],
 };
 
+const infoServerDasar = {
+  node: "v22.14.0",
+  sistemOperasi: "Linux",
+  rilisSistemOperasi: "6.8.0-31-generic",
+  arsitektur: "x64",
+  cpu: 4,
+  memori: {
+    totalByte: 8 * 1024 ** 3,
+    bebasByte: 2 * 1024 ** 3,
+    terpakaiByte: 6 * 1024 ** 3,
+    persenTerpakai: 75,
+  },
+  uptimeDetik: 3 * 86400 + 2 * 3600 + 30 * 60,
+  heap: {
+    totalByte: 512 * 1024 * 1024,
+    terpakaiByte: 256 * 1024 * 1024,
+    persenTerpakai: 50,
+  },
+};
+
 const backupDasar = [
   {
     nama: "backup-2026-12-01.sql.gz",
@@ -110,6 +135,7 @@ describe("SuperAdminSistemPage", () => {
     vi.clearAllMocks();
     state.requireSuperAdmin.mockResolvedValue({ id: "platform-1", villageId: null });
     state.ambilKesehatanPlatform.mockResolvedValue(kesehatanDasar);
+    state.ambilInfoServer.mockResolvedValue(infoServerDasar);
     state.daftarBackupTerjadwal.mockResolvedValue(backupDasar);
     state.daftarPemeriksaanDomain.mockResolvedValue(pemeriksaanDasar);
   });
@@ -127,6 +153,7 @@ describe("SuperAdminSistemPage", () => {
     );
     expect(state.forbidden).toHaveBeenCalledOnce();
     expect(state.ambilKesehatanPlatform).not.toHaveBeenCalled();
+    expect(state.ambilInfoServer).not.toHaveBeenCalled();
     expect(state.daftarBackupTerjadwal).not.toHaveBeenCalled();
     expect(state.daftarPemeriksaanDomain).not.toHaveBeenCalled();
   }, 20000);
@@ -144,6 +171,22 @@ describe("SuperAdminSistemPage", () => {
     expect(html).toContain("1 Desember 2026");
     expect(html).toContain("1 domain bermasalah SSL");
     expect(html).toContain("Periksa domain");
+  }, 20000);
+
+  it("menampilkan kartu server: Node.js, OS, CPU, memori, heap, uptime", async () => {
+    const html = await render();
+
+    expect(html).toContain("Server");
+    expect(html).toContain("v22.14.0");
+    expect(html).toContain("Linux 6.8.0-31-generic");
+    expect(html).toContain("x64");
+    expect(html).toContain("4 inti");
+    expect(html).toContain("6 GB dari 8 GB");
+    expect(html).toContain("75% terpakai");
+    expect(html).toContain("2 GB bebas");
+    expect(html).toContain("256 MB dari 512 MB");
+    expect(html).toContain("50% dari heap yang dialokasikan");
+    expect(html).toContain("3 hari 2 jam");
   }, 20000);
 
   it("menampilkan daftar backup terjadwal dan tautan unduh lewat API yang ada", async () => {

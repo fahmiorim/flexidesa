@@ -7,6 +7,7 @@ import { masukSebagaiAdminDesa } from "@/features/multi-desa/application/imperso
 import {
   resetAksesAdminDesa,
   ubahKuotaMedia,
+  ubahProfilDesa,
   ubahStatusDesa,
 } from "@/features/multi-desa/application/kelola-desa-use-cases";
 import {
@@ -17,6 +18,7 @@ import {
   buatDesaBaru,
   requireSuperAdmin,
 } from "@/features/multi-desa/application/provisioning-use-cases";
+import { gantiTemplateDesa } from "@/features/multi-desa/application/template-website-use-cases";
 import { successState, toErrorState, type ActionState } from "@/lib/action-state";
 
 /**
@@ -109,6 +111,53 @@ export async function ubahKuotaAction(
         : `Kuota media disetel ke ${hasil.kuotaMediaMb} MB.`,
       hasil,
     );
+  } catch (error) {
+    return toErrorState(error);
+  }
+}
+
+export async function ubahProfilDesaAction(
+  _state: ActionState<{ name: string }>,
+  formData: FormData,
+): Promise<ActionState<{ name: string }>> {
+  try {
+    await requireSuperAdmin();
+    const hasil = await ubahProfilDesa({
+      villageId: formData.get("villageId"),
+      name: formData.get("name"),
+      district: formData.get("district") ?? "",
+      regency: formData.get("regency") ?? "",
+    });
+
+    segarkanDesa(formData.get("villageId"));
+    return successState(`Profil desa diperbarui menjadi ${hasil.name}.`, hasil);
+  } catch (error) {
+    return toErrorState(error);
+  }
+}
+
+/**
+ * Ganti tema desa dari menu Desa.
+ *
+ * Memakai use case `gantiTemplateDesa` yang sama dengan halaman detail Tema,
+ * sehingga validasi (hanya tema terbit), migrasi opsi tenant, dan audit tetap
+ * satu jalur. Hanya pemetaan FormData dan revalidasi yang berbeda: halaman
+ * detail desa disegarkan, begitu pula katalog tema.
+ */
+export async function gantiTemaDesaAction(
+  _state: ActionState<{ villageId: number; templateId: number }>,
+  formData: FormData,
+): Promise<ActionState<{ villageId: number; templateId: number }>> {
+  try {
+    await requireSuperAdmin();
+    const hasil = await gantiTemplateDesa({
+      villageId: formData.get("villageId"),
+      templateId: formData.get("templateId"),
+    });
+
+    segarkanDesa(formData.get("villageId"));
+    revalidatePath("/super-admin/tema");
+    return successState(`Tema diterapkan ke desa #${hasil.villageId}.`, hasil);
   } catch (error) {
     return toErrorState(error);
   }
