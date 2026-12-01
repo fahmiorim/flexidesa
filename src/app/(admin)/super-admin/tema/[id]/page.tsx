@@ -206,7 +206,7 @@ export default async function SuperAdminDetailTemaPage({ params }: Props) {
 
       <PlatformCard description="Versi katalog dan catatan perubahannya." title="Riwayat versi">
         {versi.length > 0 ? (
-          <ol className="template-version-list">
+          <ol className="grid gap-3">
             {versi.map((item, index) => (
               <li key={item.id}>
                 <span className={index === 0 ? "template-version is-current" : "template-version"}>
