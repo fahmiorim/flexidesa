@@ -348,7 +348,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             </DefinitionItem>
           </DefinitionList>
 
-          <h4>Ekspor data</h4>
+          <h4 className="font-semibold text-slate-900">Ekspor data</h4>
           <p className="text-xs text-slate-500">
             Ekspor wajib dibuat sebelum purge dan berlaku 30 hari. Berkas tidak memuat sandi atau
             token.
@@ -366,7 +366,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             <input type="hidden" name="villageId" value={villageId} />
           </DialogFormTenant>
 
-          <h4>Purge permanen</h4>
+          <h4 className="font-semibold text-red-700">Purge permanen</h4>
           <p className="text-xs text-slate-500">
             Menghapus seluruh data desa dan media. Yang tersisa hanya tombstone desa/domain,
             statistik agregat, catatan ekspor, dan audit log. Tindakan ini tidak dapat dibatalkan.
