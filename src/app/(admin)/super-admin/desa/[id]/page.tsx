@@ -6,7 +6,7 @@ import { CardGrid } from "@/components/ui/card";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { DefinitionItem, DefinitionList } from "@/components/ui/definition-list";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/components/ui/table";
+import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/features/multi-desa/presentation/platform-table";
 import { statusLifecycleDesa } from "@/features/multi-desa/application/lifecycle-desa-use-cases";
 import { daftarTemplateWebsite } from "@/features/multi-desa/application/template-website-use-cases";
 import { ambilDetailTenant } from "@/features/multi-desa/application/tenant-detail-use-cases";
