@@ -26,7 +26,7 @@ import { pastikanSuperAdmin } from "../../guard";
 import {
   eksporDataAction,
   gantiTemaDesaAction,
-  masukSebagaiAdminAction,
+  masukSebagaiAdminFormAction,
   purgeAction,
   resetAdminAction,
   ubahKuotaAction,
@@ -230,14 +230,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
 
         <PlatformCard title="Akses administrator">
           <ResetAksesAdmin aksi={resetAdminAction} villageId={villageId} />
-          <form
-            action={async (formData) => {
-              await masukSebagaiAdminAction(
-                createIdleActionState<{ villageId: number; targetUserId: string }>(),
-                formData,
-              );
-            }}
-          >
+          <form action={masukSebagaiAdminFormAction}>
             <input type="hidden" name="villageId" value={villageId} />
             <ConfirmSubmit
               message="Masuk sebagai administrator desa ini? Sesi super admin akan beralih ke admin desa sampai keluar dari impersonasi."
@@ -367,12 +360,6 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             labelPemicu="Buat ekspor data"
             labelSubmit="Buat ekspor"
             nonaktif={lifecycle.status === "sudah-purge"}
-            pesanSukses={(hasil) => (
-              <p className="form-help">
-                Berkas: <code>{hasil.berkas}</code> · {formatNumber(hasil.ukuranByte)} byte ·
-                berlaku sampai {formatTanggal(hasil.kedaluwarsaPada)}
-              </p>
-            )}
             stateAwal={createIdleActionState<HasilEkspor>()}
             tutupSetelahSukses={false}
           >
@@ -401,15 +388,6 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
               labelPemicu="Purge data desa"
               labelPending="Mem-purge..."
               labelSubmit="Purge permanen"
-              pesanSukses={(hasil) => (
-                <p className="form-help">
-                  {formatNumber(hasil.jumlahBarisDihapus)} baris pada{" "}
-                  {formatNumber(hasil.tabelDiproses)} tabel dihapus.
-                  {hasil.mediaDihapus
-                    ? " Media desa juga dihapus."
-                    : " Tidak ada media yang perlu dihapus."}
-                </p>
-              )}
               stateAwal={createIdleActionState<{
                 jumlahBarisDihapus: number;
                 tabelDiproses: number;

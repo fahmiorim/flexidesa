@@ -14,6 +14,11 @@ import { PesanDialog } from "./dialog-bagian";
  * memakai dialog agar isi panel tetap ringkas dan daftar tenant tidak terdorong
  * ke bawah oleh form yang menetap. Server Action dan validasinya tidak berubah:
  * komponen ini hanya memindahkan tampilan dan meneruskan FormData yang sama.
+ *
+ * Detail hasil aksi (mis. nama berkas ekspor) disampaikan lewat pesan sukses
+ * `ActionState` — BUKAN lewat fungsi render. Fungsi render tidak bisa
+ * dikirim melewati batas Server/Client Component dan sempat membuat halaman
+ * detail desa 500 di produksi (Des 2026).
  */
 export function DialogFormTenant<T>({
   aksi,
@@ -27,7 +32,6 @@ export function DialogFormTenant<T>({
   kelasPemicu = "button button-secondary",
   kelasSubmit = "button button-primary",
   tutupSetelahSukses = true,
-  pesanSukses,
   nonaktif = false,
   children,
 }: {
@@ -43,7 +47,6 @@ export function DialogFormTenant<T>({
   kelasSubmit?: string;
   /** `false` bila hasil aksi harus tetap terbaca setelah selesai (mis. purge). */
   tutupSetelahSukses?: boolean;
-  pesanSukses?: (data: T) => ReactNode;
   /** Menonaktifkan tombol pemicu, mis. ketika data tenant sudah di-purge. */
   nonaktif?: boolean;
   children?: ReactNode;
@@ -101,18 +104,15 @@ export function DialogFormTenant<T>({
           <PesanDialog state={state} />
 
           {selesai && !tutupSetelahSukses ? (
-            <>
-              {pesanSukses ? pesanSukses(state.data) : null}
-              <div className="platform-dialog-actions">
-                <button
-                  className="button button-secondary"
-                  onClick={() => dialogRef.current?.close()}
-                  type="button"
-                >
-                  Tutup
-                </button>
-              </div>
-            </>
+            <div className="platform-dialog-actions">
+              <button
+                className="button button-secondary"
+                onClick={() => dialogRef.current?.close()}
+                type="button"
+              >
+                Tutup
+              </button>
+            </div>
           ) : (
             <div className="platform-dialog-actions">
               <button

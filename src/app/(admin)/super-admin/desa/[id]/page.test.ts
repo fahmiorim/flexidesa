@@ -17,6 +17,7 @@ const state = vi.hoisted(() => ({
   gantiTemaDesaAction: vi.fn(),
   resetAdminAction: vi.fn(),
   masukSebagaiAdminAction: vi.fn(),
+  masukSebagaiAdminFormAction: vi.fn(),
   eksporDataAction: vi.fn(),
   purgeAction: vi.fn(),
 }));
@@ -41,6 +42,7 @@ vi.mock("../actions", () => ({
   eksporDataAction: state.eksporDataAction,
   gantiTemaDesaAction: state.gantiTemaDesaAction,
   masukSebagaiAdminAction: state.masukSebagaiAdminAction,
+  masukSebagaiAdminFormAction: state.masukSebagaiAdminFormAction,
   purgeAction: state.purgeAction,
   resetAdminAction: state.resetAdminAction,
   ubahKuotaAction: state.ubahKuotaAction,

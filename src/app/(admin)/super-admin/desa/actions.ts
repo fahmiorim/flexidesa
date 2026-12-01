@@ -19,7 +19,13 @@ import {
   requireSuperAdmin,
 } from "@/features/multi-desa/application/provisioning-use-cases";
 import { gantiTemplateDesa } from "@/features/multi-desa/application/template-website-use-cases";
-import { successState, toErrorState, type ActionState } from "@/lib/action-state";
+import {
+  createIdleActionState,
+  successState,
+  toErrorState,
+  type ActionState,
+} from "@/lib/action-state";
+import { formatNumber, formatTanggal } from "@/lib/format-tanggal";
 
 /**
  * Server Action bagian Desa konsol Super Admin.
@@ -207,6 +213,23 @@ export async function masukSebagaiAdminAction(
   });
 }
 
+/**
+ * Pembungkus void untuk form impersonasi di halaman detail desa.
+ *
+ * `masukSebagaiAdminAction` mengembalikan `ActionState` sehingga tidak bisa
+ * dipakai langsung sebagai `action` form; dan form action inline TIDAK BOLEH
+ * dipakai — ia gagal diserialisasi di produksi (500 di /super-admin/desa/[id],
+ * Des 2026) walau tidak menutup variabel apa pun. Pembungkus bernama di file
+ * "use server" ini adalah satu-satunya pola yang benar, sama seperti
+ * pembungkus void di Domain.
+ */
+export async function masukSebagaiAdminFormAction(formData: FormData): Promise<void> {
+  await masukSebagaiAdminAction(
+    createIdleActionState<{ villageId: number; targetUserId: string }>(),
+    formData,
+  );
+}
+
 export async function eksporDataAction(
   _state: ActionState<Awaited<ReturnType<typeof eksporDataDesa>>>,
   formData: FormData,
@@ -217,7 +240,7 @@ export async function eksporDataAction(
 
     segarkanDesa(formData.get("villageId"));
     return successState(
-      `Ekspor selesai: ${hasil.jumlahBaris.toLocaleString("id-ID")} baris. Simpan berkas sebelum masa berlaku 30 hari berakhir.`,
+      `Ekspor selesai: ${formatNumber(hasil.jumlahBaris)} baris. Berkas ${hasil.berkas} (${formatNumber(hasil.ukuranByte)} byte), berlaku sampai ${formatTanggal(hasil.kedaluwarsaPada)}.`,
       hasil,
     );
   } catch (error) {

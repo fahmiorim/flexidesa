@@ -159,15 +159,6 @@ export function PanelKelola({
               labelPending="Mem-purge..."
               labelPemicu="Purge data desa"
               labelSubmit="Purge permanen"
-              pesanSukses={(data) => (
-                <p className="form-help">
-                  {angka.format(data.jumlahBarisDihapus)} baris pada{" "}
-                  {angka.format(data.tabelDiproses)} tabel dihapus.
-                  {data.mediaDihapus
-                    ? " Media desa juga dihapus."
-                    : " Tidak ada media yang perlu dihapus."}
-                </p>
-              )}
               tutupSetelahSukses={false}
               stateAwal={createIdleActionState<{
                 jumlahBarisDihapus: number;

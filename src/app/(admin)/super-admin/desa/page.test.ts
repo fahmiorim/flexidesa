@@ -7,6 +7,8 @@ const state = vi.hoisted(() => ({
   requireSuperAdmin: vi.fn(),
   daftarDesaSuperAdmin: vi.fn(),
   daftarPenetapanPaketPlatform: vi.fn(),
+  ubahProfilDesaAction: vi.fn(),
+  purgeAction: vi.fn(),
 }));
 
 vi.mock("@/features/multi-desa/application/provisioning-use-cases", () => ({
@@ -16,6 +18,15 @@ vi.mock("@/features/multi-desa/application/provisioning-use-cases", () => ({
 
 vi.mock("@/features/multi-desa/application/paket-langganan-use-cases", () => ({
   daftarPenetapanPaketPlatform: state.daftarPenetapanPaketPlatform,
+}));
+
+vi.mock("./actions", () => ({
+  ubahProfilDesaAction: state.ubahProfilDesaAction,
+  purgeAction: state.purgeAction,
+}));
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: vi.fn() }),
 }));
 
 vi.mock("@/components/shell/page-heading", () => ({
@@ -105,6 +116,24 @@ describe("SuperAdminDesaPage", () => {
     expect(html).toContain("Siap purge");
     expect(html).toContain('href="/super-admin/desa/tambah"');
     expect(html).toContain("Tambah desa");
+  });
+
+  it("menampilkan kolom aksi Ubah di tiap baris dan Hapus sesuai kelayakan purge", async () => {
+    state.daftarDesaSuperAdmin.mockResolvedValue([desaAktif, desaMasaTenggang, desaSiapPurge]);
+    const html = renderToStaticMarkup(await Page());
+
+    expect(html).toContain("Aksi");
+    // Dialog "Ubah profil" ada untuk ketiga desa, terisi data barisnya.
+    expect(html.match(/Ubah profil desa/g)).toHaveLength(3);
+    expect(html).toContain('value="Desa Sukamaju"');
+    expect(html).toContain('value="Kecamatan A"');
+    // Hanya desa siap purge yang punya dialog Hapus (ketik slug).
+    expect(html).toContain("Ketik slug desa: sukapergi");
+    expect(html).not.toContain("Ketik slug desa: sukamaju");
+    expect(html).not.toContain("Ketik slug desa: sukamundur");
+    // Desa aktif dan masa tenggang: tombol Hapus nonaktif beserta alasannya.
+    expect(html).toContain("Nonaktifkan desa dan tunggu masa tenggang 90 hari sebelum purge.");
+    expect(html).toContain("Masa tenggang belum selesai: 80 hari lagi");
   });
 
   it("menampilkan keadaan kosong saat belum ada desa", async () => {
