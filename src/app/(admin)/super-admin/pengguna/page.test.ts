@@ -7,7 +7,7 @@ import Page from "./page";
 const state = vi.hoisted(() => ({
   requireSuperAdmin: vi.fn(),
   daftarPenggunaPlatform: vi.fn(),
-  daftarPenggunaDesa: vi.fn(),
+  daftarPenggunaDesaTerpaginasi: vi.fn(),
   daftarDesaSuperAdmin: vi.fn(),
   buatPenggunaAction: vi.fn(),
   ubahStatusPenggunaAction: vi.fn(),
@@ -28,7 +28,7 @@ vi.mock("@/features/multi-desa/application/pengguna-platform-use-cases", () => (
 }));
 
 vi.mock("@/features/multi-desa/application/pengguna-desa-use-cases", () => ({
-  daftarPenggunaDesa: state.daftarPenggunaDesa,
+  daftarPenggunaDesaTerpaginasi: state.daftarPenggunaDesaTerpaginasi,
 }));
 
 vi.mock("./actions", () => ({
@@ -113,7 +113,7 @@ const desaDaftar = [{ id: 7, name: "Suka Maju", slug: "suka-maju" }] as never;
 function siapkanData() {
   state.requireSuperAdmin.mockResolvedValue({ id: "plat-1" });
   state.daftarPenggunaPlatform.mockResolvedValue(platformUji);
-  state.daftarPenggunaDesa.mockResolvedValue(desaUji);
+  state.daftarPenggunaDesaTerpaginasi.mockResolvedValue({ rows: desaUji, total: 1 });
   state.daftarDesaSuperAdmin.mockResolvedValue(desaDaftar);
 }
 
@@ -140,9 +140,11 @@ describe("SuperAdminPenggunaPage", () => {
     expect(html).toContain("Tambah Akun Platform");
     expect(html).toContain('href="/super-admin/pengguna?tab=desa"');
     expect(html).not.toContain("Admin Desa Suka Maju");
-    expect(state.daftarPenggunaDesa).toHaveBeenCalledWith({
+    expect(state.daftarPenggunaDesaTerpaginasi).toHaveBeenCalledWith({
       q: undefined,
       villageId: undefined,
+      aktif: "semua",
+      page: 1,
     });
   });
 
@@ -160,7 +162,7 @@ describe("SuperAdminPenggunaPage", () => {
     expect(html).toContain("Cabut sesi");
     expect(html).toContain("Bersihkan");
     expect(html).not.toContain("Admin Platform");
-    expect(state.daftarPenggunaDesa).toHaveBeenCalledWith({ q: "suka", villageId: 7 });
+    expect(state.daftarPenggunaDesaTerpaginasi).toHaveBeenCalledWith({ q: "suka", villageId: 7, aktif: "semua", page: 1 });
   });
 
   it("menampilkan empty state saat tidak ada akun platform", async () => {
@@ -173,7 +175,7 @@ describe("SuperAdminPenggunaPage", () => {
   });
 
   it("menampilkan empty state pengguna desa saat filter tidak cocok", async () => {
-    state.daftarPenggunaDesa.mockResolvedValue([]);
+    state.daftarPenggunaDesaTerpaginasi.mockResolvedValue({ rows: [], total: 0 });
     const html = renderToStaticMarkup(
       await Page({ searchParams: Promise.resolve({ tab: "desa", desa: "7" }) }),
     );
