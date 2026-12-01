@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { DefinitionItem, DefinitionList } from "@/components/ui/definition-list";
 import { EmptyState } from "@/components/ui/empty-state";
-import { FormField } from "@/components/ui/grid gap-1.5";
+import { FormField } from "@/components/ui/form-field";
 import { SecondaryText } from "@/components/ui/secondary-text";
 import { StatCard, StatGrid } from "@/components/ui/stat-card";
 import { StatusBadge } from "@/components/ui/status-badge";
