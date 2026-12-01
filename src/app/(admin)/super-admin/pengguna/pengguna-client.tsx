@@ -114,7 +114,7 @@ function AksiBaris({
             type="submit"
             variant="secondary"
           >
-            {pengguna.active ? "Nonaktifkan" : "Aktifkan"}
+            {statusPending ? "Menyimpan..." : pengguna.active ? "Nonaktifkan" : "Aktifkan"}
           </Button>
         </form>
         <form
