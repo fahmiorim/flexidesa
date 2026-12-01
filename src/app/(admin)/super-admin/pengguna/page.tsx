@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 
 import { EmptyState } from "@/components/ui/empty-state";
+import { Pagination } from "@/components/ui/pagination";
 import { SearchToolbar } from "@/components/ui/search-toolbar";
 import { HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/features/multi-desa/presentation/platform-table";
 import { Tabs } from "@/components/ui/tabs";
-import { daftarPenggunaDesa } from "@/features/multi-desa/application/pengguna-desa-use-cases";
+import { daftarPenggunaDesaTerpaginasi } from "@/features/multi-desa/application/pengguna-desa-use-cases";
 import { daftarPenggunaPlatform } from "@/features/multi-desa/application/pengguna-platform-use-cases";
 import { daftarDesaSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
 import { PlatformCard, PlatformPageHeader } from "@/features/multi-desa/presentation/platform-ui";
@@ -26,6 +27,8 @@ type Props = {
     tab?: string | string[];
     desa?: string | string[];
     q?: string | string[];
+    aktif?: string | string[];
+    page?: string | string[];
   }>;
 };
 
@@ -40,15 +43,24 @@ export default async function SuperAdminPenggunaPage({ searchParams }: Props) {
   const tab = satu(params.tab) === "desa" ? "desa" : "platform";
   const desaParam = satu(params.desa);
   const kataKunci = satu(params.q).slice(0, 120);
+  const statusAktif = ["aktif", "nonaktif"].includes(satu(params.aktif)) ? satu(params.aktif) : "semua";
+  const halaman = /^\\d+$/.test(satu(params.page)) ? Math.max(1, Math.min(100_000, Number(satu(params.page)))) : 1;
   const villageId = /^\d{1,9}$/.test(desaParam) ? Number.parseInt(desaParam, 10) : undefined;
 
-  const [penggunaPlatform, penggunaDesa, desa] = await Promise.all([
+  const [penggunaPlatform, direktoriDesa, desa] = await Promise.all([
     daftarPenggunaPlatform(),
-    daftarPenggunaDesa({ q: kataKunci || undefined, villageId }),
+    daftarPenggunaDesaTerpaginasi({ q: kataKunci || undefined, villageId, aktif: statusAktif, page: halaman }),
     daftarDesaSuperAdmin(),
   ]);
+  const penggunaDesa = direktoriDesa.rows;
+  const jumlahHalaman = Math.max(1, Math.ceil(direktoriDesa.total / 25));
 
-  const adaFilterDesa = Boolean(kataKunci || villageId);
+  const adaFilterDesa = Boolean(kataKunci || villageId || statusAktif !== "semua");
+  const queryDirektori = new URLSearchParams({ tab: "desa" });
+  if (kataKunci) queryDirektori.set("q", kataKunci);
+  if (desaParam) queryDirektori.set("desa", desaParam);
+  if (statusAktif !== "semua") queryDirektori.set("aktif", statusAktif);
+  const queryDirektoriTanpaHalaman = queryDirektori.toString();
 
   return (
     <>
@@ -96,6 +108,13 @@ export default async function SuperAdminPenggunaPage({ searchParams }: Props) {
               </Table>
             </TableScroll>
           )}
+          <Pagination
+            hrefBase="/super-admin/pengguna"
+            hrefQuery={queryDirektoriTanpaHalaman}
+            page={Math.min(halaman, jumlahHalaman)}
+            pageCount={jumlahHalaman}
+            summary={`Halaman ${Math.min(halaman, jumlahHalaman)} dari ${jumlahHalaman}`}
+          />
         </PlatformCard>
       ) : (
         <PlatformCard
@@ -130,6 +149,10 @@ export default async function SuperAdminPenggunaPage({ searchParams }: Props) {
             <input name="tab" type="hidden" value="desa" />
           </SearchToolbar>
 
+          <div className="mb-3 flex items-center justify-between text-xs text-slate-500">
+            <span>Menampilkan {penggunaDesa.length} dari {direktoriDesa.total} pengguna</span>
+            <span>25 data per halaman</span>
+          </div>
           {penggunaDesa.length === 0 ? (
             <EmptyState
               description={
