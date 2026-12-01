@@ -6,8 +6,6 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { FormDialog } from "@/components/ui/form-dialog";
 import { FormField } from "@/components/ui/form-field";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { TombolPeriksaDomain } from "@/features/multi-desa/presentation/tombol-periksa-domain";
-import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/features/multi-desa/presentation/platform-table";
 import { daftarSemuaDomain } from "@/features/multi-desa/application/kelola-desa-use-cases";
 import { daftarPemeriksaanDomain } from "@/features/multi-desa/application/pemantauan-domain-use-cases";
 import { daftarDesaSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
@@ -21,8 +19,18 @@ import {
   SSL_BELUM_DIPERIKSA,
   type DataSsl,
 } from "@/features/multi-desa/domain/status-ssl";
+import {
+  Cell,
+  HeaderCell,
+  Row,
+  Table,
+  TableScroll,
+  TBody,
+  THead,
+} from "@/features/multi-desa/presentation/platform-table";
 import { PlatformCard, PlatformPageHeader } from "@/features/multi-desa/presentation/platform-ui";
-import { formatTanggal } from "@/lib/format-tanggal";
+import { TombolPeriksaDomain } from "@/features/multi-desa/presentation/tombol-periksa-domain";
+import { formatNumber, formatTanggal } from "@/lib/format-tanggal";
 
 import { pastikanSuperAdmin } from "../guard";
 import {
@@ -104,44 +112,57 @@ export default async function SuperAdminDomainPage() {
     .sort((a, b) => (a.name ?? "").localeCompare(b.name ?? "", "id"))
     .map((item) => ({ value: String(item.id), label: item.name ?? `Desa #${item.id}` }));
 
+  const bermasalah = rows.filter(
+    (row) => row.dns.status === "bermasalah" || row.ssl.status === "bermasalah",
+  ).length;
+
   return (
     <>
       <PlatformPageHeader path="/super-admin/domain" />
 
-      <div className="flex flex-wrap items-center gap-2">
-        <TombolPeriksaDomain
-          aksi={periksaSemuaDomainStateAction}
-          konfirmasi="Periksa DNS dan SSL seluruh domain terdaftar? Proses ini dapat memerlukan waktu."
-          label="Periksa semua"
-        />
-        <FormDialog
-          aksi={tambahDomainAction}
-          deskripsi="Domain pertama sebuah desa otomatis menjadi domain utama."
-          judul="Tambah domain"
-          label="Tambah domain"
-          labelSimpan="Tambah domain"
-        >
-          <FormField
-            defaultValue=""
-            kind="select"
-            label="Desa"
-            name="villageId"
-            options={[{ value: "", label: "Pilih desa", disabled: true }, ...opsiDesa]}
-            required
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+        <p className="text-sm text-slate-600">
+          {rows.length === 0
+            ? "Belum ada domain terdaftar."
+            : `${formatNumber(rows.length)} domain terdaftar${
+                bermasalah > 0 ? ` · ${formatNumber(bermasalah)} bermasalah` : ""
+              }`}
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <TombolPeriksaDomain
+            aksi={periksaSemuaDomainStateAction}
+            konfirmasi="Periksa DNS dan SSL seluruh domain terdaftar? Proses ini dapat memerlukan waktu."
+            label="Periksa semua"
           />
-          <FormField
-            autoComplete="off"
-            helpText="Masukkan hostname saja, tanpa http:// atau https://."
-            label="Domain"
-            maxLength={253}
-            name="domain"
-            placeholder="contoh: sukamaju.go.id"
-            required
-          />
-        </FormDialog>
+          <FormDialog
+            aksi={tambahDomainAction}
+            deskripsi="Domain pertama sebuah desa otomatis menjadi domain utama."
+            judul="Tambah domain"
+            label="Tambah domain"
+            labelSimpan="Tambah domain"
+          >
+            <FormField
+              defaultValue=""
+              kind="select"
+              label="Desa"
+              name="villageId"
+              options={[{ value: "", label: "Pilih desa", disabled: true }, ...opsiDesa]}
+              required
+            />
+            <FormField
+              autoComplete="off"
+              helpText="Masukkan hostname saja, tanpa http:// atau https://."
+              label="Domain"
+              maxLength={253}
+              name="domain"
+              placeholder="contoh: sukamaju.go.id"
+              required
+            />
+          </FormDialog>
+        </div>
       </div>
 
-      <PlatformCard flush>
+      <PlatformCard flush title="Daftar domain">
         {rows.length === 0 ? (
           <EmptyState
             description="Belum ada domain desa yang terdaftar. Tambah domain pertama lewat tombol di atas."
@@ -165,7 +186,9 @@ export default async function SuperAdminDomainPage() {
                 {rows.map((row) => (
                   <Row key={row.id}>
                     <Cell>{row.villageName}</Cell>
-                    <Cell strong>{row.domain}</Cell>
+                    <Cell strong className="whitespace-nowrap">
+                      {row.domain}
+                    </Cell>
                     <Cell>
                       {row.isPrimary ? (
                         <StatusBadge tone="success">Utama</StatusBadge>
@@ -178,32 +201,27 @@ export default async function SuperAdminDomainPage() {
                         {LABEL_STATUS_DNS[row.dns.status]}
                       </StatusBadge>
                       {row.dns.error ? (
-                        <>
-                          <br />
-                          <small>{row.dns.error}</small>
-                        </>
+                        <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                          {row.dns.error}
+                        </p>
                       ) : null}
                     </Cell>
                     <Cell>
                       <StatusBadge tone={toneSsl(row.ssl.status)}>
                         {LABEL_STATUS_SSL[row.ssl.status]}
                       </StatusBadge>
-                      {row.ssl.validTo ? (
-                        <>
-                          <br />
-                          <small>Berlaku s.d. {formatTanggal(row.ssl.validTo)}</small>
-                        </>
-                      ) : null}
-                      {row.ssl.error ? (
-                        <>
-                          <br />
-                          <small>{row.ssl.error}</small>
-                        </>
+                      {row.ssl.validTo || row.ssl.error ? (
+                        <div className="mt-1.5 space-y-1 text-xs leading-relaxed text-slate-500">
+                          {row.ssl.validTo ? (
+                            <p>Berlaku s.d. {formatTanggal(row.ssl.validTo)}</p>
+                          ) : null}
+                          {row.ssl.error ? <p>{row.ssl.error}</p> : null}
+                        </div>
                       ) : null}
                     </Cell>
-                    <Cell>{terakhirDiperiksa(row.dns, row.ssl)}</Cell>
+                    <Cell className="whitespace-nowrap">{terakhirDiperiksa(row.dns, row.ssl)}</Cell>
                     <Cell>
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex items-center gap-2 whitespace-nowrap">
                         <TombolPeriksaDomain
                           aksi={periksaUlangDomainStateAction.bind(null, row.id)}
                           konfirmasi={`Periksa ulang DNS dan SSL untuk ${row.domain}?`}

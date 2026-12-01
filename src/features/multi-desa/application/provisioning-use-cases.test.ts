@@ -162,9 +162,14 @@ describe("buatDesaBaru", () => {
     vi.mocked(rbac.getRoleById).mockResolvedValue({ slug: "super-admin" } as never);
     const repo = await import("@/features/multi-desa/infrastructure/provisioning-repository");
     const audit = await import("@/features/pengaturan/audit/application/audit-use-cases");
-    vi.mocked(repo.provisionDesa).mockResolvedValue({ id: 9, planSlug: "standar", planVersion: 2 });
+    vi.mocked(repo.provisionDesa).mockResolvedValue({
+      id: 9,
+      slug: "sukamaju",
+      planSlug: "standar",
+      planVersion: 2,
+    });
 
-    await expect(buatDesaBaru(desaBaru)).resolves.toEqual({ id: 9 });
+    await expect(buatDesaBaru(desaBaru)).resolves.toEqual({ id: 9, slug: "sukamaju" });
     expect(audit.recordAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({
         villageId: 9,

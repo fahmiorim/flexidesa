@@ -7,7 +7,6 @@ const state = vi.hoisted(() => ({
   requireSuperAdmin: vi.fn(),
   daftarDesaSuperAdmin: vi.fn(),
   daftarPenetapanPaketPlatform: vi.fn(),
-  ubahProfilDesaAction: vi.fn(),
   purgeAction: vi.fn(),
 }));
 
@@ -21,7 +20,6 @@ vi.mock("@/features/multi-desa/application/paket-langganan-use-cases", () => ({
 }));
 
 vi.mock("./actions", () => ({
-  ubahProfilDesaAction: state.ubahProfilDesaAction,
   purgeAction: state.purgeAction,
 }));
 
@@ -108,7 +106,9 @@ describe("SuperAdminDesaPage", () => {
     expect(html).toContain("Aktif");
     expect(html).toContain("Arunika");
     expect(html).toContain("Paket Dasar");
-    expect(html).toContain('href="/super-admin/desa/1"');
+    expect(html).toContain('href="/super-admin/desa/sukamaju"');
+    expect(html).toContain('href="https://sukamaju.id"');
+    expect(html).toContain('target="_blank"');
     expect(html).toContain("Desa Sukamundur");
     expect(html).toContain("Nonaktif");
     expect(html).toContain("Purge dalam");
@@ -118,15 +118,19 @@ describe("SuperAdminDesaPage", () => {
     expect(html).toContain("Tambah desa");
   });
 
-  it("menampilkan kolom aksi Ubah di tiap baris dan Hapus sesuai kelayakan purge", async () => {
+  it("menampilkan kolom aksi Ubah sebagai tautan ke detail dan Hapus sesuai kelayakan purge", async () => {
     state.daftarDesaSuperAdmin.mockResolvedValue([desaAktif, desaMasaTenggang, desaSiapPurge]);
     const html = renderToStaticMarkup(await Page());
 
     expect(html).toContain("Aksi");
-    // Dialog "Ubah profil" ada untuk ketiga desa, terisi data barisnya.
-    expect(html.match(/Ubah profil desa/g)).toHaveLength(3);
-    expect(html).toContain('value="Desa Sukamaju"');
-    expect(html).toContain('value="Kecamatan A"');
+    // Ubah kini tautan ke halaman detail (slug), bukan dialog modal.
+    expect(html).toContain('href="/super-admin/desa/sukamaju"');
+    expect(html).toContain('href="/super-admin/desa/sukamundur"');
+    expect(html).toContain('href="/super-admin/desa/sukapergi"');
+    expect(html).not.toContain("Ubah profil desa");
+    // Domain utama tautan ke situs publik desa.
+    expect(html).toContain('href="https://sukamundur.id"');
+    expect(html).toContain('href="https://sukapergi.id"');
     // Hanya desa siap purge yang punya dialog Hapus (ketik slug).
     expect(html).toContain("Ketik slug desa: sukapergi");
     expect(html).not.toContain("Ketik slug desa: sukamaju");

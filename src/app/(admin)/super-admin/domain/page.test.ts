@@ -180,6 +180,8 @@ describe("SuperAdminDomainPage", () => {
 
     expect(markup).toContain(">Manajemen domain</h1>");
     expect(markup).toContain("Kelola domain dan pantau status DNS serta SSL.");
+    expect(markup).toContain("Daftar domain");
+    expect(markup).toContain("2 domain terdaftar · 1 bermasalah");
     expect(markup).toContain("Desa Sukamaju");
     expect(markup).toContain("sukamaju.go.id");
     expect(markup).toContain("sukamaju.desa.id");
@@ -209,6 +211,7 @@ describe("SuperAdminDomainPage", () => {
 
     const markup = renderToStaticMarkup(await SuperAdminDomainPage());
 
+    expect(markup).toContain("1 domain terdaftar");
     expect(markup).toContain("Belum diperiksa");
     expect(markup).toMatch(/<td[^>]*>—<\/td>/);
   });
@@ -216,6 +219,7 @@ describe("SuperAdminDomainPage", () => {
   it("menampilkan keadaan kosong saat belum ada domain", async () => {
     const markup = renderToStaticMarkup(await SuperAdminDomainPage());
 
+    expect(markup).toContain("Belum ada domain terdaftar.");
     expect(markup).toContain("Belum ada domain");
     expect(markup).toContain("Tambah domain");
     expect(markup).not.toContain("<table");

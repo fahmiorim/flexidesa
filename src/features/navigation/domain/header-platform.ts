@@ -85,7 +85,7 @@ const BAWAAN = HEADER_PLATFORM["/super-admin"] as HeaderPlatform;
 /**
  * Header untuk pathname aktif.
  *
- * Sub-rute memakai header menu induknya (mis. `/super-admin/desa/12` memakai
+ * Sub-rute memakai header menu induknya (mis. `/super-admin/desa/sukamaju` memakai
  * header `/super-admin/desa`). Pathname yang tidak dikenal memakai ringkasan
  * agar top bar tidak pernah kosong.
  */
@@ -93,8 +93,8 @@ export function headerPlatform(pathname: string): HeaderPlatform {
   const persis = HEADER_PLATFORM[pathname];
   if (persis) return persis;
 
-  // Detail desa (`/super-admin/desa/12`) memakai konteks menu Desa.
-  if (/^\/super-admin\/desa\/\d+$/.test(pathname)) {
+  // Detail desa (`/super-admin/desa/sukamaju`) memakai konteks menu Desa.
+  if (/^\/super-admin\/desa\/[a-z0-9-]+$/.test(pathname)) {
     return {
       eyebrow: "Desa",
       title: "Detail Desa",

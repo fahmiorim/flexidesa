@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { EmptyState } from "@/components/ui/empty-state";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/features/multi-desa/presentation/platform-table";
 import { daftarPenetapanPaketPlatform } from "@/features/multi-desa/application/paket-langganan-use-cases";
 import { daftarDesaSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
 import {
@@ -13,12 +12,21 @@ import {
   type StatusRetensi,
 } from "@/features/multi-desa/domain/lifecycle-tenant";
 import { DialogFormTenant } from "@/features/multi-desa/presentation/dialog-form-tenant";
+import {
+  Cell,
+  HeaderCell,
+  Row,
+  Table,
+  TableScroll,
+  TBody,
+  THead,
+} from "@/features/multi-desa/presentation/platform-table";
 import { PlatformCard, PlatformPageHeader } from "@/features/multi-desa/presentation/platform-ui";
 import { createIdleActionState } from "@/lib/action-state";
 import { formatNumber } from "@/lib/format-tanggal";
 
 import { pastikanSuperAdmin } from "../guard";
-import { purgeAction, ubahProfilDesaAction } from "./actions";
+import { purgeAction } from "./actions";
 
 export const metadata: Metadata = {
   title: "Desa",
@@ -97,14 +105,31 @@ export default async function SuperAdminDesaPage() {
                   return (
                     <Row key={item.id}>
                       <Cell strong>
-                        <Link href={`/super-admin/desa/${item.id}`}>{item.name ?? "—"}</Link>
+                        {item.slug ? (
+                          <Link href={`/super-admin/desa/${item.slug}`}>{item.name ?? "—"}</Link>
+                        ) : (
+                          (item.name ?? "—")
+                        )}
                         <br />
                         <span className="text-xs text-slate-500">
                           {item.code ?? "tanpa kode"}
                           {item.slug ? ` · ${item.slug}` : ""}
                         </span>
                       </Cell>
-                      <Cell>{item.domain ?? "—"}</Cell>
+                      <Cell>
+                        {item.domain ? (
+                          <a
+                            className="font-medium text-blue-700 hover:text-blue-800 hover:underline"
+                            href={`https://${item.domain}`}
+                            rel="noreferrer"
+                            target="_blank"
+                          >
+                            {item.domain}
+                          </a>
+                        ) : (
+                          "—"
+                        )}
+                      </Cell>
                       <Cell>
                         <StatusBadge tone={item.active ? "success" : "warning"}>
                           {item.active ? "Aktif" : "Nonaktif"}
@@ -133,42 +158,21 @@ export default async function SuperAdminDesaPage() {
                       <Cell>{paketPerDesa.get(item.id) ?? "—"}</Cell>
                       <Cell>
                         <div className="flex flex-wrap items-center gap-2">
-                          <DialogFormTenant
-                            aksi={ubahProfilDesaAction}
-                            deskripsi="Nama, kecamatan, dan kabupaten desa. Slug, kode desa, dan domain tidak diubah di sini."
-                            judul="Ubah profil desa"
-                            kelasPemicu="inline-flex min-h-8 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                            labelPemicu="Ubah"
-                            labelSubmit="Simpan profil"
-                            stateAwal={createIdleActionState<{ name: string }>()}
-                          >
-                            <input type="hidden" name="villageId" value={item.id} />
-                            <label className="grid gap-1.5">
-                              <span className="text-sm font-medium text-slate-700">Nama desa</span>
-                              <input
-                                className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
-                                defaultValue={item.name ?? ""}
-                                name="name"
-                                required
-                              />
-                            </label>
-                            <label className="grid gap-1.5">
-                              <span className="text-sm font-medium text-slate-700">Kecamatan</span>
-                              <input
-                                className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
-                                defaultValue={item.district ?? ""}
-                                name="district"
-                              />
-                            </label>
-                            <label className="grid gap-1.5">
-                              <span className="text-sm font-medium text-slate-700">Kabupaten</span>
-                              <input
-                                className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
-                                defaultValue={item.regency ?? ""}
-                                name="regency"
-                              />
-                            </label>
-                          </DialogFormTenant>
+                          {item.slug ? (
+                            <Link
+                              className="inline-flex min-h-8 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                              href={`/super-admin/desa/${item.slug}`}
+                            >
+                              Ubah
+                            </Link>
+                          ) : (
+                            <span
+                              className="inline-flex min-h-8 cursor-not-allowed items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-400 opacity-60"
+                              title="Desa ini belum punya slug, jadi halaman detailnya belum bisa dibuka."
+                            >
+                              Ubah
+                            </span>
+                          )}
                           {alasanHapus === null ? (
                             <DialogFormTenant
                               aksi={purgeAction}

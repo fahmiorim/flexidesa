@@ -144,7 +144,7 @@ function slugDariNama(nama: string): string {
  */
 export async function provisionDesa(
   input: DesaBaruInput,
-): Promise<{ id: number; planSlug: string; planVersion: number }> {
+): Promise<{ id: number; slug: string; planSlug: string; planVersion: number }> {
   // Slug unik untuk wildcard `<slug>.<DESA_BASE_DOMAIN>`. Slug pilihan operator
   // dipakai apa adanya dan ditolak bila sudah dipakai; slug turunan nama desa
   // diberi akhiran angka agar pendaftaran tetap berhasil.
@@ -252,7 +252,7 @@ export async function provisionDesa(
   const passwordHash = await hashPassword(input.adminPassword);
 
   try {
-    return await provisionDesaDalamTransaksi(
+    const hasil = await provisionDesaDalamTransaksi(
       input,
       template,
       temaPilihan,
@@ -261,6 +261,7 @@ export async function provisionDesa(
       domain,
       paket,
     );
+    return { ...hasil, slug };
   } catch (error) {
     // Provisioning bersamaan dapat sama-sama lolos pemeriksaan domain/
     // username/email di atas; yang kalah menabrak unique index sebagai

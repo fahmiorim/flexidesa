@@ -71,5 +71,8 @@ describe("SuperAdminTambahTemaPage", () => {
     expect(html).toContain("senja v1.0.0");
     expect(html).toContain("Warna utama");
     expect(html).toContain("Simpan sebagai draf");
+    // Opsi dropdown memakai warna eksplisit agar tidak hitam (warna default browser).
+    // `&` dan `>` tampil sebagai `&amp;`/`&gt;` di markup statis; di DOM nilainya tetap `[&>option]:...`.
+    expect(html.match(/\[&amp;&gt;option\]:text-slate-900/g)).toHaveLength(6);
   });
 });

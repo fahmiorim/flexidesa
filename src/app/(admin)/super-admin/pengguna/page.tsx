@@ -7,7 +7,14 @@ import { Tabs } from "@/components/ui/tabs";
 import { daftarPenggunaDesaTerpaginasi } from "@/features/multi-desa/application/pengguna-desa-use-cases";
 import { daftarPenggunaPlatform } from "@/features/multi-desa/application/pengguna-platform-use-cases";
 import { daftarDesaSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
-import { HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/features/multi-desa/presentation/platform-table";
+import {
+  HeaderCell,
+  Row,
+  Table,
+  TableScroll,
+  TBody,
+  THead,
+} from "@/features/multi-desa/presentation/platform-table";
 import { PlatformCard, PlatformPageHeader } from "@/features/multi-desa/presentation/platform-ui";
 
 import { pastikanSuperAdmin } from "../guard";
@@ -160,11 +167,14 @@ export default async function SuperAdminPenggunaPage({ searchParams }: Props) {
             <input name="tab" type="hidden" value="desa" />
           </SearchToolbar>
 
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-            <span>
-              Menampilkan {penggunaDesa.length} dari {direktoriDesa.total} pengguna
-            </span>
-            <span>25 data per halaman</span>
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-100 pb-3 text-sm text-slate-600">
+            <p>
+              Menampilkan{" "}
+              <strong className="font-semibold text-slate-900">{penggunaDesa.length}</strong> dari{" "}
+              <strong className="font-semibold text-slate-900">{direktoriDesa.total}</strong>{" "}
+              pengguna
+            </p>
+            <p>25 data per halaman</p>
           </div>
 
           {penggunaDesa.length === 0 ? (

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ambilDetailTenant } from "./tenant-detail-use-cases";
+import { ambilDetailTenant, ambilDetailTenantBerdasarkanSlug } from "./tenant-detail-use-cases";
 
 vi.mock("@/features/multi-desa/application/audit-platform-use-cases", () => ({
   ambilAuditPlatform: vi.fn(),
@@ -162,5 +162,64 @@ describe("ambilDetailTenant", () => {
     await expect(ambilDetailTenant("bukan-id")).rejects.toThrow();
     await expect(ambilDetailTenant(0)).rejects.toThrow();
     await expect(ambilDetailTenant(-1)).rejects.toThrow();
+  });
+});
+
+describe("ambilDetailTenantBerdasarkanSlug", () => {
+  it("menolak pembacaan oleh bukan pengelola platform sebelum membaca sumber data", async () => {
+    vi.mocked((await guard()).requireSuperAdmin).mockRejectedValue(
+      Object.assign(new Error("Hanya super admin yang boleh mengelola desa."), {
+        code: "FORBIDDEN",
+      }),
+    );
+
+    await expect(ambilDetailTenantBerdasarkanSlug("sukamaju")).rejects.toMatchObject({
+      code: "FORBIDDEN",
+    });
+    expect(vi.mocked((await desaRepo()).daftarDesaSuperAdmin)).not.toHaveBeenCalled();
+    expect(vi.mocked((await domainUseCase()).daftarSemuaDomain)).not.toHaveBeenCalled();
+  });
+
+  it("mengagregat data yang sama dengan varian id untuk slug yang cocok", async () => {
+    vi.mocked((await guard()).requireSuperAdmin).mockResolvedValue(platformUser);
+    vi.mocked((await desaRepo()).daftarDesaSuperAdmin).mockResolvedValue([desa, desaLain]);
+    vi.mocked((await domainUseCase()).daftarSemuaDomain).mockResolvedValue(domain);
+    vi.mocked((await paketUseCase()).daftarPenetapanPaketPlatform).mockResolvedValue(paket);
+    vi.mocked((await penggunaUseCase()).daftarPenggunaSatuDesa).mockResolvedValue(pengguna);
+    vi.mocked((await auditUseCase()).ambilAuditPlatform).mockResolvedValue(audit);
+
+    const hasil = await ambilDetailTenantBerdasarkanSlug("sukamaju");
+
+    expect(hasil.desa.id).toBe(3);
+    expect(hasil.desa.slug).toBe("sukamaju");
+    expect(hasil.statusRetensi).toBe("aktif");
+    expect(hasil.domain.map((item) => item.id)).toEqual([7]);
+    expect(hasil.paket).toEqual({ slug: "standar", nama: "Standar", versi: 2 });
+    expect((await penggunaUseCase()).daftarPenggunaSatuDesa).toHaveBeenCalledWith(3);
+    expect((await auditUseCase()).ambilAuditPlatform).toHaveBeenCalledWith({
+      desa: "3",
+      page: 1,
+    });
+  });
+
+  it("melempar NOT_FOUND bila tidak ada desa dengan slug itu", async () => {
+    vi.mocked((await guard()).requireSuperAdmin).mockResolvedValue(platformUser);
+    vi.mocked((await desaRepo()).daftarDesaSuperAdmin).mockResolvedValue([desa]);
+    vi.mocked((await domainUseCase()).daftarSemuaDomain).mockResolvedValue(domain);
+    vi.mocked((await paketUseCase()).daftarPenetapanPaketPlatform).mockResolvedValue(paket);
+    vi.mocked((await penggunaUseCase()).daftarPenggunaSatuDesa).mockResolvedValue([]);
+    vi.mocked((await auditUseCase()).ambilAuditPlatform).mockResolvedValue(audit);
+
+    await expect(ambilDetailTenantBerdasarkanSlug("tidak-ada")).rejects.toMatchObject({
+      code: "NOT_FOUND",
+    });
+  });
+
+  it("menolak slug dengan format yang tidak valid", async () => {
+    vi.mocked((await guard()).requireSuperAdmin).mockResolvedValue(platformUser);
+
+    await expect(ambilDetailTenantBerdasarkanSlug("Slug Salah!")).rejects.toThrow();
+    await expect(ambilDetailTenantBerdasarkanSlug("")).rejects.toThrow();
+    expect(vi.mocked((await desaRepo()).daftarDesaSuperAdmin)).not.toHaveBeenCalled();
   });
 });

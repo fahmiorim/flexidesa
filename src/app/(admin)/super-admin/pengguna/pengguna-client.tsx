@@ -8,9 +8,9 @@ import { FormDialog } from "@/components/ui/form-dialog";
 import { FormField } from "@/components/ui/form-field";
 import { SecondaryText } from "@/components/ui/secondary-text";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { Cell, Row } from "@/features/multi-desa/presentation/platform-table";
 import type { HasilResetSandiDesa } from "@/features/multi-desa/application/pengguna-desa-use-cases";
 import type { HasilResetSandiPlatform } from "@/features/multi-desa/application/pengguna-platform-use-cases";
+import { Cell, Row } from "@/features/multi-desa/presentation/platform-table";
 import { createIdleActionState, successState, type ActionState } from "@/lib/action-state";
 import { formatTanggal } from "@/lib/format-tanggal";
 
@@ -93,14 +93,16 @@ function AksiBaris({
   labelNonaktif?: { disabled: boolean; title?: string };
 }) {
   return (
-    <>
+    <div className="flex min-w-60 flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
         <form
           action={statusAction}
           onSubmit={(event) => {
             if (
               pengguna.active &&
-              !window.confirm("Nonaktifkan akun ini? Pengguna tidak dapat masuk sampai akun diaktifkan kembali.")
+              !window.confirm(
+                "Nonaktifkan akun ini? Pengguna tidak dapat masuk sampai akun diaktifkan kembali.",
+              )
             ) {
               event.preventDefault();
             }
@@ -110,9 +112,10 @@ function AksiBaris({
           <input name="active" type="hidden" value={pengguna.active ? "false" : "true"} />
           <Button
             disabled={statusPending || labelNonaktif?.disabled}
+            size="sm"
             title={labelNonaktif?.title}
             type="submit"
-            variant="secondary"
+            variant={pengguna.active ? "danger" : "secondary"}
           >
             {statusPending ? "Menyimpan..." : pengguna.active ? "Nonaktifkan" : "Aktifkan"}
           </Button>
@@ -130,7 +133,7 @@ function AksiBaris({
           }}
         >
           <input name="id" type="hidden" value={pengguna.id} />
-          <Button disabled={resetPending} type="submit" variant="secondary">
+          <Button disabled={resetPending} size="sm" type="submit" variant="secondary">
             {resetPending ? "Mereset..." : "Reset sandi"}
           </Button>
         </form>
@@ -149,6 +152,7 @@ function AksiBaris({
           <input name="id" type="hidden" value={pengguna.id} />
           <Button
             disabled={cabutPending || pengguna.sesiAktif === 0}
+            size="sm"
             type="submit"
             variant="secondary"
           >
@@ -160,12 +164,15 @@ function AksiBaris({
       <Pesan state={resetState} />
       <Pesan state={cabutState} />
       {resetState.status === "success" ? (
-        <p aria-live="polite" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+        <p
+          aria-live="polite"
+          className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
+        >
           Sandi sementara untuk <strong>{resetState.data.username ?? resetState.data.email}</strong>
           : <code>{resetState.data.sandiSementara}</code>
         </p>
       ) : null}
-    </>
+    </div>
   );
 }
 
@@ -211,7 +218,7 @@ export function BarisPenggunaPlatform({
       <Cell>
         <LoginTerakhir nilai={pengguna.lastLoginAt} />
       </Cell>
-      <Cell>
+      <Cell className="align-top">
         <AksiBaris
           cabutAction={cabutAction}
           cabutPending={cabutPending}
@@ -272,7 +279,7 @@ export function BarisPenggunaDesa({ pengguna }: { pengguna: PenggunaDesaTampil }
       <Cell>
         <LoginTerakhir nilai={pengguna.lastLoginAt} />
       </Cell>
-      <Cell>
+      <Cell className="align-top">
         <AksiBaris
           cabutAction={cabutAction}
           cabutPending={cabutPending}

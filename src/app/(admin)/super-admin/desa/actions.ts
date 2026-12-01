@@ -41,17 +41,21 @@ function segarkan(): void {
   revalidatePath("/super-admin/desa");
 }
 
-/** Segarkan daftar, ringkasan, dan halaman detail desa yang bersangkutan. */
-function segarkanDesa(villageId: unknown): void {
+/**
+ * Segarkan daftar, ringkasan, dan semua halaman detail desa.
+ *
+ * Rute detail memakai slug (`/super-admin/desa/[slug]`), jadi revalidasi
+ * memakai pola rute dinamis — bukan id numerik per desa.
+ */
+function segarkanDesa(): void {
   segarkan();
-  const id = Number(villageId);
-  if (Number.isSafeInteger(id) && id > 0) revalidatePath(`/super-admin/desa/${id}`);
+  revalidatePath("/super-admin/desa/[slug]", "page");
 }
 
 export async function buatDesaAction(
-  _state: ActionState<{ id: number }>,
+  _state: ActionState<{ id: number; slug: string }>,
   formData: FormData,
-): Promise<ActionState<{ id: number }>> {
+): Promise<ActionState<{ id: number; slug: string }>> {
   try {
     await requireSuperAdmin();
     const konfirmasi = formData.get("adminPasswordConfirm");
@@ -87,7 +91,7 @@ export async function ubahStatusAction(
       active: formData.get("active"),
     });
 
-    segarkanDesa(formData.get("villageId"));
+    segarkanDesa();
     return successState(
       hasil.active
         ? "Desa diaktifkan kembali; masa tenggang retensi direset."
@@ -110,7 +114,7 @@ export async function ubahKuotaAction(
       kuotaMediaMb: formData.get("kuotaMediaMb") ?? "",
     });
 
-    segarkanDesa(formData.get("villageId"));
+    segarkanDesa();
     return successState(
       hasil.kuotaMediaMb === null
         ? "Kuota media dihapus (tanpa batas)."
@@ -135,7 +139,7 @@ export async function ubahProfilDesaAction(
       regency: formData.get("regency") ?? "",
     });
 
-    segarkanDesa(formData.get("villageId"));
+    segarkanDesa();
     return successState(`Profil desa diperbarui menjadi ${hasil.name}.`, hasil);
   } catch (error) {
     return toErrorState(error);
@@ -161,7 +165,7 @@ export async function gantiTemaDesaAction(
       templateId: formData.get("templateId"),
     });
 
-    segarkanDesa(formData.get("villageId"));
+    segarkanDesa();
     revalidatePath("/super-admin/tema");
     return successState(`Tema diterapkan ke desa #${hasil.villageId}.`, hasil);
   } catch (error) {
@@ -177,7 +181,7 @@ export async function resetAdminAction(
     await requireSuperAdmin();
     const hasil = await resetAksesAdminDesa(formData.get("villageId"));
 
-    segarkanDesa(formData.get("villageId"));
+    segarkanDesa();
     return successState(
       "Akses administrator desa direset. Sandi sementara hanya ditampilkan sekali ini.",
       hasil,
@@ -218,7 +222,7 @@ export async function masukSebagaiAdminAction(
  *
  * `masukSebagaiAdminAction` mengembalikan `ActionState` sehingga tidak bisa
  * dipakai langsung sebagai `action` form; dan form action inline TIDAK BOLEH
- * dipakai — ia gagal diserialisasi di produksi (500 di /super-admin/desa/[id],
+ * dipakai — ia gagal diserialisasi di produksi (500 di /super-admin/desa/[slug],
  * Des 2026) walau tidak menutup variabel apa pun. Pembungkus bernama di file
  * "use server" ini adalah satu-satunya pola yang benar, sama seperti
  * pembungkus void di Domain.
@@ -238,7 +242,7 @@ export async function eksporDataAction(
     await requireSuperAdmin();
     const hasil = await eksporDataDesa(formData.get("villageId"));
 
-    segarkanDesa(formData.get("villageId"));
+    segarkanDesa();
     return successState(
       `Ekspor selesai: ${formatNumber(hasil.jumlahBaris)} baris. Berkas ${hasil.berkas} (${formatNumber(hasil.ukuranByte)} byte), berlaku sampai ${formatTanggal(hasil.kedaluwarsaPada)}.`,
       hasil,

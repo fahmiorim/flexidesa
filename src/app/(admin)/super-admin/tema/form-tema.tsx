@@ -100,7 +100,11 @@ export function FormTema({
       className="grid gap-4"
       onSubmit={(event) => {
         if (mode === "ubah" && awal && version !== awal.version) {
-          if (!window.confirm(`Nomor versi berubah dari v${awal.version} menjadi v${version}. Simpan sebagai rilis baru? Tenant yang memakai tema ini perlu menerima distribusi pembaruan.`)) {
+          if (
+            !window.confirm(
+              `Nomor versi berubah dari v${awal.version} menjadi v${version}. Simpan sebagai rilis baru? Tenant yang memakai tema ini perlu menerima distribusi pembaruan.`,
+            )
+          ) {
             event.preventDefault();
           }
         }
@@ -112,7 +116,9 @@ export function FormTema({
         <div className="border-b border-slate-200 px-5 py-4">
           <div>
             <h2 className="font-semibold text-slate-900">Informasi dasar</h2>
-            <p className="mt-1 text-sm text-slate-500">Identitas tema yang tampil di katalog dan dipilih desa.</p>
+            <p className="mt-1 text-sm text-slate-500">
+              Identitas tema yang tampil di katalog dan dipilih desa.
+            </p>
           </div>
         </div>
         <div className="p-5 grid gap-4">
@@ -127,6 +133,7 @@ export function FormTema({
             />
             {mode === "baru" ? (
               <FormField
+                className="[&>option]:bg-white [&>option]:text-slate-900"
                 error={fieldErrors.slug?.[0] ?? fieldErrors.version?.[0]}
                 helpText="Hanya pasangan slug/versi yang sudah dikodekan di registry yang dapat diterbitkan."
                 kind="select"
@@ -154,6 +161,7 @@ export function FormTema({
               />
             )}
             <FormField
+              className="[&>option]:bg-white [&>option]:text-slate-900"
               defaultValue={awal?.category ?? "umum"}
               error={fieldErrors.category?.[0]}
               kind="select"
@@ -226,7 +234,9 @@ export function FormTema({
         <div className="border-b border-slate-200 px-5 py-4">
           <div>
             <h2 className="font-semibold text-slate-900">Token tampilan</h2>
-            <p className="mt-1 text-sm text-slate-500">Warna dan susunan bawaan tema; desa dapat menimpa opsi yang diizinkan.</p>
+            <p className="mt-1 text-sm text-slate-500">
+              Warna dan susunan bawaan tema; desa dapat menimpa opsi yang diizinkan.
+            </p>
           </div>
         </div>
         <div className="p-5 grid gap-4">
@@ -262,6 +272,7 @@ export function FormTema({
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <FormField
+              className="[&>option]:bg-white [&>option]:text-slate-900"
               kind="select"
               label="Font judul"
               name="fontHeading"
@@ -275,6 +286,7 @@ export function FormTema({
               value={tokens.fontHeading}
             />
             <FormField
+              className="[&>option]:bg-white [&>option]:text-slate-900"
               kind="select"
               label="Sudut kartu"
               name="radius"
@@ -289,6 +301,7 @@ export function FormTema({
               value={tokens.radius}
             />
             <FormField
+              className="[&>option]:bg-white [&>option]:text-slate-900"
               kind="select"
               label="Nuansa"
               name="style"
@@ -300,6 +313,7 @@ export function FormTema({
               value={tokens.style}
             />
             <FormField
+              className="[&>option]:bg-white [&>option]:text-slate-900"
               kind="select"
               label="Susunan halaman"
               name="layout"
@@ -354,12 +368,18 @@ export function FormTema({
       <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="p-5 grid gap-4">
           {state.status === "error" ? (
-            <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+            <p
+              className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+              role="alert"
+            >
               {state.message}
             </p>
           ) : null}
           {state.status === "success" ? (
-            <p className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800" role="status">
+            <p
+              className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800"
+              role="status"
+            >
               {state.message}
             </p>
           ) : null}

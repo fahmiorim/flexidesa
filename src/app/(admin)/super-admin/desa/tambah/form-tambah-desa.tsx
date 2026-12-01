@@ -25,14 +25,14 @@ export function FormTambahDesa({
   pilihan,
 }: {
   aksi: (
-    state: ActionState<{ id: number }>,
+    state: ActionState<{ id: number; slug: string }>,
     formData: FormData,
-  ) => Promise<ActionState<{ id: number }>>;
+  ) => Promise<ActionState<{ id: number; slug: string }>>;
   pilihan: readonly PilihanPaketBaru[];
 }) {
   const [state, formAction, pending] = useActionState(
     aksi,
-    createIdleActionState<{ id: number }>(),
+    createIdleActionState<{ id: number; slug: string }>(),
   );
 
   return (
@@ -51,7 +51,7 @@ export function FormTambahDesa({
           role="status"
         >
           {state.message}{" "}
-          <ButtonLink href={`/super-admin/desa/${state.data.id}`} variant="secondary">
+          <ButtonLink href={`/super-admin/desa/${state.data.slug}`} variant="secondary">
             Lihat desa
           </ButtonLink>
         </p>

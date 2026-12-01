@@ -9,11 +9,19 @@ import { FormField } from "@/components/ui/form-field";
 import { SecondaryText } from "@/components/ui/secondary-text";
 import { StatCard, StatGrid } from "@/components/ui/stat-card";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/features/multi-desa/presentation/platform-table";
 import { daftarBackupTerjadwal } from "@/features/multi-desa/application/backup-jadwal-use-cases";
 import { ambilInfoServer } from "@/features/multi-desa/application/info-server-use-cases";
 import { ambilKesehatanPlatform } from "@/features/multi-desa/application/kesehatan-platform-use-cases";
 import { daftarPemeriksaanDomain } from "@/features/multi-desa/application/pemantauan-domain-use-cases";
+import {
+  Cell,
+  HeaderCell,
+  Row,
+  Table,
+  TableScroll,
+  TBody,
+  THead,
+} from "@/features/multi-desa/presentation/platform-table";
 import { PlatformCard, PlatformPageHeader } from "@/features/multi-desa/presentation/platform-ui";
 import { MAX_RESTORE_BYTES } from "@/features/pengaturan/database/domain/database";
 import { formatTanggal } from "@/lib/format-tanggal";
@@ -152,7 +160,7 @@ export default async function SuperAdminSistemPage({
         description="Kondisi basis data, sertifikat SSL, DNS, dan kesiapan tenant. Angka SSL/DNS berasal dari cache pemeriksaan terakhir, bukan pemantauan waktu nyata."
         title="Kesehatan sistem"
       >
-        <StatGrid ariaLabel="Ringkasan kesehatan" columns={4}>
+        <StatGrid ariaLabel="Ringkasan kesehatan" className="mb-5" columns={4}>
           <StatCard
             label="Basis data"
             note={
@@ -231,7 +239,7 @@ export default async function SuperAdminSistemPage({
         description="Kondisi runtime proses server yang melayani platform saat ini. Angka dibaca langsung dari proses, bukan dari basis data."
         title="Server"
       >
-        <StatGrid ariaLabel="Info server" columns={4}>
+        <StatGrid ariaLabel="Info server" className="mb-5" columns={4}>
           <StatCard
             label="Memori server"
             note={`${angka.format(server.memori.persenTerpakai)}% terpakai · ${formatMemori(server.memori.bebasByte)} bebas`}
@@ -270,18 +278,22 @@ export default async function SuperAdminSistemPage({
 
       <PlatformCard
         description="Berkas berisi seluruh basis data platform, termasuk data semua desa. Simpan di tempat aman dan jangan dibagikan."
-        title="Backup"
+        title="Unduh backup"
       >
-        <p>Unduhan dibuat saat tautan dibuka dan tercatat pada audit trail platform.</p>
-        <div className="flex flex-wrap items-center gap-2">
+        <p className="text-sm text-slate-600">
+          Unduhan dibuat saat tautan dibuka dan tercatat pada audit trail platform.
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <ButtonLink href="/api/database/backup" variant="secondary">
             Unduh SQL.GZ
           </ButtonLink>
         </div>
-        <p className="text-xs text-slate-500">
+        <p className="mt-2 text-xs text-slate-500">
           Format SQL.GZ paling kecil dan paling cepat diunggah ke halaman restore di bawah.
         </p>
+      </PlatformCard>
 
+      <PlatformCard title="Restore basis data">
         <Alert variant="error">
           Perhatian: restore menimpa data berjalan untuk <strong>semua desa</strong>, bukan hanya
           satu tenant. Buat backup terbaru dan pastikan berkas berasal dari platform ini sebelum
@@ -290,7 +302,7 @@ export default async function SuperAdminSistemPage({
 
         <form
           action="/api/database/restore"
-          className="grid grid-cols-1 gap-4 md:grid-cols-2"
+          className="mt-4 grid grid-cols-1 gap-4"
           encType="multipart/form-data"
           method="post"
         >
@@ -300,7 +312,6 @@ export default async function SuperAdminSistemPage({
             checkbox wajib berada sebelum input berkas.
           */}
           <FormField
-            containerClassName="md:col-span-2"
             id="konfirmasi"
             kind="checkbox"
             label="Saya memahami restore mengganti seluruh basis data dan memengaruhi semua desa."
@@ -310,7 +321,6 @@ export default async function SuperAdminSistemPage({
           />
           <FormField
             accept=".sql,.sql.gz"
-            containerClassName="md:col-span-2"
             helpText={`Hanya .sql atau .sql.gz, maksimum ${batasMb} MB.`}
             id="berkas"
             kind="file"
@@ -329,16 +339,16 @@ export default async function SuperAdminSistemPage({
           </div>
         </form>
 
-        <p className="text-xs text-slate-500">
+        <p className="mt-4 text-xs text-slate-500">
           Berkas tanpa konfirmasi, berformat lain, atau melebihi batas ditolak server sebelum data
           diubah. Setelah restore, server memverifikasi tabel inti dan menulis audit trail.
         </p>
+      </PlatformCard>
 
-        <h3>Backup terjadwal</h3>
-        <p className="text-xs text-slate-500">
-          Backup otomatis harian ke storage/backups/ melalui systemd timer; berkas lebih tua dari 7
-          hari dihapus otomatis.
-        </p>
+      <PlatformCard
+        description="Backup otomatis harian ke storage/backups/ melalui systemd timer; berkas lebih tua dari 7 hari dihapus otomatis."
+        title="Backup terjadwal"
+      >
         {backup.length > 0 ? (
           <TableScroll>
             <Table>

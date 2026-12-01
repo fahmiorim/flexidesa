@@ -26,6 +26,8 @@ import { notFound } from "@/lib/errors";
 
 const idSchema = z.coerce.number().int().positive();
 
+const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug desa tidak valid.");
+
 export interface DetailTenant {
   desa: DesaSuperAdminRow;
   statusRetensi: ReturnType<typeof statusRetensi>;
@@ -44,16 +46,35 @@ export async function ambilDetailTenant(input: unknown): Promise<DetailTenant> {
   await requireSuperAdmin();
   const villageId = idSchema.parse(input);
 
-  const [desaList, domain, paketList, pengguna, audit] = await Promise.all([
-    daftarDesaSuperAdmin(),
+  const desa = (await daftarDesaSuperAdmin()).find((item) => item.id === villageId);
+  if (!desa) throw notFound("Tenant tidak ditemukan.");
+
+  return rakitDetailTenant(desa);
+}
+
+/**
+ * Varian slug untuk rute detail `/super-admin/desa/[slug]`: URL memakai slug
+ * desa yang mudah dibaca, bukan id numerik. Perakitan datanya sama persis
+ * dengan `ambilDetailTenant`.
+ */
+export async function ambilDetailTenantBerdasarkanSlug(input: unknown): Promise<DetailTenant> {
+  await requireSuperAdmin();
+  const slug = slugSchema.parse(input);
+
+  const desa = (await daftarDesaSuperAdmin()).find((item) => item.slug === slug);
+  if (!desa) throw notFound("Tenant tidak ditemukan.");
+
+  return rakitDetailTenant(desa);
+}
+
+async function rakitDetailTenant(desa: DesaSuperAdminRow): Promise<DetailTenant> {
+  const villageId = desa.id;
+  const [domain, paketList, pengguna, audit] = await Promise.all([
     daftarSemuaDomain(),
     daftarPenetapanPaketPlatform(),
     daftarPenggunaSatuDesa(villageId),
     ambilAuditPlatform({ desa: String(villageId), page: 1 }),
   ]);
-
-  const desa = desaList.find((item) => item.id === villageId);
-  if (!desa) throw notFound("Tenant tidak ditemukan.");
 
   const paket = paketList.find((item) => item.villageId === villageId);
 

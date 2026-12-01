@@ -55,7 +55,7 @@ export async function daftarDesaSuperAdmin(): Promise<DesaSuperAdminRow[]> {
  * Validasi Zod di sini (bukan hanya di komponen) karena Server Action dapat
  * dipanggil langsung tanpa melewati UI.
  */
-export async function buatDesaBaru(input: unknown): Promise<{ id: number }> {
+export async function buatDesaBaru(input: unknown): Promise<{ id: number; slug: string }> {
   const user = await requireSuperAdmin();
   const parsed = desaBaruSchema.parse(input);
   const hasil = await provisionDesa(parsed);
@@ -79,5 +79,5 @@ export async function buatDesaBaru(input: unknown): Promise<{ id: number }> {
     },
   });
 
-  return { id: hasil.id };
+  return { id: hasil.id, slug: hasil.slug };
 }
