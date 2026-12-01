@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { Button } from "@/components/ui/button";
+import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { DialogHapus } from "@/components/ui/dialog-hapus";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FormDialog } from "@/components/ui/form-dialog";
@@ -109,9 +109,12 @@ export default async function SuperAdminDomainPage() {
 
       <div className="flex flex-wrap items-center gap-2">
         <form action={periksaSemuaDomainFormAction}>
-          <Button type="submit" variant="secondary">
+          <ConfirmSubmit
+            message="Periksa DNS dan SSL seluruh domain terdaftar? Proses ini dapat memerlukan waktu."
+            variant="secondary"
+          >
             Periksa semua
-          </Button>
+          </ConfirmSubmit>
         </form>
         <FormDialog
           aksi={tambahDomainAction}
@@ -210,9 +213,13 @@ export default async function SuperAdminDomainPage() {
                           <>
                             <form action={jadikanUtamaFormAction.bind(null, row.villageId)}>
                               <input name="domainId" type="hidden" value={row.id} />
-                              <Button size="sm" type="submit" variant="ghost">
+                              <ConfirmSubmit
+                                message={`Jadikan ${row.domain} sebagai domain utama ${row.villageName}? Domain utama saat ini akan menjadi alias.`}
+                                size="sm"
+                                variant="ghost"
+                              >
                                 Jadikan utama
-                              </Button>
+                              </ConfirmSubmit>
                             </form>
                             <DialogHapus
                               aksi={hapusDomainAction.bind(null, row.villageId)}
