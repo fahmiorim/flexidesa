@@ -21,8 +21,8 @@ export function ResetAksesAdmin({
   villageId,
   aksi,
   nonaktif = false,
-  className = "tenant-inline-form",
-  formClassName,
+  className = "grid gap-3",
+  formClassName = "grid gap-2",
 }: {
   villageId: number;
   aksi: (
@@ -40,21 +40,29 @@ export function ResetAksesAdmin({
 
   return (
     <div className={className}>
-      <form action={formAction} className={formClassName}>
+      <form
+        action={formAction}
+        className={formClassName}
+        onSubmit={(event) => {
+          if (!window.confirm("Reset akses administrator desa? Sandi sementara baru akan dibuat dan sandi lama tidak berlaku lagi.")) {
+            event.preventDefault();
+          }
+        }}
+      >
         <input type="hidden" name="villageId" value={villageId} />
-        <button className="button button-secondary" type="submit" disabled={pending || nonaktif}>
+        <button className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50" type="submit" disabled={pending || nonaktif}>
           {pending ? "Mereset..." : "Reset akses admin"}
         </button>
-        <span className="form-help">Sandi sementara ditampilkan sekali setelah reset.</span>
+        <span className="text-xs text-slate-500">Sandi sementara ditampilkan sekali setelah reset.</span>
       </form>
       {state.status === "success" ? (
-        <p className="tenant-secret" aria-live="polite">
+        <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" aria-live="polite">
           Sandi sementara untuk <strong>{state.data.username ?? state.data.email}</strong>:{" "}
           <code>{state.data.sandiSementara}</code>
         </p>
       ) : null}
       {state.status === "error" ? (
-        <span aria-live="polite" className="form-error">
+        <span aria-live="polite" className="text-sm font-medium text-red-600">
           {state.message}
         </span>
       ) : null}
