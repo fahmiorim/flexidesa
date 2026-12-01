@@ -9,6 +9,7 @@ import {
   cabutSesiPenggunaDesa as cabutSesiRepo,
   getPenggunaDesa,
   hitungPenggunaDesa,
+  hitungTotalPenggunaDesa,
   listPenggunaDesa,
   resetSandiPenggunaDesa as resetSandiRepo,
   setStatusPenggunaDesa,
@@ -56,6 +57,28 @@ export async function daftarPenggunaDesa(input: unknown = {}): Promise<PenggunaD
   if (parsed.aktif === "nonaktif") filter.aktif = false;
 
   return listPenggunaDesa(filter);
+}
+
+/** Direktori pengguna desa berhalaman, dengan jumlah total sesuai filter. */
+export async function daftarPenggunaDesaTerpaginasi(input: unknown = {}): Promise<{
+  rows: PenggunaDesaRow[];
+  total: number;
+}> {
+  await requireSuperAdmin();
+  const schema = filterSchema.extend({
+    page: z.coerce.number().int().min(1).max(100_000).default(1),
+  });
+  const parsed = schema.parse(input);
+  const filter: FilterPenggunaDesa = { q: parsed.q, villageId: parsed.villageId };
+  if (parsed.aktif === "aktif") filter.aktif = true;
+  if (parsed.aktif === "nonaktif") filter.aktif = false;
+  const limit = 25;
+  const offset = (parsed.page - 1) * limit;
+  const [rows, total] = await Promise.all([
+    listPenggunaDesa({ ...filter, limit, offset }),
+    hitungTotalPenggunaDesa(filter),
+  ]);
+  return { rows, total };
 }
 
 /** Akun desa milik satu tenant (tab Pengguna pada detail tenant). */
