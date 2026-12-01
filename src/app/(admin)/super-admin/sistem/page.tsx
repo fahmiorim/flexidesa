@@ -187,7 +187,7 @@ export default async function SuperAdminSistemPage({
           />
         </StatGrid>
 
-        <p className="form-help">
+        <p className="text-xs text-slate-500">
           Pemeriksaan SSL/DNS terakhir:{" "}
           {terakhir ? formatTanggal(terakhir) : "Belum pernah diperiksa"}
         </p>
@@ -278,7 +278,7 @@ export default async function SuperAdminSistemPage({
             Unduh SQL.GZ
           </ButtonLink>
         </div>
-        <p className="form-help">
+        <p className="text-xs text-slate-500">
           Format SQL.GZ paling kecil dan paling cepat diunggah ke halaman restore di bawah.
         </p>
 
@@ -290,7 +290,7 @@ export default async function SuperAdminSistemPage({
 
         <form
           action="/api/database/restore"
-          className="ui-form-grid"
+          className="grid grid-cols-1 gap-4 md:grid-cols-2"
           encType="multipart/form-data"
           method="post"
         >
@@ -328,13 +328,13 @@ export default async function SuperAdminSistemPage({
           </div>
         </form>
 
-        <p className="form-help">
+        <p className="text-xs text-slate-500">
           Berkas tanpa konfirmasi, berformat lain, atau melebihi batas ditolak server sebelum data
           diubah. Setelah restore, server memverifikasi tabel inti dan menulis audit trail.
         </p>
 
         <h3>Backup terjadwal</h3>
-        <p className="form-help">
+        <p className="text-xs text-slate-500">
           Backup otomatis harian ke storage/backups/ melalui systemd timer; berkas lebih tua dari 7
           hari dihapus otomatis.
         </p>
