@@ -1,7 +1,10 @@
+import { headers } from "next/headers";
 import { Fragment } from "react";
 
+import { hostPlatform } from "@/features/info-desa/desa/application/platform-host";
 import { getIdentitasFromRequest } from "@/features/info-desa/desa/application/resolve-village";
 import { getStatistikDesa } from "@/features/info-desa/desa/application/statistik-desa";
+import { adalahHostPlatform } from "@/features/info-desa/desa/domain/host";
 import {
   daftarAlbumGaleri,
   daftarBerita,
@@ -26,6 +29,7 @@ import { BeritaPengumuman } from "./bagian-konten";
 import { BannerIdm, TautanTerkait } from "./bagian-layanan";
 import { ProfilDanGaleri } from "./bagian-profil";
 import { AksesCepat, SambutanStatistik } from "./bagian-statistik";
+import { PlatformLanding } from "./platform-landing";
 import styles from "./public-home.module.css";
 import { PublicSiteFooter, PublicSiteHeader } from "./public-site-layout";
 
@@ -55,6 +59,8 @@ function locationLabel(desa: {
 }
 
 export default async function PublicHomePage() {
+  if (adalahHostPlatform((await headers()).get("host"), hostPlatform)) return <PlatformLanding />;
+
   const desa = await getIdentitasFromRequest();
   const [
     pengaturan,
