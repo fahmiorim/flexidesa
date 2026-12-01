@@ -125,16 +125,16 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
           >
             <input type="hidden" name="villageId" value={villageId} />
             <label className="form-field">
-              <span className="form-label">Nama desa</span>
-              <input className="form-input" defaultValue={desa.name ?? ""} name="name" required />
+              <span className="text-sm font-medium text-slate-700">Nama desa</span>
+              <input className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" defaultValue={desa.name ?? ""} name="name" required />
             </label>
             <label className="form-field">
-              <span className="form-label">Kecamatan</span>
-              <input className="form-input" defaultValue={desa.district ?? ""} name="district" />
+              <span className="text-sm font-medium text-slate-700">Kecamatan</span>
+              <input className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" defaultValue={desa.district ?? ""} name="district" />
             </label>
             <label className="form-field">
-              <span className="form-label">Kabupaten</span>
-              <input className="form-input" defaultValue={desa.regency ?? ""} name="regency" />
+              <span className="text-sm font-medium text-slate-700">Kabupaten</span>
+              <input className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" defaultValue={desa.regency ?? ""} name="regency" />
             </label>
           </DialogFormTenant>
           {temaTerbit.length > 0 ? (
@@ -152,9 +152,9 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             >
               <input type="hidden" name="villageId" value={villageId} />
               <label className="form-field">
-                <span className="form-label">Tema</span>
+                <span className="text-sm font-medium text-slate-700">Tema</span>
                 <select
-                  className="form-input"
+                  className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
                   defaultValue={temaAktif ? String(temaAktif.id) : ""}
                   name="templateId"
                   required
@@ -171,7 +171,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
               </label>
             </DialogFormTenant>
           ) : (
-            <p className="form-help">Belum ada tema terbit yang dapat diterapkan.</p>
+            <p className="text-xs text-slate-500">Belum ada tema terbit yang dapat diterapkan.</p>
           )}
         </div>
       </PlatformCard>
@@ -197,8 +197,8 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             >
               <input type="hidden" name="villageId" value={villageId} />
               <label className="form-field">
-                <span className="form-label">Status desa</span>
-                <select className="form-input" defaultValue={String(desa.active)} name="active">
+                <span className="text-sm font-medium text-slate-700">Status desa</span>
+                <select className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" defaultValue={String(desa.active)} name="active">
                   <option value="true">Aktif</option>
                   <option value="false">Nonaktif</option>
                 </select>
@@ -214,9 +214,9 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             >
               <input type="hidden" name="villageId" value={villageId} />
               <label className="form-field">
-                <span className="form-label">Kuota media (MB)</span>
+                <span className="text-sm font-medium text-slate-700">Kuota media (MB)</span>
                 <input
-                  className="form-input"
+                  className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
                   defaultValue={desa.kuotaMediaMb ?? ""}
                   min={1}
                   name="kuotaMediaMb"
@@ -238,7 +238,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             >
               Masuk sebagai admin desa
             </ConfirmSubmit>
-            <span className="form-help">
+            <span className="text-xs text-slate-500">
               Dipakai untuk membantu desa dari dalam akun administratornya.
             </span>
           </form>
@@ -254,7 +254,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
         title="Domain"
       >
         {domain.length === 0 ? (
-          <p className="form-help">Desa ini belum punya domain alias.</p>
+          <p className="text-xs text-slate-500">Desa ini belum punya domain alias.</p>
         ) : (
           <TableScroll>
             <Table>
@@ -294,7 +294,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
         title="Pengguna desa"
       >
         {pengguna.length === 0 ? (
-          <p className="form-help">Desa ini belum punya pengguna.</p>
+          <p className="text-xs text-slate-500">Desa ini belum punya pengguna.</p>
         ) : (
           <TableScroll>
             <Table>
@@ -349,7 +349,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
           </DefinitionList>
 
           <h4>Ekspor data</h4>
-          <p className="form-help">
+          <p className="text-xs text-slate-500">
             Ekspor wajib dibuat sebelum purge dan berlaku 30 hari. Berkas tidak memuat sandi atau
             token.
           </p>
@@ -367,7 +367,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
           </DialogFormTenant>
 
           <h4>Purge permanen</h4>
-          <p className="form-help">
+          <p className="text-xs text-slate-500">
             Menghapus seluruh data desa dan media. Yang tersisa hanya tombstone desa/domain,
             statistik agregat, catatan ekspor, dan audit log. Tindakan ini tidak dapat dibatalkan.
           </p>
@@ -377,7 +377,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
               {lifecycle.purgedAt ? ` pada ${formatTanggal(lifecycle.purgedAt)}` : ""}.
             </p>
           ) : alasanPurge ? (
-            <p className="form-help">{alasanPurge}</p>
+            <p className="text-xs text-slate-500">{alasanPurge}</p>
           ) : (
             <DialogFormTenant
               aksi={purgeAction}
@@ -397,10 +397,10 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             >
               <input type="hidden" name="villageId" value={villageId} />
               <label className="form-field">
-                <span className="form-label">Ketik slug desa: {desa.slug ?? "—"}</span>
+                <span className="text-sm font-medium text-slate-700">Ketik slug desa: {desa.slug ?? "—"}</span>
                 <input
                   autoComplete="off"
-                  className="form-input"
+                  className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
                   name="konfirmasi"
                   placeholder={desa.slug ?? ""}
                   required
@@ -419,7 +419,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
           title="Aktivitas terakhir"
         >
           {audit.rows.length === 0 ? (
-            <p className="form-help">Belum ada aktivitas tercatat untuk desa ini.</p>
+            <p className="text-xs text-slate-500">Belum ada aktivitas tercatat untuk desa ini.</p>
           ) : (
             <TableScroll>
               <Table>
