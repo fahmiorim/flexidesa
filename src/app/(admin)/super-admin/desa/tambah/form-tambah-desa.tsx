@@ -36,7 +36,7 @@ export function FormTambahDesa({
   );
 
   return (
-    <form action={formAction} className="form-stack">
+    <form action={formAction} className="grid gap-4">
       {state.status === "error" ? (
         <p className="alert alert-error" role="alert">
           {state.message}
