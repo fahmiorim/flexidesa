@@ -66,7 +66,7 @@ export function DialogHapus({
       label={label}
       labelAksi="Ya, hapus"
     >
-      <form action={formAction} className="platform-dialog-form">
+      <form action={formAction} className="grid gap-4 p-5">
         <input name="id" type="hidden" value={id} />
         {state.status === "error" ? (
           <p className="alert alert-error" role="alert">
@@ -107,7 +107,7 @@ export function DialogHapusForm({
       labelAksi={aksiLabel}
       varian={varian}
     >
-      <form action={aksi} className="platform-dialog-form">
+      <form action={aksi} className="grid gap-4 p-5">
         {id === undefined ? null : <input name="id" type="hidden" value={id} />}
         {Object.entries(hidden ?? {}).map(([nama, nilai]) => (
           <input key={nama} name={nama} type="hidden" value={nilai} />
@@ -150,20 +150,20 @@ function KonfirmasiHapus({
 
       <dialog
         aria-labelledby={`${dialogId}-judul`}
-        className="platform-dialog"
+        className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-xl border border-slate-200 bg-white p-0 shadow-xl backdrop:bg-slate-950/40"
         ref={dialogRef}
         onClick={(event) => {
           if (event.target === dialogRef.current) tutupDialog(dialogRef.current);
         }}
       >
-        <div className="platform-dialog-head">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
           <div>
             <h2 id={`${dialogId}-judul`}>{judul}</h2>
             <p>{keterangan}</p>
           </div>
           <button
             aria-label="Tutup dialog"
-            className="platform-dialog-close"
+            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
             onClick={() => tutupDialog(dialogRef.current)}
             type="button"
           >
@@ -190,7 +190,7 @@ function TombolAksi({
   const loading = pending ?? status.pending;
 
   return (
-    <div className="platform-dialog-actions">
+    <div className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
       <Button onClick={onBatal} type="button" variant="secondary">
         Batal
       </Button>
