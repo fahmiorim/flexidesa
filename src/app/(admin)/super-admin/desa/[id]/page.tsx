@@ -114,7 +114,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
           <DefinitionItem label="Jenis surat">{formatNumber(desa.jenisSurat)}</DefinitionItem>
           <DefinitionItem label="Terdaftar">{formatTanggal(desa.createdAt)}</DefinitionItem>
         </DefinitionList>
-        <div className="platform-dialog-actions">
+        <div className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
           <DialogFormTenant
             aksi={ubahProfilDesaAction}
             deskripsi="Nama, kecamatan, dan kabupaten desa. Slug, kode desa, dan domain tidak diubah di sini."
@@ -124,15 +124,15 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             stateAwal={createIdleActionState<{ name: string }>()}
           >
             <input type="hidden" name="villageId" value={villageId} />
-            <label className="form-field">
+            <label className="grid gap-1.5">
               <span className="text-sm font-medium text-slate-700">Nama desa</span>
               <input className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" defaultValue={desa.name ?? ""} name="name" required />
             </label>
-            <label className="form-field">
+            <label className="grid gap-1.5">
               <span className="text-sm font-medium text-slate-700">Kecamatan</span>
               <input className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" defaultValue={desa.district ?? ""} name="district" />
             </label>
-            <label className="form-field">
+            <label className="grid gap-1.5">
               <span className="text-sm font-medium text-slate-700">Kabupaten</span>
               <input className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" defaultValue={desa.regency ?? ""} name="regency" />
             </label>
@@ -151,7 +151,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
               stateAwal={createIdleActionState<{ villageId: number; templateId: number }>()}
             >
               <input type="hidden" name="villageId" value={villageId} />
-              <label className="form-field">
+              <label className="grid gap-1.5">
                 <span className="text-sm font-medium text-slate-700">Tema</span>
                 <select
                   className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
@@ -186,7 +186,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
               {desa.kuotaMediaMb === null ? "Tanpa batas" : `${formatNumber(desa.kuotaMediaMb)} MB`}
             </DefinitionItem>
           </DefinitionList>
-          <div className="platform-dialog-actions">
+          <div className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
             <DialogFormTenant
               aksi={ubahStatusAction}
               deskripsi="Menonaktifkan desa memulai masa tenggang retensi 90 hari; mengaktifkan kembali meresetnya."
@@ -196,7 +196,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
               stateAwal={createIdleActionState<{ active: boolean }>()}
             >
               <input type="hidden" name="villageId" value={villageId} />
-              <label className="form-field">
+              <label className="grid gap-1.5">
                 <span className="text-sm font-medium text-slate-700">Status desa</span>
                 <select className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100" defaultValue={String(desa.active)} name="active">
                   <option value="true">Aktif</option>
@@ -213,7 +213,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
               stateAwal={createIdleActionState<{ kuotaMediaMb: number | null }>()}
             >
               <input type="hidden" name="villageId" value={villageId} />
-              <label className="form-field">
+              <label className="grid gap-1.5">
                 <span className="text-sm font-medium text-slate-700">Kuota media (MB)</span>
                 <input
                   className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
@@ -372,7 +372,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             statistik agregat, catatan ekspor, dan audit log. Tindakan ini tidak dapat dibatalkan.
           </p>
           {lifecycle.status === "sudah-purge" ? (
-            <p className="alert alert-info" role="status">
+            <p className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800" role="status">
               Data desa ini sudah di-purge
               {lifecycle.purgedAt ? ` pada ${formatTanggal(lifecycle.purgedAt)}` : ""}.
             </p>
@@ -396,7 +396,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
               tutupSetelahSukses={false}
             >
               <input type="hidden" name="villageId" value={villageId} />
-              <label className="form-field">
+              <label className="grid gap-1.5">
                 <span className="text-sm font-medium text-slate-700">Ketik slug desa: {desa.slug ?? "—"}</span>
                 <input
                   autoComplete="off"
