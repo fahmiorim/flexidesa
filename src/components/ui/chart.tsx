@@ -33,10 +33,10 @@ export function TrendChart({ points }: { points: readonly TitikGaris[] }) {
   const terakhir = points[points.length - 1];
 
   return (
-    <figure className="ui-chart">
+    <figure className="w-full min-w-0">
       <svg
         aria-hidden="true"
-        className="ui-chart-plot"
+        className="h-36 w-full"
         preserveAspectRatio="none"
         viewBox={`0 0 ${lebar} ${tinggi}`}
       >
@@ -80,7 +80,7 @@ export function TrendChart({ points }: { points: readonly TitikGaris[] }) {
           />
         ))}
       </svg>
-      <div aria-hidden="true" className="ui-chart-axis">
+      <div aria-hidden="true" className="mt-2 flex justify-between gap-2 text-xs text-slate-500">
         {points.map((titik) => (
           <span key={titik.kunci}>{titik.label}</span>
         ))}
@@ -142,28 +142,28 @@ export function DonutChart({
   if (items.length === 0 || total <= 0) return <>{kosong}</>;
 
   return (
-    <div className="ui-chart-donut-layout">
+    <div className="flex flex-col items-center gap-5 sm:flex-row">
       <div
         aria-label={`Sebaran dari ${total} data dalam ${items.length} kelompok`}
-        className="ui-chart-donut"
+        className="flex h-40 w-40 shrink-0 items-center justify-center rounded-full"
         role="img"
         style={{ background: `conic-gradient(${segmenDonat(items, total).join(", ")})` }}
       >
-        <div className="ui-chart-donut-center">
-          <strong>{centerValue}</strong>
-          <span>{centerLabel}</span>
+        <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full bg-white text-center">
+          <strong className="text-xl font-bold text-slate-900">{centerValue}</strong>
+          <span className="text-xs text-slate-500">{centerLabel}</span>
         </div>
       </div>
-      <ul className="ui-chart-legend">
+      <ul className="w-full space-y-3">
         {items.map((item, index) => (
           <li key={`${item.label}-${index}`}>
             <span
               aria-hidden="true"
-              className="ui-chart-dot"
+              className="mr-2 inline-block h-2.5 w-2.5 rounded-full"
               style={{ background: warnaDistribusi(item.label, index) }}
             />
-            <span className="ui-chart-legend-label">{item.label}</span>
-            <span className="ui-chart-legend-value">
+            <span className="text-sm text-slate-600">{item.label}</span>
+            <span className="ml-auto text-sm font-semibold tabular-nums text-slate-800">
               {item.persentase}% · {item.value}
             </span>
           </li>
@@ -183,21 +183,21 @@ export function BarList({
   labelKosong: string;
   satuan?: string;
 }) {
-  if (items.length === 0) return <p className="ui-chart-catatan">{labelKosong}</p>;
+  if (items.length === 0) return <p className="text-sm text-slate-500">{labelKosong}</p>;
 
   return (
-    <ul className="ui-chart-bars">
+    <ul className="space-y-4">
       {items.map((item, index) => (
         <li key={`${item.label}-${index}`}>
-          <div className="ui-chart-bar-meta">
-            <span>{item.label}</span>
+          <div className="mb-1 flex items-center justify-between gap-3 text-sm">
+            <span className="text-sm text-slate-600">{item.label}</span>
             <strong>
-              {item.value} {satuan} <small>({item.persentase}%)</small>
+              {item.value} {satuan} <small className="text-xs font-normal text-slate-500">({item.persentase}%)</small>
             </strong>
           </div>
-          <span aria-hidden="true" className="ui-chart-bar-track">
+          <span aria-hidden="true" className="block h-2 overflow-hidden rounded-full bg-slate-100">
             <span
-              className="ui-chart-bar-fill"
+              className="block h-full rounded-full"
               style={{
                 width: `${item.persentase}%`,
                 background: WARNA_DISTRIBUSI[index % WARNA_DISTRIBUSI.length],
