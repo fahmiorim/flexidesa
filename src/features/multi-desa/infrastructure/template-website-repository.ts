@@ -5,6 +5,7 @@ import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { theme, villages, websiteTemplates, websiteTemplateVersions } from "@/db/schema";
 import {
+  TOKEN_TEMPLATE_BAWAAN,
   tokenTemplateSchema,
   type StatusTemplate,
   type TokenTemplate,
@@ -51,21 +52,7 @@ function parseTokens(value: string): TokenTemplate {
     return tokenTemplateSchema.parse(JSON.parse(value));
   } catch {
     // Baris lama yang rusak tidak boleh membuat seluruh katalog gagal dibuka.
-    return {
-      primary: "#2563eb",
-      secondary: "#1e40af",
-      accent: "#f59e0b",
-      background: "#f8fafc",
-      surface: "#ffffff",
-      text: "#0f172a",
-      fontHeading: "sans",
-      radius: "sedang",
-      style: "terang",
-      layout: "klasik",
-      judulHero: "",
-      subHero: "",
-      taglineFooter: "",
-    };
+    return TOKEN_TEMPLATE_BAWAAN;
   }
 }
 
@@ -260,14 +247,20 @@ export async function terapkanTemplateKeDesaRepo(
     // Serialisasi pergantian tema per tenant. Lock baris induk desa agar dua
     // request bersamaan tidak sama-sama membaca tema aktif lama lalu
     // meninggalkan dua baris aktif.
-    await tx.select({ id: villages.id }).from(villages).where(eq(villages.id, villageId)).for("update");
+    await tx
+      .select({ id: villages.id })
+      .from(villages)
+      .where(eq(villages.id, villageId))
+      .for("update");
     const [currentActive] = await tx
       .select({ id: theme.id, slug: theme.slug, opsi: theme.opsi })
       .from(theme)
       .where(and(eq(theme.villageId, villageId), eq(theme.aktif, true)))
       .limit(1);
     if ((currentActive?.id ?? null) !== expectedActiveThemeId) {
-      throw conflict("Tema desa berubah sebelum template diterapkan. Muat ulang halaman lalu coba lagi.");
+      throw conflict(
+        "Tema desa berubah sebelum template diterapkan. Muat ulang halaman lalu coba lagi.",
+      );
     }
     await tx.update(theme).set({ aktif: false }).where(eq(theme.villageId, villageId));
     const [same] = await tx
@@ -438,7 +431,13 @@ export async function opsiTemaTenant(
 ): Promise<{ id: number; villageId: number; slug: string; versi: string; opsi: string | null }[]> {
   if (villageIds.length === 0) return [];
   return db
-    .select({ id: theme.id, villageId: theme.villageId, slug: theme.slug, versi: theme.versi, opsi: theme.opsi })
+    .select({
+      id: theme.id,
+      villageId: theme.villageId,
+      slug: theme.slug,
+      versi: theme.versi,
+      opsi: theme.opsi,
+    })
     .from(theme)
     .where(and(eq(theme.aktif, true), inArray(theme.villageId, villageIds)));
 }

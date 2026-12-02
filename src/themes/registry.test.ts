@@ -133,11 +133,18 @@ describe("registry tema", () => {
     expect(samudra.find((o) => o.key === "warna_dasar")?.default).toBe("#0e7a6d");
   });
 
-  it("config cakrawala 7 key, arunika 2 key", () => {
+  it("config cakrawala 7 key, arunika 7 key", () => {
     const cakrawala = parseConfigOpsi(configCakrawala);
     const arunika = parseConfigOpsi(configArunika);
     expect(cakrawala).toHaveLength(7);
-    expect(arunika).toHaveLength(2);
+    expect(arunika).toHaveLength(7);
+    expect(arunika.map((o) => o.key)).toEqual(cakrawala.map((o) => o.key));
+    expect(arunika.find((o) => o.key === "warna_dasar")?.default).toBe("#7c3aed");
+    // Default toggle Arunika mempertahankan tampilan saat ini: jam dan
+    // statistik mati, pintasan masuk hidup (sesuai default `opsiYa`).
+    expect(arunika.find((o) => o.key === "jam")?.default).toBe("0");
+    expect(arunika.find((o) => o.key === "statistik_desa")?.default).toBe("0");
+    expect(arunika.find((o) => o.key === "pintasan_masuk")?.default).toBe("1");
     expect(cakrawala.map((o) => o.key)).toEqual(
       expect.arrayContaining([
         "warna_dasar",

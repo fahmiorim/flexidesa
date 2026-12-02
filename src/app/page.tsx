@@ -30,7 +30,6 @@ import { BannerIdm, TautanTerkait } from "./bagian-layanan";
 import { ProfilDanGaleri } from "./bagian-profil";
 import { AksesCepat, SambutanStatistik } from "./bagian-statistik";
 import { PlatformLanding } from "./platform-landing";
-import styles from "./public-home.module.css";
 import { PublicSiteFooter, PublicSiteHeader } from "./public-site-layout";
 
 export const dynamic = "force-dynamic";
@@ -226,7 +225,7 @@ export default async function PublicHomePage() {
 
   return (
     <main
-      className={styles.site}
+      className="site min-h-screen overflow-hidden bg-(--public-background) text-(--public-text)"
       data-tema={tema?.slug}
       data-gelap={tema?.style === "gelap" ? "ya" : undefined}
       data-varian={varian}
@@ -259,7 +258,7 @@ export default async function PublicHomePage() {
         heroData={heroTema}
         berandaData={berandaTema}
       >
-        <div className={styles.container}>
+        <div className="mx-auto w-[min(1180px,calc(100%_-_40px))]">
           {URUTAN_BAGIAN[varian].map((kunci) => (
             <Fragment key={kunci}>{bagian[kunci]}</Fragment>
           ))}

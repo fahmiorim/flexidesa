@@ -4,8 +4,6 @@ import type { daftarLembagaPublik } from "@/features/info-desa/pemerintahan/appl
 import type { daftarPerangkatPublik } from "@/features/info-desa/publik/application/konten-publik";
 import { mediaUrl } from "@/lib/media-url";
 
-import styles from "./pemerintahan.module.css";
-
 export type PerangkatPemerintahan = Awaited<ReturnType<typeof daftarPerangkatPublik>>[number];
 export type LembagaPemerintahan = Awaited<ReturnType<typeof daftarLembagaPublik>>[number];
 
@@ -42,31 +40,36 @@ export const fungsiUtama = [
   {
     title: "Kepala Desa",
     icon: "⚑",
-    iconClass: styles.functionIcon_purple,
+    iconClass:
+      "grid h-[34px] w-[34px] place-items-center rounded-full bg-violet-100 text-[21px] font-black text-violet-700",
     text: "Memimpin penyelenggaraan pemerintahan desa dan bertanggung jawab atas pelaksanaan pembangunan serta pelayanan masyarakat.",
   },
   {
     title: "Sekretaris Desa",
     icon: "▱",
-    iconClass: styles.functionIcon_blue,
+    iconClass:
+      "grid h-[34px] w-[34px] place-items-center rounded-full bg-blue-100 text-[21px] font-black text-blue-600",
     text: "Mengoordinasikan administrasi pemerintahan desa, tata usaha, perencanaan, dan pelaporan.",
   },
   {
     title: "Kaur",
     icon: "♧",
-    iconClass: styles.functionIcon_green,
+    iconClass:
+      "grid h-[34px] w-[34px] place-items-center rounded-full bg-emerald-100 text-[21px] font-black text-emerald-600",
     text: "Membantu urusan administrasi sesuai bidang, termasuk tata usaha, keuangan, dan perencanaan.",
   },
   {
     title: "Kasi",
     icon: "⚙",
-    iconClass: styles.functionIcon_orange,
+    iconClass:
+      "grid h-[34px] w-[34px] place-items-center rounded-full bg-orange-100 text-[21px] font-black text-orange-500",
     text: "Membantu pelaksanaan urusan pemerintahan, kesejahteraan, dan pelayanan masyarakat.",
   },
   {
     title: "BPD",
     icon: "♧",
-    iconClass: styles.functionIcon_purple,
+    iconClass:
+      "grid h-[34px] w-[34px] place-items-center rounded-full bg-violet-100 text-[21px] font-black text-violet-700",
     text: "Menampung dan menyalurkan aspirasi masyarakat serta menjalankan fungsi permusyawaratan desa.",
   },
 ];
@@ -91,6 +94,7 @@ export function FotoPerangkat({
           fill
           unoptimized
           sizes="(max-width:700px) 30vw, 100px"
+          className="object-cover object-top"
         />
       ) : (
         <span>{item.nama.slice(0, 1).toUpperCase()}</span>

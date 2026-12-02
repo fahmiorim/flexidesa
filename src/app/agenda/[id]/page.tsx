@@ -12,7 +12,6 @@ import { plainText } from "@/lib/plain-text";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
 import { PublicThemeSurface } from "../../public-theme-surface";
-import styles from "./detail-agenda.module.css";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ id: string }> };
@@ -56,125 +55,186 @@ export default async function DetailAgendaPage({ params }: Props) {
         : "Selesai";
   const statusClass =
     item.status === "rencana"
-      ? styles.plan
+      ? "inline-flex rounded-[20px] bg-green-100 px-[9px] py-[5px] text-[10px] font-black text-green-800"
       : item.status === "berlangsung"
-        ? styles.live
-        : styles.done;
+        ? "inline-flex rounded-[20px] bg-sky-100 px-[9px] py-[5px] text-[10px] font-black text-sky-800"
+        : "inline-flex rounded-[20px] bg-slate-200 px-[9px] py-[5px] text-[10px] font-black text-slate-600";
   return (
-    <main className={styles.site} data-tema={tema?.slug}>
+    <main
+      className="site min-h-screen bg-(--public-background) text-(--public-text)"
+      data-tema={tema?.slug}
+    >
       <PublicSiteHeader desa={desa} location={location} logoUrl={logoUrl} activePath="/agenda" />
-      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={location} activePath="/agenda" surface="konten">
-      <section className={styles.hero}>
-        <div>
-          <nav>
-            <Link href="/">Beranda</Link>
-            <span>›</span>
-            <Link href="/agenda">Informasi</Link>
-            <span>›</span>
-            <Link href="/agenda">Agenda Kegiatan</Link>
-            <span>›</span>
-            <span>Detail Agenda</span>
-          </nav>
-          <h1>Agenda Kegiatan Desa</h1>
-          <p>Informasi jadwal dan pelaksanaan kegiatan Pemerintah {desa.namaDesa ?? "Desa"}.</p>
-        </div>
-      </section>
-      <div className={styles.container}>
-        <div className={styles.layout}>
-          <article className={styles.article}>
-            <Link className={styles.back} href="/agenda">
-              ←　Kembali ke Daftar Agenda
-            </Link>
-            <span className={styles.category}>{item.kategori}</span>
-            <h2>{item.judul}</h2>
-            <div className={styles.meta}>
-              <span>▦　{agendaTanggalPanjang(item.mulai)}</span>
-              <span>◷　{time ?? "Waktu belum ditentukan"}</span>
-              <span className={statusClass}>{status}</span>
-            </div>
-            <div className={styles.eventVisual}>
-              <span>▦</span>
-              <strong>AGENDA KEGIATAN DESA</strong>
-              <small>{desa.namaDesa ?? "Pemerintah Desa"}</small>
-            </div>
-            {item.deskripsi ? (
-              <div className={styles.description}>{plainText(item.deskripsi)}</div>
-            ) : (
-              <p className={styles.description}>
-                Informasi kegiatan ini diterbitkan oleh Pemerintah {desa.namaDesa ?? "Desa"}.
-              </p>
-            )}
-            <section className={styles.info}>
-              <h3>▦　Informasi Kegiatan</h3>
-              <dl>
-                <div>
-                  <dt>Hari / Tanggal</dt>
-                  <dd>
-                    {agendaTanggalPanjang(item.mulai)}
-                    {item.selesai && item.selesai !== item.mulai
-                      ? " – " + agendaTanggalPanjang(item.selesai)
-                      : ""}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Waktu</dt>
-                  <dd>{time ?? "Belum ditentukan"}</dd>
-                </div>
-                <div>
-                  <dt>Tempat</dt>
-                  <dd>{item.lokasi ?? "Belum ditentukan"}</dd>
-                </div>
-                <div>
-                  <dt>Kategori</dt>
-                  <dd>{item.kategori}</dd>
-                </div>
-                <div>
-                  <dt>Status</dt>
-                  <dd>{status}</dd>
-                </div>
-              </dl>
-            </section>
-            <div className={styles.actions}>
-              <Link href="/agenda">← Daftar Agenda</Link>
-            </div>
-          </article>
-          <aside className={styles.aside}>
-            <section className={styles.sideCard}>
-              <h2>Informasi Agenda</h2>
-              <p>
-                <strong>Penyelenggara</strong>
-                <span>Pemerintah {desa.namaDesa ?? "Desa"}</span>
-              </p>
-              <p>
-                <strong>Lokasi</strong>
-                <span>{item.lokasi ?? "Belum ditentukan"}</span>
-              </p>
-              <p>
-                <strong>Status</strong>
-                <span className={statusClass}>{status}</span>
-              </p>
-            </section>
-            <section className={styles.sideCard}>
-              <h2>Kegiatan Lainnya</h2>
-              {others
-                .filter((row) => row.id !== item.id)
-                .slice(0, 5)
-                .map((row) => (
-                  <Link className={styles.other} key={row.id} href={"/agenda/" + row.id}>
-                    <strong>{row.judul}</strong>
-                    <small>
-                      {agendaTanggalPanjang(row.mulai)} · {row.lokasi ?? "Lokasi belum ditentukan"}
-                    </small>
-                  </Link>
-                ))}
-              <Link className={styles.all} href="/agenda">
-                Lihat Semua Agenda →
+      <PublicThemeSurface
+        villageId={desa.id}
+        villageName={desa.namaDesa}
+        location={location}
+        activePath="/agenda"
+        surface="konten"
+      >
+        <section className="bg-[linear-gradient(110deg,var(--public-primary),var(--public-accent))] text-white">
+          <div className="relative mx-auto min-h-[145px] w-[min(1120px,calc(100%-70px))] pt-[15px] pb-[25px] max-[600px]:min-h-[135px] max-[600px]:w-[calc(100%-30px)]">
+            <nav className="flex flex-wrap gap-[9px] text-[11px] text-white/90">
+              <Link href="/" className="text-inherit no-underline">
+                Beranda
               </Link>
-            </section>
-          </aside>
+              <span>›</span>
+              <Link href="/agenda" className="text-inherit no-underline">
+                Informasi
+              </Link>
+              <span>›</span>
+              <Link href="/agenda" className="text-inherit no-underline">
+                Agenda Kegiatan
+              </Link>
+              <span>›</span>
+              <span>Detail Agenda</span>
+            </nav>
+            <h1 className="my-[15px] mb-[5px] font-(--public-heading-font) text-[29px] font-black max-[600px]:text-2xl">
+              Agenda Kegiatan Desa
+            </h1>
+            <p className="m-0 text-xs">
+              Informasi jadwal dan pelaksanaan kegiatan Pemerintah {desa.namaDesa ?? "Desa"}.
+            </p>
+          </div>
+        </section>
+        <div className="mx-auto my-[18px] mb-8 w-[min(1120px,calc(100%-36px))] max-[600px]:w-[calc(100%-22px)]">
+          <div className="grid grid-cols-[minmax(0,1.7fr)_minmax(260px,0.8fr)] items-start gap-3 max-[850px]:grid-cols-1">
+            <article className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_14px_#2445790d] max-[600px]:p-3">
+              <Link
+                className="mb-[15px] inline-block text-[11px] font-extrabold text-(--public-primary) no-underline"
+                href="/agenda"
+              >
+                ←　Kembali ke Daftar Agenda
+              </Link>
+              <span className="inline-flex rounded-lg bg-[linear-gradient(110deg,var(--public-primary),var(--public-accent))] px-[11px] py-[6px] text-[10px] font-extrabold capitalize text-white">
+                {item.kategori}
+              </span>
+              <h2 className="my-[9px] mb-3 font-(--public-heading-font) text-[25px] leading-[1.2] font-black text-(--public-text) max-[600px]:text-[21px]">
+                {item.judul}
+              </h2>
+              <div className="mb-[15px] flex flex-wrap items-center gap-2.5 text-[11px] text-[color-mix(in_srgb,var(--public-text)_70%,transparent)]">
+                <span>▦　{agendaTanggalPanjang(item.mulai)}</span>
+                <span>◷　{time ?? "Waktu belum ditentukan"}</span>
+                <span className={statusClass}>{status}</span>
+              </div>
+              <div className="grid min-h-[240px] content-center justify-items-center gap-2.5 rounded-xl bg-[radial-gradient(circle_at_75%_20%,var(--public-surface)_0_7%,transparent_8%),linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_18%,transparent),color-mix(in_srgb,var(--public-accent)_18%,transparent)_60%,color-mix(in_srgb,var(--public-primary)_14%,transparent))] text-(--public-primary) max-[600px]:min-h-[180px]">
+                <span className="text-[62px]">▦</span>
+                <strong className="text-[17px] font-black">AGENDA KEGIATAN DESA</strong>
+                <small className="text-xs text-[color-mix(in_srgb,var(--public-text)_70%,transparent)]">
+                  {desa.namaDesa ?? "Pemerintah Desa"}
+                </small>
+              </div>
+              {item.deskripsi ? (
+                <div className="my-[17px] whitespace-pre-line text-[13px] leading-[1.7] text-(--public-text)">
+                  {plainText(item.deskripsi)}
+                </div>
+              ) : (
+                <p className="my-[17px] whitespace-pre-line text-[13px] leading-[1.7] text-(--public-text)">
+                  Informasi kegiatan ini diterbitkan oleh Pemerintah {desa.namaDesa ?? "Desa"}.
+                </p>
+              )}
+              <section className="rounded-xl bg-[linear-gradient(120deg,color-mix(in_srgb,var(--public-primary)_12%,transparent),color-mix(in_srgb,var(--public-primary)_5%,transparent))] p-3.5">
+                <h3 className="m-0 mb-[9px] text-[15px] text-(--public-text)">
+                  ▦　Informasi Kegiatan
+                </h3>
+                <dl className="m-0 grid">
+                  <div className="grid grid-cols-[125px_1fr] gap-2.5 border-b border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] py-2 text-[11px] last:border-b-0 max-[600px]:grid-cols-[100px_1fr]">
+                    <dt className="font-black">Hari / Tanggal</dt>
+                    <dd className="m-0 text-[color-mix(in_srgb,var(--public-text)_75%,transparent)]">
+                      {agendaTanggalPanjang(item.mulai)}
+                      {item.selesai && item.selesai !== item.mulai
+                        ? " – " + agendaTanggalPanjang(item.selesai)
+                        : ""}
+                    </dd>
+                  </div>
+                  <div className="grid grid-cols-[125px_1fr] gap-2.5 border-b border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] py-2 text-[11px] last:border-b-0 max-[600px]:grid-cols-[100px_1fr]">
+                    <dt className="font-black">Waktu</dt>
+                    <dd className="m-0 text-[color-mix(in_srgb,var(--public-text)_75%,transparent)]">
+                      {time ?? "Belum ditentukan"}
+                    </dd>
+                  </div>
+                  <div className="grid grid-cols-[125px_1fr] gap-2.5 border-b border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] py-2 text-[11px] last:border-b-0 max-[600px]:grid-cols-[100px_1fr]">
+                    <dt className="font-black">Tempat</dt>
+                    <dd className="m-0 text-[color-mix(in_srgb,var(--public-text)_75%,transparent)]">
+                      {item.lokasi ?? "Belum ditentukan"}
+                    </dd>
+                  </div>
+                  <div className="grid grid-cols-[125px_1fr] gap-2.5 border-b border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] py-2 text-[11px] last:border-b-0 max-[600px]:grid-cols-[100px_1fr]">
+                    <dt className="font-black">Kategori</dt>
+                    <dd className="m-0 text-[color-mix(in_srgb,var(--public-text)_75%,transparent)]">
+                      {item.kategori}
+                    </dd>
+                  </div>
+                  <div className="grid grid-cols-[125px_1fr] gap-2.5 border-b border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] py-2 text-[11px] last:border-b-0 max-[600px]:grid-cols-[100px_1fr]">
+                    <dt className="font-black">Status</dt>
+                    <dd className="m-0 text-[color-mix(in_srgb,var(--public-text)_75%,transparent)]">
+                      {status}
+                    </dd>
+                  </div>
+                </dl>
+              </section>
+              <div className="mt-[15px] flex justify-between gap-2.5">
+                <Link
+                  href="/agenda"
+                  className="rounded-[20px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] px-[14px] py-[9px] text-[11px] font-extrabold text-(--public-primary) no-underline"
+                >
+                  ← Daftar Agenda
+                </Link>
+              </div>
+            </article>
+            <aside className="grid gap-2.5 max-[850px]:grid-cols-2 max-[600px]:grid-cols-1">
+              <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_14px_#2445790d] max-[600px]:p-3">
+                <h2 className="m-0 mb-2.5 font-(--public-heading-font) text-[15px] font-black text-(--public-text)">
+                  Informasi Agenda
+                </h2>
+                <p className="m-0 grid gap-1 border-b border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] py-2 text-[11px]">
+                  <strong className="text-(--public-text)">Penyelenggara</strong>
+                  <span className="text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                    Pemerintah {desa.namaDesa ?? "Desa"}
+                  </span>
+                </p>
+                <p className="m-0 grid gap-1 border-b border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] py-2 text-[11px]">
+                  <strong className="text-(--public-text)">Lokasi</strong>
+                  <span className="text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                    {item.lokasi ?? "Belum ditentukan"}
+                  </span>
+                </p>
+                <p className="m-0 grid gap-1 border-b border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] py-2 text-[11px]">
+                  <strong className="text-(--public-text)">Status</strong>
+                  <span className={statusClass}>{status}</span>
+                </p>
+              </section>
+              <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_14px_#2445790d] max-[600px]:p-3">
+                <h2 className="m-0 mb-2.5 font-(--public-heading-font) text-[15px] font-black text-(--public-text)">
+                  Kegiatan Lainnya
+                </h2>
+                {others
+                  .filter((row) => row.id !== item.id)
+                  .slice(0, 5)
+                  .map((row) => (
+                    <Link
+                      className="grid gap-[5px] border-b border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] py-[9px] text-(--public-text) no-underline"
+                      key={row.id}
+                      href={"/agenda/" + row.id}
+                    >
+                      <strong className="text-[11px]">{row.judul}</strong>
+                      <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                        {agendaTanggalPanjang(row.mulai)} ·{" "}
+                        {row.lokasi ?? "Lokasi belum ditentukan"}
+                      </small>
+                    </Link>
+                  ))}
+                <Link
+                  className="mt-[11px] block text-center text-[11px] font-black text-(--public-primary) no-underline"
+                  href="/agenda"
+                >
+                  Lihat Semua Agenda →
+                </Link>
+              </section>
+            </aside>
+          </div>
         </div>
-      </div>
-            </PublicThemeSurface>
+      </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />
     </main>
   );

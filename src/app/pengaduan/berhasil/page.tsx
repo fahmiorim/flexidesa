@@ -5,7 +5,6 @@ import { getIdentitasFromRequest } from "@/features/info-desa/desa/application/r
 import { getNavPublik } from "@/features/info-desa/publik/application/nav-publik";
 import { mediaUrl } from "@/lib/media-url";
 
-import styles from "../../informasi-publik.module.css";
 import { PublicShell } from "../../public-shell";
 
 export const dynamic = "force-dynamic";
@@ -34,18 +33,29 @@ export default async function PengaduanBerhasilPage({
       email={desa.emailDesa}
       activePath="/pengaduan/berhasil"
     >
-      <section className={styles.content}>
-        <div className={styles.container}>
-          <div className={styles.panel}>
-            <p className={styles.kicker}>PENGADUAN TERCATAT</p>
-            <h1>Terima kasih, laporan Anda sudah diterima.</h1>
-            <p>Simpan nomor tiket untuk memantau laporan.</p>
+      <section className="pt-[62px] pb-[90px] max-[700px]:pt-11 max-[700px]:pb-[66px]">
+        <div className="mx-auto w-[min(1120px,calc(100%-48px))] max-[700px]:w-[calc(100%-36px)]">
+          <div className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-7 shadow-[0_8px_24px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[700px]:p-5">
+            <p className="m-0 text-[10px] font-extrabold tracking-[0.15em] text-(--public-accent)">
+              PENGADUAN TERCATAT
+            </p>
+            <h1 className="my-3 font-(--public-heading-font) text-[28px] leading-[1.2] font-extrabold tracking-[-0.04em] text-(--public-text)">
+              Terima kasih, laporan Anda sudah diterima.
+            </h1>
+            <p className="m-0 text-[14px] leading-[1.8] text-(--public-text)">
+              Simpan nomor tiket untuk memantau laporan.
+            </p>
             {tiket ? (
-              <p className={styles.kicker} style={{ fontSize: "1.25rem" }}>
+              <p
+                className="m-0 mt-3 text-[10px] font-extrabold tracking-[0.15em] text-(--public-accent)"
+                style={{ fontSize: "1.25rem" }}
+              >
                 {tiket}
               </p>
             ) : (
-              <p>Nomor tiket tidak tersedia. Silakan hubungi kantor desa.</p>
+              <p className="m-0 mt-3 text-[14px] leading-[1.8] text-(--public-text)">
+                Nomor tiket tidak tersedia. Silakan hubungi kantor desa.
+              </p>
             )}
             <div className="modul-form-actions">
               <Link className="button button-primary" href="/pengaduan/lacak">

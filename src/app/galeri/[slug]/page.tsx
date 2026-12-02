@@ -12,7 +12,6 @@ import { mediaUrl } from "@/lib/media-url";
 import { resolveTema } from "@/themes/registry";
 import type { ThemeAlbumDetailData } from "@/themes/types";
 
-import styles from "../galeri.module.css";
 import { GalleryShell } from "../gallery-shell";
 
 export const dynamic = "force-dynamic";
@@ -86,37 +85,55 @@ export default async function DetailGaleriPage({ params }: Props) {
         <AlbumTema {...dataAlbum} />
       ) : (
         <>
-          <section className={styles.hero}>
-            <div className={styles.container}>
-              <div className={styles.breadcrumb}>
+          <section className="relative overflow-hidden bg-linear-110 from-(--public-primary) to-(--public-secondary) text-white">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-[-3%] -bottom-[55px] h-[83px] -rotate-2 rounded-[50%_50%_0_0] bg-[linear-gradient(100deg,var(--public-primary),var(--public-secondary))]"
+            />
+            <div className="relative z-[1] mx-auto w-[min(1180px,calc(100%-36px))] max-md:w-[calc(100%-22px)]">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] text-white/85 [&_a]:text-white [&_a]:no-underline">
                 <Link href="/">Beranda</Link>
                 <span>/</span>
                 <Link href="/galeri">Galeri</Link>
                 <span>/</span>
                 <span>{album.nama}</span>
               </div>
-              <p className={styles.kicker}>ALBUM DOKUMENTASI</p>
-              <h1>{album.nama}</h1>
-              <p>{album.keterangan || `Dokumentasi kegiatan di ${desa.namaDesa ?? "desa"}.`}</p>
+              <p className="m-0 text-[11px] font-black tracking-[0.18em] text-white/80">
+                ALBUM DOKUMENTASI
+              </p>
+              <h1 className="mt-[13px] mb-[5px] text-[32px] font-black tracking-[-0.04em] max-md:text-[25px]">
+                {album.nama}
+              </h1>
+              <p className="m-0 max-w-[560px] text-[13px] leading-[1.5] text-white/90">
+                {album.keterangan || `Dokumentasi kegiatan di ${desa.namaDesa ?? "desa"}.`}
+              </p>
             </div>
           </section>
-          <section className={styles.content}>
-            <div className={styles.container}>
-              <div className={styles.heading}>
+          <section className="bg-(--public-background) px-0 py-[24px] pb-[55px] text-(--public-text)">
+            <div className="mx-auto w-[min(1180px,calc(100%-36px))] max-md:w-[calc(100%-22px)]">
+              <div className="mb-[15px] flex items-center justify-between gap-[12px]">
                 <div>
-                  <span className={styles.kicker}>FOTO KEGIATAN</span>
-                  <h2>{photos.length} foto</h2>
+                  <span className="text-[11px] font-black tracking-[0.18em] text-(--public-primary)">
+                    FOTO KEGIATAN
+                  </span>
+                  <h2 className="my-[6px] text-[20px]">{photos.length} foto</h2>
                 </div>
-                <Link className={styles.back} href="/galeri">
+                <Link
+                  className="text-[11px] font-extrabold text-(--public-primary) no-underline"
+                  href="/galeri"
+                >
                   ← Semua album
                 </Link>
               </div>
               {photos.length ? (
-                <div className={styles.photoGrid}>
+                <div className="grid grid-cols-3 gap-[10px] max-md:grid-cols-2">
                   {photos.map((photo) => {
                     const src = mediaUrl(photo.gambar, desa.id);
                     return (
-                      <figure className={styles.photo} key={photo.id}>
+                      <figure
+                        className="relative block min-h-[230px] overflow-hidden rounded-[12px] bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] text-white no-underline max-md:min-h-[150px]"
+                        key={photo.id}
+                      >
                         {src ? (
                           <Image
                             src={src}
@@ -124,20 +141,25 @@ export default async function DetailGaleriPage({ params }: Props) {
                             fill
                             sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"
                             unoptimized
+                            className="object-cover"
                           />
                         ) : null}
                         {photo.judul || photo.keterangan ? (
-                          <figcaption>{photo.judul || photo.keterangan}</figcaption>
+                          <figcaption className="absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,rgb(16_26_54/0.85))] px-[12px] pt-[24px] pb-[10px] text-[11px] text-white">
+                            {photo.judul || photo.keterangan}
+                          </figcaption>
                         ) : null}
                       </figure>
                     );
                   })}
                 </div>
               ) : (
-                <div className={styles.empty}>
-                  <span>▧</span>
-                  <h3>Belum ada foto di album ini</h3>
-                  <p>Foto akan muncul setelah ditambahkan dan dipublikasikan.</p>
+                <div className="grid justify-items-center px-[14px] py-[28px] text-center">
+                  <span className="text-[32px] text-(--public-primary)">▧</span>
+                  <h3 className="my-[8px] text-[14px]">Belum ada foto di album ini</h3>
+                  <p className="m-0 text-[10px] leading-[1.5] text-[color-mix(in_srgb,var(--public-text)_60%,transparent)]">
+                    Foto akan muncul setelah ditambahkan dan difublikasikan.
+                  </p>
                 </div>
               )}
             </div>

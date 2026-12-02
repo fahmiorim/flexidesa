@@ -1,5 +1,4 @@
 import type { SurfaceKey, ThemePageProps } from "../../types";
-import styles from "./theme.module.css";
 
 /**
  * Boundary visual tiap surface Senja.
@@ -9,13 +8,13 @@ import styles from "./theme.module.css";
  * satu tema tanpa menyalin isi halaman. Data halaman tetap berasal dari
  * route/use case publik; paket hanya mengatur presentasi.
  */
-const SURFACE_CLASS: Record<SurfaceKey, string | undefined> = {
-  beranda: styles.surfaceBeranda,
-  profil: styles.surfaceProfil,
-  konten: styles.surfaceKonten,
-  data: styles.surfaceData,
-  media: styles.surfaceMedia,
-  layanan: styles.surfaceLayanan,
+const SURFACE_CLASS: Record<SurfaceKey, string> = {
+  beranda: "bg-(--sj-kanvas)",
+  profil: "bg-(--sj-krem)",
+  konten: "bg-(--sj-kanvas)",
+  data: "bg-(--sj-krem)",
+  media: "bg-(--sj-kanvas)",
+  layanan: "bg-(--sj-kanvas)",
 };
 
 const SURFACE_LABEL: Record<SurfaceKey, string> = {
@@ -33,9 +32,12 @@ function Permukaan({ surface, children }: ThemePageProps & { surface: SurfaceKey
       data-surface={surface}
       data-tema="senja"
       aria-label={SURFACE_LABEL[surface]}
-      className={`${styles.surface} ${SURFACE_CLASS[surface] ?? ""}`}
+      className={`relative pt-8 pb-2 max-[620px]:pt-5 ${SURFACE_CLASS[surface]}`}
     >
-      <span className={styles.surfaceGaris} aria-hidden="true" />
+      <span
+        className="mb-7 block h-[3px] rounded-full bg-[linear-gradient(90deg,var(--sj-amber),var(--sj-senja))]"
+        aria-hidden="true"
+      />
       {children}
     </section>
   );

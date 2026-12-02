@@ -6,7 +6,6 @@ import { getNavPublik } from "@/features/info-desa/publik/application/nav-publik
 import { KATEGORI_PENGADUAN } from "@/features/layanan-warga/pengaduan/domain/pengaduan";
 import { mediaUrl } from "@/lib/media-url";
 
-import styles from "../../informasi-publik.module.css";
 import { PublicShell } from "../../public-shell";
 import { kirimPengaduanAction } from "./actions";
 
@@ -35,25 +34,38 @@ export default async function BuatPengaduanPage({
       email={desa.emailDesa}
       activePath="/pengaduan/baru"
     >
-      <section className={styles.hero}>
-        <div className={styles.container}>
-          <div className={styles.crumb}>
-            <Link href="/">Beranda</Link>
+      <section className="relative overflow-hidden border-b border-white/20 bg-[radial-gradient(circle_at_82%_20%,rgb(255_255_255/0.18),transparent_28%),linear-gradient(112deg,var(--public-primary)_0%,color-mix(in_srgb,var(--public-primary)_70%,var(--public-accent))_48%,var(--public-accent)_100%)] pt-[54px] pb-[62px] text-white max-[700px]:pt-10 max-[700px]:pb-[46px]">
+        <div className="relative z-[1] mx-auto w-[min(1120px,calc(100%-48px))] max-[700px]:w-[calc(100%-36px)]">
+          <div className="flex gap-[10px] text-[10px] text-white/80">
+            <Link href="/" className="font-bold text-white">
+              Beranda
+            </Link>
             <span>/</span>
-            <Link href="/pengaduan">Pengaduan</Link>
+            <Link href="/pengaduan" className="font-bold text-white">
+              Pengaduan
+            </Link>
             <span>/</span>
             <span>Kirim</span>
           </div>
-          <p className={styles.kicker}>ASPIRASI WARGA</p>
-          <h1>Sampaikan Pengaduan</h1>
-          <p>Nomor tiket diberikan setelah laporan tersimpan.</p>
+          <p className="mt-8 text-[10px] font-extrabold tracking-[0.15em] text-white/85">
+            ASPIRASI WARGA
+          </p>
+          <h1 className="my-3 font-(--public-heading-font) text-[clamp(36px,5vw,56px)] leading-[1.1] font-extrabold tracking-[-0.06em] text-white">
+            Sampaikan Pengaduan
+          </h1>
+          <p className="m-0 max-w-[700px] text-[13px] leading-[1.8] text-white/90">
+            Nomor tiket diberikan setelah laporan tersimpan.
+          </p>
         </div>
       </section>
-      <section className={styles.content}>
-        <div className={styles.container}>
-          <div className={styles.panel}>
+      <section className="pt-[62px] pb-[90px] max-[700px]:pt-11 max-[700px]:pb-[66px]">
+        <div className="mx-auto w-[min(1120px,calc(100%-48px))] max-[700px]:w-[calc(100%-36px)]">
+          <div className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-7 shadow-[0_8px_24px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[700px]:p-5">
             {params.error ? (
-              <p role="alert" className={styles.empty}>
+              <p
+                role="alert"
+                className="rounded-[14px] border border-dashed border-[color-mix(in_srgb,var(--public-text)_20%,transparent)] bg-(--public-surface) px-5 py-[46px] text-center text-[12px] text-[color-mix(in_srgb,var(--public-text)_60%,transparent)]"
+              >
                 {params.error}
               </p>
             ) : null}

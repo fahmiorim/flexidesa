@@ -32,14 +32,23 @@ describe("isolasi aset tema", () => {
   });
 
   it.each([
-    ["arunika", "src/themes/arunika/1.0.0/layout.tsx", "./theme.module.css"],
-    ["cakrawala", "src/themes/cakrawala/1.0.0/layout.tsx", "./cakrawala-v2.module.css"],
-    ["samudra", "src/themes/samudra/1.0.0/layout.tsx", "./theme.module.css"],
-    ["songket", "src/themes/songket/1.0.0/layout.tsx", "./theme.module.css"],
-    ["senja", "src/themes/senja/1.0.0/layout.tsx", "./theme.module.css"],
+    ["cakrawala", "src/themes/cakrawala/1.0.0/layout.tsx", "./vars.css"],
+    ["samudra", "src/themes/samudra/1.0.0/layout.tsx", "./vars.css"],
+    ["songket", "src/themes/songket/1.0.0/layout.tsx", "./vars.css"],
+    ["senja", "src/themes/senja/1.0.0/layout.tsx", "./vars.css"],
   ])("%s memuat stylesheet modul dari paketnya sendiri", (_slug, layoutPath, importPath) => {
     const layout = source(layoutPath);
-    expect(layout).toContain(`from "${importPath}"`);
+    // Modul CSS diimpor dengan `from`, sedangkan stylesheet biasa (vars.css
+    // Samudra) diimpor sebagai efek samping.
+    expect(
+      layout.includes(`from "${importPath}"`) || layout.includes(`import "${importPath}"`),
+    ).toBe(true);
+  });
+
+  it("arunika memuat stylesheet turunan dari paketnya sendiri (side-effect)", () => {
+    // Kerangka Arunika sudah Tailwind; stylesheet-nya hanya berisi aturan
+    // turunan untuk konten halaman bersama, jadi dimuat tanpa `styles`.
+    expect(source("src/themes/arunika/1.0.0/layout.tsx")).toContain('import "./theme.module.css";');
   });
 
   it.each([
@@ -187,7 +196,8 @@ describe("isolasi aset tema", () => {
     );
     expect(superAdminRepo).toContain("expectedActiveThemeId: number | null");
     expect(superAdminRepo).toContain("(currentActive?.id ?? null) !== expectedActiveThemeId");
-    expect(superAdminRepo).toContain("id: theme.id, villageId: theme.villageId");
+    expect(superAdminRepo).toContain("id: theme.id,");
+    expect(superAdminRepo).toContain("villageId: theme.villageId,");
     expect(superAdminUseCase).toContain("sebelum?.id ?? null");
     expect(settingsRepo).toContain("(currentActive?.id ?? null) !== expectedActiveThemeId");
     expect(settingsUseCase).toContain("lama?.id ?? null");
@@ -243,20 +253,25 @@ describe("isolasi aset tema", () => {
   it("semua paket tema mengonsumsi radius dan font heading dari tenant", () => {
     const arunika = source("src/themes/arunika/1.0.0/theme.module.css");
     expect(arunika).toContain("border-radius: var(--public-radius");
-    const cakrawala = source("src/themes/cakrawala/1.0.0/theme.module.css");
+    // Cakrawala memakai utilitas Tailwind; variabel internalnya di vars.css.
+    const cakrawala = source("src/themes/cakrawala/1.0.0/vars.css");
     expect(cakrawala).toContain("--ck-radius: var(--public-radius");
     expect(cakrawala).toContain("--ck-gaya-kepala: var(");
     expect(cakrawala).toContain("--public-heading-font,");
-    const samudra = source("src/themes/samudra/1.0.0/theme.module.css");
-    expect(samudra).toContain("font-family: var(--public-heading-font");
-    const songket = source("src/themes/songket/1.0.0/theme.module.css");
+    // Samudra memakai utilitas Tailwind di layout, bukan CSS module.
+    expect(source("src/themes/samudra/1.0.0/layout.tsx")).toContain(
+      "font-[var(--public-heading-font,inherit)]",
+    );
+    // Songket memakai utilitas Tailwind; variabel internalnya di vars.css.
+    const songket = source("src/themes/songket/1.0.0/vars.css");
     expect(songket).toContain("--sk-radius: var(--public-radius");
     expect(songket).toContain("--sk-kepala: var(--public-heading-font");
-    const senja = source("src/themes/senja/1.0.0/theme.module.css");
+    // Senja memakai utilitas Tailwind; variabel internalnya di vars.css.
+    const senja = source("src/themes/senja/1.0.0/vars.css");
     expect(senja).toContain("--sj-radius: var(--public-radius");
     expect(senja).toContain("--sj-kepala: var(--public-heading-font");
     expect(senja).toContain("--sj-kanvas: var(--public-background");
-    expect(senja).toContain("background: var(--sj-kanvas)");
+    expect(source("src/themes/senja/1.0.0/layout.tsx")).toContain("bg-(--sj-kanvas)");
   });
 
   it("surface khusus Cakrawala dan Samudra tetap mengikuti warna latar tenant", () => {
@@ -293,16 +308,18 @@ describe("isolasi aset tema", () => {
     const layout = source("src/app/public-site-layout.tsx");
     expect(layout).not.toContain('[class*="active"]{color:var(--public-primary)');
     const arunika = source("src/themes/arunika/1.0.0/theme.module.css");
-    expect(arunika).toContain("surface :global(input)");
+    expect(arunika).toContain('section[data-tema="arunika"] input');
     expect(arunika).toContain("background: var(--public-surface");
-    expect(arunika).toContain("surface :global(button:focus-visible)");
-    const samudra = source("src/themes/samudra/1.0.0/theme.module.css");
-    expect(samudra).toContain("permukaan :global(input)");
+    expect(arunika).toContain('section[data-tema="arunika"] button:focus-visible');
+    // Samudra memakai utilitas Tailwind di pages, bukan CSS module.
+    const samudra = source("src/themes/samudra/1.0.0/pages.tsx");
     expect(samudra).toContain(
-      "color-mix(in srgb, var(--public-surface, #0f2b36) 25%, var(--sd-panel))",
+      "[&_input]:bg-[color-mix(in_srgb,var(--public-surface,#0f2b36)_25%,var(--sd-panel))]",
     );
-    expect(samudra).toContain("permukaan :global(button:focus-visible)");
-    expect(samudra).toContain("border-radius: var(--public-radius, 12px)");
+    expect(samudra).toContain(
+      "[&_button]:focus-visible:outline-[2px_solid_var(--public-accent,#f59e0b)]",
+    );
+    expect(samudra).toContain("[&_[class*='\\_\\_metric']]:rounded-[var(--public-radius,12px)]");
   });
 
   it("hero editorial Cakrawala memakai warna teks dan radius tenant", () => {
@@ -314,7 +331,7 @@ describe("isolasi aset tema", () => {
 
   it("Arunika menerapkan token tenant pada kanvas dan komponen halaman publik", () => {
     const arunika = source("src/themes/arunika/1.0.0/theme.module.css");
-    expect(arunika).toContain('surface :global([class*="site"])');
+    expect(arunika).toContain('section[data-tema="arunika"] [class*="site"]');
     expect(arunika).toContain("background: var(--public-background");
     expect(arunika).toContain(' [class*="featuredPanel"]');
     expect(arunika).toContain("background: var(--public-surface");
@@ -337,14 +354,14 @@ describe("isolasi aset tema", () => {
   });
 
   it("gaya header Cakrawala dibatasi ke header situs tenant", () => {
-    const cakrawala = source("src/themes/cakrawala/1.0.0/cakrawala-v2.module.css");
-    expect(cakrawala).toContain(':global(main[data-tema="cakrawala"] > header)');
-    expect(cakrawala).toContain(':global(main[data-tema="cakrawala"] > footer)');
+    const cakrawala = source("src/themes/cakrawala/1.0.0/cakrawala-publik.css");
+    expect(cakrawala).toContain('main[data-tema="cakrawala"] > header');
     expect(cakrawala).not.toMatch(
       /body:has\(main\[data-tema="cakrawala"\]\) \[class\*="(?:header|nav|brand|footer)/,
     );
     expect(cakrawala).toContain("background: var(--public-background, #f6f4ec)");
-    expect(cakrawala).toContain("border-radius: var(--public-radius, 18px)");
+    // Footer memakai komponen native (footer.tsx), bukan aturan global.
+    expect(source("src/themes/cakrawala/1.0.0/footer.tsx")).toContain("bg-(--public-secondary)");
   });
 
   it("header bersama mode gelap memakai permukaan dan teks dari tenant", () => {
@@ -361,7 +378,7 @@ describe("isolasi aset tema", () => {
 
   it("Admin Desa memakai token tema aktif yang sudah divalidasi registry", () => {
     const layout = source("src/app/(admin)/layout.tsx");
-    expect(layout).toContain("muatTemaPublik(user.villageId)");
+    expect(layout).toContain("muatTemaPublik(villageId)");
     expect(layout).toContain("resolveTema(activeTheme.slug, activeTheme.versi)");
     expect(layout).toContain(
       "validasiOpsiTenant(themeDefinition.opsi, activeTheme?.templateOptions ?? null)",
@@ -389,14 +406,17 @@ describe("isolasi aset tema", () => {
   });
 
   it("aset visual Cakrawala dipakai dari direktori paket", () => {
-    const css = source("src/themes/cakrawala/1.0.0/theme.module.css");
+    // Aset diimpor langsung oleh komponen paket (bukan lagi dari CSS module).
+    const tsx = ["hero.tsx", "beranda.tsx", "profil-cakrawala.tsx"]
+      .map((nama) => source(`src/themes/cakrawala/1.0.0/${nama}`))
+      .join("\n");
     for (const name of [
       "cakrawala-landscape.svg",
       "pattern-leaves.svg",
       "icon-layanan.svg",
       "icon-potensi.svg",
     ]) {
-      expect(css).toContain(`./assets/${name}`);
+      expect(tsx).toContain(`./assets/${name}`);
       expect(existsSync(join(ROOT, "src/themes/cakrawala/1.0.0/assets", name))).toBe(true);
     }
   });

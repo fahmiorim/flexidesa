@@ -1,0 +1,31 @@
+/*
+ * Cakrawala — variabel internal tema.
+ *
+ * Hanya deklarasi variabel; seluruh aturan tampilan sudah menjadi utilitas
+ * Tailwind di komponen paket. Variabel didefinisikan pada penanda
+ * data-native (bukan hanya root layout) karena halaman Profil merender
+ * komponen native tanpa pembungkus layout.
+ */
+[data-native="cakrawala"] {
+  --ck-ink: var(--public-text, #15241f);
+  --ck-muted: color-mix(in srgb, var(--public-text, #15241f) 64%, transparent);
+  --ck-accent: var(--public-accent, #0b7a5f);
+  --ck-accent-2: var(--public-secondary, #063d31);
+  --ck-gelap: #063d31;
+  --ck-panel: color-mix(in srgb, var(--ck-accent) 30%, var(--ck-gelap));
+  --ck-panel-pekat: color-mix(in srgb, var(--ck-accent-2) 30%, var(--ck-gelap));
+  --ck-surface: var(--public-surface, #ffffff);
+  --ck-bg: var(--public-background, #f6f4ec);
+  --ck-line: color-mix(in srgb, var(--public-text, #15241f) 10%, transparent);
+  --ck-shadow: 0 12px 32px -24px color-mix(in srgb, var(--ck-accent) 48%, transparent);
+  --ck-radius: var(--public-radius, 20px);
+  --ck-gaya-kepala: var(
+    --public-heading-font,
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif
+  );
+}

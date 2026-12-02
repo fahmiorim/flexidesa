@@ -1,26 +1,49 @@
 import type { SurfaceKey, ThemePageProps } from "../../types";
-import styles from "./theme.module.css";
+
+/**
+ * Utilitas Tailwind untuk permukaan Cakrawala.
+ *
+ * Lebar efektif mengikuti kemenangan spesifisitas CSS lama: aturan
+ * `.konten[data-surface]` (lebih spesifik) menimpa lebar `.konten`, dan
+ * `.surfaceBeranda` (lebih akhir di berkas) menimpa lebar beranda — jadi
+ * beranda 1360px, profil 1240px, konten 1120px, data 1320px, media 1360px,
+ * layanan 1080px. Di bawah 700px semuanya mengecil ke `calc(100% - 32px)`
+ * karena aturan `[data-surface]` lebih spesifik daripada aturan 620px.
+ */
+const SURFACE_CLASS: Record<SurfaceKey, string> = {
+  beranda: "mx-auto w-[min(1360px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)]",
+  profil:
+    "mx-auto w-[min(1240px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)] [&>section:first-child]:mb-5",
+  konten:
+    "mx-auto w-[min(1120px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)] [&>section:first-child]:mb-5 [&>section:not(:first-child)]:rounded-[20px]",
+  data: "mx-auto w-[min(1320px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)] [&>section:first-child]:mb-5 [&>section:not(:first-child)]:rounded-[20px] [&_[class*='__metricGrid']]:gap-[1.35rem] [&_[class*='__summaryGrid']]:gap-[1.35rem]",
+  media:
+    "mx-auto w-[min(1360px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)] [&>section:first-child]:mb-5 [&_[class*='__galleryGrid']]:gap-4 [&_[class*='__photoGrid']]:gap-4",
+  layanan:
+    "mx-auto w-[min(1080px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)] [&>section:first-child]:mb-5 [&>section:not(:first-child)]:rounded-[20px] [&_[class*='__serviceGrid']]:gap-4 [&_[class*='__layananGrid']]:gap-4",
+};
+
+/**
+ * Kartu/panel halaman bersama di dalam permukaan: bingkai tipis, radius,
+ * dan bayangan dari token tema.
+ */
+const PERMUKAAN_KARTU =
+  "[&_[class*='Card']]:border [&_[class*='Card']]:border-[color-mix(in_srgb,var(--ck-ink)_14%,transparent)] [&_[class*='Card']]:rounded-(--ck-radius) [&_[class*='Card']]:[box-shadow:var(--ck-shadow)] " +
+  "[&_[class*='card']]:border [&_[class*='card']]:border-[color-mix(in_srgb,var(--ck-ink)_14%,transparent)] [&_[class*='card']]:rounded-(--ck-radius) [&_[class*='card']]:[box-shadow:var(--ck-shadow)] " +
+  "[&_[class*='Panel']]:border [&_[class*='Panel']]:border-[color-mix(in_srgb,var(--ck-ink)_14%,transparent)] [&_[class*='Panel']]:rounded-(--ck-radius) [&_[class*='Panel']]:[box-shadow:var(--ck-shadow)] " +
+  "[&_[class*='panel']]:border [&_[class*='panel']]:border-[color-mix(in_srgb,var(--ck-ink)_14%,transparent)] [&_[class*='panel']]:rounded-(--ck-radius) [&_[class*='panel']]:[box-shadow:var(--ck-shadow)]";
 
 /**
  * Boundary visual tiap surface Cakrawala.
  * Semua data halaman tetap berasal dari route/use case; paket hanya
  * menentukan ritme, lebar kanvas, dan bahasa visual surface.
  */
-const SURFACE_CLASS: Record<SurfaceKey, string | undefined> = {
-  beranda: styles.surfaceBeranda,
-  profil: styles.surfaceProfil,
-  konten: styles.surfaceKonten,
-  data: styles.surfaceData,
-  media: styles.surfaceMedia,
-  layanan: styles.surfaceLayanan,
-};
-
 function Permukaan({ surface, children }: ThemePageProps & { surface: SurfaceKey }) {
   return (
     <section
       data-surface={surface}
       data-tema="cakrawala"
-      className={`${styles.konten} ${SURFACE_CLASS[surface] ?? ""}`}
+      className={`${SURFACE_CLASS[surface]} ${PERMUKAAN_KARTU}`}
     >
       {children}
     </section>

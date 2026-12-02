@@ -3,7 +3,6 @@ import Image from "next/image";
 import type { proyeksikanKelompokRings } from "@/features/pertanahan-gis/gis/domain/peta-cetak";
 
 import type { AreaShape } from "./bagian-wilayah";
-import styles from "./wilayah.module.css";
 
 type ProyeksiPeta = ReturnType<typeof proyeksikanKelompokRings>;
 
@@ -19,17 +18,21 @@ export function PetaWilayah({
   mapPhoto: string | null | undefined;
 }) {
   return (
-    <section className={styles.mapCard}>
-      <h2>
-        <span>◫</span> Peta Wilayah {namaDesa ?? "Desa"}
+    <section className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_5px_16px_#1c40760e] max-[640px]:p-[10px]">
+      <h2 className="mb-[5px] flex items-center gap-[11px] text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
+        <span className="text-[29px] leading-none text-(--public-accent)">◫</span> Peta Wilayah{" "}
+        {namaDesa ?? "Desa"}
       </h2>
-      <p className={styles.subtitle}>
+      <p className="mb-[11px] text-[11px] leading-[1.5] text-(--public-text)/80">
         Peta batas wilayah dan pembagian dusun yang telah dipublikasikan.
       </p>
-      <div className={styles.mapFrame} id="peta-wilayah">
+      <div
+        className="relative isolate grid min-h-[320px] place-items-center overflow-hidden rounded-[12px] bg-[#718d61] shadow-[inset_0_0_0_1px_#fff] max-[640px]:min-h-[240px]"
+        id="peta-wilayah"
+      >
         {mapPhoto ? (
           <Image
-            className={styles.mapBackdrop}
+            className="z-[0] object-cover saturate-[1.12] contrast-[1.04]"
             src={mapPhoto}
             alt="Citra wilayah desa"
             fill
@@ -39,7 +42,7 @@ export function PetaWilayah({
         ) : null}
         {shapes.length ? (
           <svg
-            className={styles.mapSvg}
+            className="relative z-[1] block h-full min-h-[320px] w-full bg-transparent [aspect-ratio:1.54] drop-shadow-[0_4px_5px_#132c3b50] max-[640px]:min-h-[240px]"
             viewBox="0 0 1000 650"
             role="img"
             aria-label={`Peta GIS batas wilayah ${namaDesa ?? "desa"}`}
@@ -81,41 +84,67 @@ export function PetaWilayah({
             <circle cx="500" cy="295" r="13" fill="#fff" />
           </svg>
         ) : (
-          <div className={styles.mapEmpty}>
-            <span>⌖</span>
-            <strong>Peta wilayah belum tersedia</strong>
-            <p>
+          <div className="relative z-[1] grid min-h-[320px] content-center justify-items-center p-6 text-center">
+            <span className="text-[40px] text-(--public-accent)">⌖</span>
+            <strong className="mt-2 text-[14px]">Peta wilayah belum tersedia</strong>
+            <p className="max-w-[350px] text-[11px] leading-[1.5] text-(--public-text)/70">
               Tambahkan dan publikasikan polygon serta area GIS agar peta batas desa dapat
               ditampilkan.
             </p>
           </div>
         )}
-        <div className={styles.north}>
+        <div className="absolute top-3 left-3 z-[2] grid h-[38px] w-[38px] place-items-center rounded-full bg-(--public-surface) text-[10px] leading-[1.1] font-black text-(--public-text) shadow-[0_2px_7px_#142c4c40]">
           N<br />↑
         </div>
-        <div className={styles.mapNote}>{shapes.length} area GIS terpublikasi</div>
+        <div className="absolute right-[10px] bottom-[10px] z-[2] rounded-lg bg-(--public-surface)/90 px-[9px] py-[6px] text-[9px] font-extrabold text-(--public-text)/80">
+          {shapes.length} area GIS terpublikasi
+        </div>
       </div>
-      <div className={styles.mapActions}>
-        <a className={styles.mapActionActive} href="#peta-wilayah">
+      <div className="mt-[10px] flex flex-wrap gap-[6px]">
+        <a
+          className="inline-flex min-h-[34px] items-center justify-center gap-[6px] rounded-[10px] border border-(--public-primary) bg-[linear-gradient(100deg,var(--public-primary),var(--public-secondary))] px-3 py-[7px] text-[10px] font-extrabold text-white no-underline max-[640px]:min-h-[31px] max-[640px]:px-2 max-[640px]:py-[6px] max-[640px]:text-[12px]"
+          href="#peta-wilayah"
+        >
           ▧ Peta Wilayah
         </a>
-        <a href="#peta-wilayah">▧ Satelit</a>
-        <a href="#batas-administratif">▱ Batas Administratif</a>
-        <span className={styles.mapActionDisabled}>⇩ Unduh Peta (PDF)</span>
+        <a
+          className="inline-flex min-h-[34px] items-center justify-center gap-[6px] rounded-[10px] border border-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_6%,transparent)] px-3 py-[7px] text-[10px] font-extrabold text-(--public-text) no-underline max-[640px]:min-h-[31px] max-[640px]:px-2 max-[640px]:py-[6px] max-[640px]:text-[12px]"
+          href="#peta-wilayah"
+        >
+          ▧ Satelit
+        </a>
+        <a
+          className="inline-flex min-h-[34px] items-center justify-center gap-[6px] rounded-[10px] border border-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_6%,transparent)] px-3 py-[7px] text-[10px] font-extrabold text-(--public-text) no-underline max-[640px]:min-h-[31px] max-[640px]:px-2 max-[640px]:py-[6px] max-[640px]:text-[12px]"
+          href="#batas-administratif"
+        >
+          ▱ Batas Administratif
+        </a>
+        <span className="inline-flex min-h-[34px] items-center justify-center gap-[6px] rounded-[10px] border border-[color-mix(in_srgb,var(--public-primary)_45%,transparent)] bg-(--public-surface) px-3 py-[7px] text-[10px] font-extrabold text-(--public-accent) max-[640px]:min-h-[31px] max-[640px]:px-2 max-[640px]:py-[6px] max-[640px]:text-[12px]">
+          ⇩ Unduh Peta (PDF)
+        </span>
       </div>
-      <div className={styles.mapLegend}>
+      <div className="flex flex-wrap gap-x-[14px] gap-y-2 pt-[9px]">
         {shapes.length ? (
           shapes.map((shape) => (
-            <span key={shape.id}>
-              <i style={{ background: shape.color }} />
-              <span className={styles.legendCopy}>
+            <span
+              key={shape.id}
+              className="flex items-center gap-[6px] text-[10px] font-bold text-(--public-text)/80"
+            >
+              <i style={{ background: shape.color }} className="h-[11px] w-[11px] rounded-[3px]" />
+              <span className="grid gap-[2px]">
                 {shape.name}
-                {shape.description ? <small>{shape.description}</small> : null}
+                {shape.description ? (
+                  <small className="max-w-[230px] text-[9px] leading-[1.35] font-medium text-(--public-text)/60">
+                    {shape.description}
+                  </small>
+                ) : null}
               </span>
             </span>
           ))
         ) : (
-          <span>Belum ada batas area yang dipublikasikan</span>
+          <span className="flex items-center gap-[6px] text-[10px] font-bold text-(--public-text)/80">
+            Belum ada batas area yang dipublikasikan
+          </span>
         )}
       </div>
     </section>

@@ -1,0 +1,27 @@
+/**
+ * Variabel internal tema Senja.
+ *
+ * Hanya deklarasi variabel — semua aturan tampilan memakai utilitas
+ * Tailwind di komponen paket. Selector `main[data-tema="senja"]` mengikuti
+ * pola stylesheet publik paket lain, supaya variabel juga menjangkau hero
+ * dan footer paket yang dirender di luar div layout tema.
+ */
+main[data-tema="senja"] {
+  --sj-kanvas: var(--public-background, #fff7ed);
+  --sj-permukaan: var(--public-surface, #ffffff);
+  --sj-teks: var(--public-text, #292524);
+  --sj-redup: color-mix(in srgb, var(--sj-teks) 72%, transparent);
+  --sj-oranye: var(--public-primary, #c2410c);
+  --sj-pekat: var(--public-secondary, #7c2d12);
+  --sj-amber: var(--public-accent, #f59e0b);
+  --sj-gelap: #431407;
+  --sj-panel: color-mix(in srgb, var(--sj-oranye) 30%, var(--sj-gelap));
+  --sj-panel-pekat: color-mix(in srgb, var(--sj-pekat) 30%, var(--sj-gelap));
+  --sj-tombol: color-mix(in srgb, var(--sj-oranye) 40%, black);
+  --sj-bayang: 0 12px 32px -24px color-mix(in srgb, var(--sj-oranye) 32%, transparent);
+  --sj-senja: #ea580c;
+  --sj-krem: #fdf1e3;
+  --sj-garis: color-mix(in srgb, var(--sj-teks) 16%, transparent);
+  --sj-radius: var(--public-radius, 20px);
+  --sj-kepala: var(--public-heading-font, Georgia, "Times New Roman", serif);
+}

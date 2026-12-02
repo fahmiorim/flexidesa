@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 
 import type { ThemeHeroProps } from "../../types";
-import styles from "./theme.module.css";
+import landscape from "./assets/cakrawala-landscape.svg";
 
 /**
  * Hero beranda `cakrawala@1.0.0`.
@@ -29,7 +30,8 @@ export function HeroCakrawala({
 }: ThemeHeroProps) {
   return (
     <section
-      className={styles.hero}
+      className="relative mx-auto my-0 flex min-h-[clamp(430px,48vw,590px)] w-full items-end overflow-hidden rounded-[24px] bg-(--public-secondary) bg-[var(--ck-hero-bg)] bg-[center_55%] bg-cover bg-no-repeat px-[clamp(28px,6vw,80px)] py-[clamp(44px,7vw,96px)] text-white shadow-[0_24px_48px_-24px_rgb(16_24_40/0.35)] isolate max-[900px]:min-h-[500px] max-[900px]:bg-[58%_center] max-[900px]:px-[22px] max-[900px]:pt-[52px] max-[900px]:pb-[64px] max-[560px]:min-h-[460px] max-[560px]:px-[18px] max-[560px]:pt-[38px] max-[560px]:pb-[52px]"
+      style={{ "--ck-hero-bg": `url(${landscape.src})` } as CSSProperties}
       data-hero="cakrawala"
       data-native="cakrawala"
       aria-label="Sambutan beranda"
@@ -42,54 +44,72 @@ export function HeroCakrawala({
           priority
           unoptimized
           sizes="100vw"
-          className={styles.heroFotoBg}
+          className="absolute inset-0 -z-[2] h-full w-full object-cover"
         />
       ) : null}
-      <div className={styles.heroTirai} aria-hidden="true" />
+      <div
+        className="absolute inset-0 -z-[1] bg-[linear-gradient(90deg,rgba(4,38,30,0.68)_0%,rgba(4,55,41,0.34)_54%,rgba(4,55,41,0.06)_100%),linear-gradient(0deg,rgba(4,38,30,0.45),transparent_60%)]"
+        aria-hidden="true"
+      />
 
-      <div className={styles.heroIsi}>
-        <div className={styles.heroTeks}>
-          <p className={styles.heroChip}>
+      <div className="flex w-full items-end justify-between gap-8 max-[900px]:flex-col max-[900px]:items-start max-[900px]:gap-[1.6rem]">
+        <div className="grid max-w-[720px] justify-items-start gap-[18px] max-[560px]:gap-[14px]">
+          <p className="m-0 inline-flex items-center gap-[0.55rem] rounded-full border border-[rgb(255_255_255/0.3)] bg-[rgb(255_255_255/0.14)] px-4 py-[9px] text-xs font-bold tracking-[0.02em] backdrop-blur-[10px] before:h-2 before:w-2 before:rounded-full before:bg-[#f0c75e] before:shadow-[0_0_0_4px_rgb(240_198_94/0.25)] before:content-['']">
             Portal Resmi {villageName ?? "Desa"}
             {location ? ` · ${location}` : null}
           </p>
-          <h1 className={styles.heroJudul}>
+          <h1 className="m-0 max-w-[760px] text-[clamp(42px,6vw,76px)] font-[850] leading-[0.98] text-white [text-shadow:0_3px_24px_#002c2266] max-[900px]:text-[clamp(38px,9vw,58px)]">
             {judulHero}
             {villageName ? (
               <>
                 <br />
-                <em>{villageName}</em>
+                <em className="text-[#f0c75e] not-italic">{villageName}</em>
               </>
             ) : null}
           </h1>
-          <p className={styles.heroSub}>{subHero}</p>
-          <div className={styles.heroAksi}>
-            <Link className={styles.tombolUtama} href={ctaUtama.href}>
+          <p className="m-0 max-w-[590px] text-[clamp(15px,1.5vw,18px)] leading-[1.65] text-[#f0f8f2]">
+            {subHero}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-3 max-[560px]:w-full">
+            <Link
+              className="inline-flex min-h-12 items-center gap-[0.55rem] rounded-full bg-(--public-primary) px-6 text-[0.92rem] font-extrabold text-white shadow-[0_14px_30px_-10px_rgb(0_0_0/0.45)] transition-[transform_.18s_ease,box-shadow_.18s_ease,background-color_.18s_ease] hover:-translate-y-0.5 max-[620px]:w-full max-[620px]:justify-center max-[560px]:flex-[1_1_100%]"
+              href={ctaUtama.href}
+            >
               {ctaUtama.label}
               <span aria-hidden="true">→</span>
             </Link>
-            <Link className={styles.tombolGaris} href={ctaSekunder.href}>
+            <Link
+              className="inline-flex min-h-12 items-center gap-[0.55rem] rounded-full border border-white/45 bg-white/[0.08] px-6 text-[0.92rem] font-extrabold text-white backdrop-blur-[8px] transition-[transform_.18s_ease,box-shadow_.18s_ease,background-color_.18s_ease] hover:-translate-y-0.5 hover:bg-white/[0.18] max-[620px]:w-full max-[620px]:justify-center max-[560px]:flex-[1_1_100%]"
+              href={ctaSekunder.href}
+            >
               {ctaSekunder.label}
             </Link>
           </div>
         </div>
 
-        <aside className={styles.heroKartu} aria-label="Kepala desa">
+        <aside
+          className="flex w-[min(19rem,100%)] flex-none items-center gap-[0.9rem] rounded-[18px] border border-white bg-[#ffffffdf] px-[1.15rem] py-4 text-[#173d32] shadow-[0_20px_44px_-18px_rgb(0_0_0/0.5)] backdrop-blur-[16px] max-[900px]:hidden"
+          aria-label="Kepala desa"
+        >
           {leaderPhotoUrl ? (
-            <span className={styles.heroPotret}>
+            <span className="relative h-[58px] w-[58px] flex-none overflow-hidden rounded-full border-2 border-white/70">
               <Image
                 src={leaderPhotoUrl}
                 alt={leaderName ?? ""}
                 fill
                 unoptimized
                 sizes="96px"
-                className={styles.heroPotretFoto}
+                className="object-cover"
               />
             </span>
           ) : null}
           <span>
-            <strong>{leaderName ?? "Pemerintah Desa"}</strong>
-            <small>{leaderRole ?? "Kepala Desa"}</small>
+            <strong className="block text-base leading-[1.2]">
+              {leaderName ?? "Pemerintah Desa"}
+            </strong>
+            <small className="mt-[0.2rem] block text-[0.78rem] font-semibold text-[#5b756b]">
+              {leaderRole ?? "Kepala Desa"}
+            </small>
           </span>
         </aside>
       </div>

@@ -6,7 +6,7 @@ describe("migrasi opsi tema", () => {
   it("mengembalikan definisi paket terdaftar", () => {
     const definisi = definisiOpsiTema("cakrawala", "1.0.0");
     expect(definisi?.map((item) => item.key)).toContain("warna_dasar");
-    expect(definisiOpsiTema("arunika", "1.0.0")).toHaveLength(2);
+    expect(definisiOpsiTema("arunika", "1.0.0")).toHaveLength(7);
   });
 
   it("menolak slug/versi tanpa paket kode", () => {

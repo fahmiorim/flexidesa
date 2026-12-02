@@ -15,7 +15,6 @@ import { plainText } from "@/lib/plain-text";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
-import styles from "./agenda.module.css";
 import { BULAN, KATEGORI } from "./bagian-agenda";
 import { DaftarAgenda } from "./bagian-daftar";
 import { KalenderAgenda } from "./bagian-kalender";
@@ -131,100 +130,167 @@ export default async function AgendaPage({ searchParams }: Props) {
     : null;
 
   return (
-    <main className={styles.site} data-tema={tema?.slug}>
+    <main
+      className="site min-h-screen bg-(--public-background) text-(--public-text)"
+      data-tema={tema?.slug}
+    >
       <PublicSiteHeader desa={desa} location={lokasi} logoUrl={logoUrl} activePath="/agenda" />
-      <PublicThemeSurface villageId={desa.id} villageName={desa.namaDesa} location={lokasi} activePath="/agenda" surface="konten">
-      <section className={styles.hero}>
-        <div className={styles.heroInner}>
-          <nav aria-label="Breadcrumb">
-            <Link href="/">Beranda</Link>
-            <span>›</span>
-            <Link href="/berita">Informasi</Link>
-            <span>›</span>
-            <span>Agenda Kegiatan</span>
-          </nav>
-          <h1>Agenda Kegiatan Desa</h1>
-          <p>
-            Jadwal, rencana, dan laporan kegiatan Pemerintah {desa.namaDesa ?? "Desa"} untuk
-            masyarakat.
-          </p>
-          <span className={styles.heroArt} aria-hidden="true">
-            ▦
-          </span>
-        </div>
-      </section>
-      <div className={styles.container}>
-        <nav className={styles.tabs} aria-label="Navigasi informasi">
-          <Link href="/berita">▤　Berita Desa</Link>
-          <Link href="/pengumuman">⚑　Pengumuman</Link>
-          <Link href="/agenda" aria-current="page">
-            ▦　Agenda Kegiatan
-          </Link>
-          <Link href="/laporan-kegiatan">▥　Laporan Kegiatan</Link>
-        </nav>
-        <div className={styles.layout}>
-          <div className={styles.main}>
-            <KalenderAgenda
-              cells={cells}
-              eventDays={eventDays}
-              selectedDay={selectedDay}
-              selectedItems={selectedItems}
-              selectedMonth={selectedMonth}
-              month={month}
-              tahun={year}
-              hariIni={now.getDate()}
-              bulanIni={now.getMonth() + 1}
-              tahunIni={currentYear}
-              canPrevious={canPrevious}
-              previous={previous}
-              canNext={canNext}
-              next={next}
-              href={href}
-            />
-            <form className={styles.filters} action="/agenda" method="get">
-              <strong>⚑　Filter Kegiatan</strong>
-              <select name="kategori" defaultValue={category}>
-                <option value="">Semua Kategori</option>
-                {[...new Set([...KATEGORI, ...categories])].map((x) => (
-                  <option key={x} value={x}>
-                    {x.charAt(0).toUpperCase() + x.slice(1)}
-                  </option>
-                ))}
-              </select>
-              <select name="bulan" defaultValue={String(month)}>
-                {BULAN.map((x, i) => (
-                  <option key={x} value={i + 1}>
-                    {x}
-                  </option>
-                ))}
-              </select>
-              <select name="tahun" defaultValue={String(year)}>
-                {[minYear, currentYear, currentYear + 1, maxYear]
-                  .filter((x, i, a) => a.indexOf(x) === i)
-                  .map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-              </select>
-              <input
-                type="search"
-                name="q"
-                placeholder="Cari agenda kegiatan..."
-                defaultValue={query}
-              />
-              <button type="submit">Cari</button>
-            </form>
-            <DaftarAgenda
-              pageItems={pageItems}
-              total={filtered.length}
-              totalPages={totalPages}
-              currentPage={currentPage}
-              href={href}
-            />
+      <PublicThemeSurface
+        villageId={desa.id}
+        villageName={desa.namaDesa}
+        location={lokasi}
+        activePath="/agenda"
+        surface="konten"
+      >
+        <section className="relative overflow-hidden bg-[linear-gradient(110deg,var(--public-primary),var(--public-secondary)_58%,var(--public-accent))] text-white after:absolute after:right-[-3%] after:bottom-[-55px] after:left-[-3%] after:h-[83px] after:rotate-[-2deg] after:rounded-[50%_50%_0_0] after:bg-[linear-gradient(100deg,var(--public-primary),var(--public-accent))] after:content-['']">
+          <div className="relative z-[1] mx-auto min-h-[165px] w-[min(1180px,calc(100%-84px))] pt-[15px] pb-[27px] max-[680px]:min-h-[150px] max-[680px]:w-[calc(100%-32px)] max-[680px]:pt-3 max-[680px]:pb-[23px]">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-[9px] text-[11px] text-white/90"
+            >
+              <Link href="/" className="text-inherit no-underline">
+                Beranda
+              </Link>
+              <span>›</span>
+              <Link href="/berita" className="text-inherit no-underline">
+                Informasi
+              </Link>
+              <span>›</span>
+              <span>Agenda Kegiatan</span>
+            </nav>
+            <h1 className="mt-3 mb-1 font-(--public-heading-font) text-[32px] leading-[1.1] font-black tracking-[-0.04em] max-[680px]:text-[25px]">
+              Agenda Kegiatan Desa
+            </h1>
+            <p className="m-0 max-w-[390px] text-[13px] leading-[1.5] text-white/95 max-[680px]:max-w-[250px] max-[680px]:text-xs">
+              Jadwal, rencana, dan laporan kegiatan Pemerintah {desa.namaDesa ?? "Desa"} untuk
+              masyarakat.
+            </p>
+            <span
+              className="absolute top-3 right-[30%] grid h-[118px] w-[140px] rotate-[8deg] place-items-center rounded-[20px] border-[7px] border-solid border-[color-mix(in_srgb,var(--public-primary)_40%,#fff)] bg-[linear-gradient(145deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_15%,transparent))] text-[75px] text-(--public-primary) shadow-[0_12px_22px_#001d4c66] max-[680px]:top-[65px] max-[680px]:right-[2%] max-[680px]:h-16 max-[680px]:w-[68px] max-[680px]:text-[37px] max-[680px]:opacity-60"
+              aria-hidden="true"
+            >
+              ▦
+            </span>
           </div>
-          <SampingAgenda stats={stats} selectedMonth={selectedMonth} upcoming={upcoming} />
+        </section>
+        <div className="mx-auto w-[min(1180px,calc(100%-36px))] max-[680px]:w-[calc(100%-22px)]">
+          <nav
+            className="relative z-[2] my-[10px] grid grid-cols-4 gap-1 rounded-[15px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[9px] shadow-[0_4px_13px_#24457910] max-[680px]:grid-cols-2"
+            aria-label="Navigasi informasi"
+          >
+            <Link
+              href="/berita"
+              className="flex min-h-11 items-center justify-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] px-2 text-center text-xs font-black text-(--public-text) no-underline aria-current-page:bg-[linear-gradient(110deg,var(--public-primary),var(--public-accent))] aria-current-page:text-white"
+            >
+              ▤　Berita Desa
+            </Link>
+            <Link
+              href="/pengumuman"
+              className="flex min-h-11 items-center justify-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] px-2 text-center text-xs font-black text-(--public-text) no-underline aria-current-page:bg-[linear-gradient(110deg,var(--public-primary),var(--public-accent))] aria-current-page:text-white"
+            >
+              ⚑　Pengumuman
+            </Link>
+            <Link
+              href="/agenda"
+              aria-current="page"
+              className="flex min-h-11 items-center justify-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] px-2 text-center text-xs font-black text-(--public-text) no-underline aria-current-page:bg-[linear-gradient(110deg,var(--public-primary),var(--public-accent))] aria-current-page:text-white"
+            >
+              ▦　Agenda Kegiatan
+            </Link>
+            <Link
+              href="/laporan-kegiatan"
+              className="flex min-h-11 items-center justify-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] px-2 text-center text-xs font-black text-(--public-text) no-underline aria-current-page:bg-[linear-gradient(110deg,var(--public-primary),var(--public-accent))] aria-current-page:text-white"
+            >
+              ▥　Laporan Kegiatan
+            </Link>
+          </nav>
+          <div className="mt-2.5 mb-[30px] grid grid-cols-[minmax(0,1.85fr)_minmax(275px,0.9fr)] items-start gap-2.5 max-[950px]:grid-cols-1 max-[680px]:gap-2">
+            <div className="grid min-w-0 gap-2.5">
+              <KalenderAgenda
+                cells={cells}
+                eventDays={eventDays}
+                selectedDay={selectedDay}
+                selectedItems={selectedItems}
+                selectedMonth={selectedMonth}
+                month={month}
+                tahun={year}
+                hariIni={now.getDate()}
+                bulanIni={now.getMonth() + 1}
+                tahunIni={currentYear}
+                canPrevious={canPrevious}
+                previous={previous}
+                canNext={canNext}
+                next={next}
+                href={href}
+              />
+              <form
+                className="grid grid-cols-[auto_minmax(100px,0.9fr)_minmax(95px,0.7fr)_minmax(85px,0.6fr)_minmax(140px,1.2fr)_auto] items-center gap-[7px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-2.5 shadow-[0_4px_14px_#2445790d] max-[680px]:grid-cols-2"
+                action="/agenda"
+                method="get"
+              >
+                <strong className="text-[10px] text-(--public-text) max-[680px]:col-span-full">
+                  ⚑　Filter Kegiatan
+                </strong>
+                <select
+                  name="kategori"
+                  defaultValue={category}
+                  className="h-[35px] w-full min-w-0 rounded-lg border border-[color-mix(in_srgb,var(--public-text)_15%,transparent)] bg-(--public-surface) px-2 text-[10px] text-(--public-text)"
+                >
+                  <option value="">Semua Kategori</option>
+                  {[...new Set([...KATEGORI, ...categories])].map((x) => (
+                    <option key={x} value={x}>
+                      {x.charAt(0).toUpperCase() + x.slice(1)}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  name="bulan"
+                  defaultValue={String(month)}
+                  className="h-[35px] w-full min-w-0 rounded-lg border border-[color-mix(in_srgb,var(--public-text)_15%,transparent)] bg-(--public-surface) px-2 text-[10px] text-(--public-text)"
+                >
+                  {BULAN.map((x, i) => (
+                    <option key={x} value={i + 1}>
+                      {x}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  name="tahun"
+                  defaultValue={String(year)}
+                  className="h-[35px] w-full min-w-0 rounded-lg border border-[color-mix(in_srgb,var(--public-text)_15%,transparent)] bg-(--public-surface) px-2 text-[10px] text-(--public-text)"
+                >
+                  {[minYear, currentYear, currentYear + 1, maxYear]
+                    .filter((x, i, a) => a.indexOf(x) === i)
+                    .map((x) => (
+                      <option key={x}>{x}</option>
+                    ))}
+                </select>
+                <input
+                  type="search"
+                  name="q"
+                  placeholder="Cari agenda kegiatan..."
+                  defaultValue={query}
+                  className="h-[35px] w-full min-w-0 rounded-lg border border-[color-mix(in_srgb,var(--public-text)_15%,transparent)] bg-(--public-surface) px-2 text-[10px] text-(--public-text) max-[680px]:col-span-full"
+                />
+                <button
+                  type="submit"
+                  className="h-[35px] rounded-lg border-0 bg-(--public-primary) px-3 text-[10px] font-extrabold text-white max-[680px]:col-span-full"
+                >
+                  Cari
+                </button>
+              </form>
+              <DaftarAgenda
+                pageItems={pageItems}
+                total={filtered.length}
+                totalPages={totalPages}
+                currentPage={currentPage}
+                href={href}
+              />
+            </div>
+            <SampingAgenda stats={stats} selectedMonth={selectedMonth} upcoming={upcoming} />
+          </div>
         </div>
-      </div>
-            </PublicThemeSurface>
+      </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={lokasi} logoUrl={logoUrl} />
     </main>
   );

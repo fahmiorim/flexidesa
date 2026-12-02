@@ -1,24 +1,75 @@
 [
   {
-    "key": "jumlah_pembangunan_perhalaman",
-    "label": "Jumlah Pembangunan Perhalaman",
-    "description": "Jumlah pembangunan yang ditampilkan dalam satu halaman",
-    "type": "input-number",
-    "default": 10,
-    "group": "Pembangunan",
+    "default": "#7c3aed",
+    "description": "Warna utama Arunika; ungu modern direkomendasikan",
+    "group": "Umum",
+    "key": "warna_dasar",
+    "label": "Warna Dasar Tema",
     "readonly": false,
-    "options": null,
-    "attributes": { "min": 1, "max": 50, "step": 1 }
+    "type": "color-picker"
   },
   {
+    "attributes": { "class": "select2" },
+    "default": "0",
+    "description": "Tampilkan ringkasan statistik desa pada website",
+    "group": "Umum",
+    "key": "statistik_desa",
+    "label": "Statistik Desa",
+    "options": { "0": "Tidak", "1": "Ya" },
+    "readonly": false,
+    "type": "select"
+  },
+  {
+    "attributes": { "class": "select2" },
+    "default": "0",
+    "description": "Tampilkan jam pada website",
+    "group": "Umum",
+    "key": "jam",
+    "label": "Jam",
+    "options": { "0": "Tidak", "1": "Ya" },
+    "readonly": false,
+    "type": "select"
+  },
+  {
+    "attributes": { "class": "select2" },
+    "default": "1",
+    "description": "Tampilkan pintasan masuk admin dan layanan mandiri",
+    "group": "Umum",
+    "key": "pintasan_masuk",
+    "label": "Pintasan Masuk",
+    "options": { "0": "Tidak", "1": "Ya" },
+    "readonly": false,
+    "type": "select"
+  },
+  {
+    "default": null,
+    "description": "Foto fallback saat tenant belum mengunggah gambar",
+    "group": "Umum",
+    "key": "foto_tidak_tersedia",
+    "label": "Foto Tidak Tersedia",
+    "readonly": false,
+    "type": "unggah"
+  },
+  {
+    "attributes": { "max": 50, "min": 1, "step": 1 },
+    "default": 10,
+    "description": "Jumlah pembangunan yang ditampilkan dalam satu halaman",
+    "group": "Pembangunan",
+    "key": "jumlah_pembangunan_perhalaman",
+    "label": "Jumlah Pembangunan Perhalaman",
+    "options": null,
+    "readonly": false,
+    "type": "input-number"
+  },
+  {
+    "attributes": { "max": 50, "min": 1, "step": 1 },
+    "default": 10,
+    "description": "Jumlah pengaduan yang ditampilkan dalam satu halaman",
+    "group": "Pengaduan",
     "key": "jumlah_pengaduan_perhalaman",
     "label": "Jumlah Pengaduan Perhalaman",
-    "description": "Jumlah pengaduan yang ditampilkan dalam satu halaman",
-    "type": "input-number",
-    "default": 10,
-    "group": "Pengaduan",
-    "readonly": false,
     "options": null,
-    "attributes": { "min": 1, "max": 50, "step": 1 }
+    "readonly": false,
+    "type": "input-number"
   }
 ]

@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 
-import styles from "./pengumuman-detail.module.css";
-
 export function BagikanPengumuman({ title }: { title: string }) {
   const [copied, setCopied] = useState(false);
   function open(url: string) {
@@ -19,11 +17,13 @@ export function BagikanPengumuman({ title }: { title: string }) {
     }
   }
   return (
-    <div className={styles.shareRow}>
-      <strong>♧　Bagikan Pengumuman</strong>
+    <div className="mt-[13px] flex flex-wrap items-center gap-[7px] border-t border-[color-mix(in_srgb,var(--public-primary)_15%,transparent)] pt-[10px]">
+      <strong className="mr-auto text-[11px] text-(--public-text) max-[620px]:mr-0 max-[620px]:w-full">
+        ♧　Bagikan Pengumuman
+      </strong>
       <button
         type="button"
-        className={styles.whatsapp}
+        className="inline-flex cursor-pointer items-center justify-center rounded-lg border-0 bg-green-500 px-[11px] py-2 text-[10px] font-[850] text-white max-[620px]:flex-1 max-[620px]:px-[6px] max-[620px]:py-[9px]"
         onClick={() =>
           open(`https://wa.me/?text=${encodeURIComponent(title + " " + window.location.href)}`)
         }
@@ -32,7 +32,7 @@ export function BagikanPengumuman({ title }: { title: string }) {
       </button>
       <button
         type="button"
-        className={styles.facebook}
+        className="inline-flex cursor-pointer items-center justify-center rounded-lg border-0 bg-blue-600 px-[11px] py-2 text-[10px] font-[850] text-white max-[620px]:flex-1 max-[620px]:px-[6px] max-[620px]:py-[9px]"
         onClick={() =>
           open(
             `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`,
@@ -43,7 +43,7 @@ export function BagikanPengumuman({ title }: { title: string }) {
       </button>
       <button
         type="button"
-        className={styles.telegram}
+        className="inline-flex cursor-pointer items-center justify-center rounded-lg border-0 bg-sky-500 px-[11px] py-2 text-[10px] font-[850] text-white max-[620px]:flex-1 max-[620px]:px-[6px] max-[620px]:py-[9px]"
         onClick={() =>
           open(
             `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(title)}`,
@@ -52,7 +52,11 @@ export function BagikanPengumuman({ title }: { title: string }) {
       >
         Telegram
       </button>
-      <button type="button" className={styles.copyLink} onClick={copy}>
+      <button
+        type="button"
+        className="inline-flex cursor-pointer items-center justify-center rounded-lg border-0 bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] px-[11px] py-2 text-[10px] font-[850] text-(--public-text) max-[620px]:flex-1 max-[620px]:px-[6px] max-[620px]:py-[9px]"
+        onClick={copy}
+      >
         {copied ? "Tersalin ✓" : "Salin Link"}
       </button>
     </div>

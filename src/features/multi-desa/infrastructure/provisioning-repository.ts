@@ -19,6 +19,7 @@ import {
 } from "@/db/schema";
 import type { DesaBaruInput } from "@/features/multi-desa/domain/desa-baru";
 import { susunSubdomainPlatform } from "@/features/multi-desa/domain/jenis-domain";
+import { bentukOpsiTemaAktif } from "@/features/multi-desa/domain/template-website";
 import {
   muatTemplateTenant,
   tulisFondasiTenant,
@@ -226,8 +227,14 @@ export async function provisionDesa(
 
   // Template pilihan dari katalog wajib terbit; diperiksa sebelum menulis apa
   // pun agar pilihan yang salah tidak meninggalkan desa setengah jadi.
+  // Tanpa pilihan eksplisit, tema bawaan fondasi (Arunika) ikut diselesaikan
+  // dari katalog agar baris `theme` desa baru membawa snapshot token yang
+  // benar — `muatTemaPublik` hanya membaca `root.templateTokens`, jadi opsi
+  // NULL maupun token datar sama-sama jatuh ke fallback generik.
+  const template = muatTemplateTenant();
+  const slugTemaEfektif = input.themeSlug ?? template.tema?.slug ?? null;
   let temaPilihan: { slug: string; name: string; version: string; tokens: string } | null = null;
-  if (input.themeSlug) {
+  if (slugTemaEfektif) {
     const [katalog] = await db
       .select({
         slug: websiteTemplates.slug,
@@ -237,18 +244,22 @@ export async function provisionDesa(
       })
       .from(websiteTemplates)
       .where(
-        and(eq(websiteTemplates.slug, input.themeSlug), eq(websiteTemplates.status, "published")),
+        and(eq(websiteTemplates.slug, slugTemaEfektif), eq(websiteTemplates.status, "published")),
       )
       .limit(1);
     if (!katalog) {
-      throw conflict("Template tema yang dipilih tidak tersedia atau belum terbit.");
+      if (input.themeSlug) {
+        throw conflict("Template tema yang dipilih tidak tersedia atau belum terbit.");
+      }
+      // Tema bawaan belum terdaftar di katalog: biarkan opsi fondasi (NULL);
+      // tema bisa diterapkan ulang lewat konsol setelah katalog diperbaiki.
+    } else {
+      temaPilihan = katalog;
     }
-    temaPilihan = katalog;
   }
 
   // Validasi template fondasi sebelum menulis apa pun: template rusak tidak
   // boleh meninggalkan desa setengah jadi.
-  const template = muatTemplateTenant();
   const passwordHash = await hashPassword(input.adminPassword);
 
   try {
@@ -318,7 +329,9 @@ async function provisionDesaDalamTransaksi(
     const { adminRoleId } = await tulisFondasiTenant(tx, villageId, template);
 
     // Template pilihan menggantikan tema bawaan fondasi. Baris tema dibuat
-    // fondasi; perbarui slug/nama/versi/opsi dari katalog terbit.
+    // fondasi; perbarui slug/nama/versi/opsi dari katalog terbit. Opsi wajib
+    // berbentuk `{templateSlug, templateTokens}` — token datar tidak dibaca
+    // `muatTemaPublik` (lihat `bentukOpsiTemaAktif`).
     if (temaPilihan) {
       await tx
         .update(theme)
@@ -326,7 +339,7 @@ async function provisionDesaDalamTransaksi(
           slug: temaPilihan.slug,
           nama: temaPilihan.name,
           versi: temaPilihan.version,
-          opsi: temaPilihan.tokens,
+          opsi: bentukOpsiTemaAktif(temaPilihan.slug, temaPilihan.tokens),
         })
         .where(eq(theme.villageId, villageId));
     }

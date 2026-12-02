@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import type { ThemeWidgetProps, ThemeWidgets } from "../../types";
-import styles from "./theme.module.css";
 
 /**
  * Widget paket `cakrawala@1.0.0`.
@@ -17,35 +16,55 @@ function JamCakrawala({ villageName }: ThemeWidgetProps) {
     timeZone: "Asia/Jakarta",
   });
   return (
-    <div className={styles.widget} data-widget="jam">
-      <span>Waktu setempat</span>
-      <strong>
-        {sekarang} <small>WIB</small>
+    <div
+      className="flex flex-wrap items-baseline gap-2 rounded-full bg-[rgb(255_255_255/0.07)] px-[1.1rem] py-[0.7rem] text-[0.82rem]"
+      data-widget="jam"
+    >
+      <span className="text-[0.68rem] font-extrabold uppercase tracking-[0.12em] text-[rgb(232_237_244/0.55)]">
+        Waktu setempat
+      </span>
+      <strong className="text-[1rem]">
+        {sekarang} <small className="text-[0.7rem] font-bold">WIB</small>
       </strong>
-      <small>{villageName ?? "Desa"}</small>
+      <small className="text-[rgb(232_237_244/0.55)]">{villageName ?? "Desa"}</small>
     </div>
   );
 }
 
 function StatistikCakrawala(_props: ThemeWidgetProps) {
   return (
-    <div className={styles.widget} data-widget="statistik">
-      <span>Data desa</span>
-      <strong>
-        <Link href="/statistik">Statistik Desa →</Link>
+    <div
+      className="flex flex-wrap items-baseline gap-2 rounded-full bg-[rgb(255_255_255/0.07)] px-[1.1rem] py-[0.7rem] text-[0.82rem]"
+      data-widget="statistik"
+    >
+      <span className="text-[0.68rem] font-extrabold uppercase tracking-[0.12em] text-[rgb(232_237_244/0.55)]">
+        Data desa
+      </span>
+      <strong className="text-[1rem]">
+        <Link href="/statistik" className="font-extrabold text-[#efc65f]">
+          Statistik Desa →
+        </Link>
       </strong>
-      <small>Jumlah penduduk, pekerjaan, dan pendidikan.</small>
+      <small className="text-[rgb(232_237_244/0.55)]">
+        Jumlah penduduk, pekerjaan, dan pendidikan.
+      </small>
     </div>
   );
 }
 
 function FotoFallbackCakrawala({ fotoUrl }: ThemeWidgetProps & { fotoUrl: string | null }) {
   if (!fotoUrl) {
-    return <div className={styles.fotoFallback} data-widget="foto-fallback" aria-hidden="true" />;
+    return (
+      <div
+        className="aspect-[3/2] h-auto w-full rounded-2xl bg-[color-mix(in_srgb,var(--ck-ink)_6%,var(--ck-surface))] object-cover"
+        data-widget="foto-fallback"
+        aria-hidden="true"
+      />
+    );
   }
   return (
     <Image
-      className={styles.fotoFallback}
+      className="aspect-[3/2] h-auto w-full rounded-2xl bg-[color-mix(in_srgb,var(--ck-ink)_6%,var(--ck-surface))] object-cover"
       src={fotoUrl}
       alt="Foto tidak tersedia"
       data-widget="foto-fallback"
