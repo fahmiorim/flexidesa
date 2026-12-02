@@ -6,112 +6,121 @@
  * dalam halaman bersama — sampai halaman itu memakai token secara langsung.
  * Bila migrasi itu selesai, file ini bisa dihapus.
  *
+ * PENTING: setiap selektor WAJIB dibungkus `:global(...)`. File ini tidak
+ * punya class lokal sama sekali, dan CSS Modules menolak selektor tanpa
+ * class/id lokal ("Selector ... is not pure") — tanpa `:global()` build
+ * produksi gagal dengan 13 error. Jangan hapus pembungkusnya.
+ *
  * Variabel `--arunika-surface-accent` dipasang per surface lewat inline
  * `style` di `pages.tsx`; nilai bawaannya `#7c3aed`.
  */
-section[data-tema="arunika"] [class*="__panel"],
-section[data-tema="arunika"] [class*="__card"],
-section[data-tema="arunika"] [class*="__Panel"],
-section[data-tema="arunika"] [class*="__Card"] {
+:global(section[data-tema="arunika"] [class*="__panel"]),
+:global(section[data-tema="arunika"] [class*="__card"]),
+:global(section[data-tema="arunika"] [class*="__Panel"]),
+:global(section[data-tema="arunika"] [class*="__Card"]) {
   border-color: color-mix(in srgb, var(--arunika-surface-accent, #7c3aed) 18%, transparent);
   border-radius: var(--public-radius, 18px);
   box-shadow: 0 12px 32px -24px
     color-mix(in srgb, var(--arunika-surface-accent, #7c3aed) 48%, transparent);
 }
 
-section[data-tema="arunika"] input,
-section[data-tema="arunika"] select,
-section[data-tema="arunika"] textarea {
+:global(section[data-tema="arunika"] input),
+:global(section[data-tema="arunika"] select),
+:global(section[data-tema="arunika"] textarea) {
   color: var(--public-text, #0f172a);
   background: var(--public-surface, #ffffff);
   border: 1px solid color-mix(in srgb, var(--public-text, #0f172a) 20%, transparent);
   border-radius: calc(var(--public-radius, 18px) * 0.55);
 }
-section[data-tema="arunika"] input::placeholder,
-section[data-tema="arunika"] textarea::placeholder {
+:global(section[data-tema="arunika"] input::placeholder),
+:global(section[data-tema="arunika"] textarea::placeholder) {
   color: color-mix(in srgb, var(--public-text, #0f172a) 55%, transparent);
 }
-section[data-tema="arunika"] input:focus-visible,
-section[data-tema="arunika"] select:focus-visible,
-section[data-tema="arunika"] textarea:focus-visible,
-section[data-tema="arunika"] button:focus-visible,
-section[data-tema="arunika"] a:focus-visible {
+:global(section[data-tema="arunika"] input:focus-visible),
+:global(section[data-tema="arunika"] select:focus-visible),
+:global(section[data-tema="arunika"] textarea:focus-visible),
+:global(section[data-tema="arunika"] button:focus-visible),
+:global(section[data-tema="arunika"] a:focus-visible) {
   outline: 2px solid var(--public-accent, #7c3aed);
   outline-offset: 2px;
 }
-section[data-tema="arunika"] table {
+:global(section[data-tema="arunika"] table) {
   color: var(--public-text, #0f172a);
   border-color: color-mix(in srgb, var(--public-text, #0f172a) 16%, transparent);
 }
-section[data-tema="arunika"] th,
-section[data-tema="arunika"] td {
+:global(section[data-tema="arunika"] th),
+:global(section[data-tema="arunika"] td) {
   border-color: color-mix(in srgb, var(--public-text, #0f172a) 14%, transparent);
 }
 
 /* Halaman publik memakai CSS module masing-masing; tokenisasi ini menyatukan
    kanvas dan komponen dasar tanpa mengubah komposisi hero atau ilustrasinya. */
-section[data-tema="arunika"] [class*="site"] {
+:global(section[data-tema="arunika"] [class*="site"]) {
   background: var(--public-background, #f8fafc) !important;
   color: var(--public-text, #0f172a);
 }
-section[data-tema="arunika"]
-  :is(
-    [class*="card"],
-    [class*="Card"],
-    [class*="panel"],
-    [class*="Panel"],
-    [class*="featuredPanel"],
-    [class*="allNews"],
-    [class*="sideCard"],
-    [class*="statTabs"],
-    [class*="aboutCard"],
-    [class*="historyCard"],
-    [class*="regionCard"],
-    [class*="visionCard"],
-    [class*="potentialCard"],
-    [class*="facilityCard"],
-    [class*="generalData"],
-    [class*="detailCard"],
-    [class*="contactItem"],
-    [class*="doc"]
-  ) {
+:global(
+  section[data-tema="arunika"]
+    :is(
+      [class*="card"],
+      [class*="Card"],
+      [class*="panel"],
+      [class*="Panel"],
+      [class*="featuredPanel"],
+      [class*="allNews"],
+      [class*="sideCard"],
+      [class*="statTabs"],
+      [class*="aboutCard"],
+      [class*="historyCard"],
+      [class*="regionCard"],
+      [class*="visionCard"],
+      [class*="potentialCard"],
+      [class*="facilityCard"],
+      [class*="generalData"],
+      [class*="detailCard"],
+      [class*="contactItem"],
+      [class*="doc"]
+    )
+) {
   background: var(--public-surface, #ffffff);
   border-color: color-mix(in srgb, var(--public-text, #0f172a) 14%, transparent);
   border-radius: var(--public-radius, 18px);
 }
-section[data-tema="arunika"]
-  :is(
-    [class*="card"],
-    [class*="Card"],
-    [class*="panel"],
-    [class*="Panel"],
-    [class*="featuredPanel"],
-    [class*="allNews"],
-    [class*="sideCard"],
-    [class*="statTabs"],
-    [class*="aboutCard"],
-    [class*="historyCard"],
-    [class*="regionCard"],
-    [class*="visionCard"],
-    [class*="potentialCard"],
-    [class*="facilityCard"],
-    [class*="generalData"],
-    [class*="detailCard"],
-    [class*="contactItem"],
-    [class*="doc"]
-  )
-  :is(h2, h3, p, label, li, dt, dd, th, td) {
+:global(
+  section[data-tema="arunika"]
+    :is(
+      [class*="card"],
+      [class*="Card"],
+      [class*="panel"],
+      [class*="Panel"],
+      [class*="featuredPanel"],
+      [class*="allNews"],
+      [class*="sideCard"],
+      [class*="statTabs"],
+      [class*="aboutCard"],
+      [class*="historyCard"],
+      [class*="regionCard"],
+      [class*="visionCard"],
+      [class*="potentialCard"],
+      [class*="facilityCard"],
+      [class*="generalData"],
+      [class*="detailCard"],
+      [class*="contactItem"],
+      [class*="doc"]
+    )
+    :is(h2, h3, p, label, li, dt, dd, th, td)
+) {
   color: var(--public-text, #0f172a);
 }
-section[data-tema="arunika"] button,
-section[data-tema="arunika"] [role="button"],
-section[data-tema="arunika"] input,
-section[data-tema="arunika"] select,
-section[data-tema="arunika"] textarea {
+:global(section[data-tema="arunika"] button),
+:global(section[data-tema="arunika"] [role="button"]),
+:global(section[data-tema="arunika"] input),
+:global(section[data-tema="arunika"] select),
+:global(section[data-tema="arunika"] textarea) {
   border-radius: calc(var(--public-radius, 18px) * 0.55);
 }
-section[data-tema="arunika"] button:focus-visible,
-section[data-tema="arunika"] [role="button"]:focus-visible {
+:global(section[data-tema="arunika"] button:focus-visible),
+:global(section[data-tema="arunika"] [role="button"]:focus-visible) {
   outline: 2px solid var(--public-accent, #7c3aed);
   outline-offset: 2px;
 }

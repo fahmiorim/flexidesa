@@ -31,7 +31,7 @@ function Permukaan({ surface, children }: ThemePageProps & { surface: SurfaceKey
       style={gaya}
       className={`mx-auto ${lebar} pt-6 pb-12 text-(--public-text,#0f172a) ${
         sempit ? "max-[700px]:w-[calc(100%-32px)]" : ""
-      } [&>section:not(:first-child)]:mt-5 [&h1]:text-balance [&h2]:text-balance`}
+      } [&>section:not(:first-child)]:mt-5 [&_h1]:text-balance [&_h2]:text-balance`}
     >
       {children}
     </section>
