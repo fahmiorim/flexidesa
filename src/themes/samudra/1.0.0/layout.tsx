@@ -1,4 +1,3 @@
-import "./samudra-publik.css";
 import "./vars.css";
 
 import type { ThemeLayoutProps } from "../../types";

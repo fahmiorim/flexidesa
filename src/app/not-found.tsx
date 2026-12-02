@@ -49,8 +49,10 @@ async function temaAktifDariHost(): Promise<{
  *
  * Token tema disuntikkan sebagai variabel `--public-*` pada `<main>` (pola
  * yang sama dengan shell publik), dan konten dibungkus `TemaRenderer`
- * sehingga layout paket — termasuk stylesheet paket (`samudra-publik.css`,
- * `cakrawala-publik.css`) — ikut dimuat seperti halaman publik lain.
+ * sehingga layout paket ikut dimuat seperti halaman publik lain. Override
+ * header tema yang dulu tinggal di stylesheet paket kini hidup sebagai
+ * varian ancestor Tailwind di komponen shell; kedua file stylesheet itu
+ * sudah dihapus.
  * Tanpa tema (host platform/tak dikenal) tampilannya netral seperti
  * sebelumnya.
  */

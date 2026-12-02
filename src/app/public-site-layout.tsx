@@ -8,7 +8,6 @@ import {
 import { resolveTema } from "@/themes/registry";
 import { opsiYa, validasiOpsiTenant, warnaDasarDari, type ThemeWidgets } from "@/themes/types";
 
-import styles from "./public-site-layout.module.css";
 import { FooterTemaPublik } from "./public-theme-footer";
 
 export type PublicVillageIdentity = {
@@ -75,6 +74,62 @@ const navigation: readonly (NavigationLink | NavigationGroup)[] = [
   { href: "/kontak", label: "Kontak" },
 ];
 
+/*
+ * Kelas utilitas bersama header/footer. Semua string di bawah adalah literal
+ * penuh agar Tailwind mendeteksinya; jangan membangunnya dari interpolasi.
+ *
+ * Cincin fokus mengikuti warna aksen tenant (jatuh ke primary, lalu biru
+ * bawaan) — padanan aturan `:focus-visible` di modul lama.
+ */
+const FOKUS =
+  "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--public-accent,var(--public-primary,#075cf0))] focus-visible:outline-offset-[3px]";
+
+/*
+ * Override header Cakrawala (dulu stylesheet paket, bagian Topbar):
+ * bilah kaca putih, bukan bilah gelap varian modern. Diekspresikan sebagai
+ * varian ancestor `[main[data-tema=cakrawala]_&]` agar tetap terbatas pada
+ * header situs tenant Cakrawala — bukan `body:has(...)`.
+ */
+const CK_HEADER =
+  "[main[data-tema=cakrawala]_&]:border-b [main[data-tema=cakrawala]_&]:bg-[color-mix(in_srgb,var(--public-surface)_82%,transparent)] [main[data-tema=cakrawala]_&]:backdrop-blur-[14px] [main[data-tema=cakrawala]_&]:border-b-[color-mix(in_srgb,var(--public-text)_9%,transparent)] [main[data-tema=cakrawala]_&]:shadow-[0_12px_32px_-24px_rgb(16_24_40/0.12)]";
+const CK_NAV_TAUTAN =
+  "[main[data-tema=cakrawala]_&]:rounded-full [main[data-tema=cakrawala]_&]:hover:bg-[color-mix(in_srgb,var(--public-accent)_8%,transparent)] [main[data-tema=cakrawala]_&]:hover:text-(--public-accent)";
+const CK_NAV_AKTIF =
+  "[main[data-tema=cakrawala]_&]:bg-transparent [main[data-tema=cakrawala]_&]:font-extrabold [main[data-tema=cakrawala]_&]:text-(--public-accent) [main[data-tema=cakrawala]_&]:after:block [main[data-tema=cakrawala]_&]:after:bg-[color-mix(in_srgb,var(--public-accent,#0b7a5f)_25%,#063d31)]";
+const CK_MASUK =
+  "[main[data-tema=cakrawala]_&]:min-w-[104px] [main[data-tema=cakrawala]_&]:justify-center [main[data-tema=cakrawala]_&]:rounded-full [main[data-tema=cakrawala]_&]:bg-[color-mix(in_srgb,var(--public-accent,#0b7a5f)_25%,#063d31)] [main[data-tema=cakrawala]_&]:text-white [main[data-tema=cakrawala]_&]:shadow-[0_12px_32px_-24px_rgb(16_24_40/0.2)] [main[data-tema=cakrawala]_&]:hover:brightness-[1.08]";
+const CK_MENU_PANEL =
+  "[main[data-tema=cakrawala]_&]:rounded-[18px] [main[data-tema=cakrawala]_&]:border-[color-mix(in_srgb,var(--public-text)_9%,transparent)] [main[data-tema=cakrawala]_&]:bg-(--public-surface) [main[data-tema=cakrawala]_&]:shadow-[0_12px_32px_-24px_rgb(16_24_40/0.18)]";
+const CK_LOGO =
+  "[main[data-tema=cakrawala]_&]:rounded-[12px] [main[data-tema=cakrawala]_&]:bg-[color-mix(in_srgb,var(--public-accent,#0b7a5f)_25%,#063d31)] [main[data-tema=cakrawala]_&]:text-white";
+
+/*
+ * Tautan navigasi desktop + ringkasan dropdown. Cabang varian dibuat
+ * eksklusif (satu string penuh per kombinasi) agar utilitas yang
+ * berkonflik — mis. tinggi, radius, warna hover — tidak pernah muncul
+ * bersamaan dalam satu className.
+ */
+function kelasTautanNav(varian: string, aktif: boolean): string {
+  const bentuk = varian === "modern" ? "h-9 rounded-full px-[13px]" : "h-full rounded-lg px-2";
+  const arah = aktif
+    ? varian === "modern"
+      ? "bg-white font-black text-(--public-primary) hover:bg-white hover:text-(--public-primary) after:hidden"
+      : "text-(--public-primary) after:absolute after:left-2 after:right-2 after:h-[2px] after:rounded-[2px] after:bg-(--public-primary) after:content-[''] " +
+        (varian === "ringkas" ? "after:bottom-[7px]" : "after:bottom-[14px]")
+    : varian === "modern"
+      ? "hover:bg-[#ffffff1f] hover:text-white"
+      : "hover:text-(--public-primary)";
+  return `relative flex cursor-pointer items-center gap-[5px] ${bentuk} ${arah} ${FOKUS} ${CK_NAV_TAUTAN} ${aktif ? CK_NAV_AKTIF : ""}`;
+}
+
+function kelasMenuPanel(varian: string, atas: string): string {
+  const dasar =
+    varian === "modern"
+      ? "border-[color-mix(in_srgb,var(--public-text)_18%,transparent)] bg-[color-mix(in_srgb,var(--public-surface)_96%,black)] shadow-[0_16px_36px_#030d1c66]"
+      : "border-[color-mix(in_srgb,var(--public-text)_16%,transparent)] bg-(--public-surface) shadow-[0_14px_32px_#10234a20]";
+  return `absolute grid min-w-[185px] gap-[2px] rounded-[12px] border p-2 ${dasar} ${atas} ${CK_MENU_PANEL}`;
+}
+
 export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Props) {
   const [configuredMenu, tema] = await Promise.all([
     muatMenuPublik(desa.id),
@@ -109,59 +164,131 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
       : item.children.some((child) => child.href === "/pembangunan"),
   );
   if (!pembangunanAda) menu.push({ href: "/pembangunan", label: "Pembangunan Desa" });
+  const varian = tema?.layout ?? "klasik";
+  const gelap = tema?.style === "gelap";
+  const headerKelas =
+    varian === "modern"
+      ? "relative z-20 border-b-[3px] border-b-(--public-primary) bg-[color-mix(in_srgb,var(--public-secondary)_88%,black)] shadow-[0_8px_24px_#0a1d4026]"
+      : varian === "ringkas"
+        ? gelap
+          ? "relative z-20 border-b border-[color-mix(in_srgb,var(--public-text)_14%,transparent)] bg-(--public-surface) shadow-none"
+          : "relative z-20 border-b border-[#edf1f8] bg-(--public-surface) shadow-none"
+        : gelap
+          ? "relative z-20 border-b border-[color-mix(in_srgb,var(--public-text)_14%,transparent)] bg-(--public-surface) shadow-[0_3px_12px_#142b4b08]"
+          : "relative z-20 border-b border-[#e5ebf6] bg-(--public-surface) shadow-[0_3px_12px_#142b4b08]";
+  const headerInnerKelas =
+    "mx-auto flex w-[min(1180px,calc(100%-40px))] items-center justify-between gap-[18px] max-[980px]:min-h-[60px] max-[980px]:flex-nowrap max-[980px]:py-[9px] max-[620px]:w-[calc(100%-28px)] max-[620px]:gap-2 " +
+    (varian === "ringkas" ? "min-h-12" : "min-h-16");
+  const logoFallbackKelas =
+    "grid h-[42px] w-[42px] place-items-center rounded-[11px] text-[22px] font-black max-[620px]:h-9 max-[620px]:w-9 " +
+    (varian === "modern" ? "bg-[#ffffff1f] text-white" : "bg-[#eaf2ff] text-(--public-primary)") +
+    " " +
+    CK_LOGO;
+  const brandJudulKelas =
+    "text-[10.5px] font-bold uppercase tracking-[0.08em] opacity-[0.78] " +
+    (varian === "modern" ? "text-[#eaf1ff]" : "") +
+    " [main[data-tema=cakrawala]_&]:text-(--public-text)";
+  const brandNamaKelas =
+    "text-[15px] font-black leading-[1.15] tracking-[-0.015em] " +
+    (varian === "modern" ? "text-[#eaf1ff]" : "") +
+    " [main[data-tema=cakrawala]_&]:text-(--public-text)";
+  const brandKecilKelas =
+    "mt-[3px] text-[9.5px] uppercase tracking-[0.04em] " +
+    (varian === "ringkas" ? "hidden " : "") +
+    (varian === "modern"
+      ? "text-[#eaf1ff]"
+      : gelap
+        ? "text-[color-mix(in_srgb,var(--public-text)_72%,transparent)]"
+        : "text-[#66748e]") +
+    " [main[data-tema=cakrawala]_&]:text-[color-mix(in_srgb,var(--public-text)_62%,transparent)]";
+  const navKelas =
+    "flex items-center whitespace-nowrap text-[12px] font-bold tracking-[0.01em] max-[1120px]:gap-0 max-[1120px]:text-[11px] max-[980px]:hidden " +
+    (varian === "modern"
+      ? "h-16 justify-end gap-[clamp(2px,0.5vw,8px)] text-[#e6efff]"
+      : varian === "ringkas"
+        ? "h-12 justify-end gap-[clamp(8px,1.1vw,16px)] " +
+          (gelap
+            ? "text-[color-mix(in_srgb,var(--public-text)_72%,transparent)]"
+            : "text-(--public-text)")
+        : gelap
+          ? "h-16 justify-center gap-[clamp(2px,0.5vw,8px)] text-[color-mix(in_srgb,var(--public-text)_72%,transparent)]"
+          : "h-16 justify-center gap-[clamp(2px,0.5vw,8px)] text-(--public-text)") +
+    " [main[data-tema=cakrawala]_&]:text-(--public-text)";
+  const masukKelas =
+    "flex min-h-[38px] cursor-pointer list-none items-center gap-[7px] whitespace-nowrap rounded-full px-4 text-[12px] font-extrabold tracking-[0.01em] max-[620px]:min-h-11 max-[620px]:px-[14px] [&::-webkit-details-marker]:hidden " +
+    (varian === "modern"
+      ? "bg-(--public-accent) text-[#10202b] hover:bg-[color-mix(in_srgb,var(--public-accent)_84%,white)]"
+      : "bg-(--public-primary) text-white hover:bg-[color-mix(in_srgb,var(--public-primary)_84%,black)]") +
+    " " +
+    FOKUS +
+    " " +
+    CK_MASUK;
+  const tautanPanelKelas = `rounded-[7px] px-[10px] py-[9px] text-[12px] font-semibold text-(--public-text) hover:bg-[color-mix(in_srgb,var(--public-accent)_16%,transparent)] hover:text-(--public-primary) ${FOKUS}`;
+  const tautanPanelMasukKelas = `rounded-[8px] px-[10px] py-[9px] text-[12px] font-bold text-(--public-text) hover:bg-[color-mix(in_srgb,var(--public-accent)_16%,transparent)] hover:text-(--public-primary) ${FOKUS}`;
+  const tautanSelulerKelas = `flex min-h-11 items-center rounded-[9px] px-3 text-[13px] font-bold text-(--public-text) no-underline hover:bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] hover:text-(--public-primary) ${FOKUS}`;
   return (
     <>
       {tema ? (
         <style>{`main[class*="site"]{--public-primary:${warnaDasar ?? tema.primary};--public-secondary:${tema.secondary};--public-accent:${tema.accent};--public-background:${tema.background};--public-surface:${tema.surface};--public-text:${tema.text};--public-heading-font:${tema.fontHeading === "serif" ? "Georgia,serif" : "inherit"};--public-radius:${tema.radius}}main[class*="site"]{background-color:var(--public-background)!important;color:var(--public-text)!important}main[class*="site"] h1,main[class*="site"] h2,main[class*="site"] h3{font-family:var(--public-heading-font)}main[class*="site"] [class*="card"]{border-radius:var(--public-radius);background-color:var(--public-surface)}main[class*="site"] a:hover{color:var(--public-accent)}main[class*="site"] footer[class*="footer"]{background:var(--public-secondary)!important}${tema.style === "gelap" ? 'main[class*="site"]{background-color:var(--public-background)!important;color:var(--public-text)!important}main[class*="site"] h1,main[class*="site"] h2,main[class*="site"] h3{color:var(--public-text)!important}' : ""}${tema.slug === "arunika" && tema.style === "gelap" ? 'main[data-tema="arunika"] :is(p,li,dt,dd,th,td,label,small){color:var(--public-text)!important}main[data-tema="arunika"] [class*="__panel"],main[data-tema="arunika"] [class*="__card"],main[data-tema="arunika"] [class*="__Panel"],main[data-tema="arunika"] [class*="__Card"]{background:var(--public-surface)!important;border-color:color-mix(in srgb,var(--public-text) 20%,transparent)!important;color:var(--public-text)!important}main[data-tema="arunika"] [class*="__panel"] :is(p,li,small,strong),main[data-tema="arunika"] [class*="__card"] :is(p,li,small,strong){color:var(--public-text)!important}' : ""}`}</style>
       ) : null}
       <header
-        className={styles.header}
+        className={`${headerKelas} ${CK_HEADER}`}
         data-gelap={tema?.style === "gelap" ? "ya" : undefined}
         data-varian={tema?.layout ?? "klasik"}
       >
-        <div className={styles.headerInner}>
-          <Link href="/" className={styles.brand} aria-label={`Beranda ${desa.namaDesa ?? "desa"}`}>
+        <div className={headerInnerKelas}>
+          <Link
+            href="/"
+            className={`flex min-w-[210px] items-center gap-[11px] pr-1.5 text-(--public-text) max-[980px]:min-w-0 ${FOKUS}`}
+            aria-label={`Beranda ${desa.namaDesa ?? "desa"}`}
+          >
             {tema?.logoTampil === false ? null : logoUrl ? (
               <Image
                 src={logoUrl}
                 alt=""
                 width={46}
                 height={46}
-                className={styles.logo}
+                className="h-[42px] w-[42px] flex-none object-contain max-[620px]:h-9 max-[620px]:w-9"
                 unoptimized
               />
             ) : (
-              <span className={styles.logoFallback} aria-hidden="true">
+              <span className={logoFallbackKelas} aria-hidden="true">
                 D
               </span>
             )}
-            <span className={styles.brandText}>
-              <strong>{tema?.judulHero || "Sistem Informasi Desa"}</strong>
-              <b>{desa.namaDesa ?? "Pemerintah Desa"}</b>
-              <small>{[desa.namaKecamatan, desa.namaKabupaten].filter(Boolean).join(", ")}</small>
+            <span className="grid leading-[1.15]">
+              <strong className={brandJudulKelas}>
+                {tema?.judulHero || "Sistem Informasi Desa"}
+              </strong>
+              <b className={brandNamaKelas}>{desa.namaDesa ?? "Pemerintah Desa"}</b>
+              <small className={brandKecilKelas}>
+                {[desa.namaKecamatan, desa.namaKabupaten].filter(Boolean).join(", ")}
+              </small>
             </span>
           </Link>
 
-          <nav className={styles.nav} aria-label="Navigasi utama">
+          <nav className={navKelas} aria-label="Navigasi utama">
             {menu.map((item) =>
               "href" in item ? (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={activePath === item.href ? styles.active : undefined}
+                  className={kelasTautanNav(varian, activePath === item.href)}
                   aria-current={activePath === item.href ? "page" : undefined}
                 >
                   {item.label}
                 </Link>
               ) : (
-                <details className={styles.dropdown} key={item.label}>
-                  <summary>
+                <details className="relative h-full" key={item.label}>
+                  <summary
+                    className={`${kelasTautanNav(varian, false)} list-none [&::-webkit-details-marker]:hidden`}
+                  >
                     {item.label}
                     <span aria-hidden="true">⌄</span>
                   </summary>
-                  <div className={styles.dropdownMenu}>
+                  <div className={kelasMenuPanel(varian, "left-[-14px] top-[calc(100%-4px)]")}>
                     {item.children.map((child) => (
-                      <Link key={child.href} href={child.href}>
+                      <Link key={child.href} href={child.href} className={tautanPanelKelas}>
                         {child.label}
                       </Link>
                     ))}
@@ -171,27 +298,39 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
             )}
           </nav>
 
-          <div className={styles.headerActions}>
-            <details className={styles.mobileNav}>
-              <summary className={styles.mobileNavToggle} aria-label="Buka menu navigasi">
+          <div className="flex items-center gap-2.5 max-[620px]:gap-2">
+            <details className="relative hidden max-[980px]:block">
+              <summary
+                className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-[7px] whitespace-nowrap rounded-full border border-(--public-primary) px-[14px] text-[12px] font-extrabold text-(--public-primary) [&::-webkit-details-marker]:hidden ${FOKUS}`}
+                aria-label="Buka menu navigasi"
+              >
                 <span aria-hidden="true">☰</span> Menu
               </summary>
-              <nav className={styles.mobileNavPanel} aria-label="Navigasi seluler">
+              <nav
+                className="absolute right-0 top-[calc(100%+10px)] z-30 grid max-h-[calc(100dvh-90px)] w-[min(320px,calc(100vw-28px))] gap-[2px] overflow-y-auto rounded-[14px] border border-[#e3eaf6] bg-(--public-surface) p-2 shadow-[0_16px_36px_#10234a24]"
+                aria-label="Navigasi seluler"
+              >
                 {menu.map((item) =>
                   "href" in item ? (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={activePath === item.href ? styles.active : undefined}
+                      className={
+                        activePath === item.href
+                          ? `${tautanSelulerKelas} bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] text-(--public-primary)`
+                          : tautanSelulerKelas
+                      }
                       aria-current={activePath === item.href ? "page" : undefined}
                     >
                       {item.label}
                     </Link>
                   ) : (
-                    <span className={styles.mobileNavGroup} key={item.label}>
-                      <span className={styles.mobileNavGroupLabel}>{item.label}</span>
+                    <span className="grid gap-[2px]" key={item.label}>
+                      <span className="px-3 pb-1 pt-2.5 text-[10px] font-black uppercase tracking-[0.08em] text-[#66748e]">
+                        {item.label}
+                      </span>
                       {item.children.map((child) => (
-                        <Link key={child.href} href={child.href}>
+                        <Link key={child.href} href={child.href} className={tautanSelulerKelas}>
                           {child.label}
                         </Link>
                       ))}
@@ -201,13 +340,22 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
               </nav>
             </details>
             {pintasanMasuk ? (
-              <details className={styles.loginMenu}>
-                <summary className={styles.login}>
+              <details className="relative">
+                <summary className={masukKelas}>
                   ♙ <span>Masuk</span>
                 </summary>
-                <div className={styles.loginMenuPanel}>
-                  <Link href="/masuk">Warga</Link>
-                  <Link href="/masuk-admin">Admin Desa</Link>
+                <div
+                  className={kelasMenuPanel(
+                    varian,
+                    "right-0 top-[calc(100%+10px)] z-[5] min-w-[216px]",
+                  )}
+                >
+                  <Link href="/masuk" className={tautanPanelMasukKelas}>
+                    Warga
+                  </Link>
+                  <Link href="/masuk-admin" className={tautanPanelMasukKelas}>
+                    Admin Desa
+                  </Link>
                 </div>
               </details>
             ) : null}
@@ -253,13 +401,13 @@ export async function PublicSiteFooter({ desa, location, logoUrl }: Props) {
   }
   return (
     <footer
-      className={styles.footer}
+      className="bg-(--public-secondary) text-white"
       data-gelap={tema?.style === "gelap" ? "ya" : undefined}
       data-varian={tema?.layout ?? "klasik"}
     >
-      <div className={styles.footerMain}>
-        <div className={styles.footerBrand}>
-          <div className={styles.footerIdentity}>
+      <div className="mx-auto grid w-[min(1180px,calc(100%-40px))] grid-cols-[1.5fr_0.7fr_0.8fr_1.25fr_0.8fr] gap-7 pt-[30px] pb-[26px] max-[980px]:grid-cols-[repeat(3,minmax(0,1fr))] max-[620px]:w-[calc(100%-28px)] max-[620px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[620px]:gap-x-4 max-[620px]:gap-y-[22px] max-[620px]:py-[25px]">
+        <div className="max-[620px]:col-span-full">
+          <div className="flex items-center gap-2.5 [&_img]:object-contain [&_div]:grid [&_div]:leading-[1.2] [&_strong]:text-[10px] [&_strong]:font-medium [&_b]:text-sm [&_small]:mt-1 [&_small]:text-[9px] [&_small]:text-[#a9bad1]">
             {logoUrl && tema?.logoTampil !== false ? (
               <Image src={logoUrl} alt="" width={44} height={44} unoptimized />
             ) : null}
@@ -269,19 +417,19 @@ export async function PublicSiteFooter({ desa, location, logoUrl }: Props) {
               <small>{location}</small>
             </div>
           </div>
-          <p>
+          <p className="mt-[13px] max-w-[270px] text-[10px] leading-[1.7] text-[#a9bad1]">
             {tema?.taglineFooter ||
               "Portal informasi resmi desa untuk pelayanan publik yang transparan, informatif, dan mudah diakses masyarakat."}
           </p>
         </div>
-        <div className={styles.footerColumn}>
+        <div className="flex flex-col items-start gap-2 text-[10px] text-[#c3d0e2] [&_strong]:mb-[3px] [&_strong]:text-[11px] [&_strong]:text-white [&_a]:hover:text-white [&_a]:hover:underline">
           <strong>Menu</strong>
           <Link href="/">Beranda</Link>
           <Link href="/profil">Profil Desa</Link>
           <Link href="/pemerintahan">Pemerintahan</Link>
           <Link href="/layanan">Layanan</Link>
         </div>
-        <div className={styles.footerColumn}>
+        <div className="flex flex-col items-start gap-2 text-[10px] text-[#c3d0e2] [&_strong]:mb-[3px] [&_strong]:text-[11px] [&_strong]:text-white [&_a]:hover:text-white [&_a]:hover:underline">
           <strong>Informasi</strong>
           <Link href="/informasi">Informasi Desa</Link>
           <Link href="/berita">Berita Desa</Link>
@@ -290,18 +438,18 @@ export async function PublicSiteFooter({ desa, location, logoUrl }: Props) {
           <Link href="/galeri">Galeri</Link>
           <Link href="/transparansi/laporan-keuangan">Laporan Keuangan</Link>
         </div>
-        <div className={styles.footerColumn + " " + styles.contactColumn}>
+        <div className="flex flex-col items-start gap-2 text-[10px] text-[#c3d0e2] [&_strong]:mb-[3px] [&_strong]:text-[11px] [&_strong]:text-white [&_a]:hover:text-white [&_a]:hover:underline [&_span]:leading-[1.6]">
           <strong>Kontak Desa</strong>
           <span>{desa.alamatKantor || location || "Alamat kantor belum tersedia"}</span>
           {desa.telepon ? <a href={`tel:${desa.telepon}`}>{desa.telepon}</a> : null}
           {desa.emailDesa ? <a href={`mailto:${desa.emailDesa}`}>{desa.emailDesa}</a> : null}
         </div>
-        <div className={styles.footerColumn}>
+        <div className="flex flex-col items-start gap-2 text-[10px] text-[#c3d0e2] [&_strong]:mb-[3px] [&_strong]:text-[11px] [&_strong]:text-white [&_a]:hover:text-white [&_a]:hover:underline">
           <strong>Ikuti Kami</strong>
           <span>Media sosial resmi pemerintah desa</span>
         </div>
       </div>
-      <div className={styles.footerBottom}>
+      <div className="flex min-h-[38px] items-center justify-between gap-[18px] border-t border-[#ffffff20] px-[max(20px,calc((100%-1180px)/2))] py-2 text-[9px] text-[#b6c5d8] max-[620px]:flex-col max-[620px]:items-start max-[620px]:gap-[5px] max-[620px]:px-[14px] max-[620px]:py-3 max-[620px]:text-[12px]">
         <span>
           © {new Date().getFullYear()} {desa.namaDesa ?? "Pemerintah Desa"}. All rights reserved.
         </span>
