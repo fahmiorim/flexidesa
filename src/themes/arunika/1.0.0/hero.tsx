@@ -9,12 +9,12 @@ import type { ThemeHeroProps } from "../../types";
  * Hero beranda `arunika@1.0.0` — mengikuti mockup portal desa.
  *
  * Gradasi ungu bertoken dengan foto udara desa di sisi kanan (foto asli
- * bila ada, bila tidak aset ilustrasi pemandangan universal), badge portal
+ * bila ada, bila tidak foto pemandangan desa), badge portal
  * resmi, judul dua baris (nama desa memakai warna aksen), dua aksi
  * ("Layanan Warga" dan "Profil Desa"), empat butir kepercayaan, dan kartu
  * kepala desa berlatar terang di kanan hero. Bila foto kepala desa tidak
- * tersedia, kartu memakai ilustrasi pejabat tanpa muka — bukan monogram
- * dan bukan kotak penanda kosong. Kartu surat tidak lagi tampil di hero;
+ * tersedia, kartu memakai foto pejabat tanpa muka (gambar kiriman pengguna)
+ * — bukan monogram dan bukan kotak penanda kosong. Kartu surat tidak lagi tampil di hero;
  * layanan surat hidup di seksi Layanan beranda. Seluruh nilai berasal
  * dari `ThemeHeroProps`, sehingga tidak ada field hero bersama yang hilang.
  */
@@ -70,7 +70,7 @@ const KEPERCAYAAN = [
   },
   {
     label: "Berkembang",
-    keterangan: "Menuju Desa Mandiri",
+    keterangan: "Desa Mandiri",
     ikon: (
       <svg
         viewBox="0 0 24 24"
@@ -113,7 +113,7 @@ export function HeroArunika({
         aria-hidden="true"
       />
 
-      <div className="relative z-[2] mx-auto grid w-[min(1240px,calc(100%-40px))] grid-cols-[minmax(0,1.05fr)_minmax(300px,0.95fr)] items-stretch gap-10 py-[clamp(44px,5vw,64px)] max-[900px]:grid-cols-1 max-[900px]:gap-8">
+      <div className="relative z-[2] mx-auto grid w-[min(1240px,calc(100%-40px))] grid-cols-[minmax(0,1.05fr)_minmax(300px,0.95fr)] items-stretch gap-10 pt-[clamp(44px,5vw,64px)] pb-[clamp(72px,6vw,96px)] max-[900px]:grid-cols-1 max-[900px]:gap-8">
         <div className="flex flex-col items-start gap-[18px]">
           <p className="m-0 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/[0.12] px-[14px] py-2 text-[13px] font-bold shadow-[0_4px_16px_rgba(0,0,0,0.18)]">
             <i className="size-2 rounded-full bg-(--public-accent)" aria-hidden="true" />
@@ -171,13 +171,13 @@ export function HeroArunika({
         </div>
 
         <aside
-          className="flex flex-col justify-between gap-4 rounded-[22px] bg-[color-mix(in_srgb,var(--public-surface)_94%,var(--public-primary)_6%)] p-[22px] text-(--public-text) shadow-[0_24px_48px_-24px_rgb(0_0_0/0.35)]"
+          className="flex flex-col justify-start gap-4 self-start rounded-[22px] bg-[color-mix(in_srgb,var(--public-surface)_94%,var(--public-primary)_6%)] p-[22px] text-(--public-text) shadow-[0_24px_48px_-24px_rgb(0_0_0/0.35)]"
           aria-label="Pemerintah desa"
         >
           <div className="flex gap-4">
             <span className="relative h-[190px] w-[128px] shrink-0 overflow-hidden rounded-[16px]">
               <Image
-                src={leaderPhotoUrl ?? "/themes/arunika/kepala-desa.svg"}
+                src={leaderPhotoUrl ?? "/themes/arunika/kepala-desa.webp"}
                 alt={leaderName ?? "Kepala desa"}
                 fill
                 unoptimized
@@ -230,7 +230,7 @@ export function HeroArunika({
 
       <div className="absolute inset-y-0 right-0 z-0 w-[55%] max-[900px]:relative max-[900px]:h-[240px] max-[900px]:w-full">
         <Image
-          src={heroImageUrl ?? "/themes/arunika/pemandangan-desa.svg"}
+          src={heroImageUrl ?? "/themes/arunika/pemandangan-desa.webp"}
           alt=""
           fill
           priority

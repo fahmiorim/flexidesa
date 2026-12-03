@@ -39,11 +39,19 @@ describe("HeroArunika", () => {
     expect(markup).toContain("Cepat");
     expect(markup).toContain("Melayani");
     expect(markup).toContain("Berkembang");
+    expect(markup).toContain("Desa Mandiri");
+    expect(markup).not.toContain("Menuju Desa Mandiri");
   });
 
-  it("tanpa foto kepala desa memakai ilustrasi pejabat tanpa muka, bukan monogram", () => {
+  it("kartu kepala desa mengikuti tinggi konten, tidak meregang", () => {
     const markup = renderToStaticMarkup(<HeroArunika {...props} />);
-    expect(markup).toContain("/themes/arunika/kepala-desa.svg");
+    expect(markup).toContain("self-start");
+    expect(markup).not.toContain("justify-between");
+  });
+
+  it("tanpa foto kepala desa memakai foto pejabat tanpa muka (gambar kiriman pengguna), bukan monogram", () => {
+    const markup = renderToStaticMarkup(<HeroArunika {...props} />);
+    expect(markup).toContain("/themes/arunika/kepala-desa.webp");
     expect(markup).not.toContain(">BS<");
     expect(markup).not.toContain("Belum tersedia");
     expect(markup).not.toContain("Foto Kepala Desa");
@@ -54,18 +62,18 @@ describe("HeroArunika", () => {
       <HeroArunika {...props} leaderPhotoUrl="/media/kepala-desa.jpg" />,
     );
     expect(markup).toContain("/media/kepala-desa.jpg");
-    expect(markup).not.toContain("/themes/arunika/kepala-desa.svg");
+    expect(markup).not.toContain("/themes/arunika/kepala-desa.webp");
   });
 
-  it("tanpa foto utama memakai aset pemandangan desa universal", () => {
+  it("tanpa foto utama memakai foto pemandangan desa", () => {
     const markup = renderToStaticMarkup(<HeroArunika {...props} />);
-    expect(markup).toContain("/themes/arunika/pemandangan-desa.svg");
+    expect(markup).toContain("/themes/arunika/pemandangan-desa.webp");
   });
 
   it("dengan foto utama menampilkan gambar hero asli", () => {
     const markup = renderToStaticMarkup(<HeroArunika {...props} heroImageUrl="/media/hero.jpg" />);
     expect(markup).toContain("/media/hero.jpg");
-    expect(markup).not.toContain("/themes/arunika/pemandangan-desa.svg");
+    expect(markup).not.toContain("/themes/arunika/pemandangan-desa.webp");
   });
 
   it("tanpa kepala desa memakai nama desa dan teks cadangan", () => {

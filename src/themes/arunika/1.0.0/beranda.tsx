@@ -28,7 +28,7 @@ import type { ThemeBerandaData } from "../../types";
  * `ThemeBerandaData` yang dihitung halaman dari use case publik.
  */
 
-const GAMBAR_UNIVERSAL = "/themes/arunika/pemandangan-desa.svg";
+const GAMBAR_UNIVERSAL = "/themes/arunika/pemandangan-desa.webp";
 
 const KARTU =
   "rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) shadow-[0_6px_20px_rgba(0,0,0,0.05)] p-5 max-[620px]:p-4";
@@ -122,6 +122,7 @@ export function BerandaArunika({
   const adaBerita = berita.length > 0;
   const adaPengumuman = pengumuman.length > 0;
   const adaGaleri = galeri.foto.length > 0 && galeri.albumSlug !== null;
+  const namaSambutan = sambutan.nama ?? "Kepala Desa";
   const metrik = [
     {
       label: "Jumlah Penduduk",
@@ -355,7 +356,7 @@ export function BerandaArunika({
           sapaan generik bila profil desa belum menulis sambutan, jadi teks
           tidak pernah kosong. Teks dibatasi lebar bacanya agar tidak
           meregang selebar kartu; tanda tangan memakai foto asli bila ada,
-          bila tidak ilustrasi pejabat tanpa muka. */}
+          bila tidak foto pejabat tanpa muka. */}
       <section aria-labelledby="arunika-sambutan">
         <article className={KARTU}>
           <p className={EYEBROW}>Sambutan</p>
@@ -368,7 +369,7 @@ export function BerandaArunika({
           <div className="mt-4 flex items-center gap-3 border-t border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] pt-4">
             <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full">
               <Image
-                src={sambutan.fotoUrl ?? "/themes/arunika/kepala-desa.svg"}
+                src={sambutan.fotoUrl ?? "/themes/arunika/kepala-desa-avatar.webp"}
                 alt={sambutan.nama ?? "Kepala desa"}
                 fill
                 unoptimized
@@ -377,10 +378,12 @@ export function BerandaArunika({
               />
             </span>
             <span className="grid gap-0.5">
-              <strong className="text-[14px]">{sambutan.nama ?? "Kepala Desa"}</strong>
-              <small className="text-[12px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-                {sambutan.jabatan ?? "Kepala Desa"}
-              </small>
+              <strong className="text-[14px]">{namaSambutan}</strong>
+              {sambutan.jabatan && sambutan.jabatan !== namaSambutan ? (
+                <small className="text-[12px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                  {sambutan.jabatan}
+                </small>
+              ) : null}
             </span>
           </div>
         </article>

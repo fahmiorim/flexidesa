@@ -100,7 +100,7 @@ describe("BerandaArunika", () => {
     expect(markup).toContain("Dari Kepala Desa");
     expect(markup).toContain("Selamat datang di portal resmi Desa Mangkai Lama.");
     expect(markup).toContain("Budi Santoso");
-    expect(markup).toContain("/themes/arunika/kepala-desa.svg");
+    expect(markup).toContain("/themes/arunika/kepala-desa-avatar.webp");
     expect(markup).toContain("Mengenal Desa Mangkai Lama");
     expect(markup).toContain("Visi &amp; Misi");
     expect(markup).toContain("Galeri Kegiatan Desa");
@@ -127,7 +127,7 @@ describe("BerandaArunika", () => {
 
   it("foto berita dan profil yang kosong memakai aset pemandangan universal", () => {
     const markup = renderToStaticMarkup(<BerandaArunika {...sepi} />);
-    expect(markup).toContain("/themes/arunika/pemandangan-desa.svg");
+    expect(markup).toContain("/themes/arunika/pemandangan-desa.webp");
   });
 
   it("strip statistik selalu tampil, metrik kosong tampil 0", () => {
@@ -195,7 +195,17 @@ describe("BerandaArunika", () => {
     };
     const markup = renderToStaticMarkup(<BerandaArunika {...berfoto} />);
     expect(markup).toContain("/media/kepala-desa.jpg");
-    expect(markup).not.toContain("/themes/arunika/kepala-desa.svg");
+    expect(markup).not.toContain("/themes/arunika/kepala-desa-avatar.webp");
+  });
+
+  it("tanda tangan sambutan tidak ganda bila nama dan jabatan kosong", () => {
+    const tanpaNama: ThemeBerandaData = {
+      ...penuh,
+      sambutan: { ...penuh.sambutan, nama: null, jabatan: null },
+    };
+    const markup = renderToStaticMarkup(<BerandaArunika {...tanpaNama} />);
+    expect(markup).toContain("Dari Kepala Desa");
+    expect((markup.match(/Kepala Desa/g) ?? []).length).toBe(2);
   });
 
   it("sambutan tampil setelah berita dan sebelum profil", () => {
