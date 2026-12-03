@@ -97,6 +97,10 @@ describe("BerandaArunika", () => {
     expect(markup).toContain("0,750");
     expect(markup).toContain("Berita Unggulan Desa");
     expect(markup).toContain("Musyawarah Desa Bulan Mei");
+    expect(markup).toContain("Dari Kepala Desa");
+    expect(markup).toContain("Selamat datang di portal resmi Desa Mangkai Lama.");
+    expect(markup).toContain("Budi Santoso");
+    expect(markup).toContain("/themes/arunika/kepala-desa.svg");
     expect(markup).toContain("Mengenal Desa Mangkai Lama");
     expect(markup).toContain("Visi &amp; Misi");
     expect(markup).toContain("Galeri Kegiatan Desa");
@@ -182,6 +186,26 @@ describe("BerandaArunika", () => {
   it("kartu layanan memakai grid empat kolom ala mockup", () => {
     const markup = renderToStaticMarkup(<BerandaArunika {...penuh} />);
     expect(markup).toContain("grid grid-cols-4 gap-3");
+  });
+
+  it("sambutan memakai foto kepala desa asli bila ada", () => {
+    const berfoto: ThemeBerandaData = {
+      ...penuh,
+      sambutan: { ...penuh.sambutan, fotoUrl: "/media/kepala-desa.jpg" },
+    };
+    const markup = renderToStaticMarkup(<BerandaArunika {...berfoto} />);
+    expect(markup).toContain("/media/kepala-desa.jpg");
+    expect(markup).not.toContain("/themes/arunika/kepala-desa.svg");
+  });
+
+  it("sambutan tampil setelah berita dan sebelum profil", () => {
+    const markup = renderToStaticMarkup(<BerandaArunika {...penuh} />);
+    const berita = markup.indexOf("Berita Unggulan Desa");
+    const sambutan = markup.indexOf("Dari Kepala Desa");
+    const profil = markup.indexOf("Mengenal Desa Mangkai Lama");
+    expect(berita).toBeGreaterThan(-1);
+    expect(sambutan).toBeGreaterThan(berita);
+    expect(profil).toBeGreaterThan(sambutan);
   });
 
   it("tautan profil memakai penempatan grid eksplisit (judul dan deskripsi satu kolom)", () => {

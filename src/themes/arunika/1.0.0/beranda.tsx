@@ -10,12 +10,12 @@ import type { ThemeBerandaData } from "../../types";
  *
  * Arah Arunika (modern profesional): kartu putih bersih, bayangan lembut,
  * garis rambut, grid simetris, whitespace lega, primer ungu + aksen amber.
- * Susunan: layanan, berita (+ pengumuman bila ada), profil, galeri, strip
- * statistik. Kartu berita utama memakai rasio 4:3 dengan judul samping
- * dipotong dua baris.
+ * Susunan: layanan, berita (+ pengumuman bila ada), sambutan, profil,
+ * galeri, strip statistik. Kartu berita utama memakai rasio 4:3 dengan
+ * judul samping dipotong dua baris.
  *
- * Model konten tiga lapis: Lapis 1 (identitas, profil, struktur, info
- * layanan, kontak, tautan) selalu tampil; Lapis 2 (berita, pengumuman)
+ * Model konten tiga lapis: Lapis 1 (identitas, sambutan, profil, struktur,
+ * info layanan, kontak, tautan) selalu tampil; Lapis 2 (berita, pengumuman)
  * hanya tampil bila ada isi — seksinya hilang sepenuhnya bila kosong;
  * foto memakai aset ilustrasi pemandangan universal bila foto asli tidak
  * ada; Galeri selalu tampil dan memakai placeholder foto-belum-tersedia
@@ -108,6 +108,7 @@ export function BerandaArunika({
   idm,
   berita,
   pengumuman,
+  sambutan,
   profil,
   galeri,
 }: ThemeBerandaData) {
@@ -349,6 +350,41 @@ export function BerandaArunika({
           ) : null}
         </section>
       ) : null}
+
+      {/* Sambutan kepala desa (Lapis 1): selalu tampil — page.tsx memberi
+          sapaan generik bila profil desa belum menulis sambutan, jadi teks
+          tidak pernah kosong. Teks dibatasi lebar bacanya agar tidak
+          meregang selebar kartu; tanda tangan memakai foto asli bila ada,
+          bila tidak ilustrasi pejabat tanpa muka. */}
+      <section aria-labelledby="arunika-sambutan">
+        <article className={KARTU}>
+          <p className={EYEBROW}>Sambutan</p>
+          <h2 id="arunika-sambutan" className={JUDUL_SEKSI}>
+            Dari Kepala Desa
+          </h2>
+          <p className="mt-3 mb-0 max-w-[720px] text-[14px] leading-[1.7] whitespace-pre-line">
+            {sambutan.teks}
+          </p>
+          <div className="mt-4 flex items-center gap-3 border-t border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] pt-4">
+            <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full">
+              <Image
+                src={sambutan.fotoUrl ?? "/themes/arunika/kepala-desa.svg"}
+                alt={sambutan.nama ?? "Kepala desa"}
+                fill
+                unoptimized
+                sizes="64px"
+                className="object-cover"
+              />
+            </span>
+            <span className="grid gap-0.5">
+              <strong className="text-[14px]">{sambutan.nama ?? "Kepala Desa"}</strong>
+              <small className="text-[12px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                {sambutan.jabatan ?? "Kepala Desa"}
+              </small>
+            </span>
+          </div>
+        </article>
+      </section>
 
       {/* Profil desa (Lapis 1): teks + foto + tautan Visi & Misi, Potensi, Struktur. */}
       <section
