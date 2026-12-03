@@ -107,9 +107,29 @@ describe("BerandaArunika", () => {
 
   it("judul berita unggulan memakai teks putih eksplisit di atas scrim elemen nyata", () => {
     const markup = renderToStaticMarkup(<BerandaArunika {...penuh} />);
-    expect(markup).toContain('text-white">Berita Unggulan Desa</strong>');
+    expect(markup).toContain('text-white line-clamp-3">Berita Unggulan Desa</strong>');
     expect(markup).toContain("linear-gradient(to_top,rgba(7,24,45,0.92)");
     expect(markup).not.toContain("after:bg-[linear-gradient");
+  });
+
+  it("kartu berita utama memakai rasio 4:3 dan judul samping dipotong dua baris", () => {
+    const markup = renderToStaticMarkup(<BerandaArunika {...penuh} />);
+    expect(markup).toContain("aspect-[4/3]");
+    expect(markup).toContain("line-clamp-2");
+    expect(markup).toContain("line-clamp-3");
+  });
+
+  it("statistik kosong: sambutan berdampingan dengan panel kepala desa, tidak meregang", () => {
+    const markup = renderToStaticMarkup(<BerandaArunika {...sepi} />);
+    expect(markup).toContain("grid-cols-[1.25fr_0.9fr]");
+    expect(markup).toContain('id="arunika-kepala-desa"');
+    expect(markup).toContain("Budi Santoso");
+    expect(markup).not.toContain("Statistik Desa");
+  });
+
+  it("kartu layanan memakai jarak lebih rapat", () => {
+    const markup = renderToStaticMarkup(<BerandaArunika {...penuh} />);
+    expect(markup).toContain("grid grid-cols-3 gap-3");
   });
 
   it("desa sepi: seksi kosong hilang sepenuhnya, lapis 1 tetap tampil", () => {

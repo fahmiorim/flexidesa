@@ -85,6 +85,23 @@ describe("HeroArunika", () => {
     expect(markup).toContain("Lihat Profil Desa");
   });
 
+  it("tombol sekunder tetap berbentuk pil saat kartu offline tampil", () => {
+    const markup = renderToStaticMarkup(
+      <HeroArunika {...props} layananSurat={{ online: false, jenisSurat: [], jamLayanan: null }} />,
+    );
+    expect(markup).toContain("flex flex-wrap items-center gap-3");
+    expect(markup).toContain("self-center");
+    expect(markup).toContain("Layanan Surat di Kantor Desa");
+    expect(markup).toContain("Lihat Profil Desa");
+  });
+
+  it("hero memakai tipografi display lebih besar dan kartu kepala desa meregang", () => {
+    const markup = renderToStaticMarkup(<HeroArunika {...props} />);
+    expect(markup).toContain("clamp(40px,5.5vw,64px)");
+    expect(markup).toContain("items-stretch gap-10");
+    expect(markup).toContain("justify-between");
+  });
+
   it("desa online: tombol Ajukan Surat Online tetap tampil", () => {
     const markup = renderToStaticMarkup(
       <HeroArunika

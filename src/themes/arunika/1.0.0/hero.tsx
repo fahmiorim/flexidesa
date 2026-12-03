@@ -10,12 +10,16 @@ import type { ThemeHeroProps } from "../../types";
  *
  * Panel ungu bertoken dengan sorotan aksen dan cincin dekoratif, judul dua
  * baris (nama desa memakai warna aksen), dua aksi, dan kartu kaca berisi
- * identitas kepala desa. Bila foto kepala desa tidak tersedia, kartu memakai
- * monogram inisial — tidak pernah ada kotak penanda kosong. Bila foto utama
- * tidak tersedia, panel memakai gradasi bertoken sehingga kontras tetap
- * aman. CTA utama adaptif: tombol "Ajukan Surat Online" hanya bila desa
- * melayani surat mandiri (`layananSurat.online`); bila tidak, slot yang
- * sama menjadi kartu info layanan surat (jenis, syarat, jam layanan).
+ * identitas kepala desa. Tipografi display besar dengan leading rapat;
+ * kartu kaca meregang setinggi kolom kiri sehingga sisi kanan terisi penuh.
+ * Baris aksi memakai perataan tengah agar tombol sekunder selalu berbentuk
+ * pil — tidak pernah meregang setinggi kartu offline. Bila foto kepala desa
+ * tidak tersedia, kartu memakai monogram inisial — tidak pernah ada kotak
+ * penanda kosong. Bila foto utama tidak tersedia, panel memakai gradasi
+ * bertoken sehingga kontras tetap aman. CTA utama adaptif: tombol
+ * "Ajukan Surat Online" hanya bila desa melayani surat mandiri
+ * (`layananSurat.online`); bila tidak, slot yang sama menjadi kartu info
+ * layanan surat (jenis, syarat, jam layanan).
  * Seluruh nilai berasal dari `ThemeHeroProps`, sehingga tidak ada
  * field hero bersama yang hilang.
  */
@@ -75,9 +79,9 @@ export function HeroArunika({
         />
       ) : null}
 
-      <div className="relative z-[2] mx-auto grid w-[min(1180px,calc(100%-40px))] grid-cols-[minmax(0,1.12fr)_minmax(300px,0.88fr)] items-center gap-10 py-[clamp(48px,6vw,76px)] max-[900px]:grid-cols-1 max-[900px]:gap-8">
+      <div className="relative z-[2] mx-auto grid w-[min(1180px,calc(100%-40px))] grid-cols-[minmax(0,1.12fr)_minmax(300px,0.88fr)] items-stretch gap-10 py-[clamp(44px,5vw,64px)] max-[900px]:grid-cols-1 max-[900px]:gap-8">
         <div className="flex flex-col items-start gap-[18px]">
-          <p className="m-0 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/[0.12] px-[14px] py-2 text-[13px] font-semibold">
+          <p className="m-0 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/[0.12] px-[14px] py-2 text-[13px] font-bold shadow-[0_4px_16px_rgba(0,0,0,0.18)]">
             <i className="size-2 rounded-full bg-(--public-accent)" aria-hidden="true" />
             <span>
               Portal Resmi {villageName ?? "Desa"}
@@ -85,7 +89,7 @@ export function HeroArunika({
             </span>
           </p>
 
-          <h1 className="m-0 font-(--public-heading-font) text-[clamp(34px,4.5vw,54px)] leading-[1.08] font-bold text-balance">
+          <h1 className="m-0 font-(--public-heading-font) text-[clamp(40px,5.5vw,64px)] leading-[1.02] tracking-[-0.02em] font-extrabold text-balance">
             {judulHero}
             {villageName ? (
               <>
@@ -95,11 +99,11 @@ export function HeroArunika({
             ) : null}
           </h1>
 
-          <p className="m-0 max-w-[560px] text-[16px] leading-[1.65] text-white/85 max-[620px]:text-[15px]">
+          <p className="m-0 max-w-[560px] text-[17px] leading-[1.6] text-white/85 max-[620px]:text-[15px]">
             {subHero}
           </p>
 
-          <div className="mt-1.5 flex flex-wrap items-stretch gap-3">
+          <div className="mt-1.5 flex flex-wrap items-center gap-3">
             {suratOffline ? (
               <div className="grid max-w-[440px] content-start gap-2 rounded-[18px] border border-white/35 bg-white/[0.12] p-4 backdrop-blur-[8px]">
                 <strong className="text-[15px]">Layanan Surat di Kantor Desa</strong>
@@ -137,7 +141,7 @@ export function HeroArunika({
               </Link>
             )}
             <Link
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/55 bg-white/10 px-[22px] py-[13px] text-[15px] font-semibold text-white no-underline backdrop-blur-[8px] transition duration-150 hover:-translate-y-px hover:bg-white/20"
+              className="inline-flex min-h-12 items-center gap-2 self-center rounded-full border border-white/55 bg-white/10 px-[22px] py-[13px] text-[15px] font-semibold text-white no-underline backdrop-blur-[8px] transition duration-150 hover:-translate-y-px hover:bg-white/20"
               href={ctaSekunder.href}
             >
               {ctaSekunder.label}
@@ -146,7 +150,7 @@ export function HeroArunika({
         </div>
 
         <aside
-          className="flex flex-col gap-[18px] rounded-[22px] border border-white/35 bg-white/[0.12] p-[22px] shadow-[0_24px_48px_-24px_rgb(0_0_0/0.35)] backdrop-blur-[8px]"
+          className="flex flex-col justify-between gap-[18px] rounded-[22px] border border-white/35 bg-white/[0.12] p-[22px] shadow-[0_24px_48px_-24px_rgb(0_0_0/0.35)] backdrop-blur-[8px]"
           aria-label="Pemerintah desa"
         >
           <div className="flex items-center justify-between gap-3">
@@ -161,7 +165,7 @@ export function HeroArunika({
 
           <div className="flex items-center gap-[14px]">
             {leaderPhotoUrl ? (
-              <span className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-full border-2 border-white/70">
+              <span className="relative h-[80px] w-[80px] shrink-0 overflow-hidden rounded-full border-2 border-white/70">
                 <Image
                   src={leaderPhotoUrl}
                   alt={leaderName ?? "Kepala desa"}
@@ -173,7 +177,7 @@ export function HeroArunika({
               </span>
             ) : (
               <span
-                className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-full bg-(--public-accent) text-[26px] font-extrabold text-black/85"
+                className="grid h-[80px] w-[80px] shrink-0 place-items-center rounded-full bg-(--public-accent) text-[28px] font-extrabold text-black/85"
                 aria-hidden="true"
               >
                 {inisialNama(leaderName ?? villageName)}
@@ -184,7 +188,7 @@ export function HeroArunika({
               <small className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white/75">
                 {leaderRole ?? "Kepala Desa"}
               </small>
-              <strong className="text-[19px] leading-[1.25]">
+              <strong className="text-[20px] leading-[1.25]">
                 {leaderName ?? "Pemerintah Desa"}
               </strong>
               {location ? <span className="text-[13px] text-white/80">{location}</span> : null}
