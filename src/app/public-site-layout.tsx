@@ -108,14 +108,23 @@ const CK_LOGO =
  * eksklusif (satu string penuh per kombinasi) agar utilitas yang
  * berkonflik — mis. tinggi, radius, warna hover — tidak pernah muncul
  * bersamaan dalam satu className.
+ *
+ * Menu aktif tidak memakai latar putih pekat: pada bilah gelap ia memakai
+ * tint aksen temaram + teks putih, pada bilah terang ia memakai teks
+ * primer + garis bawah. Teks aktif tidak pernah mengandalkan warna
+ * primer di atas permukaan gelap.
  */
-function kelasTautanNav(varian: string, aktif: boolean): string {
+function kelasTautanNav(varian: string, aktif: boolean, gelap: boolean): string {
   const bentuk = varian === "modern" ? "h-9 rounded-full px-[13px]" : "h-full rounded-lg px-2";
+  const garis =
+    "after:absolute after:left-2 after:right-2 after:h-[2px] after:rounded-[2px] after:content-[''] " +
+    (varian === "ringkas" ? "after:bottom-[7px]" : "after:bottom-[14px]");
   const arah = aktif
     ? varian === "modern"
-      ? "bg-white font-black text-(--public-primary) hover:bg-white hover:text-(--public-primary) after:hidden"
-      : "text-(--public-primary) after:absolute after:left-2 after:right-2 after:h-[2px] after:rounded-[2px] after:bg-(--public-primary) after:content-[''] " +
-        (varian === "ringkas" ? "after:bottom-[7px]" : "after:bottom-[14px]")
+      ? "bg-[color-mix(in_srgb,var(--public-accent)_20%,transparent)] font-extrabold text-white hover:bg-[color-mix(in_srgb,var(--public-accent)_26%,transparent)] hover:text-white after:hidden"
+      : gelap
+        ? `font-extrabold text-white ${garis} after:bg-(--public-accent)`
+        : `text-(--public-primary) ${garis} after:bg-(--public-primary)`
     : varian === "modern"
       ? "hover:bg-[#ffffff1f] hover:text-white"
       : "hover:text-(--public-primary)";
@@ -226,6 +235,10 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
   const tautanPanelKelas = `rounded-[7px] px-[10px] py-[9px] text-[12px] font-semibold text-(--public-text) hover:bg-[color-mix(in_srgb,var(--public-accent)_16%,transparent)] hover:text-(--public-primary) ${FOKUS}`;
   const tautanPanelMasukKelas = `rounded-[8px] px-[10px] py-[9px] text-[12px] font-bold text-(--public-text) hover:bg-[color-mix(in_srgb,var(--public-accent)_16%,transparent)] hover:text-(--public-primary) ${FOKUS}`;
   const tautanSelulerKelas = `flex min-h-11 items-center rounded-[9px] px-3 text-[13px] font-bold text-(--public-text) no-underline hover:bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] hover:text-(--public-primary) ${FOKUS}`;
+  // Menu aktif pada panel seluler: tint aksen + teks tebal. Teks primer di
+  // sini kalah urutan aturan dari teks dasar panel, jadi pada permukaan
+  // gelap dipakai teks putih yang menang urutan dan kontras.
+  const tautanSelulerAktifKelas = `${tautanSelulerKelas} bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] font-extrabold${gelap ? " text-white" : ""}`;
   return (
     <>
       {tema ? (
@@ -273,7 +286,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={kelasTautanNav(varian, activePath === item.href)}
+                  className={kelasTautanNav(varian, activePath === item.href, gelap)}
                   aria-current={activePath === item.href ? "page" : undefined}
                 >
                   {item.label}
@@ -281,17 +294,29 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
               ) : (
                 <details className="relative h-full" key={item.label}>
                   <summary
-                    className={`${kelasTautanNav(varian, false)} list-none [&::-webkit-details-marker]:hidden`}
+                    className={`${kelasTautanNav(varian, false, gelap)} list-none [&::-webkit-details-marker]:hidden`}
                   >
                     {item.label}
                     <span aria-hidden="true">⌄</span>
                   </summary>
                   <div className={kelasMenuPanel(varian, "left-[-14px] top-[calc(100%-4px)]")}>
-                    {item.children.map((child) => (
-                      <Link key={child.href} href={child.href} className={tautanPanelKelas}>
-                        {child.label}
-                      </Link>
-                    ))}
+                    {item.children.map((child) => {
+                      const aktifAnak = activePath === child.href;
+                      return (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          className={
+                            aktifAnak
+                              ? `${tautanPanelKelas} bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] font-extrabold`
+                              : tautanPanelKelas
+                          }
+                          aria-current={aktifAnak ? "page" : undefined}
+                        >
+                          {child.label}
+                        </Link>
+                      );
+                    })}
                   </div>
                 </details>
               ),
@@ -316,9 +341,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
                       key={item.href}
                       href={item.href}
                       className={
-                        activePath === item.href
-                          ? `${tautanSelulerKelas} bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] text-(--public-primary)`
-                          : tautanSelulerKelas
+                        activePath === item.href ? tautanSelulerAktifKelas : tautanSelulerKelas
                       }
                       aria-current={activePath === item.href ? "page" : undefined}
                     >
@@ -329,11 +352,19 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
                       <span className="px-3 pb-1 pt-2.5 text-[10px] font-black uppercase tracking-[0.08em] text-[#66748e]">
                         {item.label}
                       </span>
-                      {item.children.map((child) => (
-                        <Link key={child.href} href={child.href} className={tautanSelulerKelas}>
-                          {child.label}
-                        </Link>
-                      ))}
+                      {item.children.map((child) => {
+                        const aktifAnak = activePath === child.href;
+                        return (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            className={aktifAnak ? tautanSelulerAktifKelas : tautanSelulerKelas}
+                            aria-current={aktifAnak ? "page" : undefined}
+                          >
+                            {child.label}
+                          </Link>
+                        );
+                      })}
                     </span>
                   ),
                 )}

@@ -14,7 +14,10 @@ vi.mock("@/features/info-desa/publik/application/website-admin", () => ({
   muatTemaPublik: mocks.tema,
 }));
 
-const temaPublik = (layout: "klasik" | "modern" | "ringkas") => ({
+const temaPublik = (
+  layout: "klasik" | "modern" | "ringkas",
+  style: "terang" | "gelap" = "terang",
+) => ({
   primary: "#075cf0",
   secondary: "#0d2136",
   accent: "#7a20f0",
@@ -24,7 +27,7 @@ const temaPublik = (layout: "klasik" | "modern" | "ringkas") => ({
   fontHeading: "sans" as const,
   logoTampil: true,
   radius: "15px",
-  style: "terang" as const,
+  style,
   layout,
 });
 
@@ -60,6 +63,54 @@ describe("public shared site layout", () => {
     expect(markup).toContain('href="/layanan/surat"');
     expect(markup).toContain('aria-current="page"');
     expect(markup).toContain('href="/masuk"');
+  });
+
+  it("menu aktif modern memakai tint aksen temaram dan teks putih, bukan pil putih", async () => {
+    mocks.tema.mockResolvedValueOnce(temaPublik("modern"));
+    const markup = renderToStaticMarkup(
+      await PublicSiteHeader({
+        desa,
+        location: "Sei Balai, Batu Bara",
+        logoUrl: null,
+        activePath: "/",
+      }),
+    );
+    expect(markup).toContain(
+      "bg-[color-mix(in_srgb,var(--public-accent)_20%,transparent)] font-extrabold text-white",
+    );
+    expect(markup).not.toContain("bg-white font-black");
+    expect(markup).not.toContain("hover:bg-white");
+  });
+
+  it("menu aktif pada permukaan gelap memakai teks putih", async () => {
+    mocks.tema.mockResolvedValueOnce(temaPublik("modern", "gelap"));
+    const markup = renderToStaticMarkup(
+      await PublicSiteHeader({
+        desa,
+        location: "Sei Balai, Batu Bara",
+        logoUrl: null,
+        activePath: "/",
+      }),
+    );
+    expect(markup).toContain(
+      "bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] font-extrabold text-white",
+    );
+  });
+
+  it("anak menu dropdown yang aktif ikut ditandai", async () => {
+    mocks.tema.mockResolvedValueOnce(temaPublik("klasik"));
+    const markup = renderToStaticMarkup(
+      await PublicSiteHeader({
+        desa,
+        location: "Sei Balai, Batu Bara",
+        logoUrl: null,
+        activePath: "/profil",
+      }),
+    );
+    expect(markup).toContain(
+      "bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] font-extrabold",
+    );
+    expect(markup.match(/aria-current="page"/g)).toHaveLength(2);
   });
 
   it("menerapkan varian susunan template pada header", async () => {
