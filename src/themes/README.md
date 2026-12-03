@@ -21,7 +21,6 @@ src/themes/<slug>/<version>/
 ├── layout.tsx
 ├── pages.tsx
 ├── widgets.tsx
-├── theme.module.css
 └── assets/
 ```
 

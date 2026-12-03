@@ -45,10 +45,15 @@ describe("isolasi aset tema", () => {
     ).toBe(true);
   });
 
-  it("arunika memuat stylesheet turunan dari paketnya sendiri (side-effect)", () => {
-    // Kerangka Arunika sudah Tailwind; stylesheet-nya hanya berisi aturan
-    // turunan untuk konten halaman bersama, jadi dimuat tanpa `styles`.
-    expect(source("src/themes/arunika/1.0.0/layout.tsx")).toContain('import "./theme.module.css";');
+  it("arunika tidak lagi memuat stylesheet turunan; aturan hidup di pages.tsx", () => {
+    // Aturan turunan untuk konten halaman bersama kini utilitas Tailwind
+    // di PERMUKAAN_GLOBAL (pages.tsx), bukan CSS module.
+    expect(source("src/themes/arunika/1.0.0/layout.tsx")).not.toContain(
+      'import "./theme.module.css"',
+    );
+    expect(source("src/themes/arunika/1.0.0/pages.tsx")).toContain(
+      "[&_input]:bg-(--public-surface,#ffffff)",
+    );
   });
 
   it.each([
@@ -244,8 +249,9 @@ describe("isolasi aset tema", () => {
   });
 
   it("semua paket tema mengonsumsi radius dan font heading dari tenant", () => {
-    const arunika = source("src/themes/arunika/1.0.0/theme.module.css");
-    expect(arunika).toContain("border-radius: var(--public-radius");
+    // Arunika memakai utilitas Tailwind di pages.tsx, bukan CSS module.
+    const arunika = source("src/themes/arunika/1.0.0/pages.tsx");
+    expect(arunika).toContain("[&_input]:rounded-[calc(var(--public-radius,18px)*0.55)]");
     // Cakrawala memakai utilitas Tailwind; variabel internalnya di vars.css.
     const cakrawala = source("src/themes/cakrawala/1.0.0/vars.css");
     expect(cakrawala).toContain("--ck-radius: var(--public-radius");
@@ -312,10 +318,12 @@ describe("isolasi aset tema", () => {
   it("status aktif tidak ditimpa aturan warna global dan kontrol Arunika memakai token", () => {
     const layout = source("src/app/public-site-layout.tsx");
     expect(layout).not.toContain('[class*="active"]{color:var(--public-primary)');
-    const arunika = source("src/themes/arunika/1.0.0/theme.module.css");
-    expect(arunika).toContain('section[data-tema="arunika"] input');
-    expect(arunika).toContain("background: var(--public-surface");
-    expect(arunika).toContain('section[data-tema="arunika"] button:focus-visible');
+    // Arunika memakai utilitas Tailwind di pages.tsx, bukan CSS module.
+    const arunika = source("src/themes/arunika/1.0.0/pages.tsx");
+    expect(arunika).toContain("[&_input]:bg-(--public-surface,#ffffff)");
+    expect(arunika).toContain("[&_button]:focus-visible:outline-2");
+    expect(arunika).toContain("[&_button]:focus-visible:outline-solid");
+    expect(arunika).toContain("[&_button]:focus-visible:outline-[var(--public-accent,#7c3aed)]");
     // Samudra memakai utilitas Tailwind di pages, bukan CSS module.
     const samudra = source("src/themes/samudra/1.0.0/pages.tsx");
     expect(samudra).toContain(
@@ -328,7 +336,9 @@ describe("isolasi aset tema", () => {
     expect(samudra).toContain("[&_button]:focus-visible:outline-2");
     expect(samudra).toContain("[&_button]:focus-visible:outline-solid");
     expect(samudra).toContain("[&_button]:focus-visible:outline-[var(--public-accent,#f59e0b)]");
-    expect(samudra).toContain("[&_[class*='\\_\\_metric']]:rounded-[var(--public-radius,12px)]");
+    expect(samudra).toContain(
+      "[&_[class*='\\\\_\\\\_metric']]:rounded-[var(--public-radius,12px)]",
+    );
   });
 
   it("hero editorial Cakrawala memakai warna teks dan radius tenant", () => {
@@ -342,13 +352,13 @@ describe("isolasi aset tema", () => {
   });
 
   it("Arunika menerapkan token tenant pada kanvas dan komponen halaman publik", () => {
-    const arunika = source("src/themes/arunika/1.0.0/theme.module.css");
-    expect(arunika).toContain('section[data-tema="arunika"] [class*="site"]');
-    expect(arunika).toContain("background: var(--public-background");
-    expect(arunika).toContain(' [class*="featuredPanel"]');
-    expect(arunika).toContain("background: var(--public-surface");
-    expect(arunika).toContain("border-radius: var(--public-radius");
-    expect(arunika).toContain("color: var(--public-text");
+    // Arunika memakai utilitas Tailwind di pages.tsx, bukan CSS module.
+    const arunika = source("src/themes/arunika/1.0.0/pages.tsx");
+    expect(arunika).toContain("[&_[class*='site']]:bg-(--public-background,#f8fafc)!");
+    expect(arunika).toContain("[class*='featuredPanel']");
+    expect(arunika).toContain(":bg-(--public-surface,#ffffff)");
+    expect(arunika).toContain("rounded-(--public-radius,18px)");
+    expect(arunika).toContain("text-(--public-text,#0f172a)");
   });
 
   it("aturan token global tidak memaksa warna tombol semua kelas primary", () => {

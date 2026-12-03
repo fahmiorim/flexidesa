@@ -19,7 +19,7 @@ main[data-tema="senja"] {
   --sj-panel-pekat: color-mix(in srgb, var(--sj-pekat) 30%, var(--sj-gelap));
   --sj-tombol: color-mix(in srgb, var(--sj-oranye) 40%, black);
   --sj-bayang: 0 12px 32px -24px color-mix(in srgb, var(--sj-oranye) 32%, transparent);
-  --sj-senja: #ea580c;
+  --sj-senja: var(--public-primary, #ea580c);
   --sj-krem: #fdf1e3;
   --sj-garis: color-mix(in srgb, var(--sj-teks) 16%, transparent);
   --sj-radius: var(--public-radius, 20px);

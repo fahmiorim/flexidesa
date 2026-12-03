@@ -9,6 +9,12 @@ import type { SurfaceKey, ThemePageProps } from "../../types";
  * 82rem/66rem — bukan 1120px/1040px/1240px/1320px/1000px. Hanya beranda
  * (1180px) yang mengecil ke `calc(100% - 32px)` di bawah 56rem, karena
  * permukaan lain dikunci aturan `[data-surface]` yang lebih spesifik.
+ *
+ * String `data`/`media`/`layanan` yang memuat varian marker (`__metric`,
+ * `__galleryGrid`, ...) WAJIB `String.raw`: string biasa melucuti satu
+ * tingkat backslash saat runtime, sehingga nama class di DOM tidak lagi
+ * sama dengan yang diharapkan selektor CSS hasil kompilasi dan aturan
+ * marker diam-diam tidak berlaku.
  */
 const SURFACE_CLASS: Record<SurfaceKey, string> = {
   beranda: "mx-auto w-[min(1180px,calc(100%-40px))] pt-2 max-[56rem]:w-[calc(100%-32px)]",
@@ -16,9 +22,8 @@ const SURFACE_CLASS: Record<SurfaceKey, string> = {
     "mx-auto w-[min(74rem,calc(100%-40px))] pt-5 pb-12 [&>section]:border-t [&>section]:border-[color-mix(in_srgb,var(--public-primary,#0e7a6d)_26%,transparent)]",
   konten:
     "mx-auto w-[min(68rem,calc(100%-40px))] pt-5 pb-12 [&>section]:border-t [&>section]:border-[color-mix(in_srgb,var(--public-primary,#0e7a6d)_26%,transparent)]",
-  data: "mx-auto w-[min(78rem,calc(100%-40px))] pt-5 pb-14 [&>section]:border-t [&>section]:border-[color-mix(in_srgb,var(--public-primary,#0e7a6d)_26%,transparent)] [&_[class*='\_\_metric']]:rounded-[var(--public-radius,12px)] [&_[class*='\_\_metric']]:shadow-none [&_[class*='\_\_summary']]:rounded-[var(--public-radius,12px)] [&_[class*='\_\_summary']]:shadow-none",
-  media:
-    "mx-auto w-[min(82rem,calc(100%-40px))] pt-5 pb-14 [&>section]:border-t [&>section]:border-[color-mix(in_srgb,var(--public-primary,#0e7a6d)_26%,transparent)] [&_[class*='\_\_galleryGrid']]:gap-3 [&_[class*='\_\_photoGrid']]:gap-3",
+  data: String.raw`mx-auto w-[min(78rem,calc(100%-40px))] pt-5 pb-14 [&>section]:border-t [&>section]:border-[color-mix(in_srgb,var(--public-primary,#0e7a6d)_26%,transparent)] [&_[class*='\\_\\_metric']]:rounded-[var(--public-radius,12px)] [&_[class*='\\_\\_metric']]:shadow-none [&_[class*='\\_\\_summary']]:rounded-[var(--public-radius,12px)] [&_[class*='\\_\\_summary']]:shadow-none`,
+  media: String.raw`mx-auto w-[min(82rem,calc(100%-40px))] pt-5 pb-14 [&>section]:border-t [&>section]:border-[color-mix(in_srgb,var(--public-primary,#0e7a6d)_26%,transparent)] [&_[class*='\\_\\_galleryGrid']]:gap-3 [&_[class*='\\_\\_photoGrid']]:gap-3`,
   layanan:
     "mx-auto w-[min(66rem,calc(100%-40px))] pt-5 pb-12 [&>section]:border-t [&>section]:border-[color-mix(in_srgb,var(--public-primary,#0e7a6d)_26%,transparent)]",
 };
@@ -63,7 +68,7 @@ export function BerandaSamudra({ slots, children, ...props }: ThemePageProps) {
           {slots.profil}
         </div>
         <aside
-          className="grid min-w-0 gap-5 border-t border-[color-mix(in_srgb,var(--public-text,#e6f4f1)_16%,transparent)] pt-[0.9rem] [&_nav[aria-label='Akses_cepat']]:mt-0 [&_nav[aria-label='Akses_cepat']]:grid-cols-1 [&_[class*='\_\_relatedLinks']>div]:grid-cols-1 max-[56rem]:[&_nav[aria-label='Akses_cepat']]:grid-cols-2"
+          className="grid min-w-0 gap-5 border-t border-[color-mix(in_srgb,var(--public-text,#e6f4f1)_16%,transparent)] pt-[0.9rem] [&_nav[aria-label='Akses_cepat']]:mt-0 [&_nav[aria-label='Akses_cepat']]:grid-cols-1 [&_[class*='\\_\\_relatedLinks']>div]:grid-cols-1 max-[56rem]:[&_nav[aria-label='Akses_cepat']]:grid-cols-2"
           aria-label="Akses cepat dan tautan terkait"
         >
           {slots.akses}

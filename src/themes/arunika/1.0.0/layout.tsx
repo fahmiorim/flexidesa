@@ -1,7 +1,5 @@
 import type { ThemeLayoutProps } from "../../types";
 
-import "./theme.module.css";
-
 /**
  * Paket kompatibilitas `arunika@1.0.0`.
  *
@@ -11,8 +9,8 @@ import "./theme.module.css";
  * di atas dan pemisah pada bawah, tanpa mengubah field atau data.
  *
  * Kerangka memakai utilitas Tailwind; aturan turunan untuk konten halaman
- * bersama (kartu/panel/input/tabel) masih tinggal di `theme.module.css`
- * sampai halaman bersama memakai token secara langsung.
+ * bersama (kartu/panel/input/tabel) kini juga utilitas Tailwind di `pages.tsx`
+ * (`PERMUKAAN_GLOBAL`), dan `theme.module.css` sudah dihapus.
  */
 export default function ArunikaLayout(props: ThemeLayoutProps) {
   return (

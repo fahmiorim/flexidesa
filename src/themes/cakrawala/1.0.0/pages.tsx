@@ -9,6 +9,12 @@ import type { SurfaceKey, ThemePageProps } from "../../types";
  * beranda 1360px, profil 1240px, konten 1120px, data 1320px, media 1360px,
  * layanan 1080px. Di bawah 700px semuanya mengecil ke `calc(100% - 32px)`
  * karena aturan `[data-surface]` lebih spesifik daripada aturan 620px.
+ *
+ * String `data`/`media`/`layanan` yang memuat varian marker (`__metric`,
+ * `__galleryGrid`, ...) WAJIB `String.raw`: string biasa melucuti satu
+ * tingkat backslash saat runtime, sehingga nama class di DOM tidak lagi
+ * sama dengan yang diharapkan selektor CSS hasil kompilasi dan aturan
+ * marker diam-diam tidak berlaku.
  */
 const SURFACE_CLASS: Record<SurfaceKey, string> = {
   beranda: "mx-auto w-[min(1360px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)]",
@@ -16,11 +22,9 @@ const SURFACE_CLASS: Record<SurfaceKey, string> = {
     "mx-auto w-[min(1240px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)] [&>section:first-child]:mb-5",
   konten:
     "mx-auto w-[min(1120px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)] [&>section:first-child]:mb-5 [&>section:not(:first-child)]:rounded-[20px]",
-  data: "mx-auto w-[min(1320px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)] [&>section:first-child]:mb-5 [&>section:not(:first-child)]:rounded-[20px] [&_[class*='__metricGrid']]:gap-[1.35rem] [&_[class*='__summaryGrid']]:gap-[1.35rem]",
-  media:
-    "mx-auto w-[min(1360px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)] [&>section:first-child]:mb-5 [&_[class*='__galleryGrid']]:gap-4 [&_[class*='__photoGrid']]:gap-4",
-  layanan:
-    "mx-auto w-[min(1080px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)] [&>section:first-child]:mb-5 [&>section:not(:first-child)]:rounded-[20px] [&_[class*='__serviceGrid']]:gap-4 [&_[class*='__layananGrid']]:gap-4",
+  data: String.raw`mx-auto w-[min(1320px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)] [&>section:first-child]:mb-5 [&>section:not(:first-child)]:rounded-[20px] [&_[class*='\\_\\_metricGrid']]:gap-[1.35rem] [&_[class*='\\_\\_summaryGrid']]:gap-[1.35rem]`,
+  media: String.raw`mx-auto w-[min(1360px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)] [&>section:first-child]:mb-5 [&_[class*='\\_\\_galleryGrid']]:gap-4 [&_[class*='\\_\\_photoGrid']]:gap-4`,
+  layanan: String.raw`mx-auto w-[min(1080px,calc(100%-48px))] min-w-0 pb-12 max-[700px]:w-[calc(100%-32px)] [&>section:first-child]:mb-5 [&>section:not(:first-child)]:rounded-[20px] [&_[class*='\\_\\_serviceGrid']]:gap-4 [&_[class*='\\_\\_layananGrid']]:gap-4`,
 };
 
 /**
