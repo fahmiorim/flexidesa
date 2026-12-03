@@ -100,7 +100,7 @@ describe("BerandaArunika", () => {
     expect(markup).toContain("Dari Kepala Desa");
     expect(markup).toContain("Selamat datang di portal resmi Desa Mangkai Lama.");
     expect(markup).toContain("Budi Santoso");
-    expect(markup).toContain("/themes/arunika/kepala-desa-avatar.webp");
+    expect(markup).toContain("/themes/arunika/kepala-desa.webp");
     expect(markup).toContain("Mengenal Desa Mangkai Lama");
     expect(markup).toContain("Visi &amp; Misi");
     expect(markup).toContain("Galeri Kegiatan Desa");
@@ -195,7 +195,14 @@ describe("BerandaArunika", () => {
     };
     const markup = renderToStaticMarkup(<BerandaArunika {...berfoto} />);
     expect(markup).toContain("/media/kepala-desa.jpg");
-    expect(markup).not.toContain("/themes/arunika/kepala-desa-avatar.webp");
+    expect(markup).not.toContain("/themes/arunika/kepala-desa.webp");
+  });
+
+  it("sambutan memakai dua kolom: teks di kiri, foto kepala desa di kanan", () => {
+    const markup = renderToStaticMarkup(<BerandaArunika {...penuh} />);
+    expect(markup).toContain("grid-cols-[minmax(0,1fr)_260px]");
+    expect(markup).toContain("<figcaption");
+    expect(markup).toContain("/themes/arunika/kepala-desa.webp");
   });
 
   it("tanda tangan sambutan tidak ganda bila nama dan jabatan kosong", () => {

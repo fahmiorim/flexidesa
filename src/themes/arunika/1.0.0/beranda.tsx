@@ -354,38 +354,43 @@ export function BerandaArunika({
 
       {/* Sambutan kepala desa (Lapis 1): selalu tampil — page.tsx memberi
           sapaan generik bila profil desa belum menulis sambutan, jadi teks
-          tidak pernah kosong. Teks dibatasi lebar bacanya agar tidak
-          meregang selebar kartu; tanda tangan memakai foto asli bila ada,
-          bila tidak foto pejabat tanpa muka. */}
+          tidak pernah kosong. Dua kolom: teks sambutan di kiri, foto kepala
+          desa di kanan (foto asli bila ada, bila tidak foto pejabat tanpa
+          muka); nama dan jabatan di bawah foto, jabatan hanya tampil bila
+          ada dan berbeda dari nama. */}
       <section aria-labelledby="arunika-sambutan">
-        <article className={KARTU}>
-          <p className={EYEBROW}>Sambutan</p>
-          <h2 id="arunika-sambutan" className={JUDUL_SEKSI}>
-            Dari Kepala Desa
-          </h2>
-          <p className="mt-3 mb-0 max-w-[720px] text-[14px] leading-[1.7] whitespace-pre-line">
-            {sambutan.teks}
-          </p>
-          <div className="mt-4 flex items-center gap-3 border-t border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] pt-4">
-            <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full">
+        <article
+          className={`${KARTU} grid grid-cols-[minmax(0,1fr)_260px] gap-6 max-[760px]:grid-cols-1`}
+        >
+          <div className="min-w-0 self-center">
+            <p className={EYEBROW}>Sambutan</p>
+            <h2 id="arunika-sambutan" className={JUDUL_SEKSI}>
+              Dari Kepala Desa
+            </h2>
+            <p className="mt-3 mb-0 max-w-[720px] text-[14px] leading-[1.7] whitespace-pre-line">
+              {sambutan.teks}
+            </p>
+          </div>
+          <figure className="m-0 flex min-w-0 flex-col gap-3">
+            <span className="relative block min-h-[280px] flex-1 overflow-hidden rounded-[16px] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))]">
               <Image
-                src={sambutan.fotoUrl ?? "/themes/arunika/kepala-desa-avatar.webp"}
+                src={sambutan.fotoUrl ?? "/themes/arunika/kepala-desa.webp"}
                 alt={sambutan.nama ?? "Kepala desa"}
                 fill
                 unoptimized
-                sizes="64px"
+                sizes="300px"
                 className="object-cover"
               />
             </span>
-            <span className="grid gap-0.5">
+            <figcaption className="grid gap-0.5 text-center">
               <strong className="text-[14px]">{namaSambutan}</strong>
               {sambutan.jabatan && sambutan.jabatan !== namaSambutan ? (
                 <small className="text-[12px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
                   {sambutan.jabatan}
                 </small>
               ) : null}
-            </span>
-          </div>
+            </figcaption>
+          </figure>
         </article>
       </section>
 
