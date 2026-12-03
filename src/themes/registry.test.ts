@@ -202,6 +202,11 @@ describe("registry tema", () => {
     }
   });
 
+  it("arunika menyediakan hero native", () => {
+    const paket = TEMA_REGISTRY["arunika@1.0.0"];
+    expect(typeof paket?.hero, "arunika hero").toBe("function");
+  });
+
   it("songket menyediakan renderer native untuk profil, berita, statistik, galeri, dan surat", () => {
     const paket = TEMA_REGISTRY["songket@1.0.0"];
     expect(typeof paket?.profil, "songket profil").toBe("function");

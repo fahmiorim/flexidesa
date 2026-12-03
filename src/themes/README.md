@@ -152,6 +152,8 @@ bukan hanya memasang atribut `data-surface`.
 - **Arunika** memakai kartu bertumpuk dengan bayangan lembut dan aksen warna
   per keluarga surface. Root layout selalu menandai identitas paket sebagai
   `data-tema="arunika"`; varian layout disimpan terpisah di `data-varian`.
+  Hero beranda memakai panel ungu bertoken dengan kartu kaca kepala desa;
+  bila foto kepala desa tidak tersedia, kartu memakai monogram inisial.
 - **Songket** memakai kanvas terang dengan panel zamrud pekat, aksen emas
   Melayu, pola geometris halus pada hero dan footer, kartu kaca, serta bento
   layanan. Setiap surface diberi latar dan ritme berbeda: profil bergaya

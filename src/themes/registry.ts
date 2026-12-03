@@ -1,4 +1,5 @@
 import configArunika from "./arunika/1.0.0/config.json";
+import { HeroArunika } from "./arunika/1.0.0/hero";
 import LayoutArunika from "./arunika/1.0.0/layout";
 import manifestArunika from "./arunika/1.0.0/manifest.json";
 import { halamanArunika } from "./arunika/1.0.0/pages";
@@ -107,6 +108,7 @@ const ARUNIKA: ThemeDefinition = definisi(
   LayoutArunika,
   halamanArunika,
   widgetArunika,
+  HeroArunika,
 );
 const CAKRAWALA: ThemeDefinition = definisi(
   manifestCakrawala as ThemeManifest,
