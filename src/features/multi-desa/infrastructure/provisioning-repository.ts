@@ -71,18 +71,21 @@ export async function listDesaSuperAdmin(): Promise<DesaSuperAdminRow[]> {
       purgedAt: villages.purgedAt,
       tema: sql<string | null>`(
         SELECT t.slug FROM theme t
-        WHERE t.village_id = ${villages.id} AND t.aktif = 1
+        WHERE t.village_id = villages.id AND t.aktif = 1
+        ORDER BY t.id DESC
         LIMIT 1 )`,
       temaNama: sql<string | null>`(
         SELECT t.nama FROM theme t
-        WHERE t.village_id = ${villages.id} AND t.aktif = 1
+        WHERE t.village_id = villages.id AND t.aktif = 1
+        ORDER BY t.id DESC
         LIMIT 1 )`,
       temaVersi: sql<string | null>`(
         SELECT t.versi FROM theme t
-        WHERE t.village_id = ${villages.id} AND t.aktif = 1
+        WHERE t.village_id = villages.id AND t.aktif = 1
+        ORDER BY t.id DESC
         LIMIT 1 )`,
-      // Kolom luar wajib dikualifikasi: interpolasi `${villages.id}` dirender
-      // sebagai `id` polos di dalam subquery, sehingga `u.village_id = id`
+      // Kolom luar wajib ditulis literal: interpolasi kolom Drizzle di dalam
+      // subquery dirender sebagai `id` polos, sehingga `u.village_id = id`
       // terbaca sebagai `u.village_id = u.id` dan hitungan selalu 0.
       pengguna: sql<number>`(SELECT COUNT(*) FROM users u WHERE u.village_id = villages.id)`,
       penduduk: sql<number>`(SELECT COUNT(*) FROM residents r WHERE r.village_id = villages.id)`,
