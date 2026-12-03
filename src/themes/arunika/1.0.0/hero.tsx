@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { inisialNama } from "@/lib/utils";
+
 import type { ThemeHeroProps } from "../../types";
 
 /**
@@ -11,18 +13,12 @@ import type { ThemeHeroProps } from "../../types";
  * identitas kepala desa. Bila foto kepala desa tidak tersedia, kartu memakai
  * monogram inisial — tidak pernah ada kotak penanda kosong. Bila foto utama
  * tidak tersedia, panel memakai gradasi bertoken sehingga kontras tetap
- * aman. Seluruh nilai berasal dari `ThemeHeroProps`, sehingga tidak ada
+ * aman. CTA utama adaptif: tombol "Ajukan Surat Online" hanya bila desa
+ * melayani surat mandiri (`layananSurat.online`); bila tidak, slot yang
+ * sama menjadi kartu info layanan surat (jenis, syarat, jam layanan).
+ * Seluruh nilai berasal dari `ThemeHeroProps`, sehingga tidak ada
  * field hero bersama yang hilang.
  */
-function inisial(nama: string | null): string {
-  const kata = (nama ?? "").trim().split(/\s+/).filter(Boolean);
-  if (kata.length === 0) return "D";
-  return kata
-    .slice(0, 2)
-    .map((k) => k.charAt(0).toUpperCase())
-    .join("");
-}
-
 export function HeroArunika({
   villageName,
   location,
@@ -34,7 +30,14 @@ export function HeroArunika({
   subHero,
   ctaUtama,
   ctaSekunder,
+  layananSurat,
 }: ThemeHeroProps) {
+  // CTA adaptif (Lapis 3): tombol online hanya bila desa melayani surat
+  // mandiri; bila tidak, slot yang sama menjadi kartu info layanan surat
+  // (jenis + syarat lampiran + jam layanan) dengan tautan ke halaman layanan.
+  const suratOffline = layananSurat !== undefined && !layananSurat.online;
+  const jenisTampil = layananSurat?.jenisSurat.slice(0, 3) ?? [];
+  const sisaJenis = (layananSurat?.jenisSurat.length ?? 0) - jenisTampil.length;
   return (
     <section
       className="relative isolate overflow-hidden bg-[linear-gradient(120deg,var(--public-secondary)_0%,var(--public-primary)_55%,color-mix(in_srgb,var(--public-primary)_72%,var(--public-accent)_28%)_100%)] text-white"
@@ -96,14 +99,43 @@ export function HeroArunika({
             {subHero}
           </p>
 
-          <div className="mt-1.5 flex flex-wrap gap-3">
-            <Link
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-(--public-accent) px-[22px] py-[13px] text-[15px] font-bold text-black/85 no-underline shadow-[0_14px_30px_-12px_rgb(0_0_0/0.45)] transition duration-150 hover:-translate-y-px"
-              href={ctaUtama.href}
-            >
-              {ctaUtama.label}
-              <span aria-hidden="true">→</span>
-            </Link>
+          <div className="mt-1.5 flex flex-wrap items-stretch gap-3">
+            {suratOffline ? (
+              <div className="grid max-w-[440px] content-start gap-2 rounded-[18px] border border-white/35 bg-white/[0.12] p-4 backdrop-blur-[8px]">
+                <strong className="text-[15px]">Layanan Surat di Kantor Desa</strong>
+                <p className="m-0 text-[13px] leading-[1.55] text-white/85">
+                  Surat dilayani langsung di kantor desa
+                  {layananSurat?.jamLayanan ? ` · jam layanan ${layananSurat.jamLayanan}` : ""}.
+                </p>
+                {jenisTampil.length ? (
+                  <ul className="m-0 grid list-none gap-1 p-0 text-[13px] leading-[1.5] text-white/85">
+                    {jenisTampil.map((item) => (
+                      <li key={item.nama}>
+                        ▤　{item.nama}
+                        {item.lampiran.length
+                          ? ` — syarat: ${item.lampiran.slice(0, 2).join(", ")}${item.lampiran.length > 2 ? ` +${item.lampiran.length - 2} lagi` : ""}`
+                          : ""}
+                      </li>
+                    ))}
+                    {sisaJenis > 0 ? <li>+{sisaJenis} jenis surat lainnya</li> : null}
+                  </ul>
+                ) : null}
+                <Link
+                  href="/layanan"
+                  className="font-semibold text-white no-underline hover:underline"
+                >
+                  Lihat Layanan →
+                </Link>
+              </div>
+            ) : (
+              <Link
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-(--public-accent) px-[22px] py-[13px] text-[15px] font-bold text-black/85 no-underline shadow-[0_14px_30px_-12px_rgb(0_0_0/0.45)] transition duration-150 hover:-translate-y-px"
+                href={ctaUtama.href}
+              >
+                {ctaUtama.label}
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
             <Link
               className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/55 bg-white/10 px-[22px] py-[13px] text-[15px] font-semibold text-white no-underline backdrop-blur-[8px] transition duration-150 hover:-translate-y-px hover:bg-white/20"
               href={ctaSekunder.href}
@@ -144,7 +176,7 @@ export function HeroArunika({
                 className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-full bg-(--public-accent) text-[26px] font-extrabold text-black/85"
                 aria-hidden="true"
               >
-                {inisial(leaderName ?? villageName)}
+                {inisialNama(leaderName ?? villageName)}
               </span>
             )}
 

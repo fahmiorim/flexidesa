@@ -117,14 +117,32 @@ export interface ThemeHeroProps {
   subHero: string;
   ctaUtama: { href: string; label: string };
   ctaSekunder: { href: string; label: string };
+  /** Status layanan surat; bila tidak diisi, hero memakai CTA online lama. */
+  layananSurat?: InfoLayananSurat;
 }
 
 type ThemeHeroComponent = (props: ThemeHeroProps) => ReactNode;
+
+/**
+ * Status layanan surat desa untuk CTA adaptif beranda dan hero.
+ *
+ * `online` benar bila desa punya minimal satu jenis surat aktif yang
+ * disediakan di layanan mandiri; sinyal ini dihitung halaman dari
+ * `ringkasanLayananSurat`, bukan dari opsi tema. `jenisSurat` berisi nama
+ * dan lampiran wajib (syarat) jenis surat aktif; `jamLayanan` berasal dari
+ * pengaturan desa (string kosong menjadi null).
+ */
+export interface InfoLayananSurat {
+  online: boolean;
+  jenisSurat: { nama: string; lampiran: string[] }[];
+  jamLayanan: string | null;
+}
 
 export interface ThemeBerandaData {
   villageId: number;
   villageName: string | null;
   location: string;
+  layananSurat?: InfoLayananSurat;
   statistik: { penduduk: number; keluarga: number; dusun: number; wargaTerdata: number };
   idm: {
     tahun: number;

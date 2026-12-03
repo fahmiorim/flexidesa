@@ -14,8 +14,25 @@ export type BeritaBeranda = Awaited<ReturnType<typeof daftarBerita>>[number];
 export type PengumumanBeranda = Awaited<ReturnType<typeof daftarDokumenPublik>>[number];
 export type RekapIdm = ReturnType<typeof hitungRekapIdm>;
 
+/**
+ * Potong teks pada batas kata, bukan di tengah kata.
+ *
+ * Bila teks lebih panjang dari batas, potongan berakhir pada spasi terakhir
+ * sebelum batas (bila ada dalam paruh kedua potongan) dan ditutup elipsis
+ * "…" sebagai penanda teks bersambung. Teks yang sudah muat dikembalikan
+ * utuh tanpa elipsis. Dipakai sambutan dan cuplikan agar kalimat tidak
+ * pernah berakhir di tengah kata ("…Bapak Dr.").
+ */
+export function potongKata(teks: string, batas: number): string {
+  if (teks.length <= batas) return teks;
+  const potongan = teks.slice(0, batas);
+  const spasiTerakhir = potongan.lastIndexOf(" ");
+  const akhir = spasiTerakhir > batas / 2 ? spasiTerakhir : batas;
+  return `${teks.slice(0, akhir).trimEnd()}…`;
+}
+
 export function cleanText(value: string | null | undefined, limit = 320): string {
-  return (value ?? "")
+  const bersih = (value ?? "")
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]*>/g, " ")
@@ -26,8 +43,8 @@ export function cleanText(value: string | null | undefined, limit = 320): string
     .replace(/&quot;/gi, '"')
     .replace(/&#39;/gi, "'")
     .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, limit);
+    .trim();
+  return potongKata(bersih, limit);
 }
 
 export function dateLabel(value: Date) {

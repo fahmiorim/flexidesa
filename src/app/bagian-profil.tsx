@@ -8,6 +8,9 @@ import { type DesaPublik } from "./bagian-beranda";
 /** Kartu panel beranda: permukaan + teks dari token tema (gelap ikut Samudra). */
 const KARTU_PROFIL =
   "rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) shadow-[0_6px_20px_rgba(0,0,0,0.05)] grid grid-cols-2 items-stretch gap-3 overflow-hidden p-[13px] max-[620px]:p-[9px]";
+/** Varian tanpa foto: satu kolom teks penuh, tanpa panel penanda kosong. */
+const KARTU_PROFIL_TANPA_FOTO =
+  "rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) shadow-[0_6px_20px_rgba(0,0,0,0.05)] grid grid-cols-1 items-stretch gap-3 overflow-hidden p-[13px] max-[620px]:p-[9px]";
 const KARTU_MENU =
   "rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) shadow-[0_6px_20px_rgba(0,0,0,0.05)] grid content-center px-[14px] py-2 max-[620px]:px-2.5 max-[620px]:py-1.5";
 const KARTU_GALERI =
@@ -17,7 +20,7 @@ const TAUTAN_KEPALA =
   "whitespace-nowrap text-[10px] font-extrabold text-(--public-primary) [.site[data-gelap=ya]_&]:text-(--public-accent)";
 /** Lingkaran ikon menu profil: tint primer + teks primer, aksen saat tema gelap. */
 const IKON_MENU =
-  "grid h-[34px] w-[34px] place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-primary)_12%,var(--public-surface))] text-[18px] text-(--public-primary) [.site[data-gelap=ya]_&]:bg-[color-mix(in_srgb,var(--public-primary)_24%,transparent)] [.site[data-gelap=ya]_&]:text-(--public-accent)";
+  "col-start-1 row-span-2 grid h-[34px] w-[34px] place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-primary)_12%,var(--public-surface))] text-[18px] text-(--public-primary) [.site[data-gelap=ya]_&]:bg-[color-mix(in_srgb,var(--public-primary)_24%,transparent)] [.site[data-gelap=ya]_&]:text-(--public-accent)";
 
 type FotoGaleri = {
   id: number;
@@ -44,7 +47,7 @@ export function ProfilDanGaleri({
   return (
     <>
       <section className="mt-[14px] grid grid-cols-[1.4fr_0.8fr] gap-3 max-[900px]:grid-cols-1">
-        <article className={KARTU_PROFIL}>
+        <article className={profileImage ? KARTU_PROFIL : KARTU_PROFIL_TANPA_FOTO}>
           <div className="flex flex-col items-start justify-center px-[7px] py-1">
             <h2 className="mb-[9px] font-(--public-heading-font) text-[17px] font-[850] leading-[1.25] tracking-[-0.03em] max-[620px]:text-[14px]">
               ⌂　Profil Desa
@@ -68,13 +71,7 @@ export function ProfilDanGaleri({
               unoptimized
               className="h-[145px] w-full rounded-[11px] object-cover max-[620px]:h-[130px]"
             />
-          ) : (
-            <div className="grid place-content-center rounded-[11px] bg-[color-mix(in_srgb,var(--public-primary)_10%,var(--public-surface))] text-center text-[12px] text-[color-mix(in_srgb,var(--public-text)_60%,transparent)]">
-              Foto Desa
-              <br />
-              <small>Tambahkan foto pada galeri atau slider</small>
-            </div>
-          )}
+          ) : null}
         </article>
         <article className={KARTU_MENU}>
           <Link
@@ -82,8 +79,8 @@ export function ProfilDanGaleri({
             className="relative grid grid-cols-[37px_1fr_14px] grid-rows-[auto_auto] items-center gap-x-2 gap-y-0.5 border-b border-b-[color-mix(in_srgb,var(--public-text)_12%,transparent)] py-2 last:border-b-0"
           >
             <span className={IKON_MENU}>♡</span>
-            <b className="text-[11px]">Visi &amp; Misi</b>
-            <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+            <b className="col-start-2 row-start-1 text-[11px]">Visi &amp; Misi</b>
+            <small className="col-start-2 row-start-2 text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
               Arah pembangunan {desa.namaDesa ?? "desa"}
             </small>
             <i className="col-start-3 row-span-2 text-[20px] not-italic">›</i>
@@ -93,8 +90,8 @@ export function ProfilDanGaleri({
             className="relative grid grid-cols-[37px_1fr_14px] grid-rows-[auto_auto] items-center gap-x-2 gap-y-0.5 border-b border-b-[color-mix(in_srgb,var(--public-text)_12%,transparent)] py-2 last:border-b-0"
           >
             <span className={IKON_MENU}>♧</span>
-            <b className="text-[11px]">Potensi Desa</b>
-            <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+            <b className="col-start-2 row-start-1 text-[11px]">Potensi Desa</b>
+            <small className="col-start-2 row-start-2 text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
               Potensi unggulan dan ekonomi desa
             </small>
             <i className="col-start-3 row-span-2 text-[20px] not-italic">›</i>
@@ -104,8 +101,8 @@ export function ProfilDanGaleri({
             className="relative grid grid-cols-[37px_1fr_14px] grid-rows-[auto_auto] items-center gap-x-2 gap-y-0.5 border-b border-b-[color-mix(in_srgb,var(--public-text)_12%,transparent)] py-2 last:border-b-0"
           >
             <span className={IKON_MENU}>♙</span>
-            <b className="text-[11px]">Struktur Pemerintahan</b>
-            <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+            <b className="col-start-2 row-start-1 text-[11px]">Struktur Pemerintahan</b>
+            <small className="col-start-2 row-start-2 text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
               Susunan perangkat dan lembaga desa
             </small>
             <i className="col-start-3 row-span-2 text-[20px] not-italic">›</i>
@@ -113,21 +110,21 @@ export function ProfilDanGaleri({
         </article>
       </section>
 
-      <section className={KARTU_GALERI}>
-        <div className="flex items-center justify-between gap-2.5">
-          <div>
-            <h2 className="m-0 font-(--public-heading-font) text-[16px] font-[850] leading-[1.25] tracking-[-0.03em] max-[620px]:text-[14px]">
-              ▧　Galeri Kegiatan Desa
-            </h2>
-            <small className="mt-[3px] ml-6 block text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-              Dokumentasi kegiatan dan pembangunan di {desa.namaDesa ?? "desa"}
-            </small>
+      {photos.length && albumSlug ? (
+        <section className={KARTU_GALERI}>
+          <div className="flex items-center justify-between gap-2.5">
+            <div>
+              <h2 className="m-0 font-(--public-heading-font) text-[16px] font-[850] leading-[1.25] tracking-[-0.03em] max-[620px]:text-[14px]">
+                ▧　Galeri Kegiatan Desa
+              </h2>
+              <small className="mt-[3px] ml-6 block text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                Dokumentasi kegiatan dan pembangunan di {desa.namaDesa ?? "desa"}
+              </small>
+            </div>
+            <Link href="/galeri" className={TAUTAN_KEPALA}>
+              Lihat Galeri →
+            </Link>
           </div>
-          <Link href="/galeri" className={TAUTAN_KEPALA}>
-            Lihat Galeri →
-          </Link>
-        </div>
-        {photos.length && albumSlug ? (
           <div className="mt-3 grid grid-cols-5 gap-2.5 max-[620px]:grid-cols-2 max-[620px]:gap-[7px]">
             {photos.map((photo, index) => (
               <Link
@@ -150,12 +147,8 @@ export function ProfilDanGaleri({
               </Link>
             ))}
           </div>
-        ) : (
-          <p className="my-[14px] rounded-[10px] border border-dashed border-[color-mix(in_srgb,var(--public-text)_16%,transparent)] p-[18px] text-center text-[10px] text-[color-mix(in_srgb,var(--public-text)_60%,transparent)]">
-            Belum ada foto galeri yang dipublikasikan.
-          </p>
-        )}
-      </section>
+        </section>
+      ) : null}
     </>
   );
 }

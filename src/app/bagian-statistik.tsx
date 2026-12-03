@@ -110,8 +110,24 @@ export function SambutanStatistik({
   rekapIdm: RekapIdm;
   tahunIdm: number;
 }) {
+  // Model konten Lapis 2: kartu statistik hanya tampil bila minimal satu
+  // metrik terisi (tanpa angka 0 yang dipamerkan); ubin IDM hanya bila
+  // skornya ada. Sambutan (Lapis 1) selalu tampil.
+  const wargaTerdata = statistik.perDusun.reduce((sum, row) => sum + row.total, 0);
+  const adaStatistik =
+    statistik.total > 0 ||
+    statistik.keluarga > 0 ||
+    statistik.perDusun.length > 0 ||
+    wargaTerdata > 0;
+  const adaIdm = rekapIdm.skor !== null;
   return (
-    <section className="mt-[14px] grid grid-cols-[1.25fr_0.9fr] gap-[14px] max-[900px]:grid-cols-2 max-[620px]:grid-cols-1 max-[620px]:gap-2.5">
+    <section
+      className={
+        adaStatistik
+          ? "mt-[14px] grid grid-cols-[1.25fr_0.9fr] gap-[14px] max-[900px]:grid-cols-2 max-[620px]:grid-cols-1 max-[620px]:gap-2.5"
+          : "mt-[14px] grid grid-cols-1 gap-[14px]"
+      }
+    >
       <article className={KARTU_SAMBUTAN}>
         <h2 className="m-0 font-(--public-heading-font) text-[17px] font-[850] leading-[1.25] tracking-[-0.03em] max-[620px]:text-[14px]">
           <span className="mr-[7px] text-[22px] text-(--public-primary)">✓</span> Sambutan Kepala
@@ -132,70 +148,74 @@ export function SambutanStatistik({
           </div>
         ) : null}
       </article>
-      <article className={KARTU_STATISTIK}>
-        <div className="flex items-center justify-between gap-2.5">
-          <h2 className="m-0 font-(--public-heading-font) text-[16px] font-[850] leading-[1.25] tracking-[-0.03em] max-[620px]:text-[14px]">
-            ▥　Statistik Desa
-          </h2>
-          <Link
-            href="/statistik"
-            className="whitespace-nowrap text-[10px] font-extrabold text-(--public-primary) [.site[data-gelap=ya]_&]:text-(--public-accent)"
-          >
-            Lihat Detail →
-          </Link>
-        </div>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <div className="grid grid-cols-[38px_1fr] grid-rows-[auto_auto] items-center gap-x-2 gap-y-px rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-[9px]">
-            <span className={IKON_UBIN}>♙</span>
-            <strong className="text-[17px] font-black leading-[1.15] max-[620px]:text-[14px]">
-              {formatNumber(statistik.total)}
-            </strong>
-            <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-              Jumlah Penduduk
-            </small>
+      {adaStatistik ? (
+        <article className={KARTU_STATISTIK}>
+          <div className="flex items-center justify-between gap-2.5">
+            <h2 className="m-0 font-(--public-heading-font) text-[16px] font-[850] leading-[1.25] tracking-[-0.03em] max-[620px]:text-[14px]">
+              ▥　Statistik Desa
+            </h2>
+            <Link
+              href="/statistik"
+              className="whitespace-nowrap text-[10px] font-extrabold text-(--public-primary) [.site[data-gelap=ya]_&]:text-(--public-accent)"
+            >
+              Lihat Detail →
+            </Link>
           </div>
-          <div className="grid grid-cols-[38px_1fr] grid-rows-[auto_auto] items-center gap-x-2 gap-y-px rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-[9px]">
-            <span className={IKON_UBIN}>⌂</span>
-            <strong className="text-[17px] font-black leading-[1.15] max-[620px]:text-[14px]">
-              {formatNumber(statistik.keluarga)}
-            </strong>
-            <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-              Kepala Keluarga
-            </small>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-[38px_1fr] grid-rows-[auto_auto] items-center gap-x-2 gap-y-px rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-[9px]">
+              <span className={IKON_UBIN}>♙</span>
+              <strong className="text-[17px] font-black leading-[1.15] max-[620px]:text-[14px]">
+                {formatNumber(statistik.total)}
+              </strong>
+              <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                Jumlah Penduduk
+              </small>
+            </div>
+            <div className="grid grid-cols-[38px_1fr] grid-rows-[auto_auto] items-center gap-x-2 gap-y-px rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-[9px]">
+              <span className={IKON_UBIN}>⌂</span>
+              <strong className="text-[17px] font-black leading-[1.15] max-[620px]:text-[14px]">
+                {formatNumber(statistik.keluarga)}
+              </strong>
+              <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                Kepala Keluarga
+              </small>
+            </div>
+            <div className="grid grid-cols-[38px_1fr] grid-rows-[auto_auto] items-center gap-x-2 gap-y-px rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-[9px]">
+              <span className={IKON_UBIN}>◎</span>
+              <strong className="text-[17px] font-black leading-[1.15] max-[620px]:text-[14px]">
+                {formatNumber(statistik.perDusun.length)}
+              </strong>
+              <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                Dusun
+              </small>
+            </div>
+            <div className="grid grid-cols-[38px_1fr] grid-rows-[auto_auto] items-center gap-x-2 gap-y-px rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-[9px]">
+              <span className={IKON_UBIN}>⌖</span>
+              <strong className="text-[17px] font-black leading-[1.15] max-[620px]:text-[14px]">
+                {formatNumber(wargaTerdata)}
+              </strong>
+              <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                Warga terdata
+              </small>
+            </div>
+            {adaIdm ? (
+              <Link
+                href="/desa/status-des"
+                className="grid grid-cols-[38px_1fr] grid-rows-[auto_auto] items-center gap-x-2 gap-y-px rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-[9px]"
+              >
+                <span className={IKON_UBIN}>◎</span>
+                <strong className="text-[17px] font-black leading-[1.15] max-[620px]:text-[14px]">
+                  {formatSkor(rekapIdm.skor)}
+                </strong>
+                <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                  Skor IDM {tahunIdm}
+                  {rekapIdm.status ? ` · ${rekapIdm.status}` : ""}
+                </small>
+              </Link>
+            ) : null}
           </div>
-          <div className="grid grid-cols-[38px_1fr] grid-rows-[auto_auto] items-center gap-x-2 gap-y-px rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-[9px]">
-            <span className={IKON_UBIN}>◎</span>
-            <strong className="text-[17px] font-black leading-[1.15] max-[620px]:text-[14px]">
-              {formatNumber(statistik.perDusun.length)}
-            </strong>
-            <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-              Dusun
-            </small>
-          </div>
-          <div className="grid grid-cols-[38px_1fr] grid-rows-[auto_auto] items-center gap-x-2 gap-y-px rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-[9px]">
-            <span className={IKON_UBIN}>⌖</span>
-            <strong className="text-[17px] font-black leading-[1.15] max-[620px]:text-[14px]">
-              {formatNumber(statistik.perDusun.reduce((sum, row) => sum + row.total, 0))}
-            </strong>
-            <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-              Warga terdata
-            </small>
-          </div>
-          <Link
-            href="/desa/status-des"
-            className="grid grid-cols-[38px_1fr] grid-rows-[auto_auto] items-center gap-x-2 gap-y-px rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-[9px]"
-          >
-            <span className={IKON_UBIN}>◎</span>
-            <strong className="text-[17px] font-black leading-[1.15] max-[620px]:text-[14px]">
-              {formatSkor(rekapIdm.skor)}
-            </strong>
-            <small className="text-[9px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-              Skor IDM {tahunIdm}
-              {rekapIdm.status ? ` · ${rekapIdm.status}` : ""}
-            </small>
-          </Link>
-        </div>
-      </article>
+        </article>
+      ) : null}
     </section>
   );
 }

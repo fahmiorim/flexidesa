@@ -28,7 +28,9 @@ export function BannerIdm({
   rekapIdm: RekapIdm;
   tahunIdm: number;
 }) {
-  const terisi = rekapIdm.skor !== null;
+  // Model konten Lapis 2: banner IDM hanya tampil bila skornya ada; bila
+  // indikator belum diisi, seksinya hilang — tanpa bar "Belum ditetapkan".
+  if (rekapIdm.skor === null) return null;
 
   return (
     <section className="my-[14px] grid grid-cols-[100px_1.1fr_2fr] items-center gap-4 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_35%,transparent)] bg-[linear-gradient(105deg,var(--public-primary),color-mix(in_srgb,var(--public-primary)_12%,var(--public-surface))_48%,var(--public-surface))] p-[13px_17px] max-[900px]:grid-cols-[80px_1fr] max-[620px]:grid-cols-[55px_1fr] max-[620px]:gap-[9px] max-[620px]:p-2.5">
@@ -43,11 +45,9 @@ export function BannerIdm({
           Status IDM {namaDesa ?? "Desa"}
         </strong>
         <small className="text-[9px] leading-[1.4] text-[color-mix(in_srgb,var(--public-text)_80%,transparent)] max-[620px]:text-[12px]">
-          {terisi
-            ? `Indeks Desa Membangun ${tahunIdm}: skor ${formatSkor(rekapIdm.skor)} dengan status ${
-                rekapIdm.status ?? "belum ditetapkan"
-              }. Skor adalah rata-rata tiga dimensi ketahanan desa.`
-            : `Indikator IDM ${tahunIdm} belum diisi. Lengkapi indikator agar skor dan status desa dapat dihitung.`}
+          {`Indeks Desa Membangun ${tahunIdm}: skor ${formatSkor(rekapIdm.skor)} dengan status ${
+            rekapIdm.status ?? "belum ditetapkan"
+          }. Skor adalah rata-rata tiga dimensi ketahanan desa.`}
         </small>
         <Link
           className="w-fit rounded-full bg-[color-mix(in_srgb,var(--public-surface)_80%,transparent)] px-[9px] py-[3px] text-[9px] font-black text-(--public-primary) hover:bg-(--public-surface) [.site[data-gelap=ya]_&]:bg-[color-mix(in_srgb,var(--public-accent)_88%,black)] [.site[data-gelap=ya]_&]:text-white"

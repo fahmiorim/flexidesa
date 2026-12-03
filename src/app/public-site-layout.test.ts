@@ -113,6 +113,22 @@ describe("public shared site layout", () => {
     expect(markup.match(/aria-current="page"/g)).toHaveLength(2);
   });
 
+  it("blok identitas header tidak terpotong: lokasi satu baris dan tautan tidak menyusut", async () => {
+    mocks.tema.mockResolvedValueOnce(temaPublik("modern"));
+    const markup = renderToStaticMarkup(
+      await PublicSiteHeader({
+        desa,
+        location: "Sei Balai, Batu Bara, Sumatera Utara",
+        logoUrl: null,
+        activePath: "/",
+      }),
+    );
+    expect(markup).toContain("flex min-w-[210px] shrink-0 items-center");
+    expect(markup).toContain("mt-[3px] whitespace-nowrap text-[9.5px]");
+    expect(markup).toContain("max-[1120px]:hidden");
+    expect(markup).toContain("Sei Balai, Batu Bara");
+  });
+
   it("menerapkan varian susunan template pada header", async () => {
     mocks.tema.mockResolvedValueOnce(temaPublik("modern"));
     const markup = renderToStaticMarkup(

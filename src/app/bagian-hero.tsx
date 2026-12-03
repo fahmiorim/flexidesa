@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { mediaUrl } from "@/lib/media-url";
+import { inisialNama } from "@/lib/utils";
+import type { InfoLayananSurat } from "@/themes/types";
 
 import { namaLengkap, type DesaPublik, type PerangkatBeranda } from "./bagian-beranda";
 
@@ -59,6 +61,7 @@ export function HeroBeranda({
   varian = "klasik",
   judulHero,
   subHero,
+  layananSurat,
 }: {
   desa: DesaPublik;
   leader: PerangkatBeranda | undefined;
@@ -66,8 +69,15 @@ export function HeroBeranda({
   varian?: "klasik" | "modern" | "ringkas";
   judulHero?: string;
   subHero?: string;
+  /** Status layanan surat; bila tidak diisi, hero memakai CTA online lama. */
+  layananSurat?: InfoLayananSurat;
 }) {
   const fotoLeader = mediaUrl(leader?.foto, desa.id);
+  // CTA adaptif (Lapis 3): tombol online hanya bila desa melayani surat
+  // mandiri; bila tidak, slot yang sama menjadi kartu info layanan surat.
+  const suratOffline = layananSurat !== undefined && !layananSurat.online;
+  const jenisTampil = layananSurat?.jenisSurat.slice(0, 3) ?? [];
+  const sisaJenis = (layananSurat?.jenisSurat.length ?? 0) - jenisTampil.length;
   return (
     <section
       className="relative min-h-[300px] overflow-hidden bg-[radial-gradient(circle_at_78%_18%,color-mix(in_srgb,var(--public-accent)_32%,transparent),transparent_55%),linear-gradient(110deg,color-mix(in_srgb,var(--public-secondary)_92%,black),var(--public-primary)_55%,color-mix(in_srgb,var(--public-accent)_40%,var(--public-primary)))] text-white after:pointer-events-none after:absolute after:-inset-x-[5%] after:-bottom-[75px] after:top-auto after:h-[150px] after:rotate-[-3deg] after:rounded-[50%_50%_0_0] after:bg-[linear-gradient(100deg,color-mix(in_srgb,var(--public-primary)_66%,transparent),color-mix(in_srgb,var(--public-accent)_73%,transparent))] after:content-[''] max-[620px]:min-h-[260px]"
@@ -98,10 +108,13 @@ export function HeroBeranda({
               className="object-contain object-bottom drop-shadow-[0_8px_16px_rgba(0,0,0,0.4)]"
             />
           ) : (
-            <div className="grid h-[240px] place-content-center rounded-[100px_100px_16px_16px] border border-dashed border-white/40 bg-white/[0.07] text-center text-[14px] font-extrabold text-white/90 max-[620px]:h-[160px] max-[620px]:text-[12px]">
-              Foto Kepala Desa
-              <br />
-              <small className="text-[10px] font-medium">Belum tersedia</small>
+            <div className="grid h-[240px] place-content-center rounded-[100px_100px_16px_16px] bg-white/[0.12] text-center max-[620px]:h-[160px]">
+              <span
+                className="grid size-[110px] place-items-center rounded-full bg-(--public-accent) text-[44px] font-black text-black/85 max-[620px]:size-[72px] max-[620px]:text-[30px]"
+                aria-hidden="true"
+              >
+                {inisialNama(namaLengkap(leader) || desa.namaDesa)}
+              </span>
             </div>
           )}
           {leader ? (
@@ -134,12 +147,31 @@ export function HeroBeranda({
             )}
           </p>
           <div className={HERO_ACTIONS[varian]}>
-            <Link
-              className="inline-flex min-h-11 items-center justify-center rounded-[10px] bg-(--public-accent) px-4 text-[11px] font-[850] text-black/85 max-[620px]:px-2 max-[620px]:text-[12px]"
-              href="/layanan/surat"
-            >
-              ▤　Ajukan Surat Online
-            </Link>
+            {suratOffline ? (
+              <div className="grid max-w-[440px] content-start gap-1.5 rounded-[14px] border border-white/35 bg-black/25 p-3.5 text-left backdrop-blur-[8px]">
+                <strong className="text-[12px]">Layanan Surat di Kantor Desa</strong>
+                <span className="text-[11px] leading-[1.5] text-white/85">
+                  Surat dilayani langsung di kantor desa
+                  {layananSurat?.jamLayanan ? ` · jam layanan ${layananSurat.jamLayanan}` : ""}.
+                </span>
+                {jenisTampil.length ? (
+                  <span className="text-[11px] leading-[1.5] text-white/85">
+                    {jenisTampil.map((item) => item.nama).join(" · ")}
+                    {sisaJenis > 0 ? ` +${sisaJenis} lainnya` : ""}
+                  </span>
+                ) : null}
+                <Link href="/layanan" className="text-[11px] font-extrabold text-white underline">
+                  Lihat Layanan →
+                </Link>
+              </div>
+            ) : (
+              <Link
+                className="inline-flex min-h-11 items-center justify-center rounded-[10px] bg-(--public-accent) px-4 text-[11px] font-[850] text-black/85 max-[620px]:px-2 max-[620px]:text-[12px]"
+                href="/layanan/surat"
+              >
+                ▤　Ajukan Surat Online
+              </Link>
+            )}
             <Link
               className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-white/75 bg-black/25 px-4 text-[11px] font-[850] text-white max-[620px]:px-2 max-[620px]:text-[12px]"
               href="/profil"

@@ -61,4 +61,43 @@ describe("HeroArunika", () => {
     expect(markup).toContain("Pemerintah Desa");
     expect(markup).not.toContain("Belum tersedia");
   });
+
+  it("desa belum online: slot CTA utama menjadi kartu info layanan surat", () => {
+    const markup = renderToStaticMarkup(
+      <HeroArunika
+        {...props}
+        layananSurat={{
+          online: false,
+          jenisSurat: [
+            { nama: "Surat Keterangan Domisili", lampiran: ["KTP", "KK"] },
+            { nama: "Surat Keterangan Usaha", lampiran: [] },
+          ],
+          jamLayanan: "Senin–Jumat 08.00–15.00",
+        }}
+      />,
+    );
+    expect(markup).toContain("Layanan Surat di Kantor Desa");
+    expect(markup).toContain("Surat Keterangan Domisili");
+    expect(markup).toContain("syarat: KTP, KK");
+    expect(markup).toContain("Senin–Jumat 08.00–15.00");
+    expect(markup).toContain('href="/layanan"');
+    expect(markup).not.toContain("Ajukan Surat Online");
+    expect(markup).toContain("Lihat Profil Desa");
+  });
+
+  it("desa online: tombol Ajukan Surat Online tetap tampil", () => {
+    const markup = renderToStaticMarkup(
+      <HeroArunika
+        {...props}
+        layananSurat={{
+          online: true,
+          jenisSurat: [{ nama: "Surat Keterangan Domisili", lampiran: ["KTP", "KK"] }],
+          jamLayanan: "Senin–Jumat 08.00–15.00",
+        }}
+      />,
+    );
+    expect(markup).toContain("Ajukan Surat Online");
+    expect(markup).toContain('href="/layanan/surat"');
+    expect(markup).not.toContain("Layanan Surat di Kantor Desa");
+  });
 });

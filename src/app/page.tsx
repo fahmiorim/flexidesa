@@ -12,9 +12,11 @@ import {
   daftarFotoAlbum,
   daftarPerangkatPublik,
   daftarSliderBeranda,
+  pengaturanKontakPublik,
   profilDesaPublik,
 } from "@/features/info-desa/publik/application/konten-publik";
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
+import { ringkasanLayananSurat } from "@/features/pelayanan-persuratan/surat/application/surat-publik-use-cases";
 import { bacaPengaturan } from "@/features/pengaturan/pengaturan/application/pengaturan-use-cases";
 import { ringkasanIdmPublik } from "@/features/program-data-desa/idm/application/idm-use-cases";
 import { formatSkor, hitungRekapIdm } from "@/features/program-data-desa/idm/domain/idm";
@@ -72,6 +74,8 @@ export default async function PublicHomePage() {
     announcements,
     idm,
     tema,
+    ringkasanSurat,
+    kontak,
   ] = await Promise.all([
     bacaPengaturan(desa.id),
     profilDesaPublik(desa.id),
@@ -83,9 +87,22 @@ export default async function PublicHomePage() {
     daftarDokumenPublik(desa.id, "pengumuman"),
     ringkasanIdmPublik(desa.id),
     muatTemaPublik(desa.id),
+    ringkasanLayananSurat(desa.id),
+    pengaturanKontakPublik(desa.id),
   ]);
   const varian = tema?.layout ?? "klasik";
   const rekapIdm = hitungRekapIdm(idm.indikator);
+  // CTA surat adaptif (Lapis 3): tombol online hanya bila desa melayani
+  // surat mandiri; bila tidak, hero dan beranda menampilkan kartu info
+  // layanan surat (jenis, syarat lampiran, jam layanan) di slot yang sama.
+  const jamMentah =
+    "jamLayanan" in kontak && typeof kontak.jamLayanan === "string" ? kontak.jamLayanan.trim() : "";
+  const jamLayanan = jamMentah ? jamMentah : null;
+  const layananSurat = {
+    online: ringkasanSurat.online,
+    jenisSurat: ringkasanSurat.jenisSurat,
+    jamLayanan,
+  };
 
   const galleryAlbum = albums.find((album) => album.jumlahFoto > 0) ?? null;
   const galleryPhotos = galleryAlbum ? await daftarFotoAlbum(desa.id, galleryAlbum.id) : [];
@@ -112,11 +129,12 @@ export default async function PublicHomePage() {
           `Media informasi, layanan publik, dan keterbukaan data untuk masyarakat ${desa.namaDesa ?? "desa"}.`,
         ctaUtama: { href: "/layanan/surat", label: "Ajukan Surat Online" },
         ctaSekunder: { href: "/profil", label: "Lihat Profil Desa" },
+        layananSurat,
       }
     : undefined;
   const profileImage = mediaUrl(slider[1]?.gambar ?? galleryPhotos[0]?.gambar, desa.id);
   const intro =
-    cleanText(profil?.sambutan) ||
+    cleanText(profil?.sambutan, 600) ||
     `Selamat datang di portal resmi ${desa.namaDesa ?? "desa"}. Media informasi, layanan publik, dan keterbukaan data desa.`;
 
   const berandaTema: ThemeBerandaData | undefined = definisiTema?.beranda
@@ -124,6 +142,7 @@ export default async function PublicHomePage() {
         villageId: desa.id,
         villageName: desa.namaDesa ?? null,
         location,
+        layananSurat,
         statistik: {
           penduduk: statistik.total,
           keluarga: statistik.keluarga,
@@ -245,6 +264,7 @@ export default async function PublicHomePage() {
           varian={varian}
           judulHero={tema?.judulHero}
           subHero={tema?.subHero}
+          layananSurat={layananSurat}
         />
       )}
 

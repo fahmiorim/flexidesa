@@ -202,7 +202,11 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
     (varian === "modern" ? "text-[#eaf1ff]" : "") +
     " [main[data-tema=cakrawala]_&]:text-(--public-text)";
   const brandKecilKelas =
-    "mt-[3px] text-[9.5px] uppercase tracking-[0.04em] " +
+    // Lokasi tidak boleh melipat ke dua baris: baris kedua terpotong tepi
+    // bawah header (min-h-16). Satu baris penuh di desktop; disembunyikan
+    // di bawah 1120px agar navigasi tidak terjepit (lokasi tetap tampil di
+    // hero dan pita identitas di bawah header).
+    "mt-[3px] whitespace-nowrap text-[9.5px] uppercase tracking-[0.04em] max-[1120px]:hidden " +
     (varian === "ringkas" ? "hidden " : "") +
     (varian === "modern"
       ? "text-[#eaf1ff]"
@@ -252,7 +256,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
         <div className={headerInnerKelas}>
           <Link
             href="/"
-            className={`flex min-w-[210px] items-center gap-[11px] pr-1.5 text-(--public-text) max-[980px]:min-w-0 ${FOKUS}`}
+            className={`flex min-w-[210px] shrink-0 items-center gap-[11px] pr-1.5 text-(--public-text) max-[980px]:min-w-0 ${FOKUS}`}
             aria-label={`Beranda ${desa.namaDesa ?? "desa"}`}
           >
             {tema?.logoTampil === false ? null : logoUrl ? (
