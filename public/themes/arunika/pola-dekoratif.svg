@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Pola dekoratif">
+  <g fill="none" stroke="#ffffff" stroke-width="1.5">
+    <path d="M60 8 L112 60 L60 112 L8 60 Z" />
+    <path d="M60 28 L92 60 L60 92 L28 60 Z" />
+  </g>
+  <circle cx="60" cy="60" r="3" fill="#ffffff" />
+  <circle cx="0" cy="0" r="2.5" fill="#ffffff" />
+  <circle cx="120" cy="0" r="2.5" fill="#ffffff" />
+  <circle cx="0" cy="120" r="2.5" fill="#ffffff" />
+  <circle cx="120" cy="120" r="2.5" fill="#ffffff" />
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" role="img" aria-label="Ilustrasi kepala desa">
+  <defs>
+    <linearGradient id="kd-latar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4effc" />
+      <stop offset="1" stop-color="#e3d9f6" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="240" fill="url(#kd-latar)" />
+  <rect x="88" y="116" width="24" height="28" fill="#e8b98a" />
+  <circle cx="67" cy="88" r="6" fill="#f0c297" />
+  <circle cx="133" cy="88" r="6" fill="#f0c297" />
+  <ellipse cx="100" cy="86" rx="33" ry="38" fill="#f0c297" />
+  <path d="M65 82 C65 48 135 48 135 82 C120 68 80 68 65 82 Z" fill="#22242a" />
+  <circle cx="100" cy="58" r="4" fill="#d4a017" />
+  <path d="M30 240 L30 192 C30 170 55 154 100 154 C145 154 170 170 170 192 L170 240 Z" fill="#ffffff" />
+  <path d="M150 240 L150 192 C150 176 138 162 118 156 L118 240 Z" fill="#efeaf8" opacity="0.7" />
+  <polygon points="86,154 100,170 74,166" fill="#ece7f5" />
+  <polygon points="114,154 100,170 126,166" fill="#ece7f5" />
+  <polygon points="94,160 106,160 104,170 96,170" fill="#1f2937" />
+  <polygon points="96,170 104,170 108,210 100,224 92,210" fill="#1f2937" />
+  <rect x="40" y="162" width="28" height="9" rx="4.5" fill="#d4af37" />
+  <rect x="132" y="162" width="28" height="9" rx="4.5" fill="#d4af37" />
+  <rect x="52" y="188" width="30" height="10" rx="2" fill="#2b2440" />
+  <rect x="118" y="188" width="30" height="18" rx="2" fill="none" stroke="#ddd6ee" stroke-width="1.5" />
+  <rect x="118" y="188" width="30" height="6" fill="#f0ebf9" />
+  <circle cx="100" cy="196" r="3.5" fill="#c9a227" />
+  <circle cx="100" cy="222" r="3.5" fill="#c9a227" />
+</svg>

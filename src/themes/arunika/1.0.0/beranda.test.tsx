@@ -16,7 +16,7 @@ const penuh: ThemeBerandaData = {
     ],
     jamLayanan: "Senin–Jumat 08.00–15.00",
   },
-  statistik: { penduduk: 1234, keluarga: 345, dusun: 4, wargaTerdata: 1234 },
+  statistik: { penduduk: 3582, keluarga: 345, dusun: 4, wargaTerdata: 3582 },
   idm: { tahun: 2025, skor: "0,750", status: "Maju", dimensi: [] },
   berita: [
     {
@@ -80,6 +80,7 @@ const sepi: ThemeBerandaData = {
   idm: { tahun: 2025, skor: null, status: null, dimensi: [] },
   berita: [],
   pengumuman: [],
+  profil: { ...penuh.profil, gambarUrl: null },
   galeri: { albumSlug: null, foto: [] },
 };
 
@@ -87,18 +88,19 @@ describe("BerandaArunika", () => {
   it("menampilkan semua lapis bila data lengkap", () => {
     const markup = renderToStaticMarkup(<BerandaArunika {...penuh} />);
     expect(markup).toContain('data-native="arunika"');
-    expect(markup).toContain("Layanan Warga");
-    expect(markup).toContain("Ajukan Surat Online");
-    expect(markup).toContain("1.234");
+    expect(markup).toContain("Layanan untuk Masyarakat");
+    expect(markup).toContain("Pengajuan Surat Online");
+    expect(markup).toContain("Direktori Desa");
+    expect(markup).toContain('href="/pemerintahan"');
+    expect(markup).toContain("3.582");
     expect(markup).toContain("Skor IDM 2025");
     expect(markup).toContain("0,750");
     expect(markup).toContain("Berita Unggulan Desa");
     expect(markup).toContain("Musyawarah Desa Bulan Mei");
-    expect(markup).toContain("Selamat datang di portal resmi Desa Mangkai Lama.");
-    expect(markup).toContain("Profil Mangkai Lama");
+    expect(markup).toContain("Mengenal Desa Mangkai Lama");
     expect(markup).toContain("Visi &amp; Misi");
     expect(markup).toContain("Galeri Kegiatan Desa");
-    expect(markup).toContain("Tautan Resmi");
+    expect(markup).toContain("/media/galeri-1.jpg");
     expect(markup).not.toContain("Belum ada");
     expect(markup).not.toContain("Belum ditetapkan");
     expect(markup).not.toContain("Belum tersedia");
@@ -119,35 +121,35 @@ describe("BerandaArunika", () => {
     expect(markup).toContain("line-clamp-3");
   });
 
-  it("statistik kosong: sambutan berdampingan dengan panel kepala desa, tidak meregang", () => {
+  it("foto berita dan profil yang kosong memakai aset pemandangan universal", () => {
     const markup = renderToStaticMarkup(<BerandaArunika {...sepi} />);
-    expect(markup).toContain("grid-cols-[1.25fr_0.9fr]");
-    expect(markup).toContain('id="arunika-kepala-desa"');
-    expect(markup).toContain("Budi Santoso");
-    expect(markup).not.toContain("Statistik Desa");
+    expect(markup).toContain("/themes/arunika/pemandangan-desa.svg");
   });
 
-  it("kartu layanan memakai jarak lebih rapat", () => {
-    const markup = renderToStaticMarkup(<BerandaArunika {...penuh} />);
-    expect(markup).toContain("grid grid-cols-3 gap-3");
-  });
-
-  it("desa sepi: seksi kosong hilang sepenuhnya, lapis 1 tetap tampil", () => {
+  it("strip statistik selalu tampil, metrik kosong tampil 0", () => {
     const markup = renderToStaticMarkup(<BerandaArunika {...sepi} />);
-    expect(markup).toContain("Layanan Warga");
-    expect(markup).toContain("Dari Kepala Desa");
-    expect(markup).toContain("Profil Mangkai Lama");
-    expect(markup).toContain("Tautan Resmi");
-    expect(markup).not.toContain("Statistik Desa");
+    expect(markup).toContain("Jumlah Penduduk");
+    expect(markup).toContain("Dusun");
+    expect(markup).toContain("Luas Wilayah");
+    expect(markup).toContain("0 km²");
+    expect(markup).toContain("Potensi Unggulan");
     expect(markup).not.toContain("Skor IDM");
-    expect(markup).not.toContain("Berita Terbaru");
+  });
+
+  it("desa sepi: berita dan pengumuman hilang, galeri tetap tampil dengan placeholder", () => {
+    const markup = renderToStaticMarkup(<BerandaArunika {...sepi} />);
+    expect(markup).toContain("Layanan untuk Masyarakat");
+    expect(markup).toContain("Mengenal Desa Mangkai Lama");
+    expect(markup).toContain("Galeri Kegiatan Desa");
+    expect(markup).toContain("FOTO TIDAK TERSEDIA");
+    expect(markup).not.toContain("/media/galeri-1.jpg");
+    expect(markup).not.toContain("Kabar Terbaru dari Desa");
     expect(markup).not.toContain("Pengumuman");
-    expect(markup).not.toContain("Galeri Kegiatan Desa");
     expect(markup).not.toContain("Belum ada");
     expect(markup).not.toContain("Belum ditetapkan");
   });
 
-  it("desa belum online: slot surat menjadi kartu info (jenis, syarat, jam)", () => {
+  it("desa belum online: kartu besar surat menjadi kartu info (jenis, syarat, jam)", () => {
     const offline: ThemeBerandaData = {
       ...penuh,
       layananSurat: {
@@ -165,20 +167,21 @@ describe("BerandaArunika", () => {
     expect(markup).toContain("syarat: KTP, KK");
     expect(markup).toContain("Senin–Jumat 08.00–15.00");
     expect(markup).toContain('href="/layanan"');
+    expect(markup).toContain("Ajukan Surat");
+    expect(markup).not.toContain("Pengajuan Surat Online");
     expect(markup).not.toContain("Ajukan Surat Online");
   });
 
   it("tanpa info layanan surat memakai CTA online lama", () => {
     const tanpaLayanan: ThemeBerandaData = { ...penuh, layananSurat: undefined };
     const markup = renderToStaticMarkup(<BerandaArunika {...tanpaLayanan} />);
-    expect(markup).toContain("Ajukan Surat Online");
+    expect(markup).toContain("Pengajuan Surat Online");
     expect(markup).toContain('href="/layanan/surat"');
   });
 
-  it("sambutan tanpa foto memakai monogram, bukan kotak penanda kosong", () => {
+  it("kartu layanan memakai grid empat kolom ala mockup", () => {
     const markup = renderToStaticMarkup(<BerandaArunika {...penuh} />);
-    expect(markup).toContain(">BS<");
-    expect(markup).not.toContain("Belum tersedia");
+    expect(markup).toContain("grid grid-cols-4 gap-3");
   });
 
   it("tautan profil memakai penempatan grid eksplisit (judul dan deskripsi satu kolom)", () => {

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="120" viewBox="0 0 1440 120" role="img" aria-label="Siluet pohon kelapa">
+  <defs>
+    <g id="pohon">
+      <path d="M0 0 C2 -28 -2 -56 4 -82" fill="none" stroke="#ddd2f5" stroke-width="7" stroke-linecap="round" />
+      <g fill="#ddd2f5">
+        <path d="M4 -82 C-20 -102 -48 -110 -74 -104 C-50 -92 -26 -86 -6 -82 Z" />
+        <path d="M4 -82 C28 -104 58 -112 84 -106 C60 -94 34 -88 10 -82 Z" />
+        <path d="M4 -82 C-6 -110 -6 -136 6 -158 C14 -134 16 -108 10 -82 Z" />
+        <path d="M4 -82 C-18 -92 -38 -92 -56 -84 C-36 -76 -16 -76 2 -80 Z" />
+        <path d="M4 -82 C26 -92 46 -92 64 -84 C44 -76 24 -76 6 -80 Z" />
+      </g>
+    </g>
+  </defs>
+  <g opacity="0.9">
+    <use href="#pohon" transform="translate(120 118) scale(0.9)" />
+    <use href="#pohon" transform="translate(420 118) scale(0.65)" />
+    <use href="#pohon" transform="translate(760 118) scale(1.05)" />
+    <use href="#pohon" transform="translate(1080 118) scale(0.75)" />
+    <use href="#pohon" transform="translate(1340 118) scale(0.95)" />
+  </g>
+  <g fill="#ddd2f5" opacity="0.9">
+    <ellipse cx="260" cy="114" rx="70" ry="10" />
+    <ellipse cx="620" cy="116" rx="90" ry="9" />
+    <ellipse cx="940" cy="114" rx="60" ry="10" />
+    <ellipse cx="1240" cy="116" rx="80" ry="9" />
+  </g>
+</svg>

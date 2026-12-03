@@ -19,102 +19,84 @@ const props: ThemeHeroProps = {
 };
 
 describe("HeroArunika", () => {
-  it("menampilkan judul, nama desa, subjudul, dan kedua aksi", () => {
+  it("menampilkan judul, nama desa, subjudul, dan kedua aksi mockup", () => {
     const markup = renderToStaticMarkup(<HeroArunika {...props} />);
     expect(markup).toContain('data-hero="arunika"');
-    expect(markup).toContain("Portal Resmi Perkebunan Limau Manis");
+    expect(markup).toContain("Portal Resmi Pemerintah Desa Perkebunan Limau Manis");
     expect(markup).toContain("Sistem Informasi Desa");
     expect(markup).toContain("Media informasi, layanan publik");
-    expect(markup).toContain('href="/layanan/surat"');
-    expect(markup).toContain("Ajukan Surat Online");
+    expect(markup).toContain('href="/layanan"');
+    expect(markup).toContain("Layanan Warga");
     expect(markup).toContain('href="/profil"');
-    expect(markup).toContain("Lihat Profil Desa");
+    expect(markup).toContain("Profil Desa");
     expect(markup).toContain("Budi Santoso");
     expect(markup).toContain("Kepala Desa");
   });
 
-  it("tanpa foto kepala desa memakai monogram, bukan kotak penanda kosong", () => {
+  it("menampilkan empat butir kepercayaan di bawah aksi", () => {
     const markup = renderToStaticMarkup(<HeroArunika {...props} />);
-    expect(markup).toContain(">BS<");
+    expect(markup).toContain("Transparan");
+    expect(markup).toContain("Cepat");
+    expect(markup).toContain("Melayani");
+    expect(markup).toContain("Berkembang");
+  });
+
+  it("tanpa foto kepala desa memakai ilustrasi pejabat tanpa muka, bukan monogram", () => {
+    const markup = renderToStaticMarkup(<HeroArunika {...props} />);
+    expect(markup).toContain("/themes/arunika/kepala-desa.svg");
+    expect(markup).not.toContain(">BS<");
     expect(markup).not.toContain("Belum tersedia");
     expect(markup).not.toContain("Foto Kepala Desa");
   });
 
-  it("dengan foto kepala desa menampilkan foto dan tanpa monogram", () => {
+  it("dengan foto kepala desa menampilkan foto dan tanpa ilustrasi cadangan", () => {
     const markup = renderToStaticMarkup(
       <HeroArunika {...props} leaderPhotoUrl="/media/kepala-desa.jpg" />,
     );
     expect(markup).toContain("/media/kepala-desa.jpg");
-    expect(markup).not.toContain(">BS<");
+    expect(markup).not.toContain("/themes/arunika/kepala-desa.svg");
   });
 
-  it("dengan foto utama menampilkan gambar hero", () => {
+  it("tanpa foto utama memakai aset pemandangan desa universal", () => {
+    const markup = renderToStaticMarkup(<HeroArunika {...props} />);
+    expect(markup).toContain("/themes/arunika/pemandangan-desa.svg");
+  });
+
+  it("dengan foto utama menampilkan gambar hero asli", () => {
     const markup = renderToStaticMarkup(<HeroArunika {...props} heroImageUrl="/media/hero.jpg" />);
     expect(markup).toContain("/media/hero.jpg");
+    expect(markup).not.toContain("/themes/arunika/pemandangan-desa.svg");
   });
 
-  it("tanpa kepala desa memakai nama desa untuk monogram dan teks cadangan", () => {
+  it("tanpa kepala desa memakai nama desa dan teks cadangan", () => {
     const markup = renderToStaticMarkup(
       <HeroArunika {...props} leaderName={null} leaderRole={null} />,
     );
-    expect(markup).toContain(">PL<");
+    expect(markup).toContain("Perkebunan Limau Manis");
     expect(markup).toContain("Pemerintah Desa");
     expect(markup).not.toContain("Belum tersedia");
   });
 
-  it("desa belum online: slot CTA utama menjadi kartu info layanan surat", () => {
+  it("hero tidak lagi menampilkan kartu surat; aksi mengikuti mockup", () => {
     const markup = renderToStaticMarkup(
       <HeroArunika
         {...props}
         layananSurat={{
           online: false,
-          jenisSurat: [
-            { nama: "Surat Keterangan Domisili", lampiran: ["KTP", "KK"] },
-            { nama: "Surat Keterangan Usaha", lampiran: [] },
-          ],
-          jamLayanan: "Senin–Jumat 08.00–15.00",
-        }}
-      />,
-    );
-    expect(markup).toContain("Layanan Surat di Kantor Desa");
-    expect(markup).toContain("Surat Keterangan Domisili");
-    expect(markup).toContain("syarat: KTP, KK");
-    expect(markup).toContain("Senin–Jumat 08.00–15.00");
-    expect(markup).toContain('href="/layanan"');
-    expect(markup).not.toContain("Ajukan Surat Online");
-    expect(markup).toContain("Lihat Profil Desa");
-  });
-
-  it("tombol sekunder tetap berbentuk pil saat kartu offline tampil", () => {
-    const markup = renderToStaticMarkup(
-      <HeroArunika {...props} layananSurat={{ online: false, jenisSurat: [], jamLayanan: null }} />,
-    );
-    expect(markup).toContain("flex flex-wrap items-center gap-3");
-    expect(markup).toContain("self-center");
-    expect(markup).toContain("Layanan Surat di Kantor Desa");
-    expect(markup).toContain("Lihat Profil Desa");
-  });
-
-  it("hero memakai tipografi display lebih besar dan kartu kepala desa meregang", () => {
-    const markup = renderToStaticMarkup(<HeroArunika {...props} />);
-    expect(markup).toContain("clamp(40px,5.5vw,64px)");
-    expect(markup).toContain("items-stretch gap-10");
-    expect(markup).toContain("justify-between");
-  });
-
-  it("desa online: tombol Ajukan Surat Online tetap tampil", () => {
-    const markup = renderToStaticMarkup(
-      <HeroArunika
-        {...props}
-        layananSurat={{
-          online: true,
           jenisSurat: [{ nama: "Surat Keterangan Domisili", lampiran: ["KTP", "KK"] }],
           jamLayanan: "Senin–Jumat 08.00–15.00",
         }}
       />,
     );
-    expect(markup).toContain("Ajukan Surat Online");
-    expect(markup).toContain('href="/layanan/surat"');
     expect(markup).not.toContain("Layanan Surat di Kantor Desa");
+    expect(markup).not.toContain("Ajukan Surat Online");
+    expect(markup).toContain("Layanan Warga");
+    expect(markup).toContain("Profil Desa");
+  });
+
+  it("hero memakai tipografi display lebih besar", () => {
+    const markup = renderToStaticMarkup(<HeroArunika {...props} />);
+    expect(markup).toContain("clamp(40px,5.5vw,64px)");
+    expect(markup).toContain("items-stretch gap-10");
   });
 });

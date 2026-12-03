@@ -1,46 +1,52 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { inisialNama } from "@/lib/utils";
+import { FotoTema } from "@/app/foto-tema";
 
 import type { ThemeBerandaData } from "../../types";
 
 /**
- * Isi beranda `arunika@1.0.0` — pilot rombak total tema.
+ * Isi beranda `arunika@1.0.0` — mengikuti mockup portal desa.
  *
  * Arah Arunika (modern profesional): kartu putih bersih, bayangan lembut,
  * garis rambut, grid simetris, whitespace lega, primer ungu + aksen amber.
- * Susunan: layanan, sambutan + statistik, berita + pengumuman, profil,
- * galeri, tautan resmi. Kolom kanan sambutan selalu terisi: statistik bila
- * ada metrik, bila tidak panel kepala desa — sambutan tidak pernah meregang
- * sendiri. Kartu berita utama memakai rasio 4:3 dengan judul samping
+ * Susunan: layanan, berita (+ pengumuman bila ada), profil, galeri, strip
+ * statistik. Kartu berita utama memakai rasio 4:3 dengan judul samping
  * dipotong dua baris.
  *
  * Model konten tiga lapis: Lapis 1 (identitas, profil, struktur, info
- * layanan, kontak, tautan) selalu tampil; Lapis 2 (berita, pengumuman,
- * galeri, statistik, IDM) hanya tampil bila ada isi — seksinya hilang
- * sepenuhnya bila kosong, tanpa kotak "Belum ada…", tanpa angka 0, tanpa
- * "Belum ditetapkan"; Lapis 3 CTA surat adaptif — tombol online hanya bila
- * desa melayani surat mandiri, bila tidak slot yang sama menjadi kartu info
- * layanan surat (jenis, syarat lampiran, jam layanan).
- * Semua angka, judul, tanggal, dan tautan berasal dari `ThemeBerandaData`
- * yang dihitung halaman dari use case publik.
+ * layanan, kontak, tautan) selalu tampil; Lapis 2 (berita, pengumuman)
+ * hanya tampil bila ada isi — seksinya hilang sepenuhnya bila kosong;
+ * foto memakai aset ilustrasi pemandangan universal bila foto asli tidak
+ * ada; Galeri selalu tampil dan memakai placeholder foto-belum-tersedia
+ * bila tidak ada foto; strip statistik selalu tampil dan metrik yang
+ * belum terisi tampil sebagai 0 (IDM tetap tersembunyi bila skor null,
+ * karena itu skor bukan hitungan). Lapis 3 CTA surat adaptif — tombol
+ * online hanya bila desa melayani surat mandiri, bila tidak kartu besar
+ * surat menjadi kartu info layanan surat (jenis, syarat lampiran, jam
+ * layanan). Semua angka, judul, tanggal, dan tautan berasal dari
+ * `ThemeBerandaData` yang dihitung halaman dari use case publik.
  */
+
+const GAMBAR_UNIVERSAL = "/themes/arunika/pemandangan-desa.svg";
 
 const KARTU =
   "rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) shadow-[0_6px_20px_rgba(0,0,0,0.05)] p-5 max-[620px]:p-4";
-const KARTU_SURAT =
-  "grid content-start gap-1 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_35%,transparent)] bg-[linear-gradient(120deg,color-mix(in_srgb,var(--public-primary)_12%,var(--public-surface)),var(--public-surface))] p-4 shadow-[0_6px_20px_rgba(0,0,0,0.05)]";
 const KARTU_LAYANAN =
   "grid content-start gap-1 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_6px_20px_rgba(0,0,0,0.05)] transition-transform duration-150 hover:-translate-y-0.5";
 const EYEBROW =
   "m-0 text-[11px] font-extrabold uppercase tracking-[0.14em] text-(--public-primary)";
 const JUDUL_SEKSI =
-  "m-0 mt-1 font-(--public-heading-font) text-[20px] font-[850] leading-[1.2] tracking-[-0.03em] max-[620px]:text-[17px]";
+  "m-0 mt-1 font-(--public-heading-font) text-[24px] font-[850] leading-[1.2] tracking-[-0.03em] max-[620px]:text-[20px]";
 const TAUTAN_KEPALA =
   "whitespace-nowrap text-[11px] font-extrabold text-(--public-primary) hover:underline";
 const LAYANAN = [
-  { href: "/kontak", ikon: "◉", label: "Pengaduan", keterangan: "Sampaikan aspirasi dan keluhan" },
+  {
+    href: "/kontak",
+    ikon: "◉",
+    label: "Pengaduan",
+    keterangan: "Sampaikan aspirasi dan keluhan warga",
+  },
   {
     href: "/statistik",
     ikon: "▥",
@@ -59,27 +65,49 @@ const LAYANAN = [
     label: "Jadwal Kegiatan",
     keterangan: "Agenda dan kegiatan pemerintah desa",
   },
-  { href: "/layanan", ikon: "♧", label: "Layanan Lainnya", keterangan: "Lihat semua layanan desa" },
-];
-const TAUTAN = [
-  { href: "https://batubarakab.go.id", label: "Kabupaten Batu Bara", domain: "batubarakab.go.id" },
-  { href: "https://kemendesa.go.id", label: "Kementerian Desa", domain: "kemendesa.go.id" },
-  { href: "https://sdgs.kemendesa.go.id", label: "SDGs Desa", domain: "sdgs.kemendesa.go.id" },
+  {
+    href: "/layanan",
+    ikon: "♧",
+    label: "Layanan Lainnya",
+    keterangan: "Lihat semua layanan yang tersedia",
+  },
+  {
+    href: "/pemerintahan",
+    ikon: "⊞",
+    label: "Direktori Desa",
+    keterangan: "Kontak perangkat dan lembaga desa",
+  },
 ];
 
 function angka(nilai: number): string {
   return new Intl.NumberFormat("id-ID").format(nilai);
 }
 
+function IkonStatistik({ d }: { d: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-5 w-5"
+      aria-hidden="true"
+    >
+      <path d={d} />
+    </svg>
+  );
+}
+
 export function BerandaArunika({
+  villageId,
   villageName,
-  location,
   layananSurat,
   statistik,
   idm,
   berita,
   pengumuman,
-  sambutan,
   profil,
   galeri,
 }: ThemeBerandaData) {
@@ -89,15 +117,32 @@ export function BerandaArunika({
   const jenisSurat = layananSurat?.jenisSurat ?? [];
   const jenisTampil = jenisSurat.slice(0, 3);
   const sisaJenis = jenisSurat.length - jenisTampil.length;
-  const adaStatistik =
-    statistik.penduduk > 0 ||
-    statistik.keluarga > 0 ||
-    statistik.dusun > 0 ||
-    statistik.wargaTerdata > 0;
   const adaIdm = idm.skor !== null;
   const adaBerita = berita.length > 0;
   const adaPengumuman = pengumuman.length > 0;
   const adaGaleri = galeri.foto.length > 0 && galeri.albumSlug !== null;
+  const metrik = [
+    {
+      label: "Jumlah Penduduk",
+      nilai: angka(statistik.penduduk),
+      ikon: "M16 11a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 100-6M17 14c2.5.5 4 2 4 4.5",
+    },
+    {
+      label: "Dusun",
+      nilai: angka(statistik.dusun),
+      ikon: "M3 11l9-7 9 7M5 10v10h14V10",
+    },
+    {
+      label: "Luas Wilayah",
+      nilai: "0 km²",
+      ikon: "M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z",
+    },
+    {
+      label: "Potensi Unggulan",
+      nilai: "0",
+      ikon: "M5 19C5 9 12 4 20 4c0 8-5 15-15 15zM5 19c3-5 7-8 11-9",
+    },
+  ];
 
   return (
     <div
@@ -106,68 +151,83 @@ export function BerandaArunika({
     >
       {/* Layanan warga (Lapis 1 + CTA surat adaptif Lapis 3). */}
       <section aria-labelledby="arunika-layanan">
-        <header className="mb-3 flex items-end justify-between gap-4">
+        <header className="mb-3 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className={EYEBROW}>Layanan</p>
+            <p className={EYEBROW}>Layanan Digital</p>
             <h2 id="arunika-layanan" className={JUDUL_SEKSI}>
-              Layanan Warga
+              Layanan untuk Masyarakat
             </h2>
           </div>
-          <Link href="/layanan" className={TAUTAN_KEPALA}>
-            Semua Layanan →
-          </Link>
-        </header>
-        <div className="grid grid-cols-3 gap-3 max-[900px]:grid-cols-2 max-[620px]:grid-cols-1">
-          {suratOnline ? (
-            <Link href="/layanan/surat" className={KARTU_SURAT}>
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-(--public-primary) text-[20px] text-white">
-                ▤
-              </span>
-              <strong className="mt-1 text-[15px] font-[850]">Pengajuan Surat</strong>
-              <small className="text-[12px] leading-[1.5] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-                {jenisSurat.length
-                  ? `${jenisSurat.length} jenis surat tersedia online`
-                  : "Layanan administrasi surat menyurat"}
-                {layananSurat?.jamLayanan ? ` · ${layananSurat.jamLayanan}` : ""}
-              </small>
-              <span className="mt-1 text-[12px] font-extrabold text-(--public-primary)">
-                Ajukan Surat Online →
-              </span>
+          <div className="flex items-center gap-4">
+            <p className="m-0 hidden max-w-[320px] text-[13px] leading-[1.6] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)] min-[900px]:block">
+              Akses berbagai layanan administrasi, informasi, dan kebutuhan warga desa secara
+              online.
+            </p>
+            <Link
+              href="/layanan"
+              className="inline-flex whitespace-nowrap rounded-full border border-[color-mix(in_srgb,var(--public-text)_14%,transparent)] px-4 py-2 text-[12px] font-bold hover:border-(--public-primary) hover:text-(--public-primary)"
+            >
+              Semua Layanan →
             </Link>
-          ) : (
-            <div className={KARTU_SURAT}>
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-(--public-primary) text-[20px] text-white">
-                ▤
-              </span>
-              <strong className="mt-1 text-[15px] font-[850]">Layanan Surat di Kantor Desa</strong>
-              <small className="text-[12px] leading-[1.5] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-                Surat dilayani langsung di kantor desa
-                {layananSurat?.jamLayanan ? ` · ${layananSurat.jamLayanan}` : ""}.
-              </small>
-              {jenisTampil.length ? (
-                <ul className="m-0 grid list-none gap-1 p-0 text-[12px] leading-[1.5]">
-                  {jenisTampil.map((item) => (
-                    <li key={item.nama}>
-                      {item.nama}
-                      {item.lampiran.length
-                        ? ` — syarat: ${item.lampiran.slice(0, 2).join(", ")}${item.lampiran.length > 2 ? ` +${item.lampiran.length - 2} lagi` : ""}`
-                        : ""}
-                    </li>
-                  ))}
-                  {sisaJenis > 0 ? <li>+{sisaJenis} jenis surat lainnya</li> : null}
-                </ul>
-              ) : null}
-              <Link
-                href="/layanan"
-                className="mt-1 text-[12px] font-extrabold text-(--public-primary) hover:underline"
-              >
-                Lihat Layanan →
-              </Link>
+          </div>
+        </header>
+        <div className="grid grid-cols-4 gap-3 max-lg:grid-cols-2 max-sm:grid-cols-1">
+          <div className="relative overflow-hidden rounded-[20px] bg-[linear-gradient(135deg,var(--public-secondary)_0%,var(--public-primary)_70%,color-mix(in_srgb,var(--public-primary)_80%,var(--public-accent)_20%)_100%)] p-5 text-white shadow-[0_6px_20px_rgba(0,0,0,0.08)] lg:row-span-2">
+            <div className="flex items-start justify-between gap-3">
+              <div className="grid content-start gap-1">
+                <strong className="text-[22px] leading-[1.25] font-extrabold">
+                  {suratOnline ? "Pengajuan Surat Online" : "Layanan Surat di Kantor Desa"}
+                </strong>
+                <p className="m-0 text-[13px] leading-[1.55] text-white/85">
+                  {suratOnline
+                    ? jenisSurat.length
+                      ? `${jenisSurat.length} jenis surat tersedia online`
+                      : "Layanan administrasi surat menyurat"
+                    : "Pengajuan berbagai surat administrasi desa secara mudah dan cepat."}
+                  {!suratOnline && layananSurat?.jamLayanan
+                    ? ` Jam layanan ${layananSurat.jamLayanan}.`
+                    : ""}
+                </p>
+              </div>
+              <svg viewBox="0 0 120 120" className="w-[84px] shrink-0" aria-hidden="true">
+                <rect x="22" y="8" width="68" height="96" rx="10" fill="#ffffff" opacity="0.18" />
+                <rect x="34" y="26" width="44" height="6" rx="3" fill="#ffffff" opacity="0.85" />
+                <rect x="34" y="40" width="44" height="6" rx="3" fill="#ffffff" opacity="0.6" />
+                <rect x="34" y="54" width="30" height="6" rx="3" fill="#ffffff" opacity="0.6" />
+                <circle cx="88" cy="88" r="20" fill="#22c55e" />
+                <path
+                  d="M79 88l6 6 12-12"
+                  stroke="#ffffff"
+                  strokeWidth="4"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </div>
-          )}
+            {!suratOnline && jenisTampil.length ? (
+              <ul className="m-0 mt-3 grid list-none gap-1 p-0 text-[13px] leading-[1.5] text-white/85">
+                {jenisTampil.map((item) => (
+                  <li key={item.nama}>
+                    {item.nama}
+                    {item.lampiran.length
+                      ? ` — syarat: ${item.lampiran.slice(0, 2).join(", ")}${item.lampiran.length > 2 ? ` +${item.lampiran.length - 2} lagi` : ""}`
+                      : ""}
+                  </li>
+                ))}
+                {sisaJenis > 0 ? <li>+{sisaJenis} jenis surat lainnya</li> : null}
+              </ul>
+            ) : null}
+            <Link
+              href={suratOnline ? "/layanan/surat" : "/layanan"}
+              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-(--public-accent) px-5 py-2.5 text-[14px] font-bold text-black/85 no-underline shadow-[0_10px_22px_-10px_rgb(0_0_0/0.45)] transition duration-150 hover:-translate-y-px"
+            >
+              Ajukan Surat <span aria-hidden="true">→</span>
+            </Link>
+          </div>
           {LAYANAN.map((item) => (
             <Link key={item.href} href={item.href} className={KARTU_LAYANAN}>
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-primary)_12%,var(--public-surface))] text-[20px] text-(--public-primary)">
+              <span className="grid h-10 w-10 place-items-center rounded-[12px] bg-[color-mix(in_srgb,var(--public-primary)_12%,var(--public-surface))] text-[20px] text-(--public-primary)">
                 {item.ikon}
               </span>
               <strong className="mt-1 text-[15px] font-[850]">{item.label}</strong>
@@ -177,179 +237,6 @@ export function BerandaArunika({
             </Link>
           ))}
         </div>
-      </section>
-
-      {/* Sambutan + kolom kanan: statistik bila ada metrik, bila tidak panel
-          kepala desa — sambutan tidak pernah meregang sendiri selebar penuh. */}
-      <section
-        className="grid grid-cols-[1.25fr_0.9fr] items-stretch gap-4 max-[900px]:grid-cols-1"
-        aria-labelledby="arunika-sambutan"
-      >
-        <article className={KARTU}>
-          <p className={EYEBROW}>Sambutan</p>
-          <h2 id="arunika-sambutan" className={JUDUL_SEKSI}>
-            Dari Kepala Desa
-          </h2>
-          <p className="mt-3 mb-0 text-[14px] leading-[1.7] whitespace-pre-line">{sambutan.teks}</p>
-          {adaStatistik ? (
-            <div className="mt-4 flex items-center gap-3 border-t border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] pt-4">
-              {sambutan.fotoUrl ? (
-                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full">
-                  <Image
-                    src={sambutan.fotoUrl}
-                    alt={sambutan.nama ?? "Kepala desa"}
-                    fill
-                    unoptimized
-                    sizes="64px"
-                    className="object-cover"
-                  />
-                </span>
-              ) : (
-                <span
-                  className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-(--public-accent) text-[18px] font-extrabold text-black/85"
-                  aria-hidden="true"
-                >
-                  {inisialNama(sambutan.nama ?? villageName)}
-                </span>
-              )}
-              <span className="grid gap-0.5">
-                <strong className="text-[14px]">{sambutan.nama ?? "Kepala Desa"}</strong>
-                <small className="text-[12px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-                  {sambutan.jabatan ?? "Kepala Desa"}
-                </small>
-              </span>
-            </div>
-          ) : null}
-        </article>
-        {adaStatistik ? (
-          <article className={KARTU} aria-labelledby="arunika-statistik">
-            <div className="flex items-center justify-between gap-2.5">
-              <div>
-                <p className={EYEBROW}>Data</p>
-                <h2 id="arunika-statistik" className={JUDUL_SEKSI}>
-                  Statistik Desa
-                </h2>
-              </div>
-              <Link href="/statistik" className={TAUTAN_KEPALA}>
-                Lihat Detail →
-              </Link>
-            </div>
-            <div className="mt-4 grid grid-cols-2 gap-2.5">
-              <div className="grid gap-1 rounded-[12px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-3">
-                <strong className="text-[22px] font-black leading-none">
-                  {angka(statistik.penduduk)}
-                </strong>
-                <small className="text-[11px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-                  Jumlah Penduduk
-                </small>
-              </div>
-              <div className="grid gap-1 rounded-[12px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-3">
-                <strong className="text-[22px] font-black leading-none">
-                  {angka(statistik.keluarga)}
-                </strong>
-                <small className="text-[11px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-                  Kepala Keluarga
-                </small>
-              </div>
-              <div className="grid gap-1 rounded-[12px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-3">
-                <strong className="text-[22px] font-black leading-none">
-                  {angka(statistik.dusun)}
-                </strong>
-                <small className="text-[11px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-                  Dusun
-                </small>
-              </div>
-              <div className="grid gap-1 rounded-[12px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-3">
-                <strong className="text-[22px] font-black leading-none">
-                  {angka(statistik.wargaTerdata)}
-                </strong>
-                <small className="text-[11px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-                  Warga Terdata
-                </small>
-              </div>
-              {adaIdm ? (
-                <Link
-                  href="/desa/status-des"
-                  className="col-span-2 grid gap-1 rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_35%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-3"
-                >
-                  <span className="flex items-baseline gap-2">
-                    <strong className="text-[22px] font-black leading-none text-(--public-primary)">
-                      {idm.skor}
-                    </strong>
-                    <small className="text-[11px] font-bold">
-                      Skor IDM {idm.tahun}
-                      {idm.status ? ` · ${idm.status}` : ""}
-                    </small>
-                  </span>
-                  <small className="text-[11px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-                    Indeks Desa Membangun — lihat rincian dimensi →
-                  </small>
-                </Link>
-              ) : null}
-            </div>
-          </article>
-        ) : null}
-        {adaStatistik ? null : (
-          <article className={KARTU} aria-labelledby="arunika-kepala-desa">
-            <p className={EYEBROW}>Pemerintah Desa</p>
-            <h2 id="arunika-kepala-desa" className={JUDUL_SEKSI}>
-              Kepala Desa
-            </h2>
-            <div className="mt-4 flex items-center gap-4">
-              {sambutan.fotoUrl ? (
-                <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)]">
-                  <Image
-                    src={sambutan.fotoUrl}
-                    alt={sambutan.nama ?? "Kepala desa"}
-                    fill
-                    unoptimized
-                    sizes="96px"
-                    className="object-cover"
-                  />
-                </span>
-              ) : (
-                <span
-                  className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-(--public-accent) text-[28px] font-extrabold text-black/85"
-                  aria-hidden="true"
-                >
-                  {inisialNama(sambutan.nama ?? villageName)}
-                </span>
-              )}
-              <span className="grid min-w-0 gap-0.5">
-                <strong className="text-[18px] leading-[1.25]">
-                  {sambutan.nama ?? "Kepala Desa"}
-                </strong>
-                <small className="text-[12px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-                  {sambutan.jabatan ?? "Kepala Desa"}
-                </small>
-                {location ? (
-                  <small className="text-[12px] leading-[1.45] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-                    {location}
-                  </small>
-                ) : null}
-              </span>
-            </div>
-            {layananSurat?.jamLayanan ? (
-              <p className="mt-4 mb-0 text-[12px] leading-[1.5] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-                Jam layanan {layananSurat.jamLayanan}
-              </p>
-            ) : null}
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] pt-4 text-[14px]">
-              <Link
-                href="/profil"
-                className="font-semibold text-(--public-primary) no-underline hover:underline"
-              >
-                Profil lengkap <span aria-hidden="true">→</span>
-              </Link>
-              <Link
-                href="/pemerintahan"
-                className="font-semibold text-(--public-primary) no-underline hover:underline"
-              >
-                Struktur perangkat
-              </Link>
-            </div>
-          </article>
-        )}
       </section>
 
       {/* Berita + pengumuman (keduanya hilang bila kosong). */}
@@ -366,13 +253,13 @@ export function BerandaArunika({
             <article className={KARTU}>
               <div className="flex items-center justify-between gap-2.5">
                 <div>
-                  <p className={EYEBROW}>Kabar Desa</p>
+                  <p className={EYEBROW}>Berita Desa</p>
                   <h2 id="arunika-berita" className={JUDUL_SEKSI}>
-                    Berita Terbaru
+                    Kabar Terbaru dari Desa
                   </h2>
                 </div>
                 <Link href="/berita" className={TAUTAN_KEPALA}>
-                  Lihat Semua →
+                  Lihat Semua Berita →
                 </Link>
               </div>
               <div className="mt-4 grid grid-cols-[1.1fr_0.9fr] gap-3 max-[620px]:grid-cols-1">
@@ -380,20 +267,14 @@ export function BerandaArunika({
                   href={`/berita/${encodeURIComponent(utama.slug)}`}
                   className="relative flex aspect-[4/3] min-h-[260px] flex-col justify-end overflow-hidden rounded-[16px] bg-[linear-gradient(140deg,color-mix(in_srgb,var(--public-primary)_35%,var(--public-surface)),color-mix(in_srgb,var(--public-primary)_55%,black))]"
                 >
-                  {utama.gambarUrl ? (
-                    <Image
-                      src={utama.gambarUrl}
-                      alt=""
-                      fill
-                      unoptimized
-                      sizes="(max-width: 900px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <span className="absolute inset-0 z-[1] grid place-items-center text-[15px] font-black tracking-[0.08em] text-white">
-                      BERITA DESA
-                    </span>
-                  )}
+                  <Image
+                    src={utama.gambarUrl ?? GAMBAR_UNIVERSAL}
+                    alt=""
+                    fill
+                    unoptimized
+                    sizes="(max-width: 900px) 100vw, 50vw"
+                    className="object-cover"
+                  />
                   <span
                     aria-hidden="true"
                     className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,24,45,0.92)_0%,rgba(7,24,45,0.45)_55%,transparent_78%)]"
@@ -412,24 +293,18 @@ export function BerandaArunika({
                       key={item.id}
                       className="flex min-h-[54px] items-center gap-2.5 border-b border-b-[color-mix(in_srgb,var(--public-text)_12%,transparent)] pb-2 last:border-b-0"
                     >
-                      {item.gambarUrl ? (
-                        <span className="relative h-[50px] w-[66px] shrink-0 overflow-hidden rounded-[7px]">
-                          <Image
-                            src={item.gambarUrl}
-                            alt=""
-                            fill
-                            unoptimized
-                            sizes="80px"
-                            className="object-cover"
-                          />
-                        </span>
-                      ) : (
-                        <span className="grid h-[50px] w-[66px] shrink-0 place-items-center rounded-[7px] bg-[color-mix(in_srgb,var(--public-primary)_12%,var(--public-surface))] text-[18px] text-(--public-primary)">
-                          ▣
-                        </span>
-                      )}
+                      <span className="relative h-[72px] w-[96px] shrink-0 overflow-hidden rounded-[10px]">
+                        <Image
+                          src={item.gambarUrl ?? GAMBAR_UNIVERSAL}
+                          alt=""
+                          fill
+                          unoptimized
+                          sizes="120px"
+                          className="object-cover"
+                        />
+                      </span>
                       <span className="grid min-w-0 gap-1">
-                        <strong className="text-[12px] leading-[1.35] line-clamp-2">
+                        <strong className="text-[13px] leading-[1.35] line-clamp-2">
                           {item.judul}
                         </strong>
                         <small className="text-[11px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
@@ -475,35 +350,36 @@ export function BerandaArunika({
         </section>
       ) : null}
 
-      {/* Profil desa (Lapis 1): teks + tautan Visi & Misi, Potensi, Struktur. */}
+      {/* Profil desa (Lapis 1): teks + foto + tautan Visi & Misi, Potensi, Struktur. */}
       <section
-        className="grid grid-cols-[1.4fr_0.8fr] items-stretch gap-4 max-[900px]:grid-cols-1"
+        className="grid grid-cols-[0.95fr_1.05fr_0.9fr] items-stretch gap-4 max-[1000px]:grid-cols-1"
         aria-labelledby="arunika-profil"
       >
         <article className={KARTU}>
-          <p className={EYEBROW}>Tentang</p>
+          <p className={EYEBROW}>Profil Desa</p>
           <h2 id="arunika-profil" className={JUDUL_SEKSI}>
-            Profil {villageName ?? "Desa"}
+            Mengenal Desa {villageName ?? "Desa"}
           </h2>
           <p className="mt-3 mb-0 text-[14px] leading-[1.7] whitespace-pre-line">{profil.teks}</p>
-          {profil.gambarUrl ? (
-            <span className="relative mt-4 block h-[180px] overflow-hidden rounded-[12px]">
-              <Image
-                src={profil.gambarUrl}
-                alt={`Dokumentasi ${villageName ?? "desa"}`}
-                fill
-                unoptimized
-                sizes="(max-width: 900px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </span>
-          ) : null}
           <p className="mt-4 mb-0">
-            <Link href="/profil" className={TAUTAN_KEPALA}>
+            <Link
+              href="/profil"
+              className="inline-flex rounded-full border-2 border-(--public-primary) px-5 py-2.5 text-[13px] font-bold text-(--public-primary) no-underline hover:bg-[color-mix(in_srgb,var(--public-primary)_8%,transparent)]"
+            >
               Profil Lengkap →
             </Link>
           </p>
         </article>
+        <span className="relative min-h-[220px] overflow-hidden rounded-(--public-radius)">
+          <Image
+            src={profil.gambarUrl ?? GAMBAR_UNIVERSAL}
+            alt={`Dokumentasi ${villageName ?? "desa"}`}
+            fill
+            unoptimized
+            sizes="(max-width: 1000px) 100vw, 40vw"
+            className="object-cover"
+          />
+        </span>
         <nav className={KARTU} aria-label="Tautan profil desa">
           {profil.tautan.map((item, index) => (
             <Link
@@ -529,20 +405,21 @@ export function BerandaArunika({
         </nav>
       </section>
 
-      {/* Galeri (Lapis 2): hilang bila tidak ada foto. */}
-      {adaGaleri ? (
-        <section className={KARTU} aria-labelledby="arunika-galeri">
-          <div className="flex items-center justify-between gap-2.5">
-            <div>
-              <p className={EYEBROW}>Dokumentasi</p>
-              <h2 id="arunika-galeri" className={JUDUL_SEKSI}>
-                Galeri Kegiatan Desa
-              </h2>
-            </div>
-            <Link href="/galeri" className={TAUTAN_KEPALA}>
-              Lihat Galeri →
-            </Link>
+      {/* Galeri (selalu tampil; bila tidak ada foto memakai placeholder
+          foto-belum-tersedia yang sudah ada di codebase). */}
+      <section className={KARTU} aria-labelledby="arunika-galeri">
+        <div className="flex items-center justify-between gap-2.5">
+          <div>
+            <p className={EYEBROW}>Dokumentasi</p>
+            <h2 id="arunika-galeri" className={JUDUL_SEKSI}>
+              Galeri Kegiatan Desa
+            </h2>
           </div>
+          <Link href="/galeri" className={TAUTAN_KEPALA}>
+            Lihat Galeri →
+          </Link>
+        </div>
+        {adaGaleri ? (
           <div className="mt-4 grid grid-cols-5 gap-2.5 max-[900px]:grid-cols-3 max-[620px]:grid-cols-2">
             {galeri.foto.slice(0, 5).map((foto) => (
               <Link
@@ -561,32 +438,63 @@ export function BerandaArunika({
               </Link>
             ))}
           </div>
-        </section>
-      ) : null}
+        ) : (
+          <div className="mt-4 grid min-h-[180px] place-items-center rounded-[12px] border border-dashed border-[color-mix(in_srgb,var(--public-text)_20%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_6%,var(--public-surface))]">
+            <FotoTema
+              villageId={villageId}
+              opsi={{}}
+              alt="Foto tidak tersedia"
+              width={360}
+              height={200}
+              fallback={
+                <span className="px-4 text-center text-[12px] font-black tracking-[0.15em] text-[color-mix(in_srgb,var(--public-text)_55%,transparent)]">
+                  FOTO TIDAK TERSEDIA
+                </span>
+              }
+            />
+          </div>
+        )}
+      </section>
 
-      {/* Tautan resmi (Lapis 1). */}
-      <footer className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) px-5 py-4 shadow-[0_6px_20px_rgba(0,0,0,0.05)]">
-        <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-          Tautan Resmi
-        </span>
-        <span className="text-[12px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-          {location || villageName || "Desa"}
-        </span>
-        <ul className="m-0 ml-auto flex list-none flex-wrap gap-2 p-0">
-          {TAUTAN.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex rounded-full border border-[color-mix(in_srgb,var(--public-text)_14%,transparent)] px-4 py-2 text-[12px] font-bold hover:border-(--public-primary) hover:text-(--public-primary)"
+      {/* Strip statistik (selalu tampil; metrik yang belum terisi tampil 0). */}
+      <section aria-labelledby="arunika-statistik-strip">
+        <h2 id="arunika-statistik-strip" className="sr-only">
+          Statistik Desa
+        </h2>
+        <div className="grid grid-cols-4 gap-4 rounded-[16px] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] px-5 py-5 max-[900px]:grid-cols-2">
+          {metrik.map((item) => (
+            <div key={item.label} className="flex items-center gap-3">
+              <span
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-primary)_12%,var(--public-surface))] text-(--public-primary)"
+                aria-hidden="true"
               >
-                {item.label}
-              </a>
-            </li>
+                <IkonStatistik d={item.ikon} />
+              </span>
+              <span className="grid gap-0.5">
+                <strong className="text-[20px] font-black leading-none">{item.nilai}</strong>
+                <small className="text-[12px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                  {item.label}
+                </small>
+              </span>
+            </div>
           ))}
-        </ul>
-      </footer>
+        </div>
+        {adaIdm ? (
+          <Link
+            href="/desa/status-des"
+            className="mt-3 flex flex-wrap items-center gap-2 rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_35%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] px-4 py-3 text-[13px]"
+          >
+            <strong className="text-[18px] font-black text-(--public-primary)">{idm.skor}</strong>
+            <span className="font-bold">
+              Skor IDM {idm.tahun}
+              {idm.status ? ` · ${idm.status}` : ""}
+            </span>
+            <span className="text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+              Indeks Desa Membangun — lihat rincian dimensi →
+            </span>
+          </Link>
+        ) : null}
+      </section>
     </div>
   );
 }
