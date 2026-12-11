@@ -4,6 +4,16 @@ import { HeroArunika } from "./arunika/1.0.0/hero";
 import LayoutArunika from "./arunika/1.0.0/layout";
 import manifestArunika from "./arunika/1.0.0/manifest.json";
 import { halamanArunika } from "./arunika/1.0.0/pages";
+import { BerandaBalai } from "./balai/1.0.0/beranda";
+import { BeritaBalai } from "./balai/1.0.0/berita";
+import { FooterBalai } from "./balai/1.0.0/footer";
+import { AlbumBalai, GaleriBalai } from "./balai/1.0.0/galeri";
+import { HeroBalai } from "./balai/1.0.0/hero";
+import LayoutBalai from "./balai/1.0.0/layout";
+import manifestBalai from "./balai/1.0.0/manifest.json";
+import { halamanBalai } from "./balai/1.0.0/pages";
+import { ProfilBalai } from "./balai/1.0.0/profil";
+import { StatistikBalai } from "./balai/1.0.0/statistik";
 import { BerandaLumbung } from "./lumbung/1.0.0/beranda";
 import { BeritaLumbung } from "./lumbung/1.0.0/berita";
 import { FooterLumbung } from "./lumbung/1.0.0/footer";
@@ -82,10 +92,25 @@ const LUMBUNG: ThemeDefinition = definisi(
   AlbumLumbung,
 );
 
+const BALAI: ThemeDefinition = definisi(
+  manifestBalai as ThemeManifest,
+  LayoutBalai,
+  halamanBalai,
+  HeroBalai,
+  BerandaBalai,
+  FooterBalai,
+  ProfilBalai,
+  BeritaBalai,
+  StatistikBalai,
+  GaleriBalai,
+  AlbumBalai,
+);
+
 /** Pasangan `slug@version` → definisi paket. */
 export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   "arunika@1.0.0": ARUNIKA,
   "lumbung@1.0.0": LUMBUNG,
+  "balai@1.0.0": BALAI,
 };
 
 /**

@@ -92,6 +92,7 @@ versi. Versi tujuan wajib sudah terdaftar di registry.
 
 - `arunika@1.0.0` — modern profesional, aksen ungu.
 - `lumbung@1.0.0` — hangat & lokal: hijau hutan, krem, kunyit, judul serif.
+- `balai@1.0.0` — formal pemerintahan: navy, emas, aksen merah-putih, judul sans tebal.
 
 Slug lain yang masih ada di katalog
 tenant ditolak `resolveTema` dan situsnya dirender dengan komponen bersama,

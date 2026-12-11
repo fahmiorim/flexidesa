@@ -6,7 +6,7 @@ import { SURFACE_WAJIB } from "./types";
 
 const ROOT = process.cwd();
 const paket: {
-  slug: "arunika" | "lumbung";
+  slug: "arunika" | "lumbung" | "balai";
   pages: string;
   /** Utilitas latar/lebar per surface. */
   lebar: Record<string, string>;
@@ -26,6 +26,18 @@ const paket: {
   {
     slug: "lumbung",
     pages: "src/themes/lumbung/1.0.0/pages.tsx",
+    lebar: {
+      beranda: "w-[min(1240px,calc(100%-40px))]",
+      profil: "w-[min(1180px,calc(100%-40px))]",
+      konten: "w-[min(1180px,calc(100%-40px))]",
+      data: "w-[min(1280px,calc(100%-40px))]",
+      media: "w-[min(1320px,calc(100%-40px))]",
+      layanan: "w-[min(1040px,calc(100%-40px))]",
+    },
+  },
+  {
+    slug: "balai",
+    pages: "src/themes/balai/1.0.0/pages.tsx",
     lebar: {
       beranda: "w-[min(1240px,calc(100%-40px))]",
       profil: "w-[min(1180px,calc(100%-40px))]",
@@ -61,8 +73,12 @@ describe("visual surface paket tema", () => {
     expect(source("src/themes/lumbung/1.0.0/layout.tsx")).toContain('data-tema="lumbung"');
   });
 
+  it("Balai menandai identitas paket pada root tema", () => {
+    expect(source("src/themes/balai/1.0.0/layout.tsx")).toContain('data-tema="balai"');
+  });
+
   it("semua paket tema memiliki kontrak layout mobile", () => {
-    for (const slug of ["arunika", "lumbung"]) {
+    for (const slug of ["arunika", "lumbung", "balai"]) {
       const tsx = readdirSync(join(ROOT, `src/themes/${slug}/1.0.0`))
         .filter((nama) => nama.endsWith(".tsx"))
         .map((nama) => source(`src/themes/${slug}/1.0.0/${nama}`))

@@ -266,8 +266,9 @@ describe("tambah paket ke katalog dari Super Admin", () => {
 
     const paket = await daftarPaketSiapKatalog();
 
-    expect(paket.map((item) => item.paket)).toEqual(["lumbung@1.0.0"]);
+    expect(paket.map((item) => item.paket)).toEqual(["lumbung@1.0.0", "balai@1.0.0"]);
     expect(paket[0]).toMatchObject({ nama: "Lumbung", lengkap: true });
+    expect(paket[1]).toMatchObject({ nama: "Balai", lengkap: true });
   });
 
   it("menambah dan menerbitkan Lumbung memakai isian manifest", async () => {
