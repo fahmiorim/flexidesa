@@ -4,6 +4,12 @@ import { HeroArunika } from "./arunika/1.0.0/hero";
 import LayoutArunika from "./arunika/1.0.0/layout";
 import manifestArunika from "./arunika/1.0.0/manifest.json";
 import { halamanArunika } from "./arunika/1.0.0/pages";
+import { BerandaLumbung } from "./lumbung/1.0.0/beranda";
+import { FooterLumbung } from "./lumbung/1.0.0/footer";
+import { HeroLumbung } from "./lumbung/1.0.0/hero";
+import LayoutLumbung from "./lumbung/1.0.0/layout";
+import manifestLumbung from "./lumbung/1.0.0/manifest.json";
+import { halamanLumbung } from "./lumbung/1.0.0/pages";
 import { SURFACE_WAJIB, type SurfaceKey, type ThemeDefinition, type ThemeManifest } from "./types";
 
 /**
@@ -52,14 +58,24 @@ const ARUNIKA: ThemeDefinition = definisi(
   FooterArunika,
 );
 
+const LUMBUNG: ThemeDefinition = definisi(
+  manifestLumbung as ThemeManifest,
+  LayoutLumbung,
+  halamanLumbung,
+  HeroLumbung,
+  BerandaLumbung,
+  FooterLumbung,
+);
+
 /** Pasangan `slug@version` → definisi paket. */
 export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   "arunika@1.0.0": ARUNIKA,
+  "lumbung@1.0.0": LUMBUNG,
 };
 
 /**
- * Alias slug lama → paket berkode. Kosong saat ini: hanya `arunika` yang
- * tersedia, sehingga tidak ada slug katalog yang jatuh ke tema lain.
+ * Alias slug lama → paket berkode. Kosong saat ini, sehingga tidak ada slug
+ * katalog yang jatuh ke tema lain.
  * Mekanisme tetap ada untuk slug legacy yang kelak perlu dipetakan.
  */
 export const ALIAS_SLUG_TEMA: Record<string, string> = {};

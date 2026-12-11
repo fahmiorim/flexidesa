@@ -132,6 +132,24 @@ export interface ThemeBerandaData {
     albumSlug: string | null;
     foto: { id: number; url: string; judul: string }[];
   };
+  /**
+   * Agenda mendatang (opsional). Diisi halaman hanya untuk paket yang
+   * menampilkan agenda di beranda; `tanggal` berformat `YYYY-MM-DD`.
+   */
+  agenda?: {
+    id: number;
+    judul: string;
+    tanggal: string;
+    jam: string | null;
+    lokasi: string | null;
+  }[];
+  /** Ringkasan APBDes tahun terakhir (opsional, dalam rupiah). */
+  apbdes?: {
+    tahun: number;
+    pendapatan: number;
+    belanja: number;
+    realisasiBelanja: number;
+  } | null;
 }
 
 type ThemeBerandaComponent = (props: ThemeBerandaData) => ReactNode;

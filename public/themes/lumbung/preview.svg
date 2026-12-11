@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Pratinjau tema Lumbung">
+  <rect width="640" height="400" fill="#faf6ee"/>
+  <rect x="0" y="0" width="640" height="34" fill="#fffdf8"/>
+  <circle cx="22" cy="17" r="8" fill="#2e6a46"/>
+  <rect x="38" y="12" width="90" height="10" rx="5" fill="#2f241b"/>
+  <rect x="380" y="13" width="44" height="8" rx="4" fill="#6b5a48"/>
+  <rect x="434" y="13" width="44" height="8" rx="4" fill="#6b5a48"/>
+  <rect x="488" y="13" width="44" height="8" rx="4" fill="#6b5a48"/>
+  <rect x="560" y="9" width="64" height="16" rx="8" fill="#2e6a46"/>
+  <rect x="12" y="44" width="616" height="196" rx="26" fill="#1f3a2a"/>
+  <path d="M12 190c80-40 170-30 250-6s180 10 366-34v64a26 26 0 0 1-26 26H38a26 26 0 0 1-26-26z" fill="#2e6a46" opacity=".7"/>
+  <rect x="40" y="76" width="96" height="14" rx="7" fill="#ffffff" opacity=".2"/>
+  <rect x="40" y="102" width="250" height="22" rx="4" fill="#ffffff"/>
+  <rect x="40" y="132" width="170" height="22" rx="4" fill="#e8b04a"/>
+  <rect x="40" y="168" width="96" height="26" rx="13" fill="#e8b04a"/>
+  <rect x="146" y="168" width="110" height="26" rx="13" fill="#ffffff" opacity=".2"/>
+  <g transform="rotate(3 520 140)"><rect x="470" y="70" width="104" height="132" rx="6" fill="#fffdf8"/><rect x="478" y="78" width="88" height="94" fill="#c9b38a"/><rect x="484" y="180" width="70" height="8" rx="4" fill="#2f241b"/></g>
+  <g fill="#fffdf8" stroke="#ead9bd">
+    <rect x="34" y="220" width="88" height="62" rx="18"/><rect x="132" y="220" width="88" height="62" rx="18"/><rect x="230" y="220" width="88" height="62" rx="18"/><rect x="328" y="220" width="88" height="62" rx="18"/><rect x="426" y="220" width="88" height="62" rx="18"/><rect x="524" y="220" width="88" height="62" rx="18"/>
+  </g>
+  <g fill="#e6efd9"><circle cx="58" cy="244" r="12"/><circle cx="156" cy="244" r="12"/><circle cx="254" cy="244" r="12"/><circle cx="352" cy="244" r="12"/><circle cx="450" cy="244" r="12"/><circle cx="548" cy="244" r="12"/></g>
+  <rect x="34" y="300" width="300" height="84" rx="20" fill="#fffdf8" stroke="#ead9bd"/>
+  <rect x="48" y="312" width="110" height="60" rx="12" fill="#c9b38a"/>
+  <rect x="170" y="318" width="140" height="10" rx="5" fill="#2f241b"/>
+  <rect x="170" y="336" width="110" height="8" rx="4" fill="#6b5a48"/>
+  <rect x="346" y="300" width="266" height="84" rx="20" fill="#1f3a2a"/>
+  <rect x="362" y="316" width="70" height="20" rx="4" fill="#e8b04a"/>
+  <rect x="446" y="316" width="70" height="20" rx="4" fill="#ffffff" opacity=".85"/>
+  <rect x="362" y="350" width="230" height="10" rx="5" fill="#ffffff" opacity=".25"/>
+  <rect x="362" y="350" width="150" height="10" rx="5" fill="#e8b04a"/>
+</svg>

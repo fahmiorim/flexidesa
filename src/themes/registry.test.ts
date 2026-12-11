@@ -23,9 +23,9 @@ describe("registry tema", () => {
     expect(resolveTema(TENANT_TEMPLATE.tema.slug, TENANT_TEMPLATE.tema.versi)).not.toBeNull();
   });
 
-  it("hanya mendaftarkan arunika", () => {
-    expect(daftarKunciRegistry()).toEqual(["arunika@1.0.0"]);
-    expect(slugTerdaftar()).toEqual(new Set(["arunika"]));
+  it("mendaftarkan arunika dan lumbung", () => {
+    expect(daftarKunciRegistry()).toEqual(["arunika@1.0.0", "lumbung@1.0.0"]);
+    expect(slugTerdaftar()).toEqual(new Set(["arunika", "lumbung"]));
   });
 
   it("manifest setiap paket harus cocok dengan slug dan versi registry", () => {
@@ -50,6 +50,7 @@ describe("registry tema", () => {
 
   it("paket tema tidak membawa config opsi per desa", () => {
     expect(existsSync(join(__dirname, "arunika/1.0.0/config.json"))).toBe(false);
+    expect(existsSync(join(__dirname, "lumbung/1.0.0/config.json"))).toBe(false);
   });
 
   it("semua surface wajib didefinisikan", () => {
@@ -80,6 +81,13 @@ describe("registry tema", () => {
   it("arunika menyediakan footer native", () => {
     const paket = TEMA_REGISTRY["arunika@1.0.0"];
     expect(typeof paket?.footer, "arunika footer").toBe("function");
+  });
+
+  it("lumbung menyediakan hero, beranda, dan footer native", () => {
+    const paket = TEMA_REGISTRY["lumbung@1.0.0"];
+    expect(typeof paket?.hero, "lumbung hero").toBe("function");
+    expect(typeof paket?.beranda, "lumbung beranda").toBe("function");
+    expect(typeof paket?.footer, "lumbung footer").toBe("function");
   });
 
   it("setiap preview manifest menunjuk aset statis yang tersedia", () => {

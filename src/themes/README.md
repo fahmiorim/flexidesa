@@ -90,9 +90,11 @@ versi. Versi tujuan wajib sudah terdaftar di registry.
 
 ## 7. Paket yang terdaftar
 
-- `arunika@1.0.0`
+- `arunika@1.0.0` — modern profesional, aksen ungu.
+- `lumbung@1.0.0` — hangat & lokal: hijau hutan, krem, kunyit, judul serif.
+  Katalog didaftarkan lewat `scripts/platform/tambah-template-lumbung.mjs`.
 
-Registry sengaja hanya memuat satu paket. Slug lain yang masih ada di katalog
+Slug lain yang masih ada di katalog
 tenant ditolak `resolveTema` dan situsnya dirender dengan komponen bersama,
 sehingga paket tema tambahan harus benar-benar ditambahkan ke registry sebelum
 dapat dipakai.
@@ -138,6 +140,14 @@ bukan hanya memasang atribut `data-surface`.
   Galeri selalu tampil dan memakai placeholder foto-belum-tersedia bila
   tidak ada foto. Footer native ungu gelap dengan siluet pohon dan pola
   dekoratif, terdaftar di registry sehingga dirender footer bersama.
+- **Lumbung** memakai kanvas krem, kartu membulat bergaris krem, dan fokus
+  kunyit. Hero berupa foto desa besar dalam bingkai membulat dengan judul
+  serif dan foto kepala desa bergaya polaroid. Beranda tersusun Akses cepat
+  (enam pintasan), Kabar Desa (berita, pengumuman, agenda), Data &
+  Transparansi (statistik, APBDes, IDM), dan Tentang Desa (sambutan, profil,
+  galeri). Agenda dan ringkasan APBDes masuk lewat field opsional
+  `agenda`/`apbdes` di `ThemeBerandaData`. Footer hijau gelap tanpa tautan
+  kabupaten atau media sosial yang di-hardcode.
 
 Kontrak ini dijaga oleh `surface-visuals.test.ts`. Pemetaan route ke surface
 dijaga oleh `route-coverage.test.ts`. Perubahan tampilan visual tetap perlu
