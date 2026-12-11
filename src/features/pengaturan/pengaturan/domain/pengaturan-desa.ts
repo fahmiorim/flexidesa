@@ -30,6 +30,7 @@ export const kontakDesaSchema = z.object({
   youtube: z.string().trim().max(255).default(""),
   koordinat: z.string().trim().max(60).default(""),
   tautanPeta: z.string().trim().max(500).default(""),
+  tautanKabupaten: z.string().trim().max(255).default(""),
   jamLayanan: z.string().trim().max(150).default(""),
 });
 export type KontakDesa = z.infer<typeof kontakDesaSchema>;

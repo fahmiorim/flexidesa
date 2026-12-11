@@ -143,6 +143,7 @@ export default async function PublicHomePage() {
         villageName: desa.namaDesa ?? null,
         location,
         layananSurat,
+        tautanKabupaten: "tautanKabupaten" in kontak ? kontak.tautanKabupaten : "",
         statistik: {
           penduduk: statistik.total,
           keluarga: statistik.keluarga,

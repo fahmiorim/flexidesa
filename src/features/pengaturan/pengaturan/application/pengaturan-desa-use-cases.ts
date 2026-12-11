@@ -158,17 +158,18 @@ export async function simpanKontakDesa(villageId: number, input: unknown): Promi
   const d = parsed.data;
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))
     throw validationError("Format email desa tidak valid.");
-  for (const url of [d.website, d.tautanPeta]) {
+  const tautanKontak = [
+    [d.website, "Website desa harus berupa URL HTTP/HTTPS."],
+    [d.tautanKabupaten, "Tautan kabupaten/kota harus berupa URL HTTP/HTTPS."],
+    [d.tautanPeta, "Tautan peta harus berupa URL HTTP/HTTPS."],
+  ] as const;
+  for (const [url, message] of tautanKontak) {
     if (!url) continue;
     try {
-      const u = new URL(url);
-      if (!["https:", "http:"].includes(u.protocol)) throw new Error();
+      const parsedUrl = new URL(url);
+      if (!["https:", "http:"].includes(parsedUrl.protocol)) throw new Error();
     } catch {
-      throw validationError(
-        url === d.website
-          ? "Website desa harus berupa URL HTTP/HTTPS."
-          : "Tautan peta harus berupa URL HTTP/HTTPS.",
-      );
+      throw validationError(message);
     }
   }
   for (const number of [d.telepon, d.whatsapp, d.nomorOperator, d.kontakPemberitahuanTelepon]) {
@@ -297,7 +298,8 @@ export async function simpanOpsiTemaDesa(
   if (!nilai) throw conflict("Schema opsi tema tidak ditemukan.");
   const { peringatan } = migrasiOpsiVersi(parsed.data.opsi, definisi);
   const tersimpan = await simpanOpsiTemaDesaRepo(villageId, nilai, aktif.id);
-  if (!tersimpan) throw conflict("Tema website berubah saat opsi disimpan. Muat ulang halaman lalu coba lagi.");
+  if (!tersimpan)
+    throw conflict("Tema website berubah saat opsi disimpan. Muat ulang halaman lalu coba lagi.");
   return { peringatan };
 }
 
@@ -365,7 +367,8 @@ export async function hapusOpsiTemaMedia(villageId: number, key: string): Promis
   const nilai = validasiOpsiUntukTema(aktif.slug, aktif.versi, { ...opsi, [key]: null });
   if (!nilai) throw conflict("Schema opsi tema tidak ditemukan.");
   const tersimpan = await simpanOpsiTemaDesaRepo(villageId, nilai, aktif.id);
-  if (!tersimpan) throw conflict("Tema website berubah saat aset dihapus. Muat ulang halaman lalu coba lagi.");
+  if (!tersimpan)
+    throw conflict("Tema website berubah saat aset dihapus. Muat ulang halaman lalu coba lagi.");
   if (lama) await hapusMedia(lama).catch(() => undefined);
 }
 

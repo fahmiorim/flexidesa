@@ -139,6 +139,7 @@ export async function pengaturanKontakPublik(villageId: number) {
       email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(safe("email")) ? safe("email") : "",
       alamat: safe("alamat"),
       website: safeHttpUrl("website"),
+      tautanKabupaten: safeHttpUrl("tautanKabupaten"),
       instagram: safe("instagram"),
       facebook: safe("facebook"),
       youtube: safe("youtube"),

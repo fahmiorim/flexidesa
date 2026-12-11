@@ -143,6 +143,7 @@ export interface ThemeBerandaData {
   villageName: string | null;
   location: string;
   layananSurat?: InfoLayananSurat;
+  tautanKabupaten?: string;
   statistik: { penduduk: number; keluarga: number; dusun: number; wargaTerdata: number };
   idm: {
     tahun: number;

@@ -95,6 +95,7 @@ export type Kontak = {
   koordinat: string;
   tautanPeta: string;
   jamLayanan: string;
+  tautanKabupaten: string;
 };
 
 export type Umum = {
@@ -257,6 +258,7 @@ export const blankKontak: Kontak = {
   koordinat: "",
   tautanPeta: "",
   jamLayanan: "",
+  tautanKabupaten: "",
 };
 
 export const blankSebutan: Sebutan = {

@@ -63,6 +63,14 @@ export function TabKontak({
             onChange={(e) => setContact({ ...contact, website: e.target.value })}
           />
         </Field>
+        <Field label="Website Resmi Kabupaten/Kota">
+          <input
+            type="url"
+            value={contact.tautanKabupaten}
+            onChange={(e) => setContact({ ...contact, tautanKabupaten: e.target.value })}
+            placeholder="https://"
+          />
+        </Field>
         <Field label="Jam Pelayanan">
           <input
             value={contact.jamLayanan}
