@@ -6,52 +6,6 @@ import LayoutArunika from "./arunika/1.0.0/layout";
 import manifestArunika from "./arunika/1.0.0/manifest.json";
 import { halamanArunika } from "./arunika/1.0.0/pages";
 import { widgetArunika } from "./arunika/1.0.0/widgets";
-import { BerandaCakrawala } from "./cakrawala/1.0.0/beranda";
-import configCakrawala from "./cakrawala/1.0.0/config.json";
-import { FooterCakrawala } from "./cakrawala/1.0.0/footer";
-import { HeroCakrawala } from "./cakrawala/1.0.0/hero";
-import LayoutCakrawala from "./cakrawala/1.0.0/layout";
-import manifestCakrawala from "./cakrawala/1.0.0/manifest.json";
-import { halamanCakrawala } from "./cakrawala/1.0.0/pages";
-import { ProfilCakrawala } from "./cakrawala/1.0.0/profil-cakrawala";
-import { widgetCakrawala } from "./cakrawala/1.0.0/widgets";
-import { BerandaSamudra } from "./samudra/1.0.0/beranda";
-import configSamudra from "./samudra/1.0.0/config.json";
-import { FooterSamudra } from "./samudra/1.0.0/footer";
-import { HeroSamudra } from "./samudra/1.0.0/hero";
-import LayoutSamudra from "./samudra/1.0.0/layout";
-import manifestSamudra from "./samudra/1.0.0/manifest.json";
-import { halamanSamudra } from "./samudra/1.0.0/pages";
-import { ProfilSamudra } from "./samudra/1.0.0/profil-samudra";
-import { widgetSamudra } from "./samudra/1.0.0/widgets";
-import { BerandaSenja } from "./senja/1.0.0/beranda";
-import { BeritaSenja } from "./senja/1.0.0/berita-senja";
-import configSenja from "./senja/1.0.0/config.json";
-import { FooterSenja } from "./senja/1.0.0/footer";
-import { AlbumGaleriSenja } from "./senja/1.0.0/galeri-album-senja";
-import { GaleriSenja } from "./senja/1.0.0/galeri-senja";
-import { HeroSenja } from "./senja/1.0.0/hero";
-import LayoutSenja from "./senja/1.0.0/layout";
-import manifestSenja from "./senja/1.0.0/manifest.json";
-import { halamanSenja } from "./senja/1.0.0/pages";
-import { ProfilSenja } from "./senja/1.0.0/profil-senja";
-import { StatistikSenja } from "./senja/1.0.0/statistik-senja";
-import { SuratSenja } from "./senja/1.0.0/surat-senja";
-import { widgetSenja } from "./senja/1.0.0/widgets";
-import { BerandaSongket } from "./songket/1.0.0/beranda";
-import { BeritaSongket } from "./songket/1.0.0/berita-songket";
-import configSongket from "./songket/1.0.0/config.json";
-import { FooterSongket } from "./songket/1.0.0/footer";
-import { AlbumGaleriSongket } from "./songket/1.0.0/galeri-album-songket";
-import { GaleriSongket } from "./songket/1.0.0/galeri-songket";
-import { HeroSongket } from "./songket/1.0.0/hero";
-import LayoutSongket from "./songket/1.0.0/layout";
-import manifestSongket from "./songket/1.0.0/manifest.json";
-import { halamanSongket } from "./songket/1.0.0/pages";
-import { ProfilSongket } from "./songket/1.0.0/profil-songket";
-import { StatistikSongket } from "./songket/1.0.0/statistik-songket";
-import { SuratSongket } from "./songket/1.0.0/surat-songket";
-import { widgetSongket } from "./songket/1.0.0/widgets";
 import {
   parseConfigOpsi,
   SURFACE_WAJIB,
@@ -114,76 +68,16 @@ const ARUNIKA: ThemeDefinition = definisi(
   BerandaArunika,
   FooterArunika,
 );
-const CAKRAWALA: ThemeDefinition = definisi(
-  manifestCakrawala as ThemeManifest,
-  configCakrawala,
-  LayoutCakrawala,
-  halamanCakrawala,
-  widgetCakrawala,
-  HeroCakrawala,
-  BerandaCakrawala,
-  FooterCakrawala,
-  ProfilCakrawala,
-);
-const SAMUDRA: ThemeDefinition = definisi(
-  manifestSamudra as ThemeManifest,
-  configSamudra,
-  LayoutSamudra,
-  halamanSamudra,
-  widgetSamudra,
-  HeroSamudra,
-  BerandaSamudra,
-  FooterSamudra,
-  ProfilSamudra,
-);
-
-const SONGKET: ThemeDefinition = definisi(
-  manifestSongket as ThemeManifest,
-  configSongket,
-  LayoutSongket,
-  halamanSongket,
-  widgetSongket,
-  HeroSongket,
-  BerandaSongket,
-  FooterSongket,
-  ProfilSongket,
-  BeritaSongket,
-  StatistikSongket,
-  GaleriSongket,
-  AlbumGaleriSongket,
-  SuratSongket,
-);
-
-const SENJA: ThemeDefinition = definisi(
-  manifestSenja as ThemeManifest,
-  configSenja,
-  LayoutSenja,
-  halamanSenja,
-  widgetSenja,
-  HeroSenja,
-  BerandaSenja,
-  FooterSenja,
-  ProfilSenja,
-  BeritaSenja,
-  StatistikSenja,
-  GaleriSenja,
-  AlbumGaleriSenja,
-  SuratSenja,
-);
 
 /** Pasangan `slug@version` → definisi paket. */
 export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   "arunika@1.0.0": ARUNIKA,
-  "cakrawala@1.0.0": CAKRAWALA,
-  "samudra@1.0.0": SAMUDRA,
-  "songket@1.0.0": SONGKET,
-  "senja@1.0.0": SENJA,
 };
 
 /**
- * Alias slug lama → paket berkode. Kosong saat ini: `samudra` sudah
- * menjadi paket sendiri, sehingga tidak ada slug katalog yang jatuh ke tema
- * lain. Mekanisme tetap ada untuk slug legacy yang kelak perlu dipetakan.
+ * Alias slug lama → paket berkode. Kosong saat ini: hanya `arunika` yang
+ * tersedia, sehingga tidak ada slug katalog yang jatuh ke tema lain.
+ * Mekanisme tetap ada untuk slug legacy yang kelak perlu dipetakan.
  */
 export const ALIAS_SLUG_TEMA: Record<string, string> = {};
 

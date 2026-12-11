@@ -10,29 +10,18 @@ if (!DATABASE_URL) {
   process.exit(1);
 }
 
-const DEFAULT_CAKRAWALA = {
-  jumlah_pengaduan_perhalaman: 10,
-  jumlah_pembangunan_perhalaman: 10,
-};
 const DEFAULT_ARUNIKA = {
   jumlah_pengaduan_perhalaman: 10,
   jumlah_pembangunan_perhalaman: 10,
 };
-// `samudra` kini paket sendiri dengan tujuh opsi (sama seperti cakrawala).
-const DEFAULT_SAMUDRA = {
-  warna_dasar: "#0e7a6d",
-  statistik_desa: "1",
-  jam: "1",
-  pintasan_masuk: "1",
-  foto_tidak_tersedia: null,
-  jumlah_pengaduan_perhalaman: 10,
-  jumlah_pembangunan_perhalaman: 10,
-};
 
+// Hanya `arunika@1.0.0` yang terdaftar di registry, sehingga opsi paket lain
+// tidak lagi dapat dirender dan baris tema lama harus dipindahkan lebih dulu.
 function opsiUntuk(slug) {
-  if (slug === "samudra") return { ...DEFAULT_SAMUDRA };
-  // token layout legacy: modern/gelap dipertahankan via paket cakrawala.
-  return slug === "cakrawala" ? { ...DEFAULT_CAKRAWALA } : { ...DEFAULT_ARUNIKA };
+  if (slug !== "arunika") {
+    console.warn(`Tema ${slug} tidak terdaftar di registry; opsi memakai default arunika.`);
+  }
+  return { ...DEFAULT_ARUNIKA };
 }
 
 async function main() {

@@ -30,7 +30,7 @@ export const theme = mysqlTable(
       .notNull()
       .references(() => villages.id, { onDelete: "cascade" }),
 
-    /** Slug tema terpasang, mis. `arunika` atau `cakrawala`. */
+    /** Slug tema terpasang, mis. `arunika`. */
     slug: varchar("slug", { length: 50 }).notNull(),
     /** Nama tampilan tema (cache dari manifest agar mudah ditampilkan). */
     nama: varchar("nama", { length: 100 }).notNull(),

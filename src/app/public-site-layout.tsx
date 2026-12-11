@@ -85,25 +85,6 @@ const FOKUS =
   "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--public-accent,var(--public-primary,#075cf0))] focus-visible:outline-offset-[3px]";
 
 /*
- * Override header Cakrawala (dulu stylesheet paket, bagian Topbar):
- * bilah kaca putih, bukan bilah gelap varian modern. Diekspresikan sebagai
- * varian ancestor `[main[data-tema=cakrawala]_&]` agar tetap terbatas pada
- * header situs tenant Cakrawala — bukan `body:has(...)`.
- */
-const CK_HEADER =
-  "[main[data-tema=cakrawala]_&]:border-b [main[data-tema=cakrawala]_&]:bg-[color-mix(in_srgb,var(--public-surface)_82%,transparent)] [main[data-tema=cakrawala]_&]:backdrop-blur-[14px] [main[data-tema=cakrawala]_&]:border-b-[color-mix(in_srgb,var(--public-text)_9%,transparent)] [main[data-tema=cakrawala]_&]:shadow-[0_12px_32px_-24px_rgb(16_24_40/0.12)]";
-const CK_NAV_TAUTAN =
-  "[main[data-tema=cakrawala]_&]:rounded-full [main[data-tema=cakrawala]_&]:hover:bg-[color-mix(in_srgb,var(--public-accent)_8%,transparent)] [main[data-tema=cakrawala]_&]:hover:text-(--public-accent)";
-const CK_NAV_AKTIF =
-  "[main[data-tema=cakrawala]_&]:bg-transparent [main[data-tema=cakrawala]_&]:font-extrabold [main[data-tema=cakrawala]_&]:text-(--public-accent) [main[data-tema=cakrawala]_&]:after:block [main[data-tema=cakrawala]_&]:after:bg-[color-mix(in_srgb,var(--public-accent,#0b7a5f)_25%,#063d31)]";
-const CK_MASUK =
-  "[main[data-tema=cakrawala]_&]:min-w-[104px] [main[data-tema=cakrawala]_&]:justify-center [main[data-tema=cakrawala]_&]:rounded-full [main[data-tema=cakrawala]_&]:bg-[color-mix(in_srgb,var(--public-accent,#0b7a5f)_25%,#063d31)] [main[data-tema=cakrawala]_&]:text-white [main[data-tema=cakrawala]_&]:shadow-[0_12px_32px_-24px_rgb(16_24_40/0.2)] [main[data-tema=cakrawala]_&]:hover:brightness-[1.08]";
-const CK_MENU_PANEL =
-  "[main[data-tema=cakrawala]_&]:rounded-[18px] [main[data-tema=cakrawala]_&]:border-[color-mix(in_srgb,var(--public-text)_9%,transparent)] [main[data-tema=cakrawala]_&]:bg-(--public-surface) [main[data-tema=cakrawala]_&]:shadow-[0_12px_32px_-24px_rgb(16_24_40/0.18)]";
-const CK_LOGO =
-  "[main[data-tema=cakrawala]_&]:rounded-[12px] [main[data-tema=cakrawala]_&]:bg-[color-mix(in_srgb,var(--public-accent,#0b7a5f)_25%,#063d31)] [main[data-tema=cakrawala]_&]:text-white";
-
-/*
  * Tautan navigasi desktop + ringkasan dropdown. Cabang varian dibuat
  * eksklusif (satu string penuh per kombinasi) agar utilitas yang
  * berkonflik — mis. tinggi, radius, warna hover — tidak pernah muncul
@@ -128,7 +109,7 @@ function kelasTautanNav(varian: string, aktif: boolean, gelap: boolean): string 
     : varian === "modern"
       ? "hover:bg-[#ffffff1f] hover:text-white"
       : "hover:text-(--public-primary)";
-  return `relative flex cursor-pointer items-center gap-[5px] ${bentuk} ${arah} ${FOKUS} ${CK_NAV_TAUTAN} ${aktif ? CK_NAV_AKTIF : ""}`;
+  return `relative flex cursor-pointer items-center gap-[5px] ${bentuk} ${arah} ${FOKUS}`;
 }
 
 function kelasMenuPanel(varian: string, atas: string): string {
@@ -136,7 +117,7 @@ function kelasMenuPanel(varian: string, atas: string): string {
     varian === "modern"
       ? "border-[color-mix(in_srgb,var(--public-text)_18%,transparent)] bg-[color-mix(in_srgb,var(--public-surface)_96%,black)] shadow-[0_16px_36px_#030d1c66]"
       : "border-[color-mix(in_srgb,var(--public-text)_16%,transparent)] bg-(--public-surface) shadow-[0_14px_32px_#10234a20]";
-  return `absolute grid min-w-[185px] gap-[2px] rounded-[12px] border p-2 ${dasar} ${atas} ${CK_MENU_PANEL}`;
+  return `absolute grid min-w-[185px] gap-[2px] rounded-[12px] border p-2 ${dasar} ${atas}`;
 }
 
 export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Props) {
@@ -190,17 +171,13 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
     (varian === "ringkas" ? "min-h-12" : "min-h-16");
   const logoFallbackKelas =
     "grid h-[42px] w-[42px] place-items-center rounded-[11px] text-[22px] font-black max-[620px]:h-9 max-[620px]:w-9 " +
-    (varian === "modern" ? "bg-[#ffffff1f] text-white" : "bg-[#eaf2ff] text-(--public-primary)") +
-    " " +
-    CK_LOGO;
+    (varian === "modern" ? "bg-[#ffffff1f] text-white" : "bg-[#eaf2ff] text-(--public-primary)");
   const brandJudulKelas =
     "text-[10.5px] font-bold uppercase tracking-[0.08em] opacity-[0.78] " +
-    (varian === "modern" ? "text-[#eaf1ff]" : "") +
-    " [main[data-tema=cakrawala]_&]:text-(--public-text)";
+    (varian === "modern" ? "text-[#eaf1ff]" : "");
   const brandNamaKelas =
     "text-[15px] font-black leading-[1.15] tracking-[-0.015em] " +
-    (varian === "modern" ? "text-[#eaf1ff]" : "") +
-    " [main[data-tema=cakrawala]_&]:text-(--public-text)";
+    (varian === "modern" ? "text-[#eaf1ff]" : "");
   const brandKecilKelas =
     // Lokasi tidak boleh melipat ke dua baris: baris kedua terpotong tepi
     // bawah header (min-h-16). Satu baris penuh di desktop; disembunyikan
@@ -212,8 +189,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
       ? "text-[#eaf1ff]"
       : gelap
         ? "text-[color-mix(in_srgb,var(--public-text)_72%,transparent)]"
-        : "text-[#66748e]") +
-    " [main[data-tema=cakrawala]_&]:text-[color-mix(in_srgb,var(--public-text)_62%,transparent)]";
+        : "text-[#66748e]");
   const navKelas =
     "flex items-center whitespace-nowrap text-[12px] font-bold tracking-[0.01em] max-[1120px]:gap-0 max-[1120px]:text-[11px] max-[980px]:hidden " +
     (varian === "modern"
@@ -225,17 +201,14 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
             : "text-(--public-text)")
         : gelap
           ? "h-16 justify-center gap-[clamp(2px,0.5vw,8px)] text-[color-mix(in_srgb,var(--public-text)_72%,transparent)]"
-          : "h-16 justify-center gap-[clamp(2px,0.5vw,8px)] text-(--public-text)") +
-    " [main[data-tema=cakrawala]_&]:text-(--public-text)";
+          : "h-16 justify-center gap-[clamp(2px,0.5vw,8px)] text-(--public-text)");
   const masukKelas =
     "flex min-h-[38px] cursor-pointer list-none items-center gap-[7px] whitespace-nowrap rounded-full px-4 text-[12px] font-extrabold tracking-[0.01em] max-[620px]:min-h-11 max-[620px]:px-[14px] [&::-webkit-details-marker]:hidden " +
     (varian === "modern"
       ? "bg-(--public-accent) text-[#10202b] hover:bg-[color-mix(in_srgb,var(--public-accent)_84%,white)]"
       : "bg-(--public-primary) text-white hover:bg-[color-mix(in_srgb,var(--public-primary)_84%,black)]") +
     " " +
-    FOKUS +
-    " " +
-    CK_MASUK;
+    FOKUS;
   const tautanPanelKelas = `rounded-[7px] px-[10px] py-[9px] text-[12px] font-semibold text-(--public-text) hover:bg-[color-mix(in_srgb,var(--public-accent)_16%,transparent)] hover:text-(--public-primary) ${FOKUS}`;
   const tautanPanelMasukKelas = `rounded-[8px] px-[10px] py-[9px] text-[12px] font-bold text-(--public-text) hover:bg-[color-mix(in_srgb,var(--public-accent)_16%,transparent)] hover:text-(--public-primary) ${FOKUS}`;
   const tautanSelulerKelas = `flex min-h-11 items-center rounded-[9px] px-3 text-[13px] font-bold text-(--public-text) no-underline hover:bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] hover:text-(--public-primary) ${FOKUS}`;
@@ -249,7 +222,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
         <style>{`main[class*="site"]{--public-primary:${warnaDasar ?? tema.primary};--public-secondary:${tema.secondary};--public-accent:${tema.accent};--public-background:${tema.background};--public-surface:${tema.surface};--public-text:${tema.text};--public-heading-font:${tema.fontHeading === "serif" ? "Georgia,serif" : "inherit"};--public-radius:${tema.radius}}main[class*="site"]{background-color:var(--public-background)!important;color:var(--public-text)!important}main[class*="site"] h1,main[class*="site"] h2,main[class*="site"] h3{font-family:var(--public-heading-font)}main[class*="site"] [class*="card"]{border-radius:var(--public-radius);background-color:var(--public-surface)}main[class*="site"] a:hover{color:var(--public-accent)}main[class*="site"] footer[class*="footer"]{background:var(--public-secondary)!important}${tema.style === "gelap" ? 'main[class*="site"]{background-color:var(--public-background)!important;color:var(--public-text)!important}main[class*="site"] h1,main[class*="site"] h2,main[class*="site"] h3{color:var(--public-text)!important}' : ""}${tema.slug === "arunika" && tema.style === "gelap" ? 'main[data-tema="arunika"] :is(p,li,dt,dd,th,td,label,small){color:var(--public-text)!important}main[data-tema="arunika"] [class*="__panel"],main[data-tema="arunika"] [class*="__card"],main[data-tema="arunika"] [class*="__Panel"],main[data-tema="arunika"] [class*="__Card"]{background:var(--public-surface)!important;border-color:color-mix(in srgb,var(--public-text) 20%,transparent)!important;color:var(--public-text)!important}main[data-tema="arunika"] [class*="__panel"] :is(p,li,small,strong),main[data-tema="arunika"] [class*="__card"] :is(p,li,small,strong){color:var(--public-text)!important}' : ""}`}</style>
       ) : null}
       <header
-        className={`${headerKelas} ${CK_HEADER}`}
+        className={headerKelas}
         data-gelap={tema?.style === "gelap" ? "ya" : undefined}
         data-varian={tema?.layout ?? "klasik"}
       >

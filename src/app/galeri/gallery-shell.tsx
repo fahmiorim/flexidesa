@@ -29,19 +29,6 @@ type GalleryShellProps = {
 };
 
 /*
- * Override header Cakrawala (dulu stylesheet paket, bagian Topbar):
- * bilah kaca putih + tombol masuk emerald. Diekspresikan sebagai varian
- * ancestor `[main[data-tema=cakrawala]_&]` agar tetap terbatas pada header
- * situs tenant Cakrawala — bukan `body:has(...)`.
- */
-const CK_HEADER =
-  "[main[data-tema=cakrawala]_&]:bg-[color-mix(in_srgb,var(--public-surface)_82%,transparent)] [main[data-tema=cakrawala]_&]:backdrop-blur-[14px] [main[data-tema=cakrawala]_&]:border-b-[color-mix(in_srgb,var(--public-text)_9%,transparent)] [main[data-tema=cakrawala]_&]:shadow-[0_12px_32px_-24px_rgb(16_24_40/0.12)]";
-const CK_NAV_TAUTAN =
-  "[main[data-tema=cakrawala]_&]:rounded-full [main[data-tema=cakrawala]_&]:hover:bg-[color-mix(in_srgb,var(--public-accent)_8%,transparent)] [main[data-tema=cakrawala]_&]:hover:text-(--public-accent)";
-const CK_MASUK =
-  "[main[data-tema=cakrawala]_&]:min-w-[104px] [main[data-tema=cakrawala]_&]:justify-center [main[data-tema=cakrawala]_&]:rounded-full [main[data-tema=cakrawala]_&]:bg-[color-mix(in_srgb,var(--public-accent,#0b7a5f)_25%,#063d31)] [main[data-tema=cakrawala]_&]:text-white [main[data-tema=cakrawala]_&]:shadow-[0_12px_32px_-24px_rgb(16_24_40/0.2)] [main[data-tema=cakrawala]_&]:hover:brightness-[1.08]";
-
-/*
  * Navigasi galeri di layar kecil (≤680px) tetap berupa baris yang bisa
  * digeser horizontal di bawah merek — bukan disembunyikan.
  */
@@ -80,7 +67,7 @@ export async function GalleryShell({
         }`}</style>
       ) : null}
       <header
-        className={`relative z-10 border-b border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) text-(--public-text) ${CK_HEADER}`}
+        className="relative z-10 border-b border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) text-(--public-text)"
         data-varian={tema?.layout ?? "klasik"}
       >
         <div
@@ -99,23 +86,15 @@ export async function GalleryShell({
             </span>
           </Link>
           <nav aria-label="Navigasi utama">
-            <Link href="/" className={CK_NAV_TAUTAN}>
-              Beranda
-            </Link>
-            <Link href="/profil" className={CK_NAV_TAUTAN}>
-              Profil Desa
-            </Link>
-            <Link href="/berita" className={CK_NAV_TAUTAN}>
-              Berita
-            </Link>
-            <Link href="/agenda" className={CK_NAV_TAUTAN}>
-              Agenda
-            </Link>
+            <Link href="/">Beranda</Link>
+            <Link href="/profil">Profil Desa</Link>
+            <Link href="/berita">Berita</Link>
+            <Link href="/agenda">Agenda</Link>
           </nav>
           {tampilkanMasuk ? (
             <Link
               href="/masuk"
-              className={`rounded-(--public-radius) bg-(--public-primary) px-[15px] py-2.5 text-[11px] font-[850] text-white no-underline ${CK_MASUK}`}
+              className="rounded-(--public-radius) bg-(--public-primary) px-[15px] py-2.5 text-[11px] font-[850] text-white no-underline"
             >
               Masuk ↗
             </Link>

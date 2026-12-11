@@ -213,8 +213,8 @@ describe("ganti template desa — opsi lintas tema", () => {
     vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
     vi.mocked(repo.getTemplateWebsite).mockResolvedValue({
       ...template,
-      slug: "samudra",
-      name: "Samudra",
+      slug: "arunika",
+      name: "Arunika",
       version: "1.0.0",
     });
     vi.mocked(repo.opsiTemaTenant).mockResolvedValue([
@@ -231,7 +231,7 @@ describe("ganti template desa — opsi lintas tema", () => {
     await gantiTemplateDesa({ villageId: 1, templateId: 3 });
 
     const opsi = vi.mocked(repo.terapkanTemplateKeDesaRepo).mock.calls[0]?.[2];
-    expect(opsi?.warna_dasar).toBe("#0e7a6d"); // default paket Samudra
+    expect(opsi?.warna_dasar).toBe("#7c3aed"); // default paket Arunika
     expect(opsi?.jam).toBe("0"); // opsi netral tetap dipertahankan
   });
 

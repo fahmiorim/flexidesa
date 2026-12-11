@@ -58,7 +58,7 @@ Renderer boleh menggunakan primitive bersama, tetapi susunan dan presentasi visu
 
 ## 6. Cara menambahkan versi tema baru
 
-1. Buat direktori versi baru tanpa menimpa versi lama, misalnya `src/themes/samudra/1.1.0/`.
+1. Buat direktori versi baru tanpa menimpa versi lama, misalnya `src/themes/arunika/1.1.0/`.
 2. Salin kontrak paket, lalu perbarui `manifest.json` dan `config.json`.
 3. Implementasikan layout, enam surface, widget, stylesheet, dan aset.
 4. Tambahkan import eksplisit serta entri `slug@version` ke `src/themes/registry.ts`.
@@ -111,10 +111,11 @@ opsi tidak menulis ke baris yang salah atau memakai hasil migrasi kedaluwarsa.
 ## 7. Paket yang terdaftar
 
 - `arunika@1.0.0`
-- `cakrawala@1.0.0`
-- `samudra@1.0.0`
-- `songket@1.0.0`
-- `senja@1.0.0`
+
+Registry sengaja hanya memuat satu paket. Slug lain yang masih ada di katalog
+tenant ditolak `resolveTema` dan situsnya dirender dengan komponen bersama,
+sehingga paket tema tambahan harus benar-benar ditambahkan ke registry sebelum
+dapat dipakai.
 
 Tes `registry.test.ts` memeriksa identitas manifest, surface, widget, dan konfigurasi. Tes `isolation.test.ts` menjaga agar stylesheet tema tidak bocor ke root layout. Tes `route-coverage.test.ts` memastikan route publik memakai adapter tema yang disetujui.
 
@@ -145,10 +146,6 @@ dan sesuai jenis halaman.
 Setiap renderer `pages.tsx` memilih class surface khusus dari stylesheet paket,
 bukan hanya memasang atribut `data-surface`.
 
-- **Cakrawala** memakai kanvas editorial terang, lebar konten berdasarkan fungsi,
-  ruang antarbagian yang lapang, serta grid data/media yang lebih lebar.
-- **Samudra** memakai kanvas teal gelap, pemisah garis aksen, panel minim bayangan,
-  dan lebar berbeda untuk profil, konten, data, media, serta layanan.
 - **Arunika** memakai kartu bertumpuk dengan bayangan lembut dan aksen warna
   per keluarga surface. Root layout selalu menandai identitas paket sebagai
   `data-tema="arunika"`; varian layout disimpan terpisah di `data-varian`.
@@ -161,28 +158,6 @@ bukan hanya memasang atribut `data-surface`.
   Galeri selalu tampil dan memakai placeholder foto-belum-tersedia bila
   tidak ada foto. Footer native ungu gelap dengan siluet pohon dan pola
   dekoratif, terdaftar di registry sehingga dirender footer bersama.
-- **Songket** memakai kanvas terang dengan panel zamrud pekat, aksen emas
-  Melayu, pola geometris halus pada hero dan footer, kartu kaca, serta bento
-  layanan. Setiap surface diberi latar dan ritme berbeda: profil bergaya
-  dossier bergaris emas, konten bergaya editorial berkartu, data berkanvas
-  lebar dengan tabel bernuansa zamrud, media berkanvas gelap, dan layanan
-  berkanvas formulir dengan kontrol bertoken. Songket juga menyediakan
-  renderer native per route untuk `profil`, `berita`, `statistik`, `galeri`,
-  `detail album galeri`, dan `layanan surat`
-  (`ThemeDefinition.profil/berita/statistik`); route tetap menyiapkan data
-  dari use case yang sama, sehingga filter, paginasi, tabel, peta, dan aksi
-  halaman seperti tombol cetak tidak hilang.
-- **Senja** memakai kanvas krem hangat dengan panel senja bergradasi
-  (sienna pekat ke amber), cakram matahari terbenam pada hero dan footer,
-  kartu kaca, serta bento layanan. Setiap surface diberi latar dan ritme
-  berbeda: profil bergaya dossier hangat, konten bergaya editorial
-  berkartu, data berkanvas krem dengan tabel bernuansa oranye, media
-  berkanvas gradasi senja muda, dan layanan berkanvas formulir dengan
-  kontrol bertoken. Senja juga menyediakan renderer native per route untuk
-  `profil`, `berita`, `statistik`, `galeri`, `detail album galeri`, dan
-  `layanan surat` (`ThemeDefinition.profil/berita/statistik`); route tetap
-  menyiapkan data dari use case yang sama, sehingga filter, paginasi,
-  tabel, peta, dan aksi halaman seperti tombol cetak tidak hilang.
 
 Kontrak ini dijaga oleh `surface-visuals.test.ts`. Pemetaan route ke surface
 dijaga oleh `route-coverage.test.ts`. Perubahan tampilan visual tetap perlu
@@ -195,9 +170,8 @@ Boundary shell tambahan seperti dokumen publik, pengaduan, dan detail galeri jug
 menerapkan token tenant pada latar, tipografi, header, tombol, kartu, serta footer.
 Opsi visibilitas logo dihormati oleh header/footer bersama maupun shell tersebut.
 Renderer paket menerima token hasil resolusi yang sama, termasuk override
-Radius dan font heading dipakai langsung oleh ketiga paket. Mode gelap Arunika
-menggunakan warna teks dan permukaan tenant untuk menjaga kontras; Cakrawala dan
-Samudra juga mengambil latar panel khusus dari token `background`, bukan warna
+Radius dan font heading dipakai langsung oleh paket. Mode gelap Arunika
+menggunakan warna teks dan permukaan tenant untuk menjaga kontras, bukan warna
 statis yang mengabaikan konfigurasi tenant.
 `warna_dasar` yang telah divalidasi, font heading, dan radius.
 

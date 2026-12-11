@@ -14,7 +14,7 @@ vi.mock("@/themes/renderer", () => ({
 }));
 
 const TEMA_DASAR = {
-  slug: "cakrawala",
+  slug: "arunika",
   versi: "1.0.0",
   templateOptions: null as Record<string, unknown> | null,
   primary: "#e64946",
@@ -31,7 +31,7 @@ const TEMA_DASAR = {
   radius: "15px",
   style: "terang" as const,
   layout: "klasik" as const,
-  templateName: "Cakrawala",
+  templateName: "Arunika",
 };
 
 describe("GalleryShell", () => {
@@ -86,7 +86,7 @@ describe("GalleryShell", () => {
       }),
     );
 
-    expect(markup).toContain('data-native="cakrawala"');
+    expect(markup).toContain('data-native="arunika"');
     expect(markup).toContain("Jl. Contoh No. 1");
     expect(markup).not.toContain("Pemerintah Desa Contoh");
   });

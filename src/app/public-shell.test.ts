@@ -20,8 +20,8 @@ const navigation = [
   { href: "/kontak", label: "Kontak" },
 ];
 
-const TEMA_CAKRAWALA = {
-  slug: "cakrawala",
+const TEMA_ARUNIKA = {
+  slug: "arunika",
   versi: "1.0.0",
   templateOptions: { warna_dasar: "#abcdef", pintasan_masuk: "0" },
   primary: "#e64946",
@@ -38,7 +38,7 @@ const TEMA_CAKRAWALA = {
   radius: "15px",
   style: "terang" as const,
   layout: "klasik" as const,
-  templateName: "Cakrawala",
+  templateName: "Arunika",
 };
 
 describe("PublicShell", () => {
@@ -102,7 +102,7 @@ describe("PublicShell", () => {
   });
 
   it("menerapkan warna dasar tema dan menyembunyikan pintasan masuk dari opsi tenant", async () => {
-    vi.mocked(muatTemaPublik).mockResolvedValue(TEMA_CAKRAWALA);
+    vi.mocked(muatTemaPublik).mockResolvedValue(TEMA_ARUNIKA);
 
     const markup = renderToStaticMarkup(
       await PublicShell({
@@ -118,7 +118,7 @@ describe("PublicShell", () => {
   });
 
   it("memakai footer paket tema saat tema menyediakan footer sendiri", async () => {
-    vi.mocked(muatTemaPublik).mockResolvedValue(TEMA_CAKRAWALA);
+    vi.mocked(muatTemaPublik).mockResolvedValue(TEMA_ARUNIKA);
 
     const markup = renderToStaticMarkup(
       await PublicShell({
@@ -133,7 +133,7 @@ describe("PublicShell", () => {
       }),
     );
 
-    expect(markup).toContain('data-native="cakrawala"');
+    expect(markup).toContain('data-native="arunika"');
     expect(markup).toContain("Jl. Contoh No. 1");
     expect(markup).not.toContain("Pemerintah Desa Contoh");
   });

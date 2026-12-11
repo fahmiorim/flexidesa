@@ -38,25 +38,9 @@ type PublicShellProps = {
   children?: ReactNode;
 };
 
-/*
- * Override header Cakrawala (dulu stylesheet paket, bagian Topbar):
- * bilah kaca putih + tombol masuk emerald. Diekspresikan sebagai varian
- * ancestor `[main[data-tema=cakrawala]_&]` agar tetap terbatas pada header
- * situs tenant Cakrawala — bukan `body:has(...)`.
- */
-const CK_HEADER =
-  "[main[data-tema=cakrawala]_&]:bg-[color-mix(in_srgb,var(--public-surface)_82%,transparent)] [main[data-tema=cakrawala]_&]:backdrop-blur-[14px] [main[data-tema=cakrawala]_&]:border-b-[color-mix(in_srgb,var(--public-text)_9%,transparent)] [main[data-tema=cakrawala]_&]:shadow-[0_12px_32px_-24px_rgb(16_24_40/0.12)]";
-const CK_NAV_TAUTAN =
-  "[main[data-tema=cakrawala]_&]:rounded-full [main[data-tema=cakrawala]_&]:hover:bg-[color-mix(in_srgb,var(--public-accent)_8%,transparent)] [main[data-tema=cakrawala]_&]:hover:text-(--public-accent)";
-const CK_MASUK =
-  "[main[data-tema=cakrawala]_&]:min-w-[104px] [main[data-tema=cakrawala]_&]:justify-center [main[data-tema=cakrawala]_&]:rounded-full [main[data-tema=cakrawala]_&]:bg-[color-mix(in_srgb,var(--public-accent,#0b7a5f)_25%,#063d31)] [main[data-tema=cakrawala]_&]:text-white [main[data-tema=cakrawala]_&]:shadow-[0_12px_32px_-24px_rgb(16_24_40/0.2)] [main[data-tema=cakrawala]_&]:hover:brightness-[1.08]";
-
-/*
- * Wadah konten (1120px; 1180px untuk Cakrawala/Samudra mengikuti aturan
- * `[class*="container"]` di stylesheet tema lama).
- */
+/** Wadah konten shell publik. */
 const WADAH =
-  "mx-auto w-[min(1120px,calc(100%-48px))] max-[700px]:w-[calc(100%-36px)] [main[data-tema=cakrawala]_&]:w-[min(1180px,calc(100%-40px))] [main[data-tema=samudra]_&]:w-[min(1180px,calc(100%-40px))]";
+  "mx-auto w-[min(1120px,calc(100%-48px))] max-[700px]:w-[calc(100%-36px)]";
 
 export async function PublicShell({
   villageName,
@@ -93,7 +77,7 @@ export async function PublicShell({
         }`}</style>
       ) : null}
       <header
-        className={`border-b border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) ${CK_HEADER}`}
+        className="border-b border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface)"
         data-varian={tema?.layout ?? "klasik"}
       >
         <div
@@ -122,12 +106,11 @@ export async function PublicShell({
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className={CK_NAV_TAUTAN}
                 >
                   {item.label}
                 </a>
               ) : (
-                <Link key={item.href} href={item.href} className={CK_NAV_TAUTAN}>
+                <Link key={item.href} href={item.href}>
                   {item.label}
                 </Link>
               ),
@@ -136,7 +119,7 @@ export async function PublicShell({
           {tampilkanMasuk ? (
             <Link
               href="/masuk"
-              className={`rounded-[9px] bg-(--public-primary) px-[17px] py-[11px] text-[11px] font-extrabold text-white no-underline ${CK_MASUK}`}
+              className="rounded-[9px] bg-(--public-primary) px-[17px] py-[11px] text-[11px] font-extrabold text-white no-underline"
             >
               Masuk ↗
             </Link>

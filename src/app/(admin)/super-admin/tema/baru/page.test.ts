@@ -59,7 +59,7 @@ describe("SuperAdminTambahTemaPage", () => {
     state.requireSuperAdmin.mockResolvedValue({ id: "user-1" });
     state.daftarPaketTersedia.mockReturnValue([
       { slug: "arunika", version: "1.0.0" },
-      { slug: "senja", version: "1.0.0" },
+      { slug: "arunika", version: "2.0.0" },
     ]);
     const { default: Page } = await import("./page");
 
@@ -68,7 +68,7 @@ describe("SuperAdminTambahTemaPage", () => {
     expect(html).toContain("Nama tema");
     expect(html).toContain("Paket tema");
     expect(html).toContain("arunika v1.0.0");
-    expect(html).toContain("senja v1.0.0");
+    expect(html).toContain("arunika v2.0.0");
     expect(html).toContain("Warna utama");
     expect(html).toContain("Simpan sebagai draf");
     // Opsi dropdown memakai warna eksplisit agar tidak hitam (warna default browser).

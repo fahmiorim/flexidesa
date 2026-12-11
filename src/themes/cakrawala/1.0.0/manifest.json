@@ -1,7 +1,0 @@
-{
-  "slug": "cakrawala",
-  "version": "1.0.0",
-  "kompatibilitas": "Cakrawala V2: emerald-teal, editorial modern, panorama desa, layanan cepat, statistik, berita, profil, potensi, galeri, dan footer responsif",
-  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
-  "preview": "/themes/cakrawala/preview.svg"
-}

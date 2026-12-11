@@ -125,13 +125,13 @@ describe("bentukOpsiTemaAktif", () => {
   });
 
   it("memakai token bawaan bila JSON token rusak", () => {
-    const hasil = JSON.parse(bentukOpsiTemaAktif("senja", "{bukan-json"));
-    expect(hasil.templateSlug).toBe("senja");
+    const hasil = JSON.parse(bentukOpsiTemaAktif("arunika", "{bukan-json"));
+    expect(hasil.templateSlug).toBe("arunika");
     expect(hasil.templateTokens).toEqual(TOKEN_TEMPLATE_BAWAAN);
   });
 
   it("memakai token bawaan bila token tidak lengkap", () => {
-    const hasil = JSON.parse(bentukOpsiTemaAktif("senja", JSON.stringify({ primary: "#c2410c" })));
+    const hasil = JSON.parse(bentukOpsiTemaAktif("arunika", JSON.stringify({ primary: "#c2410c" })));
     expect(hasil.templateTokens).toEqual(TOKEN_TEMPLATE_BAWAAN);
   });
 });

@@ -156,7 +156,7 @@ const lifecycleAktif = {
 
 const templateTerbit = [
   { id: 1, slug: "arunika", name: "Arunika", version: "1.0.0", status: "published" },
-  { id: 2, slug: "senja", name: "Senja", version: "1.0.0", status: "published" },
+  { id: 2, slug: "arunika", name: "Arunika", version: "2.0.0", status: "published" },
   { id: 3, slug: "draf-tema", name: "Draf Tema", version: "0.1.0", status: "draft" },
 ];
 
@@ -203,7 +203,7 @@ describe("SuperAdminDetailDesaPage", () => {
     expect(html).toContain("Ubah kuota");
     expect(html).toContain("Ubah profil");
     expect(html).toContain("Ganti tema");
-    expect(html).toContain("Senja (v1.0.0)");
+    expect(html).toContain("Arunika (v2.0.0)");
     expect(html).not.toContain("Draf Tema");
     expect(html).toContain("Reset akses admin");
     expect(html).toContain("Masuk sebagai admin desa");

@@ -57,8 +57,8 @@ const VILLAGE_ID = 7;
 function temaAktif(templateOptions: Record<string, unknown>) {
   return {
     id: 1,
-    slug: "cakrawala",
-    nama: "Cakrawala",
+    slug: "arunika",
+    nama: "Arunika",
     versi: "1.0.0",
     opsi: JSON.stringify({ templateOptions }),
   };
