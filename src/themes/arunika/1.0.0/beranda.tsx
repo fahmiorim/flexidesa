@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { FotoTema } from "@/app/foto-tema";
-
 import type { ThemeBerandaData } from "../../types";
 
 /**
@@ -10,18 +8,20 @@ import type { ThemeBerandaData } from "../../types";
  *
  * Arah Arunika (modern profesional): kartu putih bersih, bayangan lembut,
  * garis rambut, grid simetris, whitespace lega, primer ungu + aksen amber.
- * Susunan: layanan, berita (+ pengumuman bila ada), sambutan, profil,
- * galeri, strip statistik. Kartu berita utama memakai rasio 4:3 dengan
+ * Susunan (selaras Lumbung & Balai): layanan, kabar desa (berita +
+ * pengumuman + agenda bila ada), data & transparansi (statistik, APBDes,
+ * IDM), sambutan, profil, galeri. Kartu berita utama memakai rasio 4:3 dengan
  * judul samping dipotong dua baris.
  *
  * Model konten tiga lapis: Lapis 1 (identitas, sambutan, profil, struktur,
- * info layanan, kontak, tautan) selalu tampil; Lapis 2 (berita, pengumuman)
- * hanya tampil bila ada isi — seksinya hilang sepenuhnya bila kosong;
+ * info layanan, kontak, tautan) selalu tampil; Lapis 2 (berita, pengumuman,
+ * agenda) hanya tampil bila ada isi — seksinya hilang sepenuhnya bila kosong;
  * foto memakai aset ilustrasi pemandangan universal bila foto asli tidak
  * ada; Galeri selalu tampil dan memakai placeholder foto-belum-tersedia
- * bila tidak ada foto; strip statistik selalu tampil dan metrik yang
- * belum terisi tampil sebagai 0 (IDM tetap tersembunyi bila skor null,
- * karena itu skor bukan hitungan). Lapis 3 CTA surat adaptif — tombol
+ * bila tidak ada foto; blok Data & Transparansi selalu tampil: metrik
+ * yang belum terisi tampil sebagai 0, kartu APBDes menampilkan ringkasan
+ * tahun terakhir bila ada (bila tidak, ajakan ke halaman transparansi),
+ * dan IDM tersembunyi bila skor null karena skor bukan hitungan. Lapis 3 CTA surat adaptif — tombol
  * online hanya bila desa melayani surat mandiri, bila tidak kartu besar
  * surat menjadi kartu info layanan surat (jenis, syarat lampiran, jam
  * layanan). Semua angka, judul, tanggal, dan tautan berasal dari
@@ -83,6 +83,23 @@ function angka(nilai: number): string {
   return new Intl.NumberFormat("id-ID").format(nilai);
 }
 
+function rupiahRingkas(nilai: number): string {
+  if (nilai >= 1e9)
+    return `Rp ${(nilai / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 2 })} M`;
+  if (nilai >= 1e6)
+    return `Rp ${(nilai / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt`;
+  return `Rp ${angka(Math.round(nilai))}`;
+}
+
+function bagianTanggal(iso: string): { hari: string; bulan: string } {
+  const tanggal = new Date(`${iso.slice(0, 10)}T00:00:00`);
+  if (Number.isNaN(tanggal.getTime())) return { hari: "–", bulan: "" };
+  return {
+    hari: String(tanggal.getDate()),
+    bulan: new Intl.DateTimeFormat("id-ID", { month: "short" }).format(tanggal),
+  };
+}
+
 function IkonStatistik({ d }: { d: string }) {
   return (
     <svg
@@ -101,7 +118,6 @@ function IkonStatistik({ d }: { d: string }) {
 }
 
 export function BerandaArunika({
-  villageId,
   villageName,
   layananSurat,
   statistik,
@@ -111,6 +127,8 @@ export function BerandaArunika({
   sambutan,
   profil,
   galeri,
+  agenda = [],
+  apbdes = null,
 }: ThemeBerandaData) {
   const utama = berita[0] ?? null;
   const lain = berita.slice(1, 6);
@@ -121,6 +139,14 @@ export function BerandaArunika({
   const adaIdm = idm.skor !== null;
   const adaBerita = berita.length > 0;
   const adaPengumuman = pengumuman.length > 0;
+  const agendaTampil = agenda.slice(0, 3);
+  const adaAgenda = agendaTampil.length > 0;
+  const adaSamping = adaPengumuman || adaAgenda;
+  const adaApbdes = apbdes !== null && (apbdes.pendapatan > 0 || apbdes.belanja > 0);
+  const persenRealisasi =
+    adaApbdes && apbdes.belanja > 0
+      ? Math.min(100, Math.round((apbdes.realisasiBelanja / apbdes.belanja) * 100))
+      : 0;
   const adaGaleri = galeri.foto.length > 0 && galeri.albumSlug !== null;
   const namaSambutan = sambutan.nama ?? "Kepala Desa";
   const metrik = [
@@ -130,19 +156,19 @@ export function BerandaArunika({
       ikon: "M16 11a3 3 0 100-6 3 3 0 000 6zM2 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 100-6M17 14c2.5.5 4 2 4 4.5",
     },
     {
-      label: "Dusun",
-      nilai: angka(statistik.dusun),
-      ikon: "M3 11l9-7 9 7M5 10v10h14V10",
+      label: "Kepala Keluarga",
+      nilai: angka(statistik.keluarga),
+      ikon: "M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6",
     },
     {
-      label: "Luas Wilayah",
-      nilai: "0 km²",
+      label: "Dusun",
+      nilai: angka(statistik.dusun),
       ikon: "M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z",
     },
     {
-      label: "Potensi Unggulan",
-      nilai: "0",
-      ikon: "M5 19C5 9 12 4 20 4c0 8-5 15-15 15zM5 19c3-5 7-8 11-9",
+      label: "Warga Terdata",
+      nilai: angka(statistik.wargaTerdata),
+      ikon: "M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9",
     },
   ];
 
@@ -242,11 +268,11 @@ export function BerandaArunika({
       </section>
 
       {/* Berita + pengumuman (keduanya hilang bila kosong). */}
-      {adaBerita || adaPengumuman ? (
+      {adaBerita || adaSamping ? (
         <section
           className={
-            adaBerita && adaPengumuman
-              ? "grid grid-cols-[1.65fr_1fr] items-start gap-4 max-[900px]:grid-cols-1"
+            adaBerita && adaSamping
+              ? "grid grid-cols-[1.65fr_1fr] items-stretch gap-4 max-[900px]:grid-cols-1"
               : "grid grid-cols-1 gap-4"
           }
           aria-labelledby="arunika-berita"
@@ -267,7 +293,7 @@ export function BerandaArunika({
               <div className="mt-4 grid grid-cols-[1.1fr_0.9fr] gap-3 max-[620px]:grid-cols-1">
                 <Link
                   href={`/berita/${encodeURIComponent(utama.slug)}`}
-                  className="relative flex aspect-[4/3] min-h-[260px] flex-col justify-end overflow-hidden rounded-[16px] bg-[linear-gradient(140deg,color-mix(in_srgb,var(--public-primary)_35%,var(--public-surface)),color-mix(in_srgb,var(--public-primary)_55%,black))]"
+                  className="relative flex aspect-[4/3] min-h-[260px] flex-col max-[620px]:min-h-0 justify-end overflow-hidden rounded-[16px] bg-[linear-gradient(140deg,color-mix(in_srgb,var(--public-primary)_35%,var(--public-surface)),color-mix(in_srgb,var(--public-primary)_55%,black))]"
                 >
                   <Image
                     src={utama.gambarUrl ?? GAMBAR_UNIVERSAL}
@@ -319,38 +345,195 @@ export function BerandaArunika({
               </div>
             </article>
           ) : null}
-          {adaPengumuman ? (
-            <article className={KARTU} aria-labelledby="arunika-pengumuman">
-              <div className="flex items-center justify-between gap-2.5">
-                <div>
-                  <p className={EYEBROW}>Resmi</p>
-                  <h2 id="arunika-pengumuman" className={JUDUL_SEKSI}>
-                    Pengumuman
-                  </h2>
-                </div>
-                <Link href="/pengumuman" className={TAUTAN_KEPALA}>
-                  Lihat Semua →
-                </Link>
-              </div>
-              <ul className="m-0 mt-2 grid list-none gap-0 p-0">
-                {pengumuman.slice(0, 5).map((item) => (
-                  <li
-                    key={item.id}
-                    className="border-b border-b-[color-mix(in_srgb,var(--public-text)_12%,transparent)] py-3 last:border-b-0"
-                  >
-                    <Link href={item.href} className="grid gap-1">
-                      <small className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-(--public-primary)">
-                        {item.keterangan ?? "Pengumuman resmi"}
-                      </small>
-                      <strong className="text-[13px] leading-[1.4]">{item.nama}</strong>
+          {adaSamping ? (
+            <div className="flex min-w-0 flex-col gap-4">
+              {adaPengumuman ? (
+                <article className={KARTU} aria-labelledby="arunika-pengumuman">
+                  <div className="flex items-center justify-between gap-2.5">
+                    <div>
+                      <p className={EYEBROW}>Resmi</p>
+                      <h2 id="arunika-pengumuman" className={JUDUL_SEKSI}>
+                        Pengumuman
+                      </h2>
+                    </div>
+                    <Link href="/pengumuman" className={TAUTAN_KEPALA}>
+                      Lihat Semua →
                     </Link>
-                  </li>
-                ))}
-              </ul>
-            </article>
+                  </div>
+                  <ul className="m-0 mt-2 grid list-none gap-0 p-0">
+                    {pengumuman.slice(0, adaAgenda ? 3 : 5).map((item) => (
+                      <li
+                        key={item.id}
+                        className="border-b border-b-[color-mix(in_srgb,var(--public-text)_12%,transparent)] py-3 last:border-b-0"
+                      >
+                        <Link href={item.href} className="grid gap-1">
+                          <small className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-(--public-primary)">
+                            {item.keterangan ?? "Pengumuman resmi"}
+                          </small>
+                          <strong className="text-[13px] leading-[1.4]">{item.nama}</strong>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ) : null}
+              {adaAgenda ? (
+                <article className={KARTU} aria-labelledby="arunika-agenda">
+                  <div className="flex items-center justify-between gap-2.5">
+                    <div>
+                      <p className={EYEBROW}>Kegiatan</p>
+                      <h2 id="arunika-agenda" className={JUDUL_SEKSI}>
+                        Agenda Desa
+                      </h2>
+                    </div>
+                    <Link href="/agenda" className={TAUTAN_KEPALA}>
+                      Semua Agenda →
+                    </Link>
+                  </div>
+                  <ul className="m-0 mt-3 grid list-none gap-2.5 p-0">
+                    {agendaTampil.map((item) => {
+                      const tgl = bagianTanggal(item.tanggal);
+                      const keterangan = [item.jam, item.lokasi].filter(Boolean).join(" · ");
+                      return (
+                        <li key={item.id}>
+                          <Link
+                            href={`/agenda/${item.id}`}
+                            className="flex items-center gap-3 rounded-[12px] p-1.5 transition-colors hover:bg-[color-mix(in_srgb,var(--public-primary)_6%,transparent)]"
+                          >
+                            <span className="grid h-12 w-12 shrink-0 place-content-center rounded-[12px] bg-[color-mix(in_srgb,var(--public-primary)_12%,var(--public-surface))] text-center text-(--public-primary)">
+                              <strong className="text-[17px] leading-none font-black">
+                                {tgl.hari}
+                              </strong>
+                              <small className="text-[10px] font-extrabold uppercase">
+                                {tgl.bulan}
+                              </small>
+                            </span>
+                            <span className="grid min-w-0 gap-0.5">
+                              <strong className="text-[13px] leading-[1.35] line-clamp-2">
+                                {item.judul}
+                              </strong>
+                              {keterangan ? (
+                                <small className="truncate text-[11px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                                  {keterangan}
+                                </small>
+                              ) : null}
+                            </span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </article>
+              ) : null}
+            </div>
           ) : null}
         </section>
       ) : null}
+
+      {/* Data & Transparansi (selalu tampil): statistik, APBDes, IDM. */}
+      <section className={KARTU} aria-labelledby="arunika-data">
+        <div className="flex flex-wrap items-end justify-between gap-2.5">
+          <div>
+            <p className={EYEBROW}>Data &amp; Transparansi</p>
+            <h2 id="arunika-data" className={JUDUL_SEKSI}>
+              Desa dalam Angka
+            </h2>
+          </div>
+          <Link href="/statistik" className={TAUTAN_KEPALA}>
+            Lihat Statistik →
+          </Link>
+        </div>
+        <div className="mt-4 grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-4 max-[900px]:grid-cols-1">
+          <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0">
+            {metrik.map((item) => (
+              <li
+                key={item.label}
+                className="flex items-center gap-3 rounded-[16px] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] p-4 max-[620px]:flex-col max-[620px]:items-start max-[620px]:gap-2"
+              >
+                <span
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-primary)_14%,var(--public-surface))] text-(--public-primary)"
+                  aria-hidden="true"
+                >
+                  <IkonStatistik d={item.ikon} />
+                </span>
+                <span className="grid min-w-0 gap-1">
+                  <strong className="text-[22px] font-black leading-none">{item.nilai}</strong>
+                  <small className="text-[12px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                    {item.label}
+                  </small>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="flex min-w-0 flex-col gap-3">
+            <div className="rounded-[20px] bg-[linear-gradient(135deg,var(--public-secondary)_0%,var(--public-primary)_75%)] p-5 text-white shadow-[0_6px_20px_rgba(0,0,0,0.08)]">
+              <p className="m-0 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white/80">
+                {adaApbdes ? `APBDes ${apbdes.tahun}` : "APBDes"}
+              </p>
+              {adaApbdes ? (
+                <>
+                  <dl className="m-0 mt-2 grid grid-cols-2 gap-3">
+                    <div>
+                      <dt className="text-[12px] text-white/75">Pendapatan</dt>
+                      <dd className="m-0 text-[22px] font-black leading-tight">
+                        {rupiahRingkas(apbdes.pendapatan)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[12px] text-white/75">Belanja</dt>
+                      <dd className="m-0 text-[22px] font-black leading-tight">
+                        {rupiahRingkas(apbdes.belanja)}
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="mt-3">
+                    <div className="flex justify-between text-[12px] text-white/85">
+                      <span>Realisasi belanja</span>
+                      <span>{persenRealisasi}%</span>
+                    </div>
+                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/20">
+                      <div
+                        className="h-full rounded-full bg-(--public-accent)"
+                        style={{ width: `${persenRealisasi}%` }}
+                      />
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <p className="m-0 mt-2 text-[13px] leading-[1.6] text-white/85">
+                  Rincian anggaran pendapatan dan belanja desa dapat dilihat di halaman
+                  transparansi.
+                </p>
+              )}
+              <Link
+                href="/transparansi/apbdes"
+                className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-(--public-accent) px-4 py-2 text-[13px] font-bold text-black/85 no-underline transition duration-150 hover:-translate-y-px"
+              >
+                Transparansi Anggaran <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            {adaIdm ? (
+              <Link
+                href="/desa/status-des"
+                className="flex items-center gap-3 rounded-[16px] border border-[color-mix(in_srgb,var(--public-primary)_35%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_6%,var(--public-surface))] p-4"
+              >
+                <span className="grid h-12 min-w-14 shrink-0 place-items-center rounded-[12px] bg-(--public-surface) px-2 text-[16px] font-black text-(--public-primary)">
+                  {idm.skor}
+                </span>
+                <span className="grid min-w-0 gap-0.5">
+                  <strong className="text-[14px]">
+                    Skor IDM {idm.tahun}
+                    {idm.status ? ` · ${idm.status}` : ""}
+                  </strong>
+                  <small className="text-[12px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
+                    Indeks Desa Membangun — lihat rincian dimensi →
+                  </small>
+                </span>
+              </Link>
+            ) : null}
+          </div>
+        </div>
+      </section>
 
       {/* Sambutan kepala desa (Lapis 1): selalu tampil — page.tsx memberi
           sapaan generik bila profil desa belum menulis sambutan, jadi teks
@@ -484,60 +667,11 @@ export function BerandaArunika({
           </div>
         ) : (
           <div className="mt-4 grid min-h-[180px] place-items-center rounded-[12px] border border-dashed border-[color-mix(in_srgb,var(--public-text)_20%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_6%,var(--public-surface))]">
-            <FotoTema
-              villageId={villageId}
-              opsi={{}}
-              alt="Foto tidak tersedia"
-              width={360}
-              height={200}
-              fallback={
-                <span className="px-4 text-center text-[12px] font-black tracking-[0.15em] text-[color-mix(in_srgb,var(--public-text)_55%,transparent)]">
-                  FOTO TIDAK TERSEDIA
-                </span>
-              }
-            />
+            <span className="px-4 text-center text-[12px] font-black tracking-[0.15em] text-[color-mix(in_srgb,var(--public-text)_55%,transparent)]">
+              FOTO TIDAK TERSEDIA
+            </span>
           </div>
         )}
-      </section>
-
-      {/* Strip statistik (selalu tampil; metrik yang belum terisi tampil 0). */}
-      <section aria-labelledby="arunika-statistik-strip">
-        <h2 id="arunika-statistik-strip" className="sr-only">
-          Statistik Desa
-        </h2>
-        <div className="grid grid-cols-4 gap-4 rounded-[16px] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] px-5 py-5 max-[900px]:grid-cols-2">
-          {metrik.map((item) => (
-            <div key={item.label} className="flex items-center gap-3">
-              <span
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-primary)_12%,var(--public-surface))] text-(--public-primary)"
-                aria-hidden="true"
-              >
-                <IkonStatistik d={item.ikon} />
-              </span>
-              <span className="grid gap-0.5">
-                <strong className="text-[20px] font-black leading-none">{item.nilai}</strong>
-                <small className="text-[12px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-                  {item.label}
-                </small>
-              </span>
-            </div>
-          ))}
-        </div>
-        {adaIdm ? (
-          <Link
-            href="/desa/status-des"
-            className="mt-3 flex flex-wrap items-center gap-2 rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_35%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))] px-4 py-3 text-[13px]"
-          >
-            <strong className="text-[18px] font-black text-(--public-primary)">{idm.skor}</strong>
-            <span className="font-bold">
-              Skor IDM {idm.tahun}
-              {idm.status ? ` · ${idm.status}` : ""}
-            </span>
-            <span className="text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
-              Indeks Desa Membangun — lihat rincian dimensi →
-            </span>
-          </Link>
-        ) : null}
       </section>
     </div>
   );

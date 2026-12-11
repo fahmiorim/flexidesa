@@ -12,10 +12,8 @@
  * 1. `website_templates` id esensi: slug -> `arunika`, name -> `Arunika`,
  *    description + tokens -> token Arunika (ungu/lavender).
  * 2. `website_template_versions` milik template itu: tokens -> token Arunika.
- * 3. `theme` semua baris slug `esensi`: slug -> `arunika`, nama -> `Arunika`,
- *    dan `opsi` diisi `{templateSlug, templateTokens}` (di-merge dengan opsi
- *    yang sudah ada, bila ada) — persis seperti yang dilakukan alur ganti
- *    tema di konsol, supaya desa langsung dirender dengan palet Arunika.
+ * 3. `theme` semua baris slug `esensi`: slug -> `arunika`, nama -> `Arunika`.
+ *    Token tampilan dibaca dari katalog saat render (tidak ada opsi per desa).
  *
  * Idempotent: bila tidak ada baris `esensi` di katalog, tidak melakukan apa
  * pun. Berhenti dengan error bila `arunika` sudah ada di katalog (jangan
@@ -82,7 +80,7 @@ try {
   }
 
   const [temaEsensi] = await conn.query(
-    "SELECT id, village_id, slug, nama, aktif, opsi FROM theme WHERE slug = ?",
+    "SELECT id, village_id, slug, nama, aktif FROM theme WHERE slug = ?",
     ["esensi"],
   );
 
@@ -100,22 +98,9 @@ try {
     ]);
 
     for (const row of temaEsensi) {
-      let root = {};
-      try {
-        const parsed = JSON.parse(row.opsi ?? "{}");
-        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) root = parsed;
-      } catch {
-        root = {};
-      }
-      const opsi = JSON.stringify({
-        ...root,
-        templateSlug: "arunika",
-        templateTokens: tokensArunika,
-      });
-      await conn.query(`UPDATE theme SET slug = ?, nama = ?, opsi = ? WHERE id = ? AND slug = ?`, [
+      await conn.query(`UPDATE theme SET slug = ?, nama = ? WHERE id = ? AND slug = ?`, [
         "arunika",
         "Arunika",
-        opsi,
         row.id,
         "esensi",
       ]);

@@ -1,5 +1,7 @@
 import "server-only";
 
+import { z } from "zod";
+
 import { requireSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
 import {
   bandingkanVersi,
@@ -17,10 +19,9 @@ import {
   listPenggunaanTemplateWebsite,
   listTemplateWebsite,
   listVersiTemplateWebsite,
-  opsiTemaTenant,
-  opsiTemaTenantUntukSlug,
   setStatusTemplateWebsite,
   slugTemplateDipakai,
+  temaAktifTenant,
   terapkanTemplateKeDesaRepo,
   ubahTemplateWebsite,
   type DesaUntukTemplateRow,
@@ -31,8 +32,7 @@ import {
 import { recordAuditEvent } from "@/features/pengaturan/audit/application/audit-use-cases";
 import { AUDIT_EVENTS } from "@/features/pengaturan/audit/domain/audit";
 import { conflict, notFound } from "@/lib/errors";
-import { migrasiOpsiUntukTema } from "@/themes/migrasi";
-import { resolveTema, slugTerdaftar } from "@/themes/registry";
+import { daftarPaketTersedia, resolveTema, slugTerdaftar } from "@/themes/registry";
 
 /**
  * Katalog tema website platform.
@@ -42,20 +42,6 @@ import { resolveTema, slugTerdaftar } from "@/themes/registry";
  * tampilan tervalidasi. Distribusi versi dibatasi pada tenant yang benar-benar
  * memakai slug template tersebut.
  */
-
-/** Subtree `templateOptions` dari JSON `theme.opsi` tenant. */
-function opsiTersimpan(raw: string | null | undefined): Record<string, unknown> | null {
-  try {
-    const root: unknown = JSON.parse(raw ?? "{}");
-    if (!root || typeof root !== "object" || Array.isArray(root)) return null;
-    const opsi = (root as Record<string, unknown>).templateOptions;
-    return opsi && typeof opsi === "object" && !Array.isArray(opsi)
-      ? (opsi as Record<string, unknown>)
-      : null;
-  } catch {
-    return null;
-  }
-}
 
 interface DetailTemplateWebsite {
   template: TemplateWebsiteRow;
@@ -114,6 +100,107 @@ export async function buatTemplateWebsiteBaru(input: unknown): Promise<{ id: num
   });
 
   return hasil;
+}
+
+/** Paket berkode yang slug-nya belum ada di katalog `website_templates`. */
+export interface PaketSiapKatalog {
+  paket: string;
+  slug: string;
+  version: string;
+  nama: string;
+  deskripsi: string;
+  preview: string | null;
+  /** false bila manifest tidak membawa isian katalog; tambahkan lewat form manual. */
+  lengkap: boolean;
+}
+
+export async function daftarPaketSiapKatalog(): Promise<PaketSiapKatalog[]> {
+  await requireSuperAdmin();
+  const katalog = await listTemplateWebsite();
+  const slugKatalog = new Set(katalog.map((item) => item.slug));
+  return daftarPaketTersedia()
+    .filter((item) => !slugKatalog.has(item.slug))
+    .map((item) => ({
+      paket: `${item.slug}@${item.version}`,
+      slug: item.slug,
+      version: item.version,
+      nama: item.katalog?.nama ?? item.slug,
+      deskripsi: item.katalog?.deskripsi ?? "",
+      preview: item.preview,
+      lengkap: websiteTemplateInputSchema.safeParse(isianDariManifest(item)).success,
+    }));
+}
+
+function isianDariManifest(item: ReturnType<typeof daftarPaketTersedia>[number]) {
+  return {
+    name: item.katalog?.nama,
+    slug: item.slug,
+    category: item.katalog?.kategori,
+    description: item.katalog?.deskripsi,
+    version: item.version,
+    tags: item.katalog?.tags ?? [],
+    tokens: item.katalog?.tokens,
+  };
+}
+
+const tambahPaketSchema = z.object({
+  paket: z
+    .string()
+    .trim()
+    .regex(/^[a-z0-9-]+@\d+\.\d+\.\d+$/, "Paket tema tidak valid."),
+  terbitkan: z.boolean().default(false),
+});
+
+/**
+ * Tambahkan paket berkode ke katalog dari isian katalog di manifest-nya,
+ * opsional langsung diterbitkan. Menggantikan skrip `tambah-template-*.mjs`
+ * di server: slug/versi tetap harus ada di registry statis, dan isian
+ * divalidasi schema katalog yang sama dengan form manual.
+ */
+export async function tambahkanPaketKeKatalog(
+  input: unknown,
+): Promise<{ id: number; status: StatusTemplate }> {
+  const user = await requireSuperAdmin();
+  const { paket, terbitkan } = tambahPaketSchema.parse(input);
+  const item = daftarPaketTersedia().find((p) => `${p.slug}@${p.version}` === paket);
+  if (!item || !resolveTema(item.slug, item.version)) {
+    throw conflict("Paket tema tidak ada di registry aplikasi.");
+  }
+  if (!item.katalog) {
+    throw conflict("Manifest paket belum memuat isian katalog; tambahkan lewat form manual.");
+  }
+  const isian = websiteTemplateInputSchema.safeParse(isianDariManifest(item));
+  if (!isian.success) {
+    throw conflict(
+      "Isian katalog di manifest paket tidak valid; perbaiki manifest atau pakai form manual.",
+    );
+  }
+  if (await slugTemplateDipakai(item.slug)) {
+    throw conflict("Tema ini sudah ada di katalog.");
+  }
+
+  const hasil = await buatTemplateWebsite({ ...isian.data, createdBy: user.id });
+  await recordAuditEvent({
+    villageId: null,
+    actorId: user.id,
+    event: AUDIT_EVENTS.websiteTemplateCreate,
+    resource: "website_templates",
+    resourceId: String(hasil.id),
+    details: { slug: item.slug, version: item.version, sumber: "manifest" },
+  });
+
+  if (!terbitkan) return { id: hasil.id, status: "draft" };
+
+  await setStatusTemplateWebsite(hasil.id, "published");
+  await recordAuditEvent({
+    villageId: null,
+    actorId: user.id,
+    event: AUDIT_EVENTS.websiteTemplateStatus,
+    resource: "website_templates",
+    resourceId: String(hasil.id),
+    details: { slug: item.slug, status: "published" },
+  });
+  return { id: hasil.id, status: "published" };
 }
 
 export async function ubahTemplateWebsiteData(input: unknown): Promise<{ versiBaru: boolean }> {
@@ -206,37 +293,14 @@ export async function gantiTemplateDesa(input: {
     throw notFound("Desa tidak ditemukan.");
   }
 
-  // Opsi tenant lama dimigrasikan ke schema paket tujuan agar ganti template
-  // dari Super Admin tidak menghapus opsi yang masih berlaku.
-  const [sebelum] = await opsiTemaTenant([villageId]);
-  const temaTujuanTersimpan = await opsiTemaTenantUntukSlug(villageId, template.slug);
-  // Jika tema tujuan pernah dipakai, migrasikan preferensinya sendiri. Jika
-  // belum, gunakan opsi tema aktif sebagai sumber migrasi lintas paket.
-  const sumberOpsi = temaTujuanTersimpan ?? sebelum;
-  const opsiLama = opsiTersimpan(sumberOpsi?.opsi) ?? {};
-  // Warna dasar hanya dibuang saat opsi yang dimigrasikan berasal dari tema
-  // aktif berbeda; preferensi warna tema tujuan harus tetap dipertahankan.
-  if (!temaTujuanTersimpan && sebelum && sebelum.slug !== template.slug) {
-    delete opsiLama.warna_dasar;
-  }
-  const migrasi = migrasiOpsiUntukTema(template.slug, template.version, opsiLama);
-  if (!migrasi) {
+  if (!resolveTema(template.slug, template.version)) {
     throw conflict("Template ini belum memiliki paket tema berkode di registry aplikasi.");
   }
-  // Nilai yang tidak dikenal schema tujuan tetap disimpan agar tidak hilang
-  // diam-diam; renderer mengabaikannya, dan admin dapat memeriksanya kembali
-  // bila tema lama dipulihkan. Peringatan dicatat pada audit.
-  const opsiFinal = { ...opsiLama, ...migrasi.opsi };
+  const [sebelum] = await temaAktifTenant([villageId]);
 
   await terapkanTemplateKeDesaRepo(
     villageId,
-    {
-      slug: template.slug,
-      nama: template.name,
-      versi: template.version,
-      tokens: template.tokens,
-    },
-    opsiFinal,
+    { slug: template.slug, nama: template.name, versi: template.version },
     sebelum?.id ?? null,
   );
 
@@ -250,7 +314,6 @@ export async function gantiTemplateDesa(input: {
       slug: template.slug,
       version: template.version,
       aksi: "ganti-tenant",
-      opsiTidakDipetakan: migrasi.peringatan.length,
     },
   });
 
@@ -276,20 +339,10 @@ export async function distribusikanVersiTemplateWebsite(
     throw conflict("Tidak ada tenant terpilih yang memakai template ini.");
   }
 
-  // Distribusi versi juga memigrasikan opsi tenant ke schema versi baru.
-  // Nilai yang tidak dikenal schema baru dipertahankan agar tidak hilang.
-  const opsiBaru = new Map<number, Record<string, unknown>>();
-  const opsiAsal = new Map<number, string | null>();
-  for (const row of await opsiTemaTenant(target)) {
-    opsiAsal.set(row.villageId, row.opsi);
-    const lama = opsiTersimpan(row.opsi) ?? {};
-    const migrasi = migrasiOpsiUntukTema(template.slug, template.version, lama);
-    if (!migrasi) {
-      throw conflict("Versi paket tema tidak tersedia di registry aplikasi.");
-    }
-    opsiBaru.set(row.villageId, { ...lama, ...migrasi.opsi });
+  if (!resolveTema(template.slug, template.version)) {
+    throw conflict("Versi paket tema tidak tersedia di registry aplikasi.");
   }
-  const jumlah = await distribusikanVersiTemplate(template, target, opsiBaru, opsiAsal);
+  const jumlah = await distribusikanVersiTemplate(template, target);
 
   await recordAuditEvent({
     villageId: null,

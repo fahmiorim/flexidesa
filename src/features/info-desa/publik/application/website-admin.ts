@@ -34,7 +34,7 @@ import {
 } from "@/features/info-desa/publik/infrastructure/halaman-admin-repository";
 import {
   ambilTemaAktif,
-  ambilTemaAktifDenganOpsi,
+  ambilTemaAktifDenganToken,
   barisKunjunganSejak,
   totalKunjungan,
   totalKunjunganSejak,
@@ -143,7 +143,7 @@ export async function getWebsiteSettingsData() {
   const { villageId } = await tenantWebsite(MODUL_WEBSITE_PENGATURAN);
   const [identitas, selectedTheme] = await Promise.all([
     getIdentitasDesa(villageId),
-    ambilTemaAktifDenganOpsi(villageId),
+    ambilTemaAktifDenganToken(villageId),
   ]);
   return { identitas, tema: selectedTheme ?? null };
 }
@@ -218,72 +218,52 @@ export async function muatMenuPublik(villageId: number): Promise<MenuPublikRingk
   return listMenuPublik(villageId);
 }
 
-/** Token tema aktif tenant untuk rendering situs publik; hanya nilai HEX/enum tervalidasi yang diteruskan ke CSS. Cache per-request agar header/footer/renderer membaca sekali. */
+/**
+ * Token tema aktif tenant untuk rendering situs publik.
+ *
+ * Token berasal dari katalog tema (bukan dari pengaturan desa); hanya nilai
+ * HEX/enum tervalidasi yang diteruskan ke CSS. Cache per-request agar
+ * header/footer/renderer membaca sekali.
+ */
 export const muatTemaPublik = cache(async function muatTemaPublik(villageId: number) {
-  const active = await ambilTemaAktifDenganOpsi(villageId);
+  const active = await ambilTemaAktifDenganToken(villageId);
   if (!active) return null;
+  let token: Record<string, unknown> = {};
   try {
-    // Tema aktif dengan opsi NULL tetap memakai token/default paket, bukan fallback tanpa tema.
-    const parsed: unknown = JSON.parse(active.opsi ?? "{}");
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
-    const root = parsed as Record<string, unknown>;
-    const raw = root.templateTokens;
-    const token =
-      raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
-    const brandingRaw = root.branding;
-    const branding =
-      brandingRaw && typeof brandingRaw === "object" && !Array.isArray(brandingRaw)
-        ? (brandingRaw as Record<string, unknown>)
-        : {};
-    const layout: "klasik" | "modern" | "ringkas" =
-      token.layout === "modern" || token.layout === "ringkas" ? token.layout : "klasik";
-    const fontHeading: "serif" | "sans" =
-      branding.font === "serif"
-        ? "serif"
-        : branding.font === "sans" || branding.font === "system"
-          ? "sans"
-          : token.fontHeading === "serif"
-            ? "serif"
-            : "sans";
-    const color = (key: string, fallback: string, brandingKey?: string) => {
-      const value =
-        brandingKey && typeof branding[brandingKey] === "string"
-          ? branding[brandingKey]
-          : token[key];
-      return typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value) ? value : fallback;
-    };
-    const teks = (key: string) =>
-      typeof token[key] === "string" ? (token[key] as string).trim() : "";
-    const templateOptions =
-      root.templateOptions &&
-      typeof root.templateOptions === "object" &&
-      !Array.isArray(root.templateOptions)
-        ? (root.templateOptions as Record<string, unknown>)
-        : null;
-    return {
-      slug: active.slug,
-      versi: active.versi,
-      templateOptions,
-      primary: color("primary", "#075cf0", "warnaUtama"),
-      secondary: color("secondary", "#0d2136"),
-      // Aksen selalu dari token tema/katalog. Pengaturan aksen branding
-      // dihapus agar warna tema tidak tertimpa nilai lama per tenant.
-      accent: color("accent", "#f59e0b"),
-      background: color("background", "#f1f6ff"),
-      surface: color("surface", "#ffffff"),
-      text: color("text", "#101b4b"),
-      judulHero: teks("judulHero"),
-      subHero: teks("subHero"),
-      taglineFooter: teks("taglineFooter"),
-      fontHeading,
-      logoTampil: typeof branding.logoTampil === "boolean" ? branding.logoTampil : true,
-      radius: token.radius === "kecil" ? "10px" : token.radius === "besar" ? "22px" : "15px",
-      style: token.style === "gelap" ? "gelap" : "terang",
-      // Varian susunan desain: menentukan komposisi header dan hero beranda.
-      layout,
-      templateName: active.nama,
-    };
+    // Tema tanpa token katalog tetap dirender dengan nilai bawaan.
+    const parsed: unknown = JSON.parse(active.tokens ?? "{}");
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      token = parsed as Record<string, unknown>;
+    }
   } catch {
-    return null;
+    token = {};
   }
+  const layout: "klasik" | "modern" | "ringkas" =
+    token.layout === "modern" || token.layout === "ringkas" ? token.layout : "klasik";
+  const fontHeading: "serif" | "sans" = token.fontHeading === "serif" ? "serif" : "sans";
+  const color = (key: string, fallback: string) => {
+    const value = token[key];
+    return typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value) ? value : fallback;
+  };
+  const teks = (key: string) =>
+    typeof token[key] === "string" ? (token[key] as string).trim() : "";
+  return {
+    slug: active.slug,
+    versi: active.versi,
+    primary: color("primary", "#075cf0"),
+    secondary: color("secondary", "#0d2136"),
+    accent: color("accent", "#f59e0b"),
+    background: color("background", "#f1f6ff"),
+    surface: color("surface", "#ffffff"),
+    text: color("text", "#101b4b"),
+    judulHero: teks("judulHero"),
+    subHero: teks("subHero"),
+    taglineFooter: teks("taglineFooter"),
+    fontHeading,
+    radius: token.radius === "kecil" ? "10px" : token.radius === "besar" ? "22px" : "15px",
+    style: token.style === "gelap" ? ("gelap" as const) : ("terang" as const),
+    // Varian susunan desain: menentukan komposisi header dan hero beranda.
+    layout,
+    templateName: active.nama,
+  };
 });

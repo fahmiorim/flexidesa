@@ -1,0 +1,28 @@
+{
+  "slug": "balai",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/balai/preview.svg",
+  "katalog": {
+    "nama": "Balai",
+    "kategori": "pemerintahan",
+    "deskripsi": "Tema formal pemerintahan: navy, emas, dan aksen merah-putih. Hero panel navy dengan foto desa berbingkai dan kartu resmi kepala desa, akses cepat layanan, kabar desa dengan agenda, serta ringkasan data dan APBDes.",
+    "tags": ["formal", "resmi", "navy", "sans"],
+    "tokens": {
+      "primary": "#163f7a",
+      "secondary": "#0b2447",
+      "accent": "#d4a72c",
+      "background": "#f3f5f9",
+      "surface": "#ffffff",
+      "text": "#14213d",
+      "fontHeading": "sans",
+      "radius": "kecil",
+      "style": "terang",
+      "layout": "klasik",
+      "judulHero": "Sistem Informasi Desa",
+      "subHero": "Media informasi dan layanan publik desa. Ajukan surat, sampaikan aspirasi, dan pantau pembangunan desa dengan mudah dan terbuka.",
+      "taglineFooter": "Situs resmi pemerintah desa: layanan, informasi, dan keterbukaan anggaran untuk seluruh warga."
+    }
+  }
+}

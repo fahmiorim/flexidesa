@@ -4,18 +4,31 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { EmptyState } from "@/components/ui/empty-state";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { Cell, HeaderCell, Row, Table, TableScroll, TBody, THead } from "@/features/multi-desa/presentation/platform-table";
-import { daftarTemplateWebsite } from "@/features/multi-desa/application/template-website-use-cases";
+import {
+  daftarPaketSiapKatalog,
+  daftarTemplateWebsite,
+} from "@/features/multi-desa/application/template-website-use-cases";
 import {
   LABEL_KATEGORI_TEMPLATE,
   LABEL_STATUS_TEMPLATE,
   type KategoriTemplate,
   type StatusTemplate,
 } from "@/features/multi-desa/domain/template-website";
+import { KartuPaketSiap } from "@/features/multi-desa/presentation/aksi-template";
+import {
+  Cell,
+  HeaderCell,
+  Row,
+  Table,
+  TableScroll,
+  TBody,
+  THead,
+} from "@/features/multi-desa/presentation/platform-table";
 import { PlatformCard, PlatformPageHeader } from "@/features/multi-desa/presentation/platform-ui";
 import { formatNumber } from "@/lib/format-tanggal";
 
 import { pastikanSuperAdmin } from "../guard";
+import { tambahPaketKatalogAction } from "./actions";
 
 export const metadata: Metadata = {
   title: "Tema",
@@ -31,7 +44,10 @@ const TONE_STATUS: Record<StatusTemplate, "success" | "warning" | "neutral"> = {
 export default async function SuperAdminTemaPage() {
   await pastikanSuperAdmin();
 
-  const templates = await daftarTemplateWebsite();
+  const [templates, paketSiap] = await Promise.all([
+    daftarTemplateWebsite(),
+    daftarPaketSiapKatalog(),
+  ]);
 
   return (
     <>
@@ -43,6 +59,19 @@ export default async function SuperAdminTemaPage() {
         }
         path="/super-admin/tema"
       />
+
+      {paketSiap.length > 0 ? (
+        <PlatformCard
+          description="Paket tema sudah ter-deploy di aplikasi tetapi belum masuk katalog. Nama, deskripsi, dan warna diambil dari paketnya."
+          title="Paket siap ditambahkan"
+        >
+          <ul className="grid gap-3">
+            {paketSiap.map((paket) => (
+              <KartuPaketSiap aksi={tambahPaketKatalogAction} key={paket.paket} paket={paket} />
+            ))}
+          </ul>
+        </PlatformCard>
+      ) : null}
 
       <PlatformCard description="Katalog tema website desa." title="Katalog tema">
         {templates.length > 0 ? (
@@ -92,7 +121,9 @@ export default async function SuperAdminTemaPage() {
                 </TBody>
               </Table>
             </TableScroll>
-            <p className="text-xs text-slate-500">Menampilkan {formatNumber(templates.length)} tema.</p>
+            <p className="text-xs text-slate-500">
+              Menampilkan {formatNumber(templates.length)} tema.
+            </p>
           </>
         ) : (
           <EmptyState
@@ -101,7 +132,7 @@ export default async function SuperAdminTemaPage() {
                 Tambah tema
               </ButtonLink>
             }
-            description="Tema didaftarkan ke katalog lewat skrip scripts/platform/tambah-template-<slug>.mjs di server, setelah paket tema dikodekan dan di-deploy. Setelah terdaftar, tema muncul di sini dan dapat diterbitkan."
+            description="Paket tema yang sudah dikodekan dan di-deploy muncul di bagian Paket siap ditambahkan. Tambahkan dari sana, lalu terbitkan agar desa dapat memilihnya."
             title="Belum ada tema"
           />
         )}

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { resolveTema } from "@/themes/registry";
 import { TemaRenderer } from "@/themes/renderer";
-import { opsiYa, validasiOpsiTenant, warnaDasarDari, type SurfaceKey } from "@/themes/types";
+import type { SurfaceKey } from "@/themes/types";
 
 import { FooterTemaPublik } from "./public-theme-footer";
 
@@ -39,8 +39,7 @@ type PublicShellProps = {
 };
 
 /** Wadah konten shell publik. */
-const WADAH =
-  "mx-auto w-[min(1120px,calc(100%-48px))] max-[700px]:w-[calc(100%-36px)]";
+const WADAH = "mx-auto w-[min(1120px,calc(100%-48px))] max-[700px]:w-[calc(100%-36px)]";
 
 export async function PublicShell({
   villageName,
@@ -59,9 +58,6 @@ export async function PublicShell({
 }: PublicShellProps) {
   const tema = typeof villageId === "number" ? await muatTemaPublik(villageId) : null;
   const definisiTema = tema ? resolveTema(tema.slug, tema.versi) : null;
-  const opsiTema = definisiTema ? validasiOpsiTenant(definisiTema.opsi, tema?.templateOptions) : {};
-  const warnaDasar = warnaDasarDari(opsiTema) ?? tema?.primary;
-  const tampilkanMasuk = opsiYa(opsiTema, "pintasan_masuk");
   return (
     <main
       className="site min-h-screen bg-(--public-background) text-(--public-text)"
@@ -70,7 +66,7 @@ export async function PublicShell({
       data-varian={tema?.layout ?? "klasik"}
     >
       {tema ? (
-        <style>{`main[class*="site"]{--public-primary:${warnaDasar};--public-secondary:${tema.secondary};--public-accent:${tema.accent};--public-background:${tema.background};--public-surface:${tema.surface};--public-text:${tema.text};--public-heading-font:${tema.fontHeading === "serif" ? "Georgia,serif" : "inherit"};--public-radius:${tema.radius}}main[class*="site"]{background-color:var(--public-background)!important;color:var(--public-text)!important}main[class*="site"] h1,main[class*="site"] h2,main[class*="site"] h3{font-family:var(--public-heading-font)}main[class*="site"] a:hover{color:var(--public-accent)}main[class*="site"] [class*="card"]{border-radius:var(--public-radius);background-color:var(--public-surface)}${
+        <style>{`main[class*="site"]{--public-primary:${tema.primary};--public-secondary:${tema.secondary};--public-accent:${tema.accent};--public-background:${tema.background};--public-surface:${tema.surface};--public-text:${tema.text};--public-heading-font:${tema.fontHeading === "serif" ? "Georgia,serif" : "inherit"};--public-radius:${tema.radius}}main[class*="site"]{background-color:var(--public-background)!important;color:var(--public-text)!important}main[class*="site"] h1,main[class*="site"] h2,main[class*="site"] h3{font-family:var(--public-heading-font)}main[class*="site"] a:hover{color:var(--public-accent)}main[class*="site"] [class*="card"]{border-radius:var(--public-radius);background-color:var(--public-surface)}${
           tema.style === "gelap"
             ? 'main[class*="site"]{background-color:var(--public-background)!important;color:var(--public-text)!important}main[class*="site"] :is(p,li,dt,dd,th,td,label,small){color:var(--public-text)!important}'
             : ""
@@ -87,9 +83,7 @@ export async function PublicShell({
             href="/"
             className="flex items-center gap-[11px] no-underline [&_img]:object-contain [&_span]:grid [&_span]:gap-1 [&_strong]:text-[15px] [&_strong]:font-extrabold [&_small]:text-[10px] [&_small]:text-[color-mix(in_srgb,var(--public-text)_58%,transparent)]"
           >
-            {showMark && tema?.logoTampil !== false ? (
-              <Image src="/images/logo.png" alt="" width={42} height={42} />
-            ) : null}
+            {showMark ? <Image src="/images/logo.png" alt="" width={42} height={42} /> : null}
             <span>
               <strong>{tema?.judulHero || villageName}</strong>
               <small>{brandLabel}</small>
@@ -101,12 +95,7 @@ export async function PublicShell({
           >
             {navigation.map((item) =>
               item.eksternal ? (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a key={item.href} href={item.href} target="_blank" rel="noreferrer">
                   {item.label}
                 </a>
               ) : (
@@ -116,14 +105,12 @@ export async function PublicShell({
               ),
             )}
           </nav>
-          {tampilkanMasuk ? (
-            <Link
-              href="/masuk"
-              className="rounded-[9px] bg-(--public-primary) px-[17px] py-[11px] text-[11px] font-extrabold text-white no-underline"
-            >
-              Masuk ↗
-            </Link>
-          ) : null}
+          <Link
+            href="/masuk"
+            className="rounded-[9px] bg-(--public-primary) px-[17px] py-[11px] text-[11px] font-extrabold text-white no-underline"
+          >
+            Masuk ↗
+          </Link>
         </div>
       </header>
 

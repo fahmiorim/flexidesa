@@ -6,7 +6,6 @@ import {
   muatTemaPublik,
 } from "@/features/info-desa/publik/application/website-admin";
 import { resolveTema } from "@/themes/registry";
-import { opsiYa, validasiOpsiTenant, warnaDasarDari, type ThemeWidgets } from "@/themes/types";
 
 import { FooterTemaPublik } from "./public-theme-footer";
 
@@ -125,11 +124,6 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
     muatMenuPublik(desa.id),
     muatTemaPublik(desa.id),
   ]);
-  const opsiTema = tema
-    ? validasiOpsiTenant(resolveTema(tema.slug, tema.versi)?.opsi ?? [], tema.templateOptions)
-    : {};
-  const pintasanMasuk = tema ? String(opsiTema.pintasan_masuk ?? "1") === "1" : true;
-  const warnaDasar = warnaDasarDari(opsiTema);
   const menuItems =
     configuredMenu.length > 0
       ? configuredMenu
@@ -219,7 +213,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
   return (
     <>
       {tema ? (
-        <style>{`main[class*="site"]{--public-primary:${warnaDasar ?? tema.primary};--public-secondary:${tema.secondary};--public-accent:${tema.accent};--public-background:${tema.background};--public-surface:${tema.surface};--public-text:${tema.text};--public-heading-font:${tema.fontHeading === "serif" ? "Georgia,serif" : "inherit"};--public-radius:${tema.radius}}main[class*="site"]{background-color:var(--public-background)!important;color:var(--public-text)!important}main[class*="site"] h1,main[class*="site"] h2,main[class*="site"] h3{font-family:var(--public-heading-font)}main[class*="site"] [class*="card"]{border-radius:var(--public-radius);background-color:var(--public-surface)}main[class*="site"] a:hover{color:var(--public-accent)}main[class*="site"] footer[class*="footer"]{background:var(--public-secondary)!important}${tema.style === "gelap" ? 'main[class*="site"]{background-color:var(--public-background)!important;color:var(--public-text)!important}main[class*="site"] h1,main[class*="site"] h2,main[class*="site"] h3{color:var(--public-text)!important}' : ""}${tema.slug === "arunika" && tema.style === "gelap" ? 'main[data-tema="arunika"] :is(p,li,dt,dd,th,td,label,small){color:var(--public-text)!important}main[data-tema="arunika"] [class*="__panel"],main[data-tema="arunika"] [class*="__card"],main[data-tema="arunika"] [class*="__Panel"],main[data-tema="arunika"] [class*="__Card"]{background:var(--public-surface)!important;border-color:color-mix(in srgb,var(--public-text) 20%,transparent)!important;color:var(--public-text)!important}main[data-tema="arunika"] [class*="__panel"] :is(p,li,small,strong),main[data-tema="arunika"] [class*="__card"] :is(p,li,small,strong){color:var(--public-text)!important}' : ""}`}</style>
+        <style>{`main[class*="site"]{--public-primary:${tema.primary};--public-secondary:${tema.secondary};--public-accent:${tema.accent};--public-background:${tema.background};--public-surface:${tema.surface};--public-text:${tema.text};--public-heading-font:${tema.fontHeading === "serif" ? "Georgia,serif" : "inherit"};--public-radius:${tema.radius}}main[class*="site"]{background-color:var(--public-background)!important;color:var(--public-text)!important}main[class*="site"] h1,main[class*="site"] h2,main[class*="site"] h3{font-family:var(--public-heading-font)}main[class*="site"] [class*="card"]{border-radius:var(--public-radius);background-color:var(--public-surface)}main[class*="site"] a:hover{color:var(--public-accent)}main[class*="site"] footer[class*="footer"]{background:var(--public-secondary)!important}${tema.style === "gelap" ? 'main[class*="site"]{background-color:var(--public-background)!important;color:var(--public-text)!important}main[class*="site"] h1,main[class*="site"] h2,main[class*="site"] h3{color:var(--public-text)!important}' : ""}${tema.slug === "arunika" && tema.style === "gelap" ? 'main[data-tema="arunika"] :is(p,li,dt,dd,th,td,label,small){color:var(--public-text)!important}main[data-tema="arunika"] [class*="__panel"],main[data-tema="arunika"] [class*="__card"],main[data-tema="arunika"] [class*="__Panel"],main[data-tema="arunika"] [class*="__Card"]{background:var(--public-surface)!important;border-color:color-mix(in srgb,var(--public-text) 20%,transparent)!important;color:var(--public-text)!important}main[data-tema="arunika"] [class*="__panel"] :is(p,li,small,strong),main[data-tema="arunika"] [class*="__card"] :is(p,li,small,strong){color:var(--public-text)!important}' : ""}`}</style>
       ) : null}
       <header
         className={headerKelas}
@@ -232,7 +226,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
             className={`flex min-w-[210px] shrink-0 items-center gap-[11px] pr-1.5 text-(--public-text) max-[980px]:min-w-0 ${FOKUS}`}
             aria-label={`Beranda ${desa.namaDesa ?? "desa"}`}
           >
-            {tema?.logoTampil === false ? null : logoUrl ? (
+            {logoUrl ? (
               <Image
                 src={logoUrl}
                 alt=""
@@ -347,26 +341,24 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
                 )}
               </nav>
             </details>
-            {pintasanMasuk ? (
-              <details className="relative">
-                <summary className={masukKelas}>
-                  ♙ <span>Masuk</span>
-                </summary>
-                <div
-                  className={kelasMenuPanel(
-                    varian,
-                    "right-0 top-[calc(100%+10px)] z-[5] min-w-[216px]",
-                  )}
-                >
-                  <Link href="/masuk" className={tautanPanelMasukKelas}>
-                    Warga
-                  </Link>
-                  <Link href="/masuk-admin" className={tautanPanelMasukKelas}>
-                    Admin Desa
-                  </Link>
-                </div>
-              </details>
-            ) : null}
+            <details className="relative">
+              <summary className={masukKelas}>
+                ♙ <span>Masuk</span>
+              </summary>
+              <div
+                className={kelasMenuPanel(
+                  varian,
+                  "right-0 top-[calc(100%+10px)] z-[5] min-w-[216px]",
+                )}
+              >
+                <Link href="/masuk" className={tautanPanelMasukKelas}>
+                  Warga
+                </Link>
+                <Link href="/masuk-admin" className={tautanPanelMasukKelas}>
+                  Admin Desa
+                </Link>
+              </div>
+            </details>
           </div>
         </div>
       </header>
@@ -377,19 +369,8 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
 export async function PublicSiteFooter({ desa, location, logoUrl }: Props) {
   const tema = await muatTemaPublik(desa.id);
   const definisi = tema ? resolveTema(tema.slug, tema.versi) : null;
-  const opsiTema = definisi ? validasiOpsiTenant(definisi.opsi, tema?.templateOptions) : {};
-  // Widget berasal dari paket tema aktif; opsi `jam`/`statistik_desa` mengatur
-  // tampil/tidaknya. Tema tanpa opsi tersebut (Arunika) tidak menampilkan widget.
-  const widgets: ThemeWidgets | null = definisi?.widgets ?? null;
-  const propsWidget = {
-    villageId: desa.id,
-    villageName: desa.namaDesa,
-    opsi: opsiTema,
-  };
-  const tampilJam = Boolean(widgets) && opsiYa(opsiTema, "jam", false);
-  const tampilStatistik = Boolean(widgets) && opsiYa(opsiTema, "statistik_desa", false);
   // Paket tema boleh menyediakan footer sendiri (seperti hero/beranda);
-  // Arunika memakai footer bersama; Cakrawala, Samudra, dan Songket menyediakan footer paket.
+  // Arunika menyediakan footer paket; tema tanpa footer memakai footer bersama.
   if (tema && definisi?.footer) {
     return (
       <FooterTemaPublik
@@ -416,9 +397,7 @@ export async function PublicSiteFooter({ desa, location, logoUrl }: Props) {
       <div className="mx-auto grid w-[min(1180px,calc(100%-40px))] grid-cols-[1.5fr_0.7fr_0.8fr_1.25fr_0.8fr] gap-7 pt-[30px] pb-[26px] max-[980px]:grid-cols-[repeat(3,minmax(0,1fr))] max-[620px]:w-[calc(100%-28px)] max-[620px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[620px]:gap-x-4 max-[620px]:gap-y-[22px] max-[620px]:py-[25px]">
         <div className="max-[620px]:col-span-full">
           <div className="flex items-center gap-2.5 [&_img]:object-contain [&_div]:grid [&_div]:leading-[1.2] [&_strong]:text-[10px] [&_strong]:font-medium [&_b]:text-sm [&_small]:mt-1 [&_small]:text-[9px] [&_small]:text-[#a9bad1]">
-            {logoUrl && tema?.logoTampil !== false ? (
-              <Image src={logoUrl} alt="" width={44} height={44} unoptimized />
-            ) : null}
+            {logoUrl ? <Image src={logoUrl} alt="" width={44} height={44} unoptimized /> : null}
             <div>
               <strong>{tema?.judulHero || "Sistem Informasi Desa"}</strong>
               <b>{desa.namaDesa ?? "Pemerintah Desa"}</b>
@@ -461,8 +440,6 @@ export async function PublicSiteFooter({ desa, location, logoUrl }: Props) {
         <span>
           © {new Date().getFullYear()} {desa.namaDesa ?? "Pemerintah Desa"}. All rights reserved.
         </span>
-        {tampilStatistik && widgets ? widgets.statistik(propsWidget) : null}
-        {tampilJam && widgets ? widgets.jam(propsWidget) : null}
         <span>Pemerintah Desa {desa.namaDesa ?? ""}　|　Transparan · Informatif · Melayani</span>
       </div>
     </footer>

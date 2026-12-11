@@ -152,19 +152,6 @@ export async function listVersiTemplateWebsite(
     .orderBy(desc(websiteTemplateVersions.createdAt), desc(websiteTemplateVersions.id));
 }
 
-/** Preferensi tema tertentu milik tenant, termasuk baris tema nonaktif. */
-export async function opsiTemaTenantUntukSlug(
-  villageId: number,
-  slug: string,
-): Promise<{ id: number; slug: string; versi: string; opsi: string | null } | null> {
-  const [row] = await db
-    .select({ id: theme.id, slug: theme.slug, versi: theme.versi, opsi: theme.opsi })
-    .from(theme)
-    .where(and(eq(theme.villageId, villageId), eq(theme.slug, slug)))
-    .limit(1);
-  return row ?? null;
-}
-
 /** Tenant yang memakai template ini sebagai tema aktif. */
 export async function listPenggunaanTemplateWebsite(
   template: Pick<TemplateWebsiteRow, "slug">,
@@ -203,46 +190,18 @@ export async function listDesaUntukTemplate(): Promise<DesaUntukTemplateRow[]> {
     .orderBy(asc(villages.name));
 }
 
-function hapusOverrideWarnaBrandingLama(options: Record<string, unknown>) {
-  const branding =
-    options.branding && typeof options.branding === "object" && !Array.isArray(options.branding)
-      ? { ...(options.branding as Record<string, unknown>) }
-      : null;
-  if (branding) {
-    // Branding warna utama lama mengalahkan token paket baru jika dibiarkan.
-    delete branding.warnaUtama;
-    options.branding = branding;
-  }
-}
-
 /**
  * Terapkan template terbit sebagai tema aktif satu desa.
  *
  * Satu-satunya sumber kebenaran tema publik adalah baris `theme` aktif per
- * `village_id`; menonaktifkan yang lama lalu mengaktifkan template baru
- * membuat situs desa langsung memakai token template tersebut.
+ * `village_id`; desa hanya menyimpan slug/nama/versi tema, sedangkan token
+ * tampilan dibaca dari katalog saat render.
  */
 export async function terapkanTemplateKeDesaRepo(
   villageId: number,
-  template: { slug: string; nama: string; versi: string; tokens: TokenTemplate },
-  templateOptions: Record<string, unknown> | undefined,
+  template: { slug: string; nama: string; versi: string },
   expectedActiveThemeId: number | null,
 ): Promise<void> {
-  const options: Record<string, unknown> = {
-    templateSlug: template.slug,
-    templateTokens: template.tokens,
-  };
-  if (templateOptions) options.templateOptions = templateOptions;
-  const bacaObjek = (value: string | null | undefined): Record<string, unknown> => {
-    try {
-      const parsed: unknown = JSON.parse(value ?? "");
-      return parsed && typeof parsed === "object" && !Array.isArray(parsed)
-        ? (parsed as Record<string, unknown>)
-        : {};
-    } catch {
-      return {};
-    }
-  };
   await db.transaction(async (tx) => {
     // Serialisasi pergantian tema per tenant. Lock baris induk desa agar dua
     // request bersamaan tidak sama-sama membaca tema aktif lama lalu
@@ -253,7 +212,7 @@ export async function terapkanTemplateKeDesaRepo(
       .where(eq(villages.id, villageId))
       .for("update");
     const [currentActive] = await tx
-      .select({ id: theme.id, slug: theme.slug, opsi: theme.opsi })
+      .select({ id: theme.id })
       .from(theme)
       .where(and(eq(theme.villageId, villageId), eq(theme.aktif, true)))
       .limit(1);
@@ -264,54 +223,22 @@ export async function terapkanTemplateKeDesaRepo(
     }
     await tx.update(theme).set({ aktif: false }).where(eq(theme.villageId, villageId));
     const [same] = await tx
-      .select({ id: theme.id, opsi: theme.opsi })
+      .select({ id: theme.id })
       .from(theme)
       .where(and(eq(theme.villageId, villageId), eq(theme.slug, template.slug)))
       .limit(1);
     if (same) {
-      // Setiap slug menyimpan opsi tenant-nya sendiri. Saat kembali ke tema
-      // yang pernah dipakai, jangan menimpa pengaturan tema tujuan dengan
-      // opsi tema yang sedang aktif.
-      const previous = bacaObjek(same.opsi);
-      const opsiTemaTersimpan =
-        previous.templateOptions &&
-        typeof previous.templateOptions === "object" &&
-        !Array.isArray(previous.templateOptions)
-          ? (previous.templateOptions as Record<string, unknown>)
-          : {};
-      const opsiMigrasi =
-        options.templateOptions &&
-        typeof options.templateOptions === "object" &&
-        !Array.isArray(options.templateOptions)
-          ? (options.templateOptions as Record<string, unknown>)
-          : {};
-      const optionsTarget = {
-        ...options,
-        // Opsi migrasi berasal dari preferensi tema tujuan (jika sudah ada),
-        // sehingga hasil migrasi/default schema harus menjadi nilai final.
-        templateOptions: { ...opsiTemaTersimpan, ...opsiMigrasi },
-      };
       await tx
         .update(theme)
-        .set({
-          nama: template.nama,
-          versi: template.versi,
-          aktif: true,
-          opsi: JSON.stringify({ ...previous, ...optionsTarget }),
-        })
+        .set({ nama: template.nama, versi: template.versi, aktif: true })
         .where(and(eq(theme.villageId, villageId), eq(theme.id, same.id)));
     } else {
-      const previous = bacaObjek(currentActive?.opsi ?? null);
-      if (currentActive && currentActive.slug !== template.slug) {
-        hapusOverrideWarnaBrandingLama(previous);
-      }
       await tx.insert(theme).values({
         villageId,
         slug: template.slug,
         nama: template.nama,
         versi: template.versi,
         aktif: true,
-        opsi: JSON.stringify({ ...previous, ...options }),
       });
     }
   });
@@ -425,10 +352,10 @@ export async function setStatusTemplateWebsite(id: number, status: StatusTemplat
   if (hasil[0].affectedRows === 0) throw notFound("Template website tidak ditemukan.");
 }
 
-/** Baris `theme.opsi` tenant terpilih; dipakai migrasi opsi saat distribusi versi. */
-export async function opsiTemaTenant(
+/** Baris tema aktif tenant terpilih. */
+export async function temaAktifTenant(
   villageIds: number[],
-): Promise<{ id: number; villageId: number; slug: string; versi: string; opsi: string | null }[]> {
+): Promise<{ id: number; villageId: number; slug: string; versi: string }[]> {
   if (villageIds.length === 0) return [];
   return db
     .select({
@@ -436,7 +363,6 @@ export async function opsiTemaTenant(
       villageId: theme.villageId,
       slug: theme.slug,
       versi: theme.versi,
-      opsi: theme.opsi,
     })
     .from(theme)
     .where(and(eq(theme.aktif, true), inArray(theme.villageId, villageIds)));
@@ -447,15 +373,12 @@ export async function opsiTemaTenant(
  *
  * Hanya baris `theme` dengan slug template yang sama dan masih aktif yang
  * disentuh. Id desa yang tidak memakai template ini diabaikan, sehingga form
- * yang dimanipulasi tidak dapat mengubah tema tenant lain. `opsiBaru` berisi
- * hasil migrasi schema opsi per tenant agar versi baru tidak menghapus nilai
- * yang masih valid atau menyimpan key asing.
+ * yang dimanipulasi tidak dapat mengubah tema tenant lain. Token tampilan
+ * versi baru dibaca dari katalog saat render, jadi cukup versi yang naik.
  */
 export async function distribusikanVersiTemplate(
-  template: Pick<TemplateWebsiteRow, "slug" | "name" | "version" | "tokens">,
+  template: Pick<TemplateWebsiteRow, "slug" | "name" | "version">,
   villageIds: number[],
-  opsiBaru?: Map<number, Record<string, unknown>>,
-  opsiAsal?: Map<number, string | null>,
 ): Promise<number> {
   if (villageIds.length === 0) return 0;
 
@@ -465,9 +388,8 @@ export async function distribusikanVersiTemplate(
     // versi menyasar kumpulan tenant yang sama dengan urutan input berbeda.
     const tenantIds = [...new Set(villageIds)].sort((a, b) => a - b);
     for (const villageId of tenantIds) {
-      // Distribusi versi tidak boleh menulis ke row yang sudah tidak aktif
-      // akibat pergantian tema yang terjadi setelah daftar tenant dibaca.
-      // Gunakan lock induk yang sama dengan seluruh jalur pergantian tema.
+      // Gunakan lock induk yang sama dengan seluruh jalur pergantian tema agar
+      // distribusi tidak menulis ke row yang baru saja dinonaktifkan.
       const [desa] = await tx
         .select({ id: villages.id })
         .from(villages)
@@ -476,50 +398,17 @@ export async function distribusikanVersiTemplate(
       if (!desa) continue;
 
       const [row] = await tx
-        .select({ id: theme.id, opsi: theme.opsi })
+        .select({ id: theme.id })
         .from(theme)
         .where(
           and(eq(theme.slug, template.slug), eq(theme.aktif, true), eq(theme.villageId, villageId)),
         )
         .limit(1);
       if (!row) continue;
-      // Tenant yang tidak muncul pada snapshot opsi sudah berganti tema
-      // sebelum snapshot dibuat; jangan distribusikan versi ke perubahan baru.
-      if (opsiAsal && !opsiAsal.has(villageId)) continue;
-      // Migrasi opsi dihitung sebelum transaksi distribusi. Tolak seluruh
-      // distribusi bila tenant mengubah opsi setelah snapshot dibaca agar
-      // nilai yang lebih baru tidak tertimpa hasil migrasi yang kedaluwarsa.
-      if (opsiAsal?.has(villageId) && row.opsi !== opsiAsal.get(villageId)) {
-        throw conflict(
-          "Konfigurasi tema desa berubah selama distribusi versi. Muat ulang daftar tenant lalu coba lagi.",
-        );
-      }
-
-      let root: Record<string, unknown> = {};
-      try {
-        const parsed: unknown = JSON.parse(row.opsi ?? "{}");
-        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-          root = parsed as Record<string, unknown>;
-        }
-      } catch {
-        root = {};
-      }
-
-      // Snapshot token visual harus ikut naik bersama versi paket. Opsi tenant
-      // tetap dipertahankan; subtree templateOptions hanya diganti bila hasil
-      // migrasi untuk tenant tersebut tersedia.
-      const opsiFinal: Record<string, unknown> = {
-        ...root,
-        templateTokens: template.tokens,
-      };
-      if (opsiBaru?.has(villageId)) {
-        opsiFinal.templateOptions = opsiBaru.get(villageId);
-      }
-      const opsi = JSON.stringify(opsiFinal);
 
       await tx
         .update(theme)
-        .set({ nama: template.name, versi: template.version, opsi })
+        .set({ nama: template.name, versi: template.version })
         .where(
           and(
             eq(theme.id, row.id),

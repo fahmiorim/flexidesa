@@ -1,8 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { websiteTemplateInputSchema } from "@/features/multi-desa/domain/template-website";
+import { daftarPaketTersedia } from "@/themes/registry";
+
 import {
   buatTemplateWebsiteBaru,
+  daftarPaketSiapKatalog,
   distribusikanVersiTemplateWebsite,
+  tambahkanPaketKeKatalog,
   ubahTemplateWebsiteData,
 } from "./template-website-use-cases";
 
@@ -20,8 +25,7 @@ vi.mock("@/features/multi-desa/infrastructure/template-website-repository", () =
   ubahTemplateWebsite: vi.fn(),
   setStatusTemplateWebsite: vi.fn(),
   distribusikanVersiTemplate: vi.fn(),
-  opsiTemaTenant: vi.fn(async () => []),
-  opsiTemaTenantUntukSlug: vi.fn(async () => null),
+  temaAktifTenant: vi.fn(async () => []),
   listDesaUntukTemplate: vi.fn(async () => [{ id: 1, namaDesa: "Kwala Gunung" }]),
   terapkanTemplateKeDesaRepo: vi.fn(),
 }));
@@ -143,7 +147,7 @@ describe("distribusi versi template", () => {
   it("hanya mengirim pembaruan ke tenant yang benar-benar memakai template", async () => {
     const { guard, repo, audit } = await modul();
     vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
-    vi.mocked(repo.getTemplateWebsite).mockResolvedValue(template);
+    vi.mocked(repo.getTemplateWebsite).mockResolvedValue({ ...template, version: "1.0.0" });
     vi.mocked(repo.listPenggunaanTemplateWebsite).mockResolvedValue([
       {
         villageId: 1,
@@ -163,16 +167,12 @@ describe("distribusi versi template", () => {
     });
 
     expect(repo.distribusikanVersiTemplate).toHaveBeenCalledWith(
-      template,
+      { ...template, version: "1.0.0" },
       [1],
-      expect.any(Map),
-      expect.any(Map),
     );
-    const [templateDistribusi] = vi.mocked(repo.distribusikanVersiTemplate).mock.calls[0] ?? [];
-    expect(templateDistribusi?.tokens).toEqual(template.tokens);
     expect(audit.recordAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({
-        details: { slug: "arunika", version: "2.0.0", jumlahTenant: 1 },
+        details: { slug: "arunika", version: "1.0.0", jumlahTenant: 1 },
       }),
     );
   });
@@ -203,57 +203,133 @@ describe("distribusi versi template", () => {
   });
 });
 
-describe("ganti template desa — opsi lintas tema", () => {
+describe("ganti template desa — hanya memilih tema", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it("tidak membawa warna dasar tema lama saat pindah paket", async () => {
-    const { guard, repo } = await modul();
-    vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
-    vi.mocked(repo.getTemplateWebsite).mockResolvedValue({
-      ...template,
-      slug: "arunika",
-      name: "Arunika",
-      version: "1.0.0",
-    });
-    vi.mocked(repo.opsiTemaTenant).mockResolvedValue([
-      {
-        id: 1,
-        villageId: 1,
-        slug: "cakrawala",
-        versi: "1.0.0",
-        opsi: JSON.stringify({ templateOptions: { warna_dasar: "#e64946", jam: "0" } }),
-      },
-    ]);
-
-    const { gantiTemplateDesa } = await import("./template-website-use-cases");
-    await gantiTemplateDesa({ villageId: 1, templateId: 3 });
-
-    const opsi = vi.mocked(repo.terapkanTemplateKeDesaRepo).mock.calls[0]?.[2];
-    expect(opsi?.warna_dasar).toBe("#7c3aed"); // default paket Arunika
-    expect(opsi?.jam).toBe("0"); // opsi netral tetap dipertahankan
-  });
-
-  it("mempertahankan warna dasar pilihan admin pada paket yang sama", async () => {
+  it("menyimpan slug/nama/versi saja tanpa opsi per desa", async () => {
     const { guard, repo } = await modul();
     vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
     vi.mocked(repo.getTemplateWebsite).mockResolvedValue({ ...template, version: "1.0.0" });
-    vi.mocked(repo.opsiTemaTenant).mockResolvedValue([
-      {
-        id: 1,
-        villageId: 1,
-        slug: "arunika",
-        versi: "1.0.0",
-        opsi: JSON.stringify({ templateOptions: { warna_dasar: "#123456" } }),
-      },
+    vi.mocked(repo.temaAktifTenant).mockResolvedValue([
+      { id: 7, villageId: 1, slug: "arunika", versi: "1.0.0" },
     ]);
 
     const { gantiTemplateDesa } = await import("./template-website-use-cases");
     await gantiTemplateDesa({ villageId: 1, templateId: 3 });
 
-    expect(vi.mocked(repo.terapkanTemplateKeDesaRepo).mock.calls[0]?.[2]?.warna_dasar).toBe(
-      "#123456",
+    expect(repo.terapkanTemplateKeDesaRepo).toHaveBeenCalledWith(
+      1,
+      { slug: "arunika", nama: "Arunika", versi: "1.0.0" },
+      7,
     );
+  });
+
+  it("menolak versi yang tidak memiliki paket tema berkode", async () => {
+    const { guard, repo } = await modul();
+    vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
+    vi.mocked(repo.getTemplateWebsite).mockResolvedValue(template);
+
+    const { gantiTemplateDesa } = await import("./template-website-use-cases");
+    await expect(gantiTemplateDesa({ villageId: 1, templateId: 3 })).rejects.toMatchObject({
+      code: "CONFLICT",
+    });
+    expect(repo.terapkanTemplateKeDesaRepo).not.toHaveBeenCalled();
+  });
+});
+
+describe("tambah paket ke katalog dari Super Admin", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("isian katalog setiap manifest lolos schema katalog", () => {
+    for (const paket of daftarPaketTersedia()) {
+      const hasil = websiteTemplateInputSchema.safeParse({
+        name: paket.katalog?.nama,
+        slug: paket.slug,
+        category: paket.katalog?.kategori,
+        description: paket.katalog?.deskripsi,
+        version: paket.version,
+        tags: paket.katalog?.tags,
+        tokens: paket.katalog?.tokens,
+      });
+      expect(hasil.success, `${paket.slug}@${paket.version}`).toBe(true);
+    }
+  });
+
+  it("hanya menampilkan paket yang slug-nya belum ada di katalog", async () => {
+    const { guard, repo } = await modul();
+    vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
+    vi.mocked(repo.listTemplateWebsite).mockResolvedValue([template] as never);
+
+    const paket = await daftarPaketSiapKatalog();
+
+    expect(paket.map((item) => item.paket)).toEqual(["lumbung@1.0.0", "balai@1.0.0"]);
+    expect(paket[0]).toMatchObject({ nama: "Lumbung", lengkap: true });
+    expect(paket[1]).toMatchObject({ nama: "Balai", lengkap: true });
+  });
+
+  it("menambah dan menerbitkan Lumbung memakai isian manifest", async () => {
+    const { guard, repo, audit } = await modul();
+    vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
+    vi.mocked(repo.slugTemplateDipakai).mockResolvedValue(false);
+    vi.mocked(repo.buatTemplateWebsite).mockResolvedValue({ id: 9 });
+
+    const hasil = await tambahkanPaketKeKatalog({ paket: "lumbung@1.0.0", terbitkan: true });
+
+    expect(hasil).toEqual({ id: 9, status: "published" });
+    expect(repo.buatTemplateWebsite).toHaveBeenCalledWith(
+      expect.objectContaining({
+        slug: "lumbung",
+        version: "1.0.0",
+        name: "Lumbung",
+        category: "pedesaan",
+        createdBy: "user-1",
+        tokens: expect.objectContaining({ primary: "#2e6a46", fontHeading: "serif" }),
+      }),
+    );
+    expect(repo.setStatusTemplateWebsite).toHaveBeenCalledWith(9, "published");
+    expect(audit.recordAuditEvent).toHaveBeenCalledTimes(2);
+  });
+
+  it("menyimpan sebagai draf tanpa menerbitkan", async () => {
+    const { guard, repo } = await modul();
+    vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
+    vi.mocked(repo.slugTemplateDipakai).mockResolvedValue(false);
+    vi.mocked(repo.buatTemplateWebsite).mockResolvedValue({ id: 10 });
+
+    const hasil = await tambahkanPaketKeKatalog({ paket: "lumbung@1.0.0" });
+
+    expect(hasil).toEqual({ id: 10, status: "draft" });
+    expect(repo.setStatusTemplateWebsite).not.toHaveBeenCalled();
+  });
+
+  it("menolak paket di luar registry dan slug yang sudah ada", async () => {
+    const { guard, repo } = await modul();
+    vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
+
+    await expect(tambahkanPaketKeKatalog({ paket: "asing@1.0.0" })).rejects.toMatchObject({
+      code: "CONFLICT",
+    });
+
+    vi.mocked(repo.slugTemplateDipakai).mockResolvedValue(true);
+    await expect(tambahkanPaketKeKatalog({ paket: "lumbung@1.0.0" })).rejects.toMatchObject({
+      code: "CONFLICT",
+    });
+    expect(repo.buatTemplateWebsite).not.toHaveBeenCalled();
+  });
+
+  it("menolak non-Super Admin sebelum menyentuh repository", async () => {
+    const { guard, repo } = await modul();
+    vi.mocked(guard.requireSuperAdmin).mockRejectedValue(
+      Object.assign(new Error("Akses ditolak"), { code: "FORBIDDEN" }),
+    );
+
+    await expect(
+      tambahkanPaketKeKatalog({ paket: "lumbung@1.0.0", terbitkan: true }),
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(repo.slugTemplateDipakai).not.toHaveBeenCalled();
   });
 });

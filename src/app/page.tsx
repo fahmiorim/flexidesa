@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { Fragment } from "react";
 
+import { agendaMendatang } from "@/features/info-desa/agenda/application/agenda-use-cases";
 import { hostPlatform } from "@/features/info-desa/desa/application/platform-host";
 import { getIdentitasFromRequest } from "@/features/info-desa/desa/application/resolve-village";
 import { getStatistikDesa } from "@/features/info-desa/desa/application/statistik-desa";
@@ -16,6 +17,7 @@ import {
   profilDesaPublik,
 } from "@/features/info-desa/publik/application/konten-publik";
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
+import { getLaporanApbdesPublik } from "@/features/keuangan-desa/keuangan/application/laporan-publik-use-cases";
 import { ringkasanLayananSurat } from "@/features/pelayanan-persuratan/surat/application/surat-publik-use-cases";
 import { bacaPengaturan } from "@/features/pengaturan/pengaturan/application/pengaturan-use-cases";
 import { ringkasanIdmPublik } from "@/features/program-data-desa/idm/application/idm-use-cases";
@@ -132,6 +134,23 @@ export default async function PublicHomePage() {
         layananSurat,
       }
     : undefined;
+  // Agenda dan ringkasan APBDes hanya dimuat untuk paket yang merender isi
+  // beranda sendiri. Kegagalan memuat tidak boleh menjatuhkan beranda.
+  const [agendaBeranda, laporanApbdes] = definisiTema?.beranda
+    ? await Promise.all([
+        agendaMendatang(desa.id, 3).catch(() => []),
+        getLaporanApbdesPublik(desa.id).catch(() => null),
+      ])
+    : [[], null];
+  const barisApbdes = (kode: string) => laporanApbdes?.baris.find((row) => row.kode === kode);
+  const ringkasanApbdes = laporanApbdes
+    ? {
+        tahun: laporanApbdes.tahun,
+        pendapatan: Number(barisApbdes("4")?.anggaran ?? 0) || 0,
+        belanja: Number(barisApbdes("5")?.anggaran ?? 0) || 0,
+        realisasiBelanja: Number(barisApbdes("5")?.realisasi ?? 0) || 0,
+      }
+    : null;
   const profileImage = mediaUrl(slider[1]?.gambar ?? galleryPhotos[0]?.gambar, desa.id);
   const intro =
     cleanText(profil?.sambutan, 600) ||
@@ -206,6 +225,14 @@ export default async function PublicHomePage() {
             judul: foto.judul || foto.keterangan || "Dokumentasi kegiatan desa",
           })),
         },
+        agenda: agendaBeranda.map((item) => ({
+          id: item.id,
+          judul: item.judul,
+          tanggal: item.mulai,
+          jam: item.jamMulai,
+          lokasi: item.lokasi,
+        })),
+        apbdes: ringkasanApbdes,
       }
     : undefined;
 

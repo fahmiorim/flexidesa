@@ -3,14 +3,7 @@ import type { ReactNode } from "react";
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 
 import { resolveTema } from "./registry";
-import {
-  validasiOpsiTenant,
-  type SurfaceKey,
-  type ThemeBerandaData,
-  type ThemeBerandaSlots,
-  type ThemeHeroProps,
-  warnaDasarDari,
-} from "./types";
+import type { SurfaceKey, ThemeBerandaData, ThemeBerandaSlots, ThemeHeroProps } from "./types";
 
 type TemaRendererProps = {
   villageId: number;
@@ -31,8 +24,8 @@ type TemaRendererProps = {
  * Pembungkus tema server-side.
  *
  * Satu-satunya jembatan dari slug/versi database ke kode paket:
- * `muatTemaPublik` → `resolveTema` (registry statis) → opsi tervalidasi →
- * layout tema. Slug asing tanpa paket tidak dirender sebagai kode tak
+ * `muatTemaPublik` → `resolveTema` (registry statis) → layout tema dengan
+ * token katalog. Slug asing tanpa paket tidak dirender sebagai kode tak
  * terpercaya — konten dibungkus kerangka fallback netral.
  */
 export async function TemaRenderer({
@@ -55,7 +48,6 @@ export async function TemaRenderer({
       </div>
     );
   }
-  const opsi = validasiOpsiTenant(definisi.opsi, tema.templateOptions ?? null);
   const Layout = definisi.layout;
   const Page = definisi.pages?.[surface];
   const Hero = definisi.hero && heroData ? definisi.hero : null;
@@ -69,10 +61,8 @@ export async function TemaRenderer({
         villageName={villageName}
         location={location}
         activePath={activePath}
-        opsi={opsi}
-        widgets={definisi.widgets}
         tema={{
-          primary: warnaDasarDari(opsi) ?? tema.primary,
+          primary: tema.primary,
           secondary: tema.secondary,
           accent: tema.accent,
           background: tema.background,
@@ -93,8 +83,6 @@ export async function TemaRenderer({
             villageName={villageName}
             location={location}
             activePath={activePath}
-            opsi={opsi}
-            widgets={definisi.widgets}
             slots={slots}
           >
             {children}

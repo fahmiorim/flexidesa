@@ -16,7 +16,6 @@ vi.mock("@/themes/renderer", () => ({
 const TEMA_DASAR = {
   slug: "arunika",
   versi: "1.0.0",
-  templateOptions: null as Record<string, unknown> | null,
   primary: "#e64946",
   secondary: "#0d2136",
   accent: "#7a20f0",
@@ -27,7 +26,6 @@ const TEMA_DASAR = {
   subHero: "",
   taglineFooter: "",
   fontHeading: "sans" as const,
-  logoTampil: true,
   radius: "15px",
   style: "terang" as const,
   layout: "klasik" as const,
@@ -55,25 +53,19 @@ describe("GalleryShell", () => {
     expect(markup).toContain("Isi halaman");
   });
 
-  it("menerapkan warna dasar tema dan menyembunyikan pintasan masuk dari opsi tenant", async () => {
-    vi.mocked(muatTemaPublik).mockResolvedValue({
-      ...TEMA_DASAR,
-      templateOptions: { warna_dasar: "#abcdef", pintasan_masuk: "0" },
-    });
+  it("menerapkan warna utama dari token tema dan selalu menampilkan pintasan masuk", async () => {
+    vi.mocked(muatTemaPublik).mockResolvedValue({ ...TEMA_DASAR });
 
     const markup = renderToStaticMarkup(
       await GalleryShell({ villageName: "Desa Contoh", villageId: 3 }),
     );
 
-    expect(markup).toContain("--public-primary:#abcdef");
-    expect(markup).not.toContain('href="/masuk"');
+    expect(markup).toContain("--public-primary:#e64946");
+    expect(markup).toContain('href="/masuk"');
   });
 
   it("memakai footer paket tema saat tema menyediakan footer sendiri", async () => {
-    vi.mocked(muatTemaPublik).mockResolvedValue({
-      ...TEMA_DASAR,
-      templateOptions: { warna_dasar: "#abcdef" },
-    });
+    vi.mocked(muatTemaPublik).mockResolvedValue({ ...TEMA_DASAR });
 
     const markup = renderToStaticMarkup(
       await GalleryShell({

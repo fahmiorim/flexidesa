@@ -318,8 +318,6 @@ export async function unggahFotoWebsiteAction(fd: FormData): Promise<HasilAksiWe
   };
 }
 
-/** Kembalikan branding tema ke nilai bawaan (opsi branding dihapus). */
-
 export async function ubahMenuWebsiteDetailAction(fd: FormData): Promise<HasilAksiWebsite> {
   const user = await requirePermission(IZIN_WEBSITE.menu, "update");
   const villageId = await resolveVillageId(user);

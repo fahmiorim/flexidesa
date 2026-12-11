@@ -3,5 +3,26 @@
   "version": "1.0.0",
   "kompatibilitas": "token klasik",
   "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
-  "preview": "/themes/arunika/preview.svg"
+  "preview": "/themes/arunika/preview.svg",
+  "katalog": {
+    "nama": "Arunika",
+    "kategori": "umum",
+    "deskripsi": "Tema bawaan platform yang dipakai tenant baru. Komposisi bersih dan modern dengan aksen ungu, hero besar, dan kartu informasi yang mudah dipindai.",
+    "tags": ["umum", "modern", "ungu"],
+    "tokens": {
+      "primary": "#7c3aed",
+      "secondary": "#5b21b6",
+      "accent": "#f59e0b",
+      "background": "#faf9fd",
+      "surface": "#ffffff",
+      "text": "#2b2440",
+      "fontHeading": "sans",
+      "radius": "besar",
+      "style": "terang",
+      "layout": "modern",
+      "judulHero": "Sistem Informasi Desa",
+      "subHero": "Informasi, layanan, dan transparansi desa dalam satu pintu — dikemas dengan tampilan modern dan profesional yang mudah dibaca.",
+      "taglineFooter": "Pemerintah desa yang terbuka: informasi, layanan, dan data pembangunan dalam satu kanal."
+    }
+  }
 }

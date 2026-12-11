@@ -1,0 +1,28 @@
+{
+  "slug": "lumbung",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/lumbung/preview.svg",
+  "katalog": {
+    "nama": "Lumbung",
+    "kategori": "pedesaan",
+    "deskripsi": "Tema hangat bernuansa lokal: hijau hutan, krem, dan kunyit. Hero foto desa besar dengan judul serif, akses cepat layanan, kabar desa dengan agenda, serta ringkasan data dan APBDes.",
+    "tags": ["hangat", "lokal", "serif", "hijau"],
+    "tokens": {
+      "primary": "#2e6a46",
+      "secondary": "#1f3a2a",
+      "accent": "#e8b04a",
+      "background": "#faf6ee",
+      "surface": "#fffdf8",
+      "text": "#2f241b",
+      "fontHeading": "serif",
+      "radius": "besar",
+      "style": "terang",
+      "layout": "klasik",
+      "judulHero": "Sistem Informasi Desa",
+      "subHero": "Media informasi dan layanan publik desa. Ajukan surat, sampaikan aspirasi, dan pantau pembangunan desa dengan mudah dan terbuka.",
+      "taglineFooter": "Rumah informasi warga: layanan, kabar, dan keterbukaan anggaran desa dalam satu tempat."
+    }
+  }
+}

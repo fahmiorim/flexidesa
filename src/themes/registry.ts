@@ -1,18 +1,35 @@
 import { BerandaArunika } from "./arunika/1.0.0/beranda";
-import configArunika from "./arunika/1.0.0/config.json";
 import { FooterArunika } from "./arunika/1.0.0/footer";
 import { HeroArunika } from "./arunika/1.0.0/hero";
 import LayoutArunika from "./arunika/1.0.0/layout";
 import manifestArunika from "./arunika/1.0.0/manifest.json";
 import { halamanArunika } from "./arunika/1.0.0/pages";
-import { widgetArunika } from "./arunika/1.0.0/widgets";
+import { BerandaBalai } from "./balai/1.0.0/beranda";
+import { BeritaBalai } from "./balai/1.0.0/berita";
+import { FooterBalai } from "./balai/1.0.0/footer";
+import { AlbumBalai, GaleriBalai } from "./balai/1.0.0/galeri";
+import { HeroBalai } from "./balai/1.0.0/hero";
+import LayoutBalai from "./balai/1.0.0/layout";
+import manifestBalai from "./balai/1.0.0/manifest.json";
+import { halamanBalai } from "./balai/1.0.0/pages";
+import { ProfilBalai } from "./balai/1.0.0/profil";
+import { StatistikBalai } from "./balai/1.0.0/statistik";
+import { BerandaLumbung } from "./lumbung/1.0.0/beranda";
+import { BeritaLumbung } from "./lumbung/1.0.0/berita";
+import { FooterLumbung } from "./lumbung/1.0.0/footer";
+import { AlbumLumbung, GaleriLumbung } from "./lumbung/1.0.0/galeri";
+import { HeroLumbung } from "./lumbung/1.0.0/hero";
+import LayoutLumbung from "./lumbung/1.0.0/layout";
+import manifestLumbung from "./lumbung/1.0.0/manifest.json";
+import { halamanLumbung } from "./lumbung/1.0.0/pages";
+import { ProfilLumbung } from "./lumbung/1.0.0/profil";
+import { StatistikLumbung } from "./lumbung/1.0.0/statistik";
 import {
-  parseConfigOpsi,
   SURFACE_WAJIB,
   type SurfaceKey,
   type ThemeDefinition,
+  type ThemeKatalogManifest,
   type ThemeManifest,
-  type ThemeWidgets,
 } from "./types";
 
 /**
@@ -24,10 +41,8 @@ import {
 
 function definisi(
   manifest: ThemeManifest,
-  config: unknown,
   layout: ThemeDefinition["layout"],
   pages: ThemeDefinition["pages"],
-  widgets: ThemeWidgets,
   hero?: ThemeDefinition["hero"],
   beranda?: ThemeDefinition["beranda"],
   footer?: ThemeDefinition["footer"],
@@ -38,13 +53,10 @@ function definisi(
   galeriAlbum?: ThemeDefinition["galeriAlbum"],
   surat?: ThemeDefinition["surat"],
 ): ThemeDefinition {
-  const opsi = parseConfigOpsi(config);
   return {
     manifest,
-    opsi,
     layout,
     pages,
-    widgets,
     hero,
     beranda,
     footer,
@@ -54,29 +66,56 @@ function definisi(
     galeri,
     galeriAlbum,
     surat,
-    defaultOpsi: () => Object.fromEntries(opsi.map((o) => [o.key, o.default])),
   };
 }
 
 const ARUNIKA: ThemeDefinition = definisi(
   manifestArunika as ThemeManifest,
-  configArunika,
   LayoutArunika,
   halamanArunika,
-  widgetArunika,
   HeroArunika,
   BerandaArunika,
   FooterArunika,
 );
 
+const LUMBUNG: ThemeDefinition = definisi(
+  manifestLumbung as ThemeManifest,
+  LayoutLumbung,
+  halamanLumbung,
+  HeroLumbung,
+  BerandaLumbung,
+  FooterLumbung,
+  ProfilLumbung,
+  BeritaLumbung,
+  StatistikLumbung,
+  GaleriLumbung,
+  AlbumLumbung,
+);
+
+const BALAI: ThemeDefinition = definisi(
+  manifestBalai as ThemeManifest,
+  LayoutBalai,
+  halamanBalai,
+  HeroBalai,
+  BerandaBalai,
+  FooterBalai,
+  ProfilBalai,
+  BeritaBalai,
+  StatistikBalai,
+  GaleriBalai,
+  AlbumBalai,
+);
+
 /** Pasangan `slug@version` → definisi paket. */
 export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   "arunika@1.0.0": ARUNIKA,
+  "lumbung@1.0.0": LUMBUNG,
+  "balai@1.0.0": BALAI,
 };
 
 /**
- * Alias slug lama → paket berkode. Kosong saat ini: hanya `arunika` yang
- * tersedia, sehingga tidak ada slug katalog yang jatuh ke tema lain.
+ * Alias slug lama → paket berkode. Kosong saat ini, sehingga tidak ada slug
+ * katalog yang jatuh ke tema lain.
  * Mekanisme tetap ada untuk slug legacy yang kelak perlu dipetakan.
  */
 export const ALIAS_SLUG_TEMA: Record<string, string> = {};
@@ -113,10 +152,20 @@ export function daftarKunciRegistry(): string[] {
  * Paket yang bisa diterbitkan Super Admin (hanya paket berkode, bukan alias).
  * Dipakai form katalog agar slug/versi berasal dari registry, bukan isian bebas.
  */
-export function daftarPaketTersedia(): { slug: string; version: string }[] {
+export interface PaketTersedia {
+  slug: string;
+  version: string;
+  /** Isian katalog bawaan dari manifest; null bila paket tidak menyediakannya. */
+  katalog: ThemeKatalogManifest | null;
+  preview: string | null;
+}
+
+export function daftarPaketTersedia(): PaketTersedia[] {
   return Object.entries(TEMA_REGISTRY).map(([key, paket]) => ({
     slug: paket.manifest.slug || key.split("@")[0]!,
     version: paket.manifest.version || key.split("@")[1]!,
+    katalog: paket.manifest.katalog ?? null,
+    preview: paket.manifest.preview ?? null,
   }));
 }
 
@@ -161,15 +210,10 @@ export function validasiRegistry(): string[] {
     for (const surface of SURFACE_WAJIB) {
       if (!surfaceUnik.has(surface)) errors.push(`${key} kehilangan surface wajib ${surface}`);
     }
-    if (d.opsi.length === 0) errors.push(`${key} config.json tidak ada opsi terbaca`);
     if (typeof d.layout !== "function") errors.push(`${key} layout tidak ada`);
     for (const surface of SURFACE_WAJIB) {
       if (typeof d.pages?.[surface] !== "function")
         errors.push(`${key} pages.${surface} tidak ada renderer`);
-    }
-    for (const widget of ["jam", "statistik", "fotoFallback"] as const) {
-      if (typeof d.widgets?.[widget] !== "function")
-        errors.push(`${key} widgets.${widget} tidak ada renderer`);
     }
   }
   return errors;

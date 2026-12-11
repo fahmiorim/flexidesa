@@ -42,7 +42,7 @@ describe("isolasi aset tema", () => {
     );
   });
 
-  it("token tenant dibatasi pada boundary situs dan opsi shell divalidasi", () => {
+  it("token tema dibatasi pada boundary situs tanpa opsi per desa", () => {
     for (const path of [
       "src/app/public-site-layout.tsx",
       "src/app/public-shell.tsx",
@@ -51,9 +51,7 @@ describe("isolasi aset tema", () => {
       const component = source(path);
       expect(component).not.toContain(":root{--public-");
       expect(component).toContain('main[class*="site"]{--public-primary:');
-      if (path !== "src/app/public-site-layout.tsx") {
-        expect(component).toContain("validasiOpsiTenant(definisiTema.opsi, tema?.templateOptions)");
-      }
+      expect(component).not.toContain("templateOptions");
     }
   });
 
@@ -66,45 +64,17 @@ describe("isolasi aset tema", () => {
     }
   });
 
-  it("pergantian template mempertahankan opsi khusus milik paket tujuan", () => {
-    const repository = source(
+  it("pergantian tema hanya menyimpan slug/nama/versi tanpa opsi per desa", () => {
+    for (const path of [
       "src/features/multi-desa/infrastructure/template-website-repository.ts",
-    );
-    expect(repository).toContain("const previous = bacaObjek(same.opsi)");
-    expect(repository).toContain("...opsiTemaTersimpan, ...opsiMigrasi");
-    expect(repository).toContain('.for("update")');
-  });
-
-  it("pergantian paket menghapus override warna branding lama di boundary penyimpanan", () => {
-    const repository = source(
-      "src/features/multi-desa/infrastructure/template-website-repository.ts",
-    );
-    expect(repository).toContain("slug: theme.slug, opsi: theme.opsi");
-    expect(repository).toContain("currentActive.slug !== template.slug");
-    expect(repository).toContain("delete branding.warnaUtama");
-  });
-
-  it("jalur Pengaturan Desa memakai isolasi dan penyimpanan opsi per tema yang sama", () => {
-    const repository = source(
       "src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts",
-    );
-    expect(repository).toContain('.for("update")');
-    expect(repository).toContain("const previous = bacaObjek(same.opsi)");
-    expect(repository).toContain("...tersimpan, ...migrasi");
-    expect(repository).toContain("delete branding.warnaUtama");
-  });
-
-  it("penyimpanan opsi mengunci tenant dan memeriksa ulang id tema aktif", () => {
-    const repository = source(
-      "src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts",
-    );
-    const useCase = source(
-      "src/features/pengaturan/pengaturan/application/pengaturan-desa-use-cases.ts",
-    );
-    expect(repository).toContain("expectedThemeId: number");
-    expect(repository).toContain("aktif.id !== expectedThemeId");
-    expect(useCase).toContain("simpanOpsiTemaDesaRepo(villageId, nilai, aktif.id)");
-    expect(useCase).toContain("Tema website berubah saat opsi disimpan");
+    ]) {
+      const repository = source(path);
+      expect(repository).toContain('.for("update")');
+      expect(repository).not.toContain("theme.opsi");
+      expect(repository).not.toContain("opsi:");
+    }
+    expect(source("src/db/schema/theme.ts")).not.toContain('text("opsi")');
   });
 
   it("distribusi versi mengunci tenant dan hanya memperbarui tema yang masih aktif", () => {
@@ -119,37 +89,10 @@ describe("isolasi aset tema", () => {
     expect(distribusi).toContain("eq(theme.villageId, villageId)");
     expect(distribusi).toContain("eq(theme.slug, template.slug)");
     expect(distribusi).toContain("eq(theme.aktif, true)");
-    expect(distribusi).toContain("row.opsi !== opsiAsal.get(villageId)");
-    expect(distribusi).toContain("Konfigurasi tema desa berubah selama distribusi versi");
     const useCase = source("src/features/multi-desa/application/template-website-use-cases.ts");
-    expect(useCase).toContain("const opsiAsal = new Map<number, string | null>()");
-    expect(useCase).toContain("distribusikanVersiTemplate(template, target, opsiBaru, opsiAsal)");
+    expect(useCase).toContain("distribusikanVersiTemplate(template, target)");
     expect(useCase).toContain("Versi tema baru belum tersedia di registry aplikasi");
     expect(useCase).toContain("Versi paket tema tidak tersedia di registry aplikasi");
-    expect(distribusi).toContain("opsiAsal && !opsiAsal.has(villageId)");
-  });
-
-  it("tema nonaktif dimigrasikan dari preferensi slug tujuan saat dipakai kembali", () => {
-    const superAdminRepo = source(
-      "src/features/multi-desa/infrastructure/template-website-repository.ts",
-    );
-    const superAdminUseCase = source(
-      "src/features/multi-desa/application/template-website-use-cases.ts",
-    );
-    const settingsRepo = source(
-      "src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts",
-    );
-    const settingsUseCase = source(
-      "src/features/pengaturan/pengaturan/application/pengaturan-desa-use-cases.ts",
-    );
-    expect(superAdminRepo).toContain("opsiTemaTenantUntukSlug");
-    expect(superAdminRepo).toContain("...opsiTemaTersimpan, ...opsiMigrasi");
-    expect(superAdminUseCase).toContain("const sumberOpsi = temaTujuanTersimpan ?? sebelum");
-    expect(settingsRepo).toContain(
-      "export async function bacaTemaDesa(villageId: number, slug: string)",
-    );
-    expect(settingsRepo).toContain("...tersimpan, ...migrasi");
-    expect(settingsUseCase).toContain("const sumberOpsi = temaTujuanTersimpan ?? lama");
   });
 
   it("pergantian tema menolak snapshot tema aktif yang sudah kedaluwarsa", () => {
@@ -182,12 +125,8 @@ describe("isolasi aset tema", () => {
       "src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts",
     );
     expect(useCase).toContain(
-      "migrasiOpsiUntukTema(backup.tema.slug, backup.tema.versi, opsiLama)",
-    );
-    expect(useCase).toContain(
       "Tema dalam backup tidak tersedia pada versi Theme Registry aplikasi",
     );
-    expect(useCase).toContain("opsi: JSON.stringify({ ...root, templateOptions: migrasi.opsi })");
     const restore = repository.slice(
       repository.indexOf("export async function pulihkanDataBackupDesa("),
     );
@@ -196,16 +135,16 @@ describe("isolasi aset tema", () => {
     expect(restore).toContain("await tx.update(theme).set({ aktif: false })");
   });
 
-  it("tema aktif dengan opsi NULL tetap memakai token/default tema", () => {
+  it("tema aktif tanpa token katalog tetap memakai token bawaan tema", () => {
     const loader = source("src/features/info-desa/publik/application/website-admin.ts");
     expect(loader).toContain("if (!active) return null");
-    expect(loader).toContain('JSON.parse(active.opsi ?? "{}")');
-    expect(loader).not.toContain("if (!active?.opsi) return null");
+    expect(loader).toContain('JSON.parse(active.tokens ?? "{}")');
+    expect(loader).not.toContain("templateOptions");
   });
 
   it("renderer meneruskan token tenant yang sudah diselesaikan ke layout paket", () => {
     const renderer = source("src/themes/renderer.tsx");
-    expect(renderer).toContain("primary: warnaDasarDari(opsi) ?? tema.primary");
+    expect(renderer).toContain("primary: tema.primary");
     expect(renderer).toContain("fontHeading: tema.fontHeading");
     expect(renderer).toContain("radius: tema.radius");
     const types = source("src/themes/types.ts");
@@ -213,12 +152,14 @@ describe("isolasi aset tema", () => {
     expect(types).toContain("radius: string");
   });
 
-  it("shell publik menghormati pengaturan visibilitas logo tenant", () => {
-    expect(source("src/app/public-site-layout.tsx")).toContain(
-      "tema?.logoTampil === false ? null : logoUrl",
-    );
-    expect(source("src/app/public-shell.tsx")).toContain("showMark && tema?.logoTampil !== false");
-    expect(source("src/app/galeri/gallery-shell.tsx")).toContain("tema?.logoTampil !== false");
+  it("shell publik tidak memiliki override visibilitas logo per desa", () => {
+    for (const path of [
+      "src/app/public-site-layout.tsx",
+      "src/app/public-shell.tsx",
+      "src/app/galeri/gallery-shell.tsx",
+    ]) {
+      expect(source(path)).not.toContain("logoTampil");
+    }
   });
 
   it("paket tema mengonsumsi radius dan font heading dari tenant", () => {
@@ -316,10 +257,8 @@ describe("isolasi aset tema", () => {
     const layout = source("src/app/(admin)/layout.tsx");
     expect(layout).toContain("muatTemaPublik(villageId)");
     expect(layout).toContain("resolveTema(activeTheme.slug, activeTheme.versi)");
-    expect(layout).toContain(
-      "validasiOpsiTenant(themeDefinition.opsi, activeTheme?.templateOptions ?? null)",
-    );
-    expect(layout).toContain("warnaDasarDari(themeOptions) ?? activeTheme?.primary");
+    expect(layout).toContain("activeTheme?.primary ?? null");
+    expect(layout).not.toContain("templateOptions");
     expect(layout).toContain("!isPlatformAdmin && tenantBrand");
     const css = source("src/app/globals.css");
     expect(css).toContain("--admin-brand: var(--tenant-brand");

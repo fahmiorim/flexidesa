@@ -15,7 +15,6 @@ import {
 } from "@/features/pengaturan/rbac/application/authorization";
 import { verifySession } from "@/lib/dal";
 import { resolveTema } from "@/themes/registry";
-import { validasiOpsiTenant, warnaDasarDari } from "@/themes/types";
 
 import { keluarImpersonasiAction } from "./super-admin/actions";
 
@@ -56,13 +55,10 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
   ]);
 
   // Hanya paket yang terdaftar boleh memasok token ke shell Admin Desa.
-  // Pilihan warna dasar per-tenant dinormalisasi lewat schema paket yang sama
-  // dengan renderer publik; tenant tanpa tema valid memakai fallback global.
+  // Warna berasal dari token tema terpilih (tanpa override per desa);
+  // tenant tanpa tema valid memakai fallback global.
   const themeDefinition = activeTheme ? resolveTema(activeTheme.slug, activeTheme.versi) : null;
-  const themeOptions = themeDefinition
-    ? validasiOpsiTenant(themeDefinition.opsi, activeTheme?.templateOptions ?? null)
-    : null;
-  const tenantBrand = themeOptions ? (warnaDasarDari(themeOptions) ?? activeTheme?.primary) : null;
+  const tenantBrand = themeDefinition ? (activeTheme?.primary ?? null) : null;
   const tenantThemeStyle: CSSProperties | undefined =
     !isPlatformAdmin && tenantBrand
       ? ({ "--tenant-brand": tenantBrand } as CSSProperties)

@@ -95,8 +95,7 @@ export type TokenTemplate = z.infer<typeof tokenTemplateSchema>;
 
 /**
  * Token bawaan bila token katalog tidak bisa dibaca (baris lama/rusak).
- * Dipakai `parseTokens` di repository dan `bentukOpsiTemaAktif` di bawah agar
- * fallback-nya satu sumber. Paletnya palet biru terang generik — BUKAN token
+ * Dipakai `parseTokens` di repository agar fallback-nya satu sumber. Paletnya palet biru terang generik — BUKAN token
  * paket mana pun.
  */
 export const TOKEN_TEMPLATE_BAWAAN: TokenTemplate = {
@@ -114,25 +113,6 @@ export const TOKEN_TEMPLATE_BAWAAN: TokenTemplate = {
   subHero: "",
   taglineFooter: "",
 };
-
-/**
- * Bentuk nilai `theme.opsi` untuk tema aktif satu desa: snapshot token
- * katalog beserta slug sumbernya.
- *
- * `muatTemaPublik` hanya membaca `root.templateTokens`, jadi token katalog
- * yang ditulis datar (tanpa pembungkus ini) tidak akan terbaca dan situs desa
- * jatuh ke fallback generik. Dipakai provisioning (tema awal desa) dan
- * diasumsikan sama oleh alur ganti tema di konsol.
- */
-export function bentukOpsiTemaAktif(slug: string, tokensJson: string): string {
-  let tokens: TokenTemplate;
-  try {
-    tokens = tokenTemplateSchema.parse(JSON.parse(tokensJson));
-  } catch {
-    tokens = TOKEN_TEMPLATE_BAWAAN;
-  }
-  return JSON.stringify({ templateSlug: slug, templateTokens: tokens });
-}
 
 const tagsSchema = z
   .array(z.string().trim().min(2).max(24))
