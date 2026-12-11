@@ -1,0 +1,28 @@
+{
+  "slug": "pesisir",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/pesisir/preview.svg",
+  "katalog": {
+    "nama": "Pesisir",
+    "kategori": "wisata",
+    "deskripsi": "Tema bahari untuk desa pantai dan nelayan: biru laut, pasir hangat, dan aksen koral. Hero foto penuh dengan garis gelombang, kartu membulat lembut, dan footer biru samudra.",
+    "tags": ["pesisir", "bahari", "biru", "foto", "sans"],
+    "tokens": {
+      "primary": "#0b5a7a",
+      "secondary": "#0a3d55",
+      "accent": "#e2725b",
+      "background": "#fbf8f1",
+      "surface": "#ffffff",
+      "text": "#0f2533",
+      "fontHeading": "sans",
+      "radius": "besar",
+      "style": "terang",
+      "layout": "modern",
+      "judulHero": "Selamat Datang di Desa",
+      "subHero": "Kabar, layanan, dan data desa pesisir dalam satu tempat. Ajukan surat, sampaikan aspirasi, dan ikuti kegiatan warga dengan mudah.",
+      "taglineFooter": "Desa pesisir yang terbuka, melayani, dan tumbuh bersama laut."
+    }
+  }
+}

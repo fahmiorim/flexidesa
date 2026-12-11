@@ -1,0 +1,28 @@
+{
+  "slug": "warta",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/warta/preview.svg",
+  "katalog": {
+    "nama": "Warta",
+    "kategori": "umum",
+    "deskripsi": "Tema bergaya koran desa: kertas krem, tinta hitam, dan aksen merah. Kop nama desa besar bergaris ganda, judul serif tegas, sudut tajam, cocok untuk desa yang rajin menerbitkan berita dan pengumuman.",
+    "tags": ["koran", "editorial", "berita", "merah", "serif"],
+    "tokens": {
+      "primary": "#b91c1c",
+      "secondary": "#161412",
+      "accent": "#b91c1c",
+      "background": "#faf7f0",
+      "surface": "#ffffff",
+      "text": "#141210",
+      "fontHeading": "serif",
+      "radius": "kecil",
+      "style": "terang",
+      "layout": "ringkas",
+      "judulHero": "Kabar dan Layanan Warga",
+      "subHero": "Berita terbaru, pengumuman resmi, dan layanan administrasi desa, terbit setiap hari untuk seluruh warga.",
+      "taglineFooter": "Diterbitkan oleh pemerintah desa untuk warga: jujur, terbuka, dan tepat waktu."
+    }
+  }
+}

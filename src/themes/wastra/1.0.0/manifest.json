@@ -1,0 +1,28 @@
+{
+  "slug": "wastra",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/wastra/preview.svg",
+  "katalog": {
+    "nama": "Wastra",
+    "kategori": "budaya",
+    "deskripsi": "Tema budaya bernuansa kain nusantara: marun, emas, dan krem dengan pola kawung halus. Judul serif anggun, foto desa dalam bingkai lengkung, cocok untuk desa adat dan desa wisata budaya.",
+    "tags": ["budaya", "adat", "marun", "emas", "serif"],
+    "tokens": {
+      "primary": "#7a1f2b",
+      "secondary": "#3d1016",
+      "accent": "#b8892b",
+      "background": "#fdf8f0",
+      "surface": "#ffffff",
+      "text": "#2a1a12",
+      "fontHeading": "serif",
+      "radius": "kecil",
+      "style": "terang",
+      "layout": "klasik",
+      "judulHero": "Selamat Datang di Desa",
+      "subHero": "Menjaga adat, merawat warisan, dan melayani warga dengan sepenuh hati. Temukan kabar, layanan, dan kekayaan budaya desa di sini.",
+      "taglineFooter": "Berakar pada adat, terbuka untuk kemajuan, melayani seluruh warga."
+    }
+  }
+}

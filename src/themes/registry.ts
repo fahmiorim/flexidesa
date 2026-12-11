@@ -34,6 +34,16 @@ import manifestLumbung from "./lumbung/1.0.0/manifest.json";
 import { halamanLumbung } from "./lumbung/1.0.0/pages";
 import { ProfilLumbung } from "./lumbung/1.0.0/profil";
 import { StatistikLumbung } from "./lumbung/1.0.0/statistik";
+import { BerandaPesisir } from "./pesisir/1.0.0/beranda";
+import { BeritaPesisir } from "./pesisir/1.0.0/berita";
+import { FooterPesisir } from "./pesisir/1.0.0/footer";
+import { AlbumPesisir, GaleriPesisir } from "./pesisir/1.0.0/galeri";
+import { HeroPesisir } from "./pesisir/1.0.0/hero";
+import LayoutPesisir from "./pesisir/1.0.0/layout";
+import manifestPesisir from "./pesisir/1.0.0/manifest.json";
+import { halamanPesisir } from "./pesisir/1.0.0/pages";
+import { ProfilPesisir } from "./pesisir/1.0.0/profil";
+import { StatistikPesisir } from "./pesisir/1.0.0/statistik";
 import { BerandaTerang } from "./terang/1.0.0/beranda";
 import { BeritaTerang } from "./terang/1.0.0/berita";
 import { FooterTerang } from "./terang/1.0.0/footer";
@@ -51,6 +61,26 @@ import {
   type ThemeKatalogManifest,
   type ThemeManifest,
 } from "./types";
+import { BerandaWarta } from "./warta/1.0.0/beranda";
+import { BeritaWarta } from "./warta/1.0.0/berita";
+import { FooterWarta } from "./warta/1.0.0/footer";
+import { AlbumWarta, GaleriWarta } from "./warta/1.0.0/galeri";
+import { HeroWarta } from "./warta/1.0.0/hero";
+import LayoutWarta from "./warta/1.0.0/layout";
+import manifestWarta from "./warta/1.0.0/manifest.json";
+import { halamanWarta } from "./warta/1.0.0/pages";
+import { ProfilWarta } from "./warta/1.0.0/profil";
+import { StatistikWarta } from "./warta/1.0.0/statistik";
+import { BerandaWastra } from "./wastra/1.0.0/beranda";
+import { BeritaWastra } from "./wastra/1.0.0/berita";
+import { FooterWastra } from "./wastra/1.0.0/footer";
+import { AlbumWastra, GaleriWastra } from "./wastra/1.0.0/galeri";
+import { HeroWastra } from "./wastra/1.0.0/hero";
+import LayoutWastra from "./wastra/1.0.0/layout";
+import manifestWastra from "./wastra/1.0.0/manifest.json";
+import { halamanWastra } from "./wastra/1.0.0/pages";
+import { ProfilWastra } from "./wastra/1.0.0/profil";
+import { StatistikWastra } from "./wastra/1.0.0/statistik";
 
 /**
  * Registry statis tema situs publik.
@@ -154,6 +184,48 @@ const TERANG: ThemeDefinition = definisi(
   AlbumTerang,
 );
 
+const PESISIR: ThemeDefinition = definisi(
+  manifestPesisir as ThemeManifest,
+  LayoutPesisir,
+  halamanPesisir,
+  HeroPesisir,
+  BerandaPesisir,
+  FooterPesisir,
+  ProfilPesisir,
+  BeritaPesisir,
+  StatistikPesisir,
+  GaleriPesisir,
+  AlbumPesisir,
+);
+
+const WASTRA: ThemeDefinition = definisi(
+  manifestWastra as ThemeManifest,
+  LayoutWastra,
+  halamanWastra,
+  HeroWastra,
+  BerandaWastra,
+  FooterWastra,
+  ProfilWastra,
+  BeritaWastra,
+  StatistikWastra,
+  GaleriWastra,
+  AlbumWastra,
+);
+
+const WARTA: ThemeDefinition = definisi(
+  manifestWarta as ThemeManifest,
+  LayoutWarta,
+  halamanWarta,
+  HeroWarta,
+  BerandaWarta,
+  FooterWarta,
+  ProfilWarta,
+  BeritaWarta,
+  StatistikWarta,
+  GaleriWarta,
+  AlbumWarta,
+);
+
 /** Pasangan `slug@version` → definisi paket. */
 export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   "arunika@1.0.0": ARUNIKA,
@@ -161,6 +233,9 @@ export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   "balai@1.0.0": BALAI,
   "bening@1.0.0": BENING,
   "terang@1.0.0": TERANG,
+  "pesisir@1.0.0": PESISIR,
+  "wastra@1.0.0": WASTRA,
+  "warta@1.0.0": WARTA,
 };
 
 /**

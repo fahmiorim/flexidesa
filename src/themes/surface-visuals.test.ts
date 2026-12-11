@@ -6,7 +6,7 @@ import { SURFACE_WAJIB } from "./types";
 
 const ROOT = process.cwd();
 const paket: {
-  slug: "arunika" | "lumbung" | "balai" | "bening" | "terang";
+  slug: "arunika" | "lumbung" | "balai" | "bening" | "terang" | "pesisir" | "wastra" | "warta";
   pages: string;
   /** Utilitas latar/lebar per surface. */
   lebar: Record<string, string>;
@@ -71,6 +71,42 @@ const paket: {
       layanan: "w-[min(1040px,calc(100%-40px))]",
     },
   },
+  {
+    slug: "pesisir",
+    pages: "src/themes/pesisir/1.0.0/pages.tsx",
+    lebar: {
+      beranda: "w-[min(1240px,calc(100%-40px))]",
+      profil: "w-[min(1180px,calc(100%-40px))]",
+      konten: "w-[min(1180px,calc(100%-40px))]",
+      data: "w-[min(1280px,calc(100%-40px))]",
+      media: "w-[min(1320px,calc(100%-40px))]",
+      layanan: "w-[min(1040px,calc(100%-40px))]",
+    },
+  },
+  {
+    slug: "wastra",
+    pages: "src/themes/wastra/1.0.0/pages.tsx",
+    lebar: {
+      beranda: "w-[min(1240px,calc(100%-40px))]",
+      profil: "w-[min(1180px,calc(100%-40px))]",
+      konten: "w-[min(1180px,calc(100%-40px))]",
+      data: "w-[min(1280px,calc(100%-40px))]",
+      media: "w-[min(1320px,calc(100%-40px))]",
+      layanan: "w-[min(1040px,calc(100%-40px))]",
+    },
+  },
+  {
+    slug: "warta",
+    pages: "src/themes/warta/1.0.0/pages.tsx",
+    lebar: {
+      beranda: "w-[min(1240px,calc(100%-40px))]",
+      profil: "w-[min(1180px,calc(100%-40px))]",
+      konten: "w-[min(1180px,calc(100%-40px))]",
+      data: "w-[min(1280px,calc(100%-40px))]",
+      media: "w-[min(1320px,calc(100%-40px))]",
+      layanan: "w-[min(1040px,calc(100%-40px))]",
+    },
+  },
 ];
 
 function source(path: string) {
@@ -106,8 +142,23 @@ describe("visual surface paket tema", () => {
     expect(source("src/themes/terang/1.0.0/layout.tsx")).toContain('data-tema="terang"');
   });
 
+  it("Pesisir, Wastra, dan Warta menandai identitas paket pada root tema", () => {
+    for (const slug of ["pesisir", "wastra", "warta"]) {
+      expect(source(`src/themes/${slug}/1.0.0/layout.tsx`)).toContain(`data-tema="${slug}"`);
+    }
+  });
+
   it("semua paket tema memiliki kontrak layout mobile", () => {
-    for (const slug of ["arunika", "lumbung", "balai", "bening", "terang"]) {
+    for (const slug of [
+      "arunika",
+      "lumbung",
+      "balai",
+      "bening",
+      "terang",
+      "pesisir",
+      "wastra",
+      "warta",
+    ]) {
       const tsx = readdirSync(join(ROOT, `src/themes/${slug}/1.0.0`))
         .filter((nama) => nama.endsWith(".tsx"))
         .map((nama) => source(`src/themes/${slug}/1.0.0/${nama}`))
