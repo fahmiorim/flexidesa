@@ -97,6 +97,14 @@ describe("HeroBalai", { timeout: 15_000 }, () => {
     expect(html).toContain("Ajukan Surat Online");
   });
 
+  it("tetap menampilkan foto dan kartu kepala desa versi ringkas di ponsel", () => {
+    const html = renderToStaticMarkup(<HeroBalai {...hero} />);
+    const media = html.slice(html.indexOf('data-hero-media="balai"') - 40);
+    expect(media).not.toMatch(/^[^>]*max-\[700px\]:hidden/);
+    expect(html).toContain("max-[700px]:aspect-[16/9]");
+    expect(html).toContain("max-[700px]:size-11");
+  });
+
   it("mengganti CTA bila surat tidak dilayani online", () => {
     const html = renderToStaticMarkup(
       <HeroBalai {...hero} layananSurat={{ online: false, jenisSurat: [], jamLayanan: null }} />,
