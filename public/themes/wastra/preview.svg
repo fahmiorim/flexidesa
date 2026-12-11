@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Pratinjau tema Wastra">
+  <defs><pattern id="k" width="24" height="24" patternUnits="userSpaceOnUse"><g fill="#eedcc4"><ellipse cx="12" cy="5" rx="3.5" ry="6"/><ellipse cx="12" cy="19" rx="3.5" ry="6"/><ellipse cx="5" cy="12" rx="6" ry="3.5"/><ellipse cx="19" cy="12" rx="6" ry="3.5"/></g></pattern></defs>
+  <rect width="640" height="400" fill="#fdf8f0"/>
+  <rect width="640" height="34" fill="#ffffff"/>
+  <circle cx="22" cy="17" r="8" fill="#7a1f2b"/>
+  <rect x="38" y="12" width="90" height="10" rx="2" fill="#2a1a12"/>
+  <rect x="400" y="13" width="40" height="8" rx="2" fill="#a8957d"/><rect x="452" y="13" width="40" height="8" rx="2" fill="#a8957d"/><rect x="504" y="13" width="40" height="8" rx="2" fill="#a8957d"/>
+  <rect y="34" width="320" height="200" fill="url(#k)" opacity=".7"/>
+  <rect x="40" y="66" width="24" height="2" fill="#b8892b"/><rect x="70" y="62" width="90" height="10" rx="2" fill="#7a1f2b" opacity=".6"/>
+  <rect x="40" y="88" width="250" height="22" rx="2" fill="#2a1a12"/>
+  <rect x="40" y="116" width="170" height="22" rx="2" fill="#7a1f2b"/>
+  <rect x="40" y="150" width="240" height="8" rx="2" fill="#a8957d"/>
+  <rect x="40" y="172" width="100" height="26" rx="3" fill="#7a1f2b"/>
+  <rect x="150" y="172" width="100" height="26" rx="3" fill="none" stroke="#b8892b"/>
+  <path d="M410 220V110a80 80 0 01160 0v110z" fill="none" stroke="#b8892b" stroke-width="2"/>
+  <path d="M418 220V112a72 72 0 01144 0v108z" fill="#d8b98f"/>
+  <rect x="425" y="200" width="130" height="34" rx="4" fill="#ffffff" stroke="#e7dccd"/>
+  <rect y="238" width="640" height="4" fill="#b8892b"/>
+  <g fill="#ffffff" stroke="#e7dccd">
+    <rect x="40" y="262" width="176" height="50" rx="6"/><rect x="232" y="262" width="176" height="50" rx="6"/><rect x="424" y="262" width="176" height="50" rx="6"/>
+    <rect x="40" y="324" width="176" height="50" rx="6"/><rect x="232" y="324" width="176" height="50" rx="6"/><rect x="424" y="324" width="176" height="50" rx="6"/>
+  </g>
+  <g fill="#fbf1e6"><circle cx="64" cy="287" r="12"/><circle cx="256" cy="287" r="12"/><circle cx="448" cy="287" r="12"/><circle cx="64" cy="349" r="12"/><circle cx="256" cy="349" r="12"/><circle cx="448" cy="349" r="12"/></g>
+</svg>

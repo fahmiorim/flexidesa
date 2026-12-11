@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Pratinjau tema Pesisir">
+  <rect width="640" height="400" fill="#fbf8f1"/>
+  <rect width="640" height="34" fill="#ffffff"/>
+  <circle cx="22" cy="17" r="8" fill="#0b5a7a"/>
+  <rect x="38" y="12" width="90" height="10" rx="5" fill="#0f2533"/>
+  <rect x="400" y="13" width="40" height="8" rx="4" fill="#8fa3b0"/><rect x="452" y="13" width="40" height="8" rx="4" fill="#8fa3b0"/><rect x="504" y="13" width="40" height="8" rx="4" fill="#8fa3b0"/>
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0a3d55"/><stop offset="1" stop-color="#2f8fb3"/></linearGradient></defs>
+  <rect y="34" width="640" height="196" fill="url(#g)"/>
+  <rect x="40" y="70" width="110" height="14" rx="7" fill="#ffffff" opacity=".25"/>
+  <rect x="40" y="96" width="300" height="22" rx="5" fill="#ffffff"/>
+  <rect x="40" y="124" width="180" height="22" rx="5" fill="#ffd6c9"/>
+  <rect x="40" y="158" width="260" height="8" rx="4" fill="#ffffff" opacity=".7"/>
+  <rect x="40" y="180" width="110" height="26" rx="13" fill="#e2725b"/>
+  <rect x="160" y="180" width="110" height="26" rx="13" fill="none" stroke="#ffffff"/>
+  <rect x="430" y="150" width="170" height="54" rx="16" fill="#ffffff"/>
+  <circle cx="458" cy="177" r="15" fill="#c9e4ee"/>
+  <path d="M0 210c80-18 160-18 240 0s160 18 240 0 120-18 160-9v30H0z" fill="#fbf8f1"/>
+  <g fill="#ffffff" stroke="#d9e4ea">
+    <rect x="40" y="262" width="176" height="50" rx="18"/><rect x="232" y="262" width="176" height="50" rx="18"/><rect x="424" y="262" width="176" height="50" rx="18"/>
+    <rect x="40" y="324" width="176" height="50" rx="18"/><rect x="232" y="324" width="176" height="50" rx="18"/><rect x="424" y="324" width="176" height="50" rx="18"/>
+  </g>
+  <g fill="#e9f5f9"><circle cx="64" cy="287" r="12"/><circle cx="256" cy="287" r="12"/><circle cx="448" cy="287" r="12"/><circle cx="64" cy="349" r="12"/><circle cx="256" cy="349" r="12"/><circle cx="448" cy="349" r="12"/></g>
+</svg>

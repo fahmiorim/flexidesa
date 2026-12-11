@@ -95,6 +95,9 @@ versi. Versi tujuan wajib sudah terdaftar di registry.
 - `balai@1.0.0` — formal pemerintahan: navy, emas, aksen merah-putih, judul sans tebal.
 - `bening@1.0.0` — minimalis dan ringan: putih bersih, satu aksen teal, garis tipis tanpa bayangan, hero tanpa foto. Untuk sinyal lemah/HP murah atau desa yang belum punya foto bagus.
 - `terang@1.0.0` — kontras tinggi ramah lansia: hitam-putih-kuning dengan aksen biru tua, huruf dan tombol besar, tautan bergaris bawah, tidak ada teks di atas foto.
+- `pesisir@1.0.0` — bahari untuk desa pantai/nelayan: biru laut, pasir hangat, aksen koral, hero foto penuh dengan garis gelombang, kartu membulat lembut.
+- `wastra@1.0.0` — budaya bernuansa kain nusantara: marun, emas, krem, pola kawung halus, judul serif, foto desa dalam bingkai lengkung. Untuk desa adat/desa wisata budaya.
+- `warta@1.0.0` — bergaya koran desa: kertas krem, tinta hitam, aksen merah, kop nama desa bergaris ganda, judul serif, sudut tajam. Untuk desa yang rajin menerbitkan berita.
 
 Slug lain yang masih ada di katalog
 tenant ditolak `resolveTema` dan situsnya dirender dengan komponen bersama,
