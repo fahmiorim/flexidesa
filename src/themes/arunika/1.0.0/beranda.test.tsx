@@ -71,6 +71,22 @@ const penuh: ThemeBerandaData = {
       { id: 2, url: "/media/galeri-2.jpg", judul: "Kegiatan dua" },
     ],
   },
+  agenda: [
+    {
+      id: 7,
+      judul: "Musyawarah Rencana Pembangunan",
+      tanggal: "2025-05-12",
+      jam: "09.00",
+      lokasi: "Balai Desa",
+    },
+    { id: 8, judul: "Posyandu Balita", tanggal: "2025-05-15", jam: null, lokasi: null },
+  ],
+  apbdes: {
+    tahun: 2025,
+    pendapatan: 1_250_000_000,
+    belanja: 1_200_000_000,
+    realisasiBelanja: 600_000_000,
+  },
 };
 
 const sepi: ThemeBerandaData = {
@@ -82,6 +98,8 @@ const sepi: ThemeBerandaData = {
   pengumuman: [],
   profil: { ...penuh.profil, gambarUrl: null },
   galeri: { albumSlug: null, foto: [] },
+  agenda: [],
+  apbdes: null,
 };
 
 describe("BerandaArunika", () => {
@@ -130,14 +148,42 @@ describe("BerandaArunika", () => {
     expect(markup).toContain("/themes/arunika/pemandangan-desa.webp");
   });
 
-  it("strip statistik selalu tampil, metrik kosong tampil 0", () => {
+  it("blok data selalu tampil: metrik kosong tampil 0, APBDes mengajak ke transparansi, IDM tersembunyi", () => {
     const markup = renderToStaticMarkup(<BerandaArunika {...sepi} />);
+    expect(markup).toContain("Desa dalam Angka");
     expect(markup).toContain("Jumlah Penduduk");
-    expect(markup).toContain("Dusun");
-    expect(markup).toContain("Luas Wilayah");
-    expect(markup).toContain("0 km²");
-    expect(markup).toContain("Potensi Unggulan");
+    expect(markup).toContain("Kepala Keluarga");
+    expect(markup).toContain("Warga Terdata");
+    expect(markup).not.toContain("km²");
+    expect(markup).toContain('href="/transparansi/apbdes"');
+    expect(markup).toContain("dapat dilihat di halaman");
     expect(markup).not.toContain("Skor IDM");
+    expect(markup).not.toContain("Agenda Desa");
+  });
+
+  it("menampilkan agenda dan ringkasan APBDes bila ada", () => {
+    const markup = renderToStaticMarkup(<BerandaArunika {...penuh} />);
+    expect(markup).toContain("Agenda Desa");
+    expect(markup).toContain('href="/agenda/7"');
+    expect(markup).toContain("09.00 · Balai Desa");
+    expect(markup).toContain("APBDes 2025");
+    expect(markup).toContain("Rp 1,25 M");
+    expect(markup).toContain("50%");
+  });
+
+  it("agenda tetap tampil walau berita dan pengumuman kosong", () => {
+    const markup = renderToStaticMarkup(<BerandaArunika {...sepi} agenda={penuh.agenda} />);
+    expect(markup).toContain("Agenda Desa");
+    expect(markup).not.toContain("Kabar Terbaru dari Desa");
+  });
+
+  it("urutan selaras Lumbung & Balai: kabar, data, lalu sambutan", () => {
+    const markup = renderToStaticMarkup(<BerandaArunika {...penuh} />);
+    const kabar = markup.indexOf("Kabar Terbaru dari Desa");
+    const data = markup.indexOf("Desa dalam Angka");
+    const sambutan = markup.indexOf("Dari Kepala Desa");
+    expect(kabar).toBeLessThan(data);
+    expect(data).toBeLessThan(sambutan);
   });
 
   it("desa sepi: berita dan pengumuman hilang, galeri tetap tampil dengan placeholder", () => {
