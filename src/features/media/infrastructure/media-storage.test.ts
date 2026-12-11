@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { simpanUnggahanMedia } from "./media-storage";
 
@@ -32,6 +32,8 @@ const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00
 const pdf = new TextEncoder().encode("%PDF-1.7\n1 0 obj\n");
 
 describe("simpanUnggahanMedia", () => {
+  afterEach(() => vi.restoreAllMocks());
+
   beforeEach(() => vi.clearAllMocks());
 
   it("menolak berkas yang isinya tidak cocok dengan MIME kiriman", async () => {
@@ -69,7 +71,24 @@ describe("simpanUnggahanMedia", () => {
     });
 
     expect(hasil.mime).toBe("image/png");
-    expect(hasil.jalur).toMatch(/^1\/umum\/\d+-logo\.png$/);
+    expect(hasil.jalur).toMatch(/^1\/umum\/.+-logo\.png$/);
     expect(writeFile).toHaveBeenCalledTimes(1);
+  });
+
+  it("menghasilkan jalur berbeda untuk unggahan bernama sama pada milidetik yang sama", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(1_700_000_000_000);
+
+    const uploads = await Promise.all(
+      [0, 1].map(() =>
+        simpanUnggahanMedia(1, "umum", {
+          nama: "foto.png",
+          mime: "image/png",
+          ukuran: png.length,
+          isi: png,
+        }),
+      ),
+    );
+
+    expect(new Set(uploads.map(({ jalur }) => jalur)).size).toBe(2);
   });
 });

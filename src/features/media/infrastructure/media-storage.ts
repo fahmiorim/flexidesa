@@ -1,5 +1,6 @@
 import "server-only";
 
+import { randomUUID } from "node:crypto";
 import { mkdir, readdir, readFile, stat, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { eq } from "drizzle-orm";
@@ -63,7 +64,7 @@ function jalurRelatifMedia(
   return path.posix.join(
     String(villageId),
     kategori,
-    `${Date.now()}-${namaAman}.${ekstensi.replace(/[^a-z0-9]/gi, "").toLowerCase()}`,
+    `${Date.now()}-${randomUUID()}-${namaAman}.${ekstensi.replace(/[^a-z0-9]/gi, "").toLowerCase()}`,
   );
 }
 
