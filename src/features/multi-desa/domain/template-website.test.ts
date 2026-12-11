@@ -2,9 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   bandingkanVersi,
-  bentukOpsiTemaAktif,
   distribusiTemplateSchema,
-  TOKEN_TEMPLATE_BAWAAN,
   websiteTemplateInputSchema,
   websiteTemplateUpdateSchema,
 } from "./template-website";
@@ -113,25 +111,5 @@ describe("bandingkanVersi", () => {
     expect(bandingkanVersi("1.2.0", "1.1.9")).toBeGreaterThan(0);
     expect(bandingkanVersi("1.0.0", "1.0.0")).toBe(0);
     expect(bandingkanVersi("1.0.0", "1.0.1")).toBeLessThan(0);
-  });
-});
-
-describe("bentukOpsiTemaAktif", () => {
-  it("membungkus token katalog menjadi {templateSlug, templateTokens}", () => {
-    const hasil = JSON.parse(bentukOpsiTemaAktif("arunika", JSON.stringify(token)));
-    expect(hasil.templateSlug).toBe("arunika");
-    expect(hasil.templateTokens.primary).toBe("#2563eb");
-    expect(hasil.templateTokens.fontHeading).toBe("serif");
-  });
-
-  it("memakai token bawaan bila JSON token rusak", () => {
-    const hasil = JSON.parse(bentukOpsiTemaAktif("arunika", "{bukan-json"));
-    expect(hasil.templateSlug).toBe("arunika");
-    expect(hasil.templateTokens).toEqual(TOKEN_TEMPLATE_BAWAAN);
-  });
-
-  it("memakai token bawaan bila token tidak lengkap", () => {
-    const hasil = JSON.parse(bentukOpsiTemaAktif("arunika", JSON.stringify({ primary: "#c2410c" })));
-    expect(hasil.templateTokens).toEqual(TOKEN_TEMPLATE_BAWAAN);
   });
 });

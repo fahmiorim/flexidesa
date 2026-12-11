@@ -3,15 +3,15 @@ import Link from "next/link";
 
 import { getIdentitasFromRequest } from "@/features/info-desa/desa/application/resolve-village";
 import { getNavPublik } from "@/features/info-desa/publik/application/nav-publik";
-import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { listPengaduanPublikData } from "@/features/layanan-warga/pengaduan/application/use-cases";
 import { labelKategori, labelStatus } from "@/features/layanan-warga/pengaduan/domain/pengaduan";
 import { mediaUrl } from "@/lib/media-url";
 import { plainText } from "@/lib/plain-text";
-import { resolveTema } from "@/themes/registry";
-import { opsiAngka, validasiOpsiTenant } from "@/themes/types";
 
 import { PublicShell } from "../public-shell";
+
+/** Jumlah pengaduan per halaman (tetap, tidak diatur per desa). */
+const PER_HALAMAN = 10;
 
 export const metadata: Metadata = {
   title: "Pengaduan & Aspirasi",
@@ -26,23 +26,16 @@ export default async function PengaduanPage({
 }) {
   const desa = await getIdentitasFromRequest();
   const params = await searchParams;
-  const [allItems, tema] = await Promise.all([
-    listPengaduanPublikData(desa.id),
-    muatTemaPublik(desa.id),
-  ]);
-  const opsiTema = tema
-    ? validasiOpsiTenant(resolveTema(tema.slug, tema.versi)?.opsi ?? [], tema.templateOptions)
-    : {};
-  const perHalaman = opsiAngka(opsiTema, "jumlah_pengaduan_perhalaman", 10);
-  // `jumlah_pengaduan_perhalaman` adalah batas per halaman, bukan potongan
-  // total: halaman berikutnya tetap dapat dibuka lewat `?page=`.
-  const totalHalaman = Math.max(1, Math.ceil(allItems.length / perHalaman));
+  const allItems = await listPengaduanPublikData(desa.id);
+  // Batas per halaman tetap, bukan potongan total: halaman berikutnya tetap
+  // dapat dibuka lewat `?page=`.
+  const totalHalaman = Math.max(1, Math.ceil(allItems.length / PER_HALAMAN));
   const halamanDiminta = Number(params.page);
   const halaman =
     Number.isInteger(halamanDiminta) && halamanDiminta > 0
       ? Math.min(halamanDiminta, totalHalaman)
       : 1;
-  const items = allItems.slice((halaman - 1) * perHalaman, halaman * perHalaman);
+  const items = allItems.slice((halaman - 1) * PER_HALAMAN, halaman * PER_HALAMAN);
   const tautanHalaman = (n: number) => (n > 1 ? `/pengaduan?page=${n}` : "/pengaduan");
   return (
     <PublicShell

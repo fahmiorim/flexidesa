@@ -1,14 +1,16 @@
 # Arsitektur Theme Engine FlexiDesa
 
-Theme Engine memisahkan **paket kode tema**, **katalog distribusi**, dan **konfigurasi tenant**. Ketiganya memiliki tanggung jawab berbeda dan tidak boleh dijadikan satu sumber kode.
+Theme Engine memisahkan **paket kode tema**, **katalog distribusi**, dan **pilihan tema tenant**. Ketiganya memiliki tanggung jawab berbeda dan tidak boleh dijadikan satu sumber kode.
+
+**Desa hanya memilih tema.** Tidak ada opsi per desa (warna dasar, font, widget, jumlah per halaman, visibilitas logo, foto pengganti). Warna dan tampilan sepenuhnya ditentukan paket tema dan token katalognya, agar setiap desa yang memakai tema yang sama tampil konsisten dan mudah diuji. Logo dan foto desa tetap berasal dari Identitas Desa.
 
 ## 1. Batas tanggung jawab
 
-- **Paket kode** berada di `src/themes/<slug>/<version>/`: komponen React, CSS, aset, `manifest.json`, dan `config.json`. Paket dikompilasi bersama aplikasi.
+- **Paket kode** berada di `src/themes/<slug>/<version>/`: komponen React, CSS, aset, dan `manifest.json`. Paket dikompilasi bersama aplikasi.
 - **Registry** berada di `src/themes/registry.ts`: satu-satunya allowlist yang memetakan pasangan `slug@version` ke komponen yang sudah dikompilasi. Jangan membuat dynamic import dari slug/versi database.
 - **Katalog platform** berada di `website_templates`: metadata, status publikasi, token tampilan, tag, dan riwayat versi. Katalog tidak menyimpan atau mengeksekusi kode React. Paket baru didaftarkan lewat skrip idempoten `scripts/platform/tambah-template-<slug>.mjs`; baris katalog harus memakai slug dan versi yang sama dengan `manifest.json` agar registry menemukan komponennya.
-- **Pilihan tenant** disimpan pada baris `theme` per pasangan `villageId + slug`: versi, token, branding, dan subtree `templateOptions`. Satu baris aktif dipilih untuk rendering, sedangkan baris tema nonaktif menyimpan preferensi agar tenant dapat kembali ke tema sebelumnya tanpa kehilangan pengaturan. Data ini tidak boleh dibaca lintas tenant.
-- **Renderer** berada di `src/themes/renderer.tsx`: menyelesaikan tema melalui registry, memvalidasi opsi terhadap konfigurasi paket, lalu merender layout dan surface.
+- **Pilihan tenant** disimpan pada baris `theme` per pasangan `villageId + slug`: hanya slug, nama, dan versi. Satu baris aktif dipilih untuk rendering. Token tampilan dibaca dari snapshot `website_template_versions` untuk versi tersebut (jatuh ke token `website_templates` terkini bila snapshot tidak ada).
+- **Renderer** berada di `src/themes/renderer.tsx`: menyelesaikan tema melalui registry, lalu merender layout dan surface dengan token tema.
 
 ## 2. Struktur paket
 
@@ -17,22 +19,18 @@ Setiap versi tema harus memiliki struktur minimal berikut:
 ```text
 src/themes/<slug>/<version>/
 ├── manifest.json
-├── config.json
 ├── layout.tsx
 ├── pages.tsx
-├── widgets.tsx
 └── assets/
 ```
 
 Komponen seperti hero, footer, beranda, dan profil boleh dipisah menjadi file tersendiri. Semua aset visual dan CSS khusus tema harus tetap berada di direktori paketnya.
 
-## 3. Kontrak manifest dan konfigurasi
+## 3. Kontrak manifest
 
 `manifest.json` mendeskripsikan identitas paket, kompatibilitas, enam surface wajib, dan path preview opsional. Identitas manifest harus sama persis dengan kunci registry `<slug>@<version>`.
 
-`config.json` adalah array definisi opsi tenant. Setiap opsi wajib memiliki key unik, label, tipe, dan default yang valid. Opsi select harus memiliki default yang tercantum dalam `options`; default input angka harus berada di rentang yang didefinisikan; warna harus berupa HEX enam digit.
-
-Parsing konfigurasi bersifat **fail-fast**. Entri rusak atau key duplikat menggagalkan validasi paket, bukan dibuang diam-diam. Ini mencegah sebagian pengaturan tema hilang tanpa diketahui.
+Paket tidak membawa `config.json`. Perilaku yang dulu berupa opsi kini tetap: pintasan masuk selalu tampil, jam dan strip statistik opsional tidak ada, daftar pembangunan/pengaduan memakai 10 item per halaman, dan foto kosong memakai placeholder bawaan paket.
 
 ## 4. Surface dan renderer
 
@@ -59,54 +57,36 @@ Renderer boleh menggunakan primitive bersama, tetapi susunan dan presentasi visu
 ## 6. Cara menambahkan versi tema baru
 
 1. Buat direktori versi baru tanpa menimpa versi lama, misalnya `src/themes/arunika/1.1.0/`.
-2. Salin kontrak paket, lalu perbarui `manifest.json` dan `config.json`.
-3. Implementasikan layout, enam surface, widget, stylesheet, dan aset.
+2. Salin kontrak paket, lalu perbarui `manifest.json`.
+3. Implementasikan layout, enam surface, stylesheet, dan aset.
 4. Tambahkan import eksplisit serta entri `slug@version` ke `src/themes/registry.ts`.
 5. Tambahkan atau perbarui tes kontrak dan tes isolasi.
 6. Buat preview yang sesuai dengan tampilan aktual paket.
 7. Setelah paket terdaftar dan lolos validasi, buat entri katalog dan publikasikan melalui skrip platform.
-8. Distribusikan versi ke tenant yang dipilih setelah memeriksa kompatibilitas dan hasil migrasi opsi.
+8. Distribusikan versi ke tenant yang dipilih setelah memeriksa kompatibilitas.
 
 Jangan mengubah isi versi yang sudah pernah didistribusikan. Perubahan desain yang kompatibel tetap diterbitkan sebagai versi baru agar tenant dapat ditelusuri dan diperbarui secara terkendali. Versi baru wajib sudah tersedia pada registry aplikasi sebelum metadata katalog dapat dinaikkan; katalog tidak boleh menerbitkan referensi ke paket yang belum dikompilasi.
 
-## Pergantian tema dan penyimpanan opsi
+## Pergantian tema
 
 Provisioning tenant merupakan jalur tulis khusus: baris desa, fondasi tenant,
 dan tema bawaan dibuat dalam satu transaksi yang sama. Jika tema katalog dipilih
-saat membuat tenant, baris tema yang baru dibuat fondasi diperbarui
-sebelum transaksi provisioning di-commit. Karena tenant belum dipublikasikan
-sebelum transaksi selesai, jalur ini tidak memerlukan lock tema terpisah; transaksi
-gagal akan membatalkan pembuatan desa beserta tema awalnya.
+saat membuat tenant, slug/nama/versi baris tema fondasi diperbarui sebelum
+transaksi di-commit.
 
-Semua jalur pergantian tema (skrip platform maupun Pengaturan Desa) mengunci baris
-induk desa di dalam transaksi sebelum membaca dan mengganti tema aktif. Ini
-menserialisasi perubahan untuk satu tenant dan mencegah dua pergantian bersamaan
+Semua jalur pergantian tema (konsol Super Admin maupun Pengaturan Desa) mengunci
+baris induk desa di dalam transaksi sebelum membaca dan mengganti tema aktif,
+lalu membandingkan ulang ID tema aktif yang dibaca sebelumnya dan menolak
+perubahan bila sudah berganti. Ini mencegah dua pergantian bersamaan
 meninggalkan lebih dari satu tema aktif.
 
-Jika tenant kembali ke slug tema yang pernah dipakai, preferensi dari
-baris tema tujuan itulah yang dimigrasikan ke schema paket saat ini. Jika tema
-tujuan belum pernah dipakai, opsi tema aktif menjadi sumber migrasi lintas
-paket. Dengan begitu, opsi tema nonaktif tetap dipertahankan sekaligus
-mendapatkan default dan normalisasi dari versi paket terbaru.
-Kedua jalur pergantian tema juga mengirim ID tema sumber yang dibaca sebelum
-migrasi; setelah mengunci tenant, repository membandingkan ulang ID tersebut
-dan menolak perubahan jika tema aktif sudah berganti. Ini mencegah migrasi
-berdasarkan opsi tema sumber yang sudah kedaluwarsa.
-Penyimpanan opsi juga mengirim ID tema yang divalidasi; repository mengunci
-tenant dan menolak penulisan jika tema aktif sudah berubah sejak validasi.
 Restore backup desa juga mengunci baris induk tenant sebelum memulihkan tema.
 Slug dan versi tema dari backup harus tersedia pada registry yang dikompilasi;
-opsi paket dimigrasikan ke schema versi tersebut sebelum disimpan. Backup lama
-yang menunjuk paket yang sudah tidak tersedia ditolak agar tidak mengaktifkan
-tema yang tidak dapat dirender.
+kolom `opsi` dari backup lama diabaikan.
 
 Distribusi versi memakai lock tenant yang sama, memproses ID desa dalam urutan
-deterministik, lalu memeriksa ulang slug dan status aktif sebelum memperbarui
-snapshot paket. Snapshot opsi yang dipakai untuk migrasi juga dibandingkan
-kembali dengan data terkini di dalam transaksi; jika tenant mengubah opsi
-selama proses distribusi, transaksi ditolak agar nilai baru tidak tertimpa.
-Dengan begitu, distribusi yang beradu dengan pergantian tema maupun penyimpanan
-opsi tidak menulis ke baris yang salah atau memakai hasil migrasi kedaluwarsa.
+deterministik, lalu memeriksa ulang slug dan status aktif sebelum menaikkan
+versi. Versi tujuan wajib sudah terdaftar di registry.
 
 ## 7. Paket yang terdaftar
 
@@ -117,7 +97,7 @@ tenant ditolak `resolveTema` dan situsnya dirender dengan komponen bersama,
 sehingga paket tema tambahan harus benar-benar ditambahkan ke registry sebelum
 dapat dipakai.
 
-Tes `registry.test.ts` memeriksa identitas manifest, surface, widget, dan konfigurasi. Tes `isolation.test.ts` menjaga agar stylesheet tema tidak bocor ke root layout. Tes `route-coverage.test.ts` memastikan route publik memakai adapter tema yang disetujui.
+Tes `registry.test.ts` memeriksa identitas manifest dan surface. Tes `isolation.test.ts` menjaga agar stylesheet tema tidak bocor ke root layout. Tes `route-coverage.test.ts` memastikan route publik memakai adapter tema yang disetujui.
 
 ## Integrasi surface pada route publik
 
@@ -168,20 +148,16 @@ kontrak source/CSS, bukan screenshot atau pixel rendering.
 
 Boundary shell tambahan seperti dokumen publik, pengaduan, dan detail galeri juga
 menerapkan token tenant pada latar, tipografi, header, tombol, kartu, serta footer.
-Opsi visibilitas logo dihormati oleh header/footer bersama maupun shell tersebut.
-Renderer paket menerima token hasil resolusi yang sama, termasuk override
-Radius dan font heading dipakai langsung oleh paket. Mode gelap Arunika
-menggunakan warna teks dan permukaan tenant untuk menjaga kontras, bukan warna
-statis yang mengabaikan konfigurasi tenant.
-`warna_dasar` yang telah divalidasi, font heading, dan radius.
+Renderer paket menerima token hasil resolusi yang sama; radius dan font heading
+dipakai langsung oleh paket. Mode gelap Arunika menggunakan warna teks dan
+permukaan dari token tema untuk menjaga kontras.
 
-Token branding tenant (warna utama/sekunder/aksen, latar, surface, teks,
+Token tema (warna utama/sekunder/aksen, latar, surface, teks,
 font heading, radius, dan varian layout) diterapkan pada boundary situs publik
 `main[class*="site"]`, bukan pada `:root`. Dengan begitu, pilihan visual
 satu tenant tidak mengubah halaman admin atau situs tenant lain yang dirender
-dalam konteks yang sama. `PublicShell` dan `GalleryShell` juga menyelesaikan opsi melalui
-`resolveTema` + `validasiOpsiTenant` sebelum membaca opsi tampilan, sama seperti
-header dan renderer tema utama.
+dalam konteks yang sama. `PublicShell` dan `GalleryShell` memakai token yang sama
+dari `muatTemaPublik`, tanpa opsi tampilan per desa.
 
 ## Kontrak token Admin Desa
 

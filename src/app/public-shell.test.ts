@@ -23,7 +23,6 @@ const navigation = [
 const TEMA_ARUNIKA = {
   slug: "arunika",
   versi: "1.0.0",
-  templateOptions: { warna_dasar: "#abcdef", pintasan_masuk: "0" },
   primary: "#e64946",
   secondary: "#0d2136",
   accent: "#7a20f0",
@@ -34,7 +33,6 @@ const TEMA_ARUNIKA = {
   subHero: "",
   taglineFooter: "",
   fontHeading: "sans" as const,
-  logoTampil: true,
   radius: "15px",
   style: "terang" as const,
   layout: "klasik" as const,
@@ -101,7 +99,7 @@ describe("PublicShell", () => {
     expect(markup).toContain("Transparansi Anggaran");
   });
 
-  it("menerapkan warna dasar tema dan menyembunyikan pintasan masuk dari opsi tenant", async () => {
+  it("menerapkan warna utama dari token tema dan selalu menampilkan pintasan masuk", async () => {
     vi.mocked(muatTemaPublik).mockResolvedValue(TEMA_ARUNIKA);
 
     const markup = renderToStaticMarkup(
@@ -113,8 +111,8 @@ describe("PublicShell", () => {
       }),
     );
 
-    expect(markup).toContain("--public-primary:#abcdef");
-    expect(markup).not.toContain('href="/masuk"');
+    expect(markup).toContain("--public-primary:#e64946");
+    expect(markup).toContain('href="/masuk"');
   });
 
   it("memakai footer paket tema saat tema menyediakan footer sendiri", async () => {

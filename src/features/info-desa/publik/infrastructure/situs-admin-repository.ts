@@ -10,7 +10,7 @@ import "server-only";
 import { and, eq, gte, sum } from "drizzle-orm";
 
 import { db } from "@/db";
-import { pengunjungLog, theme } from "@/db/schema";
+import { pengunjungLog, theme, websiteTemplates, websiteTemplateVersions } from "@/db/schema";
 
 export async function totalKunjungan(villageId: number) {
   const [row] = await db
@@ -45,19 +45,42 @@ export async function ambilTemaAktif(villageId: number) {
   return row;
 }
 
-export async function ambilTemaAktifDenganOpsi(villageId: number) {
+/**
+ * Tema aktif tenant beserta token tampilannya dari katalog platform.
+ *
+ * Desa hanya memilih tema; warna/font berasal dari snapshot token versi tema
+ * yang dipakai tenant (`website_template_versions`), jatuh ke token katalog
+ * terkini bila snapshot versi itu tidak ada. Tidak ada override per desa.
+ */
+export async function ambilTemaAktifDenganToken(villageId: number) {
   const [row] = await db
     .select({
       id: theme.id,
       slug: theme.slug,
       nama: theme.nama,
       versi: theme.versi,
-      opsi: theme.opsi,
+      tokenVersi: websiteTemplateVersions.tokens,
+      tokenKatalog: websiteTemplates.tokens,
     })
     .from(theme)
+    .leftJoin(websiteTemplates, eq(websiteTemplates.slug, theme.slug))
+    .leftJoin(
+      websiteTemplateVersions,
+      and(
+        eq(websiteTemplateVersions.templateId, websiteTemplates.id),
+        eq(websiteTemplateVersions.version, theme.versi),
+      ),
+    )
     .where(and(eq(theme.villageId, villageId), eq(theme.aktif, true)))
     .limit(1);
-  return row;
+  if (!row) return undefined;
+  return {
+    id: row.id,
+    slug: row.slug,
+    nama: row.nama,
+    versi: row.versi,
+    tokens: row.tokenVersi ?? row.tokenKatalog ?? null,
+  };
 }
 
 /* ------------------------------------------------------- halaman statis */

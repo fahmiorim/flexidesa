@@ -3,7 +3,6 @@ import "server-only";
 import { and, asc, eq } from "drizzle-orm";
 
 import { db } from "@/db";
-import { conflict, notFound } from "@/lib/errors";
 import {
   layananPublik,
   pengaturanDesa,
@@ -13,6 +12,7 @@ import {
   websiteTemplates,
 } from "@/db/schema";
 import { bacaProfilDesa } from "@/features/info-desa/identitas-desa/infrastructure/identitas-desa-repository";
+import { conflict, notFound } from "@/lib/errors";
 
 import {
   type BackupDesa,
@@ -99,7 +99,6 @@ export async function bacaTemaAktif(villageId: number) {
       slug: theme.slug,
       nama: theme.nama,
       versi: theme.versi,
-      opsi: theme.opsi,
     })
     .from(theme)
     .where(and(eq(theme.villageId, villageId), eq(theme.aktif, true)))
@@ -107,152 +106,56 @@ export async function bacaTemaAktif(villageId: number) {
   return row ?? null;
 }
 
-/** Preferensi tema tenant berdasarkan slug, termasuk tema yang sedang nonaktif. */
-export async function bacaTemaDesa(villageId: number, slug: string) {
-  const [row] = await db
-    .select({
-      id: theme.id,
-      slug: theme.slug,
-      nama: theme.nama,
-      versi: theme.versi,
-      opsi: theme.opsi,
-    })
-    .from(theme)
-    .where(and(eq(theme.villageId, villageId), eq(theme.slug, slug)))
-    .limit(1);
-  return row ?? null;
-}
-
-function bacaObjek(raw: string | null): Record<string, unknown> {
-  if (!raw) return {};
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
-      ? (parsed as Record<string, unknown>)
-      : {};
-  } catch {
-    return {};
-  }
-}
-
 /**
- * Aktifkan template terbit sebagai tema desa, pertahankan opsi tema sebelumnya.
+ * Aktifkan template terbit sebagai tema desa.
  *
- * `templateOptions` (opsi paket tema) sudah dimigrasikan pemanggil ke
- * schema slug/versi baru; bila tidak dikirim, nilai tenant lama dipertahankan
- * agar penggantian tema tidak menghapus opsi yang masih berlaku.
+ * Desa hanya memilih tema: baris `theme` menyimpan slug/nama/versi saja,
+ * sedangkan warna dan tampilan berasal dari paket tema dan token katalog.
  */
 export async function terapkanTemaDesa(
   villageId: number,
-  template: { slug: string; nama: string; versi: string; tokens: Record<string, unknown> },
-  templateOptions: Record<string, unknown> | undefined,
+  template: { slug: string; nama: string; versi: string },
   expectedActiveThemeId: number | null,
 ): Promise<void> {
-  const options: Record<string, unknown> = {
-    templateSlug: template.slug,
-    templateTokens: template.tokens,
-  };
-  if (templateOptions) options.templateOptions = templateOptions;
   await db.transaction(async (tx) => {
     // Serialisasi pergantian tema untuk tenant ini, termasuk jalur pengaturan desa.
-    await tx.select({ id: villages.id }).from(villages).where(eq(villages.id, villageId)).for("update");
+    await tx
+      .select({ id: villages.id })
+      .from(villages)
+      .where(eq(villages.id, villageId))
+      .for("update");
     const [currentActive] = await tx
-      .select({ id: theme.id, slug: theme.slug, opsi: theme.opsi })
+      .select({ id: theme.id })
       .from(theme)
       .where(and(eq(theme.villageId, villageId), eq(theme.aktif, true)))
       .limit(1);
     if ((currentActive?.id ?? null) !== expectedActiveThemeId) {
-      throw conflict("Tema desa berubah sebelum template diterapkan. Muat ulang halaman lalu coba lagi.");
+      throw conflict(
+        "Tema desa berubah sebelum template diterapkan. Muat ulang halaman lalu coba lagi.",
+      );
     }
     await tx.update(theme).set({ aktif: false }).where(eq(theme.villageId, villageId));
     const [same] = await tx
-      .select({ id: theme.id, opsi: theme.opsi })
+      .select({ id: theme.id })
       .from(theme)
       .where(and(eq(theme.villageId, villageId), eq(theme.slug, template.slug)))
       .limit(1);
     if (same) {
-      // Pulihkan konfigurasi yang memang tersimpan untuk tema tujuan.
-      const previous = bacaObjek(same.opsi);
-      const tersimpan =
-        previous.templateOptions &&
-        typeof previous.templateOptions === "object" &&
-        !Array.isArray(previous.templateOptions)
-          ? (previous.templateOptions as Record<string, unknown>)
-          : {};
-      const migrasi =
-        options.templateOptions &&
-        typeof options.templateOptions === "object" &&
-        !Array.isArray(options.templateOptions)
-          ? (options.templateOptions as Record<string, unknown>)
-          : {};
-      const optionsTarget = {
-        ...options,
-        // Opsi yang masuk sudah dimigrasikan dari preferensi tema tujuan
-        // (atau tema aktif jika tujuan belum pernah dipakai).
-        templateOptions: { ...tersimpan, ...migrasi },
-      };
       await tx
         .update(theme)
-        .set({
-          nama: template.nama,
-          versi: template.versi,
-          aktif: true,
-          opsi: JSON.stringify({ ...previous, ...optionsTarget }),
-        })
+        .set({ nama: template.nama, versi: template.versi, aktif: true })
         .where(and(eq(theme.villageId, villageId), eq(theme.id, same.id)));
     } else {
-      const previous = bacaObjek(currentActive?.opsi ?? null);
-      if (currentActive && currentActive.slug !== template.slug) {
-        const branding =
-          previous.branding && typeof previous.branding === "object" && !Array.isArray(previous.branding)
-            ? { ...(previous.branding as Record<string, unknown>) }
-            : null;
-        if (branding) {
-          delete branding.warnaUtama;
-          previous.branding = branding;
-        }
-      }
       await tx.insert(theme).values({
         villageId,
         slug: template.slug,
         nama: template.nama,
         versi: template.versi,
         aktif: true,
-        opsi: JSON.stringify({ ...previous, ...options }),
       });
     }
   });
   await simpanNilaiPengaturan(villageId, KUNCI.template, template.slug);
-}
-
-/**
- * Simpan opsi tema tenant (hasil validasi schema paket) pada row tema aktif.
- *
- * Nilai lain di `theme.opsi` (token, branding) dipertahankan; hanya subtree
- * `templateOptions` yang diganti agar perubahan opsi tidak menghapus token.
- */
-export async function simpanOpsiTemaDesa(
-  villageId: number,
-  templateOptions: Record<string, unknown>,
-  expectedThemeId: number,
-): Promise<boolean> {
-  return db.transaction(async (tx) => {
-    // Sinkron dengan pergantian tema: jangan menyimpan opsi yang divalidasi
-    // untuk tema lama ke baris tema baru setelah pergantian berlangsung.
-    await tx.select({ id: villages.id }).from(villages).where(eq(villages.id, villageId)).for("update");
-    const [aktif] = await tx
-      .select({ id: theme.id, opsi: theme.opsi })
-      .from(theme)
-      .where(and(eq(theme.villageId, villageId), eq(theme.aktif, true)))
-      .limit(1);
-    if (!aktif || aktif.id !== expectedThemeId) return false;
-    const opsi = { ...bacaObjek(aktif.opsi), templateOptions };
-    const [hasil] = await tx
-      .update(theme)
-      .set({ opsi: JSON.stringify(opsi) })
-      .where(and(eq(theme.id, aktif.id), eq(theme.villageId, villageId), eq(theme.aktif, true)));
-    return Boolean(hasil.affectedRows);
-  });
 }
 
 export async function simpanKontakDesa(villageId: number, d: KontakDesa): Promise<void> {
@@ -369,7 +272,7 @@ export async function bacaDataBackupDesa(villageId: number) {
       .from(layananPublik)
       .where(eq(layananPublik.villageId, villageId)),
     db
-      .select({ slug: theme.slug, nama: theme.nama, versi: theme.versi, opsi: theme.opsi })
+      .select({ slug: theme.slug, nama: theme.nama, versi: theme.versi })
       .from(theme)
       .where(and(eq(theme.villageId, villageId), eq(theme.aktif, true)))
       .limit(1),
@@ -451,6 +354,11 @@ export async function pulihkanDataBackupDesa(villageId: number, backup: BackupDe
       .onDuplicateKeyUpdate({ set: { ...profile } });
     await tx.update(theme).set({ aktif: false }).where(eq(theme.villageId, villageId));
     if (backup.tema) {
+      const temaBackup = {
+        slug: backup.tema.slug,
+        nama: backup.tema.nama,
+        versi: backup.tema.versi,
+      };
       const [sameTheme] = await tx
         .select({ id: theme.id })
         .from(theme)
@@ -459,9 +367,9 @@ export async function pulihkanDataBackupDesa(villageId: number, backup: BackupDe
       if (sameTheme)
         await tx
           .update(theme)
-          .set({ ...backup.tema, aktif: true })
+          .set({ ...temaBackup, aktif: true })
           .where(and(eq(theme.id, sameTheme.id), eq(theme.villageId, villageId)));
-      else await tx.insert(theme).values({ villageId, ...backup.tema, aktif: true });
+      else await tx.insert(theme).values({ villageId, ...temaBackup, aktif: true });
     }
     const existingServices = await tx
       .select({

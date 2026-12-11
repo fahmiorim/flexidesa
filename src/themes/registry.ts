@@ -1,19 +1,10 @@
 import { BerandaArunika } from "./arunika/1.0.0/beranda";
-import configArunika from "./arunika/1.0.0/config.json";
 import { FooterArunika } from "./arunika/1.0.0/footer";
 import { HeroArunika } from "./arunika/1.0.0/hero";
 import LayoutArunika from "./arunika/1.0.0/layout";
 import manifestArunika from "./arunika/1.0.0/manifest.json";
 import { halamanArunika } from "./arunika/1.0.0/pages";
-import { widgetArunika } from "./arunika/1.0.0/widgets";
-import {
-  parseConfigOpsi,
-  SURFACE_WAJIB,
-  type SurfaceKey,
-  type ThemeDefinition,
-  type ThemeManifest,
-  type ThemeWidgets,
-} from "./types";
+import { SURFACE_WAJIB, type SurfaceKey, type ThemeDefinition, type ThemeManifest } from "./types";
 
 /**
  * Registry statis tema situs publik.
@@ -24,10 +15,8 @@ import {
 
 function definisi(
   manifest: ThemeManifest,
-  config: unknown,
   layout: ThemeDefinition["layout"],
   pages: ThemeDefinition["pages"],
-  widgets: ThemeWidgets,
   hero?: ThemeDefinition["hero"],
   beranda?: ThemeDefinition["beranda"],
   footer?: ThemeDefinition["footer"],
@@ -38,13 +27,10 @@ function definisi(
   galeriAlbum?: ThemeDefinition["galeriAlbum"],
   surat?: ThemeDefinition["surat"],
 ): ThemeDefinition {
-  const opsi = parseConfigOpsi(config);
   return {
     manifest,
-    opsi,
     layout,
     pages,
-    widgets,
     hero,
     beranda,
     footer,
@@ -54,16 +40,13 @@ function definisi(
     galeri,
     galeriAlbum,
     surat,
-    defaultOpsi: () => Object.fromEntries(opsi.map((o) => [o.key, o.default])),
   };
 }
 
 const ARUNIKA: ThemeDefinition = definisi(
   manifestArunika as ThemeManifest,
-  configArunika,
   LayoutArunika,
   halamanArunika,
-  widgetArunika,
   HeroArunika,
   BerandaArunika,
   FooterArunika,
@@ -161,15 +144,10 @@ export function validasiRegistry(): string[] {
     for (const surface of SURFACE_WAJIB) {
       if (!surfaceUnik.has(surface)) errors.push(`${key} kehilangan surface wajib ${surface}`);
     }
-    if (d.opsi.length === 0) errors.push(`${key} config.json tidak ada opsi terbaca`);
     if (typeof d.layout !== "function") errors.push(`${key} layout tidak ada`);
     for (const surface of SURFACE_WAJIB) {
       if (typeof d.pages?.[surface] !== "function")
         errors.push(`${key} pages.${surface} tidak ada renderer`);
-    }
-    for (const widget of ["jam", "statistik", "fotoFallback"] as const) {
-      if (typeof d.widgets?.[widget] !== "function")
-        errors.push(`${key} widgets.${widget} tidak ada renderer`);
     }
   }
   return errors;

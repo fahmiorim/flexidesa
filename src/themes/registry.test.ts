@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 
 import { TENANT_TEMPLATE } from "@/features/multi-desa/domain/tenant-template-data";
 
-import configArunika from "./arunika/1.0.0/config.json";
 import {
   ALIAS_SLUG_TEMA,
   daftarKunciRegistry,
@@ -13,10 +12,10 @@ import {
   TEMA_REGISTRY,
   validasiRegistry,
 } from "./registry";
-import { migrasiOpsiVersi, parseConfigOpsi, SURFACE_WAJIB, validasiOpsiTenant } from "./types";
+import { SURFACE_WAJIB } from "./types";
 
 describe("registry tema", () => {
-  it("memvalidasi semua paket: surface wajib lengkap, opsi terbaca", () => {
+  it("memvalidasi semua paket: surface wajib lengkap", () => {
     expect(validasiRegistry()).toEqual([]);
   });
 
@@ -37,75 +36,6 @@ describe("registry tema", () => {
     }
   });
 
-  it("menolak config yang memiliki entri tidak valid atau key duplikat", () => {
-    expect(() => parseConfigOpsi([{ key: "rusak" }])).toThrow(/config.json tema tidak valid/);
-    const opsi = {
-      key: "warna",
-      label: "Warna",
-      type: "color-picker",
-      default: "#123456",
-    };
-    expect(() => parseConfigOpsi([opsi, opsi])).toThrow(/key opsi duplikat/);
-  });
-
-  it("menolak default select dan angka yang tidak konsisten", () => {
-    expect(() =>
-      parseConfigOpsi([
-        { key: "pilihan", label: "Pilihan", type: "select", default: "x", options: { y: "Y" } },
-      ]),
-    ).toThrow(/Default opsi select/);
-    expect(() =>
-      parseConfigOpsi([
-        {
-          key: "jumlah",
-          label: "Jumlah",
-          type: "input-number",
-          default: 99,
-          attributes: { min: 1, max: 10 },
-        },
-      ]),
-    ).toThrow(/di luar rentang/);
-  });
-
-  it("tidak menerima properti bawaan object sebagai opsi select", () => {
-    expect(() =>
-      parseConfigOpsi([
-        {
-          key: "pilihan",
-          label: "Pilihan",
-          type: "select",
-          default: "toString",
-          options: { valid: "Valid" },
-        },
-      ]),
-    ).toThrow(/Default opsi select/);
-
-    const definisi = parseConfigOpsi([
-      {
-        key: "pilihan",
-        label: "Pilihan",
-        type: "select",
-        default: "valid",
-        options: { valid: "Valid" },
-      },
-    ]);
-    expect(validasiOpsiTenant(definisi, { pilihan: "constructor" }).pilihan).toBe("valid");
-  });
-
-  it("menolak batas angka non-finite", () => {
-    expect(() =>
-      parseConfigOpsi([
-        {
-          key: "jumlah",
-          label: "Jumlah",
-          type: "input-number",
-          default: 2,
-          attributes: { min: Number.NEGATIVE_INFINITY, max: 10 },
-        },
-      ]),
-    ).toThrow(/config.json tema tidak valid/);
-  });
-
   it("menolak slug/versi asing (tidak terdaftar)", async () => {
     const { resolveTema } = await import("./registry");
     expect(resolveTema("kejahatan", "9.9.9")).toBeNull();
@@ -118,59 +48,12 @@ describe("registry tema", () => {
     expect(ALIAS_SLUG_TEMA).toEqual({});
   });
 
-  it("paket arunika memakai tujuh opsi dengan default ungu", () => {
-    const arunika = parseConfigOpsi(configArunika);
-    expect(arunika).toHaveLength(7);
-    expect(arunika.find((o) => o.key === "warna_dasar")?.default).toBe("#7c3aed");
-    // Default toggle Arunika mempertahankan tampilan saat ini: jam dan
-    // statistik mati, pintasan masuk hidup (sesuai default `opsiYa`).
-    expect(arunika.find((o) => o.key === "jam")?.default).toBe("0");
-    expect(arunika.find((o) => o.key === "statistik_desa")?.default).toBe("0");
-    expect(arunika.find((o) => o.key === "pintasan_masuk")?.default).toBe("1");
-    expect(arunika.map((o) => o.key)).toEqual(
-      expect.arrayContaining([
-        "warna_dasar",
-        "statistik_desa",
-        "jam",
-        "pintasan_masuk",
-        "foto_tidak_tersedia",
-        "jumlah_pembangunan_perhalaman",
-        "jumlah_pengaduan_perhalaman",
-      ]),
-    );
-  });
-
-  it("migrasi opsi: nilai valid dipertahankan, asing dibuang + peringatan", () => {
-    const arunika = parseConfigOpsi(configArunika);
-    const { opsi, peringatan } = migrasiOpsiVersi(
-      { warna_dasar: "#123456", key_usang: 1, jumlah_pembangunan_perhalaman: 99 },
-      arunika,
-    );
-    expect(opsi.warna_dasar).toBe("#123456");
-    expect(opsi.jumlah_pembangunan_perhalaman).toBe(50); // dijepit ke max 50
-    expect(peringatan).toHaveLength(1);
-  });
-
-  it("validasi opsi: jumlah per halaman dijepit 1..50", () => {
-    const arunika = parseConfigOpsi(configArunika);
-    const out = validasiOpsiTenant(arunika, { jumlah_pengaduan_perhalaman: 0 });
-    expect(out.jumlah_pengaduan_perhalaman).toBe(1);
+  it("paket tema tidak membawa config opsi per desa", () => {
+    expect(existsSync(join(__dirname, "arunika/1.0.0/config.json"))).toBe(false);
   });
 
   it("semua surface wajib didefinisikan", () => {
     for (const d of SURFACE_WAJIB) expect(d).toBeDefined();
-  });
-
-  it("setiap paket menyediakan renderer halaman dan widget", async () => {
-    const { TEMA_REGISTRY } = await import("./registry");
-    for (const [kunci, paket] of Object.entries(TEMA_REGISTRY)) {
-      for (const surface of SURFACE_WAJIB) {
-        expect(typeof paket.pages[surface], `${kunci} pages.${surface}`).toBe("function");
-      }
-      for (const widget of ["jam", "statistik", "fotoFallback"] as const) {
-        expect(typeof paket.widgets[widget], `${kunci} widgets.${widget}`).toBe("function");
-      }
-    }
   });
 
   it("setiap paket memiliki renderer komponen untuk semua surface wajib", async () => {

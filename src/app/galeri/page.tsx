@@ -11,7 +11,7 @@ import {
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { mediaUrl } from "@/lib/media-url";
 import { resolveTema } from "@/themes/registry";
-import { validasiOpsiTenant, type ThemeGaleriData } from "@/themes/types";
+import type { ThemeGaleriData } from "@/themes/types";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
@@ -76,13 +76,7 @@ export default async function GaleriPage({ searchParams }: Props) {
   const location = locationLabel(desa);
   const heroAlbum = albums.find((album) => mediaUrl(album.sampul, desa.id)) ?? albums[0] ?? null;
   const tema = await muatTemaPublik(desa.id);
-  const opsiTema = tema
-    ? validasiOpsiTenant(resolveTema(tema.slug, tema.versi)?.opsi ?? [], tema.templateOptions)
-    : {};
-  const fotoFallback =
-    typeof opsiTema.foto_tidak_tersedia === "string" ? opsiTema.foto_tidak_tersedia : null;
-  const heroCover =
-    (heroAlbum ? mediaUrl(heroAlbum.sampul, desa.id) : null) ?? mediaUrl(fotoFallback, desa.id);
+  const heroCover = heroAlbum ? mediaUrl(heroAlbum.sampul, desa.id) : null;
   const definisiTema = tema ? resolveTema(tema.slug, tema.versi) : null;
   const GaleriTema = definisiTema?.galeri ?? null;
   const dataGaleri: ThemeGaleriData | null = GaleriTema

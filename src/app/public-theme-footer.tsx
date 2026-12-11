@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import type { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
-import { opsiYa, validasiOpsiTenant, type ThemeDefinition } from "@/themes/types";
+import type { ThemeDefinition } from "@/themes/types";
 
 type TemaPublik = NonNullable<Awaited<ReturnType<typeof muatTemaPublik>>>;
 
@@ -19,11 +19,10 @@ export type DataFooterTema = {
 };
 
 /**
- * Footer paket tema (Cakrawala, Samudra, Songket) untuk halaman publik.
+ * Footer paket tema untuk halaman publik.
  *
- * Mengembalikan `null` bila tema aktif tidak menyediakan footer sendiri
- * (mis. Arunika), agar pemanggil memakai footer bersama/generik. Widget
- * jam/statistik mengikuti opsi paket, sama seperti footer situs utama.
+ * Mengembalikan `null` bila tema aktif tidak menyediakan footer sendiri,
+ * agar pemanggil memakai footer bersama/generik.
  */
 export function FooterTemaPublik({
   tema,
@@ -35,32 +34,17 @@ export function FooterTemaPublik({
   data: DataFooterTema;
 }): ReactNode {
   if (!definisi?.footer) return null;
-  const opsiTema = validasiOpsiTenant(definisi.opsi, tema.templateOptions);
-  const widgets = definisi.widgets;
-  const propsWidget = {
-    villageId: data.villageId,
-    villageName: data.villageName,
-    opsi: opsiTema,
-  };
-  const tampilJam = opsiYa(opsiTema, "jam", false);
-  const tampilStatistik = opsiYa(opsiTema, "statistik_desa", false);
   const FooterTema = definisi.footer;
   return (
     <FooterTema
       villageName={data.villageName}
       location={data.location}
-      logoUrl={tema.logoTampil === false ? null : data.logoUrl}
+      logoUrl={data.logoUrl}
       judul={tema.judulHero || "Sistem Informasi Desa"}
       tagline={tema.taglineFooter || TAGLINE_FOOTER_BAWAAN}
       alamat={data.alamat}
       telepon={data.telepon}
       email={data.email}
-      widget={
-        <>
-          {tampilStatistik ? widgets.statistik(propsWidget) : null}
-          {tampilJam ? widgets.jam(propsWidget) : null}
-        </>
-      }
     />
   );
 }

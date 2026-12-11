@@ -190,10 +190,12 @@ describe("kesesuaian skema vs migrasi", () => {
       entries: Array<{ idx: number; tag: string }>;
     };
 
-    expect(files).toEqual(["0000_baseline.sql"]);
-    expect(journal.entries.map(({ idx, tag }) => ({ idx, tag }))).toEqual([
-      { idx: 0, tag: "0000_baseline" },
-    ]);
+    // Baseline tetap satu berkas pertama; perubahan skema berikutnya wajib
+    // berupa migrasi lanjutan yang tercatat di journal sesuai urutan.
+    expect(files.sort()[0]).toBe("0000_baseline.sql");
+    expect(journal.entries[0]).toMatchObject({ idx: 0, tag: "0000_baseline" });
+    expect(journal.entries.map(({ tag }) => `${tag}.sql`)).toEqual(files.sort());
+    expect(journal.entries.map(({ idx }) => idx)).toEqual(journal.entries.map((_, i) => i));
 
     const baseline = fs.readFileSync(MIGRATIONS_DIR + "0000_baseline.sql", "utf8");
     for (const bagianSkemaKini of [

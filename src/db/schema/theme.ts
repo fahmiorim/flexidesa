@@ -1,22 +1,14 @@
-import {
-  boolean,
-  int,
-  mysqlTable,
-  text,
-  timestamp,
-  uniqueIndex,
-  varchar,
-} from "drizzle-orm/mysql-core";
+import { boolean, int, mysqlTable, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 import { villages } from "./village";
 
 /**
  * `theme` — tema situs publik per desa.
  *
- * Konsepnya mengikuti tema situs desa berbasis folder (`<slug>` + `config.json`),
- * tetapi kontraknya berbeda: tema **dikompilasi saat build** di `src/themes/<slug>`
- * (lihat `src/themes/registry.ts`), sedangkan tabel ini hanya menyimpan pilihan
- * tema aktif beserta opsinya per desa.
+ * Tema **dikompilasi saat build** di `src/themes/<slug>` (lihat
+ * `src/themes/registry.ts`); tabel ini hanya menyimpan pilihan tema per desa.
+ * Desa tidak dapat mengatur warna/opsi: tampilan sepenuhnya ditentukan paket
+ * tema dan token katalog (`website_templates`).
  *
  * `slug` merujuk tema yang benar-benar ada di registry; slug asing ditolak saat
  * dibaca sehingga tidak ada kode/aset tak tepercaya yang dieksekusi (unggah ZIP
@@ -41,8 +33,6 @@ export const theme = mysqlTable(
 
     /** Hanya boleh ada satu tema aktif per desa, dijaga di lapisan aplikasi. */
     aktif: boolean("aktif").notNull().default(true),
-    /** Opsi tema (warna, font, hero, widget) sebagai JSON tervalidasi Zod. */
-    opsi: text("opsi"),
 
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at")
@@ -52,4 +42,3 @@ export const theme = mysqlTable(
   },
   (table) => [uniqueIndex("theme_village_slug_unique").on(table.villageId, table.slug)],
 );
-

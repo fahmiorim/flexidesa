@@ -103,7 +103,6 @@ export async function tulisFondasiTenant(
       versi: template.tema.versi,
       sumber: "bawaan",
       aktif: true,
-      opsi: template.tema.opsi,
     });
   }
 

@@ -155,8 +155,6 @@ export function TemplatePackagePreview({
     villageName: DATA_CONTOH.villageName,
     location: DATA_CONTOH.location,
     activePath: "/",
-    opsi: paket.defaultOpsi(),
-    widgets: paket.widgets,
     tema,
   };
 
@@ -165,8 +163,6 @@ export function TemplatePackagePreview({
     villageName: DATA_CONTOH.villageName,
     location: DATA_CONTOH.location,
     activePath: "/",
-    opsi: paket.defaultOpsi(),
-    widgets: paket.widgets,
   };
 
   return (
@@ -233,7 +229,6 @@ export function TemplatePackagePreview({
           alamat="Alamat kantor desa contoh"
           telepon="0812-0000-0000"
           email="desa@example.test"
-          widget={null}
         />
       ) : (
         <footer className={styles.sharedFooter}>

@@ -9,10 +9,7 @@ import {
   statusPembangunanLabel,
 } from "@/features/pembangunan-aset/pembangunan/domain/pembangunan";
 import { mediaUrl } from "@/lib/media-url";
-import { resolveTema } from "@/themes/registry";
-import { opsiAngka, validasiOpsiTenant } from "@/themes/types";
 
-import { FotoTema } from "../foto-tema";
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
 
@@ -21,6 +18,9 @@ export const metadata: Metadata = {
   description: "Proyek pembangunan desa beserta anggaran dan status pelaksanaannya.",
 };
 export const dynamic = "force-dynamic";
+/** Jumlah proyek pembangunan per halaman (tetap, tidak diatur per desa). */
+const PER_HALAMAN = 10;
+
 type Props = { searchParams: Promise<{ tahun?: string; page?: string }> };
 function lokasi(desa: {
   namaKecamatan: string | null;
@@ -35,19 +35,14 @@ export default async function PembangunanPage({ searchParams }: Props) {
   const tahun = Number.isInteger(raw) && raw >= 2000 && raw <= 2100 ? raw : null;
   const data = await getPembangunanPublik(tahun);
   const tema = await muatTemaPublik(desa.id);
-  const opsiTema = tema
-    ? validasiOpsiTenant(resolveTema(tema.slug, tema.versi)?.opsi ?? [], tema.templateOptions)
-    : {};
-  const perHalaman = opsiAngka(opsiTema, "jumlah_pembangunan_perhalaman", 10);
-  // Page-size tema menjadi batas per halaman; sisa data tetap terjangkau
-  // melalui navigasi halaman berikutnya.
-  const totalHalaman = Math.max(1, Math.ceil(data.rows.length / perHalaman));
+  // Batas per halaman tetap; sisa data terjangkau melalui navigasi halaman.
+  const totalHalaman = Math.max(1, Math.ceil(data.rows.length / PER_HALAMAN));
   const halamanDiminta = Number(params.page);
   const halaman =
     Number.isInteger(halamanDiminta) && halamanDiminta > 0
       ? Math.min(halamanDiminta, totalHalaman)
       : 1;
-  const rows = data.rows.slice((halaman - 1) * perHalaman, halaman * perHalaman);
+  const rows = data.rows.slice((halaman - 1) * PER_HALAMAN, halaman * PER_HALAMAN);
   const tautanHalaman = (n: number) => {
     const q = new URLSearchParams();
     if (tahun) q.set("tahun", String(tahun));
@@ -175,18 +170,9 @@ export default async function PembangunanPage({ searchParams }: Props) {
                   key={row.id}
                 >
                   <div className="relative grid h-[165px] place-items-center bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_14%,var(--public-surface)),color-mix(in_srgb,var(--public-secondary)_12%,var(--public-surface))_55%,color-mix(in_srgb,var(--public-accent)_14%,var(--public-surface)))]">
-                    <FotoTema
-                      villageId={desa.id}
-                      opsi={opsiTema}
-                      alt={`Ilustrasi ${row.judul}`}
-                      height={200}
-                      width={360}
-                      fallback={
-                        <div className="text-[12px] font-black tracking-[0.15em] text-[color-mix(in_srgb,var(--public-text)_55%,transparent)]">
-                          PEMBANGUNAN DESA
-                        </div>
-                      }
-                    />
+                    <div className="text-[12px] font-black tracking-[0.15em] text-[color-mix(in_srgb,var(--public-text)_55%,transparent)]">
+                      PEMBANGUNAN DESA
+                    </div>
                     <span className="absolute top-3 right-3 inline-block rounded-[30px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] px-[10px] py-[5px] text-[11px] font-extrabold text-(--public-primary)">
                       {statusPembangunanLabel(row.status)}
                     </span>

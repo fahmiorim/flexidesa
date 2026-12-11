@@ -44,15 +44,6 @@ export type IntegrasiDesa = z.infer<typeof integrasiDesaSchema>;
 
 export const tampilanDesaSchema = z.object({ templateSlug: z.string().trim().min(1).max(50) });
 
-/**
- * Opsi tema tenant.
- * Nilai mentah divalidasi terhadap schema paket tema di use case, bukan di
- * sini, agar default/min/max berasal dari kode tema dan bukan dari klien.
- */
-export const temaOpsiDesaSchema = z.object({
-  opsi: z.record(z.string(), z.unknown()),
-});
-
 export const layananDesaSchema = z.object({
   nama: z.string().trim().min(2).max(180),
   kategori: z.string().trim().min(2).max(60).default("administrasi"),
@@ -132,7 +123,8 @@ export const backupDesaSchema = z.object({
       slug: z.string().max(50),
       nama: z.string().max(100),
       versi: z.string().max(20),
-      opsi: z.string().nullable(),
+      // Backup lama dapat memuat `opsi`; sejak desa hanya memilih tema,
+      // nilai itu diabaikan saat pemulihan (kunci asing dibuang Zod).
     })
     .nullable(),
   layanan: z

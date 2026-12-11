@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { FotoTema } from "@/app/foto-tema";
-
 import type { ThemeBerandaData } from "../../types";
 
 /**
@@ -101,7 +99,6 @@ function IkonStatistik({ d }: { d: string }) {
 }
 
 export function BerandaArunika({
-  villageId,
   villageName,
   layananSurat,
   statistik,
@@ -484,18 +481,9 @@ export function BerandaArunika({
           </div>
         ) : (
           <div className="mt-4 grid min-h-[180px] place-items-center rounded-[12px] border border-dashed border-[color-mix(in_srgb,var(--public-text)_20%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_6%,var(--public-surface))]">
-            <FotoTema
-              villageId={villageId}
-              opsi={{}}
-              alt="Foto tidak tersedia"
-              width={360}
-              height={200}
-              fallback={
-                <span className="px-4 text-center text-[12px] font-black tracking-[0.15em] text-[color-mix(in_srgb,var(--public-text)_55%,transparent)]">
-                  FOTO TIDAK TERSEDIA
-                </span>
-              }
-            />
+            <span className="px-4 text-center text-[12px] font-black tracking-[0.15em] text-[color-mix(in_srgb,var(--public-text)_55%,transparent)]">
+              FOTO TIDAK TERSEDIA
+            </span>
           </div>
         )}
       </section>

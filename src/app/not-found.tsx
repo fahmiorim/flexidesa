@@ -5,9 +5,7 @@ import type { CSSProperties } from "react";
 
 import { getVillageIdByHost } from "@/features/info-desa/desa/application/resolve-village";
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
-import { resolveTema } from "@/themes/registry";
 import { TemaRenderer } from "@/themes/renderer";
-import { validasiOpsiTenant, warnaDasarDari } from "@/themes/types";
 
 import styles from "./not-found.module.css";
 
@@ -59,13 +57,9 @@ async function temaAktifDariHost(): Promise<{
 export default async function NotFound() {
   const aktif = await temaAktifDariHost();
   const tema = aktif?.tema ?? null;
-  const opsiTema = tema
-    ? validasiOpsiTenant(resolveTema(tema.slug, tema.versi)?.opsi ?? [], tema.templateOptions ?? {})
-    : {};
-  const warnaDasar = warnaDasarDari(opsiTema) ?? tema?.primary;
   const gaya = tema
     ? ({
-        "--public-primary": warnaDasar,
+        "--public-primary": tema.primary,
         "--public-secondary": tema.secondary,
         "--public-accent": tema.accent,
         "--public-background": tema.background,

@@ -1663,7 +1663,6 @@ export const TENANT_TEMPLATE = {
     slug: "arunika",
     nama: "Arunika",
     versi: "1.0.0",
-    opsi: null,
   },
   menuPublik: [
     { nama: "Beranda", link: "/", linkTipe: "internal", aktif: true, urut: 1 },

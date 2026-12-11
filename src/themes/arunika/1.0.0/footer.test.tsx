@@ -13,7 +13,6 @@ const props: ThemeFooterProps = {
   alamat: "Jl. Raya Mangkai Lama",
   telepon: "(0623) 0000 0000",
   email: "desa@mangkailama.id",
-  widget: <span>Widget uji</span>,
 };
 
 describe("FooterArunika", () => {
@@ -32,7 +31,6 @@ describe("FooterArunika", () => {
     expect(markup).toContain("Jl. Raya Mangkai Lama");
     expect(markup).toContain('href="tel:(0623) 0000 0000"');
     expect(markup).toContain('href="mailto:desa@mangkailama.id"');
-    expect(markup).toContain("Widget uji");
     expect(markup).toContain("Transparan · Informatif · Melayani");
   });
 

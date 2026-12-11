@@ -25,7 +25,6 @@ const temaPublik = (
   surface: "#ffffff",
   text: "#101b4b",
   fontHeading: "sans" as const,
-  logoTampil: true,
   radius: "15px",
   style,
   layout,

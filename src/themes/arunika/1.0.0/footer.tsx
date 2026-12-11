@@ -9,8 +9,7 @@ import type { ThemeFooterProps } from "../../types";
  * Siluet pohon di atas pita ungu gelap bertoken dengan pola dekoratif
  * halus: identitas desa dengan lambang dan tagline, kolom Menu Utama,
  * kolom Informasi, dan blok kontak yang memakai alamat/telepon/email
- * tenant. Baris bawah memuat hak cipta, widget paket (jam/statistik bila
- * opsi mengaktifkannya), dan lencana layanan. Ikon sosial tidak dirender
+ * tenant. Baris bawah memuat hak cipta dan lencana layanan. Ikon sosial tidak dirender
  * karena tidak ada tautan sosial yang terkonfigurasi di data footer.
  * Semua data berasal dari `ThemeFooterProps` yang sama dengan footer
  * bersama.
@@ -41,7 +40,6 @@ export function FooterArunika({
   alamat,
   telepon,
   email,
-  widget,
 }: ThemeFooterProps) {
   return (
     <footer data-tema="arunika" data-native="arunika">
@@ -129,7 +127,6 @@ export function FooterArunika({
           <span>
             © {new Date().getFullYear()} {villageName ?? "Pemerintah Desa"}. All rights reserved.
           </span>
-          {widget ?? null}
           <span className="font-semibold text-white/75">Transparan · Informatif · Melayani</span>
         </div>
       </div>

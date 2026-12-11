@@ -60,8 +60,6 @@ const temaSchema = z.object({
   slug: z.string().trim().min(1).max(50),
   nama: z.string().trim().min(1).max(100),
   versi: z.string().trim().min(1).max(20),
-  /** Opsi tema berupa JSON tervalidasi milik modul tema; `null` = bawaan. */
-  opsi: z.string().nullable(),
 });
 
 const menuPublikSchema = z.object({

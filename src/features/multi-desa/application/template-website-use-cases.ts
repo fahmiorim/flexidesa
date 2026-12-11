@@ -17,10 +17,9 @@ import {
   listPenggunaanTemplateWebsite,
   listTemplateWebsite,
   listVersiTemplateWebsite,
-  opsiTemaTenant,
-  opsiTemaTenantUntukSlug,
   setStatusTemplateWebsite,
   slugTemplateDipakai,
+  temaAktifTenant,
   terapkanTemplateKeDesaRepo,
   ubahTemplateWebsite,
   type DesaUntukTemplateRow,
@@ -31,7 +30,6 @@ import {
 import { recordAuditEvent } from "@/features/pengaturan/audit/application/audit-use-cases";
 import { AUDIT_EVENTS } from "@/features/pengaturan/audit/domain/audit";
 import { conflict, notFound } from "@/lib/errors";
-import { migrasiOpsiUntukTema } from "@/themes/migrasi";
 import { resolveTema, slugTerdaftar } from "@/themes/registry";
 
 /**
@@ -42,20 +40,6 @@ import { resolveTema, slugTerdaftar } from "@/themes/registry";
  * tampilan tervalidasi. Distribusi versi dibatasi pada tenant yang benar-benar
  * memakai slug template tersebut.
  */
-
-/** Subtree `templateOptions` dari JSON `theme.opsi` tenant. */
-function opsiTersimpan(raw: string | null | undefined): Record<string, unknown> | null {
-  try {
-    const root: unknown = JSON.parse(raw ?? "{}");
-    if (!root || typeof root !== "object" || Array.isArray(root)) return null;
-    const opsi = (root as Record<string, unknown>).templateOptions;
-    return opsi && typeof opsi === "object" && !Array.isArray(opsi)
-      ? (opsi as Record<string, unknown>)
-      : null;
-  } catch {
-    return null;
-  }
-}
 
 interface DetailTemplateWebsite {
   template: TemplateWebsiteRow;
@@ -206,37 +190,14 @@ export async function gantiTemplateDesa(input: {
     throw notFound("Desa tidak ditemukan.");
   }
 
-  // Opsi tenant lama dimigrasikan ke schema paket tujuan agar ganti template
-  // dari Super Admin tidak menghapus opsi yang masih berlaku.
-  const [sebelum] = await opsiTemaTenant([villageId]);
-  const temaTujuanTersimpan = await opsiTemaTenantUntukSlug(villageId, template.slug);
-  // Jika tema tujuan pernah dipakai, migrasikan preferensinya sendiri. Jika
-  // belum, gunakan opsi tema aktif sebagai sumber migrasi lintas paket.
-  const sumberOpsi = temaTujuanTersimpan ?? sebelum;
-  const opsiLama = opsiTersimpan(sumberOpsi?.opsi) ?? {};
-  // Warna dasar hanya dibuang saat opsi yang dimigrasikan berasal dari tema
-  // aktif berbeda; preferensi warna tema tujuan harus tetap dipertahankan.
-  if (!temaTujuanTersimpan && sebelum && sebelum.slug !== template.slug) {
-    delete opsiLama.warna_dasar;
-  }
-  const migrasi = migrasiOpsiUntukTema(template.slug, template.version, opsiLama);
-  if (!migrasi) {
+  if (!resolveTema(template.slug, template.version)) {
     throw conflict("Template ini belum memiliki paket tema berkode di registry aplikasi.");
   }
-  // Nilai yang tidak dikenal schema tujuan tetap disimpan agar tidak hilang
-  // diam-diam; renderer mengabaikannya, dan admin dapat memeriksanya kembali
-  // bila tema lama dipulihkan. Peringatan dicatat pada audit.
-  const opsiFinal = { ...opsiLama, ...migrasi.opsi };
+  const [sebelum] = await temaAktifTenant([villageId]);
 
   await terapkanTemplateKeDesaRepo(
     villageId,
-    {
-      slug: template.slug,
-      nama: template.name,
-      versi: template.version,
-      tokens: template.tokens,
-    },
-    opsiFinal,
+    { slug: template.slug, nama: template.name, versi: template.version },
     sebelum?.id ?? null,
   );
 
@@ -250,7 +211,6 @@ export async function gantiTemplateDesa(input: {
       slug: template.slug,
       version: template.version,
       aksi: "ganti-tenant",
-      opsiTidakDipetakan: migrasi.peringatan.length,
     },
   });
 
@@ -276,20 +236,10 @@ export async function distribusikanVersiTemplateWebsite(
     throw conflict("Tidak ada tenant terpilih yang memakai template ini.");
   }
 
-  // Distribusi versi juga memigrasikan opsi tenant ke schema versi baru.
-  // Nilai yang tidak dikenal schema baru dipertahankan agar tidak hilang.
-  const opsiBaru = new Map<number, Record<string, unknown>>();
-  const opsiAsal = new Map<number, string | null>();
-  for (const row of await opsiTemaTenant(target)) {
-    opsiAsal.set(row.villageId, row.opsi);
-    const lama = opsiTersimpan(row.opsi) ?? {};
-    const migrasi = migrasiOpsiUntukTema(template.slug, template.version, lama);
-    if (!migrasi) {
-      throw conflict("Versi paket tema tidak tersedia di registry aplikasi.");
-    }
-    opsiBaru.set(row.villageId, { ...lama, ...migrasi.opsi });
+  if (!resolveTema(template.slug, template.version)) {
+    throw conflict("Versi paket tema tidak tersedia di registry aplikasi.");
   }
-  const jumlah = await distribusikanVersiTemplate(template, target, opsiBaru, opsiAsal);
+  const jumlah = await distribusikanVersiTemplate(template, target);
 
   await recordAuditEvent({
     villageId: null,
