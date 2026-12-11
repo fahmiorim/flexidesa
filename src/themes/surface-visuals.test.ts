@@ -6,7 +6,7 @@ import { SURFACE_WAJIB } from "./types";
 
 const ROOT = process.cwd();
 const paket: {
-  slug: "arunika" | "lumbung" | "balai";
+  slug: "arunika" | "lumbung" | "balai" | "bening" | "terang";
   pages: string;
   /** Utilitas latar/lebar per surface. */
   lebar: Record<string, string>;
@@ -47,6 +47,30 @@ const paket: {
       layanan: "w-[min(1040px,calc(100%-40px))]",
     },
   },
+  {
+    slug: "bening",
+    pages: "src/themes/bening/1.0.0/pages.tsx",
+    lebar: {
+      beranda: "w-[min(1240px,calc(100%-40px))]",
+      profil: "w-[min(1180px,calc(100%-40px))]",
+      konten: "w-[min(1180px,calc(100%-40px))]",
+      data: "w-[min(1280px,calc(100%-40px))]",
+      media: "w-[min(1320px,calc(100%-40px))]",
+      layanan: "w-[min(1040px,calc(100%-40px))]",
+    },
+  },
+  {
+    slug: "terang",
+    pages: "src/themes/terang/1.0.0/pages.tsx",
+    lebar: {
+      beranda: "w-[min(1240px,calc(100%-40px))]",
+      profil: "w-[min(1180px,calc(100%-40px))]",
+      konten: "w-[min(1180px,calc(100%-40px))]",
+      data: "w-[min(1280px,calc(100%-40px))]",
+      media: "w-[min(1320px,calc(100%-40px))]",
+      layanan: "w-[min(1040px,calc(100%-40px))]",
+    },
+  },
 ];
 
 function source(path: string) {
@@ -77,8 +101,13 @@ describe("visual surface paket tema", () => {
     expect(source("src/themes/balai/1.0.0/layout.tsx")).toContain('data-tema="balai"');
   });
 
+  it("Bening dan Terang menandai identitas paket pada root tema", () => {
+    expect(source("src/themes/bening/1.0.0/layout.tsx")).toContain('data-tema="bening"');
+    expect(source("src/themes/terang/1.0.0/layout.tsx")).toContain('data-tema="terang"');
+  });
+
   it("semua paket tema memiliki kontrak layout mobile", () => {
-    for (const slug of ["arunika", "lumbung", "balai"]) {
+    for (const slug of ["arunika", "lumbung", "balai", "bening", "terang"]) {
       const tsx = readdirSync(join(ROOT, `src/themes/${slug}/1.0.0`))
         .filter((nama) => nama.endsWith(".tsx"))
         .map((nama) => source(`src/themes/${slug}/1.0.0/${nama}`))

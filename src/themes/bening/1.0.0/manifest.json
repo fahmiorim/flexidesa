@@ -1,0 +1,28 @@
+{
+  "slug": "bening",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/bening/preview.svg",
+  "katalog": {
+    "nama": "Bening",
+    "kategori": "umum",
+    "deskripsi": "Tema minimalis dan ringan: putih bersih dengan satu aksen teal, garis tipis tanpa bayangan, dan hero tanpa foto. Cepat dibuka di sinyal lemah dan tetap rapi untuk desa yang belum punya foto bagus.",
+    "tags": ["minimalis", "ringan", "teal", "sans"],
+    "tokens": {
+      "primary": "#0f766e",
+      "secondary": "#134e4a",
+      "accent": "#115e59",
+      "background": "#ffffff",
+      "surface": "#ffffff",
+      "text": "#18181b",
+      "fontHeading": "sans",
+      "radius": "besar",
+      "style": "terang",
+      "layout": "ringkas",
+      "judulHero": "Sistem Informasi Desa",
+      "subHero": "Layanan dan informasi desa dalam satu tempat. Ajukan surat, sampaikan aspirasi, dan pantau anggaran desa dengan mudah.",
+      "taglineFooter": "Informasi dan layanan desa yang sederhana, cepat, dan terbuka untuk semua warga."
+    }
+  }
+}

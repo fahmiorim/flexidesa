@@ -1,0 +1,28 @@
+{
+  "slug": "terang",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/terang/preview.svg",
+  "katalog": {
+    "nama": "Terang",
+    "kategori": "layanan",
+    "deskripsi": "Tema kontras tinggi yang ramah lansia: teks hitam di atas putih dan kuning, huruf besar, tombol tinggi, tautan selalu bergaris bawah, dan tidak ada teks di atas foto. Cocok bila keterbacaan jadi prioritas.",
+    "tags": ["aksesibel", "kontras", "lansia", "huruf besar"],
+    "tokens": {
+      "primary": "#0033a0",
+      "secondary": "#0a0a0a",
+      "accent": "#1a1a1a",
+      "background": "#ffffff",
+      "surface": "#ffffff",
+      "text": "#0a0a0a",
+      "fontHeading": "sans",
+      "radius": "kecil",
+      "style": "terang",
+      "layout": "klasik",
+      "judulHero": "Sistem Informasi Desa",
+      "subHero": "Layanan dan informasi resmi desa. Ajukan surat, sampaikan pengaduan, dan lihat anggaran desa dengan mudah.",
+      "taglineFooter": "Situs desa yang mudah dibaca semua warga: layanan, kabar, dan keterbukaan anggaran."
+    }
+  }
+}

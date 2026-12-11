@@ -14,6 +14,16 @@ import manifestBalai from "./balai/1.0.0/manifest.json";
 import { halamanBalai } from "./balai/1.0.0/pages";
 import { ProfilBalai } from "./balai/1.0.0/profil";
 import { StatistikBalai } from "./balai/1.0.0/statistik";
+import { BerandaBening } from "./bening/1.0.0/beranda";
+import { BeritaBening } from "./bening/1.0.0/berita";
+import { FooterBening } from "./bening/1.0.0/footer";
+import { AlbumBening, GaleriBening } from "./bening/1.0.0/galeri";
+import { HeroBening } from "./bening/1.0.0/hero";
+import LayoutBening from "./bening/1.0.0/layout";
+import manifestBening from "./bening/1.0.0/manifest.json";
+import { halamanBening } from "./bening/1.0.0/pages";
+import { ProfilBening } from "./bening/1.0.0/profil";
+import { StatistikBening } from "./bening/1.0.0/statistik";
 import { BerandaLumbung } from "./lumbung/1.0.0/beranda";
 import { BeritaLumbung } from "./lumbung/1.0.0/berita";
 import { FooterLumbung } from "./lumbung/1.0.0/footer";
@@ -24,6 +34,16 @@ import manifestLumbung from "./lumbung/1.0.0/manifest.json";
 import { halamanLumbung } from "./lumbung/1.0.0/pages";
 import { ProfilLumbung } from "./lumbung/1.0.0/profil";
 import { StatistikLumbung } from "./lumbung/1.0.0/statistik";
+import { BerandaTerang } from "./terang/1.0.0/beranda";
+import { BeritaTerang } from "./terang/1.0.0/berita";
+import { FooterTerang } from "./terang/1.0.0/footer";
+import { AlbumTerang, GaleriTerang } from "./terang/1.0.0/galeri";
+import { HeroTerang } from "./terang/1.0.0/hero";
+import LayoutTerang from "./terang/1.0.0/layout";
+import manifestTerang from "./terang/1.0.0/manifest.json";
+import { halamanTerang } from "./terang/1.0.0/pages";
+import { ProfilTerang } from "./terang/1.0.0/profil";
+import { StatistikTerang } from "./terang/1.0.0/statistik";
 import {
   SURFACE_WAJIB,
   type SurfaceKey,
@@ -106,11 +126,41 @@ const BALAI: ThemeDefinition = definisi(
   AlbumBalai,
 );
 
+const BENING: ThemeDefinition = definisi(
+  manifestBening as ThemeManifest,
+  LayoutBening,
+  halamanBening,
+  HeroBening,
+  BerandaBening,
+  FooterBening,
+  ProfilBening,
+  BeritaBening,
+  StatistikBening,
+  GaleriBening,
+  AlbumBening,
+);
+
+const TERANG: ThemeDefinition = definisi(
+  manifestTerang as ThemeManifest,
+  LayoutTerang,
+  halamanTerang,
+  HeroTerang,
+  BerandaTerang,
+  FooterTerang,
+  ProfilTerang,
+  BeritaTerang,
+  StatistikTerang,
+  GaleriTerang,
+  AlbumTerang,
+);
+
 /** Pasangan `slug@version` → definisi paket. */
 export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   "arunika@1.0.0": ARUNIKA,
   "lumbung@1.0.0": LUMBUNG,
   "balai@1.0.0": BALAI,
+  "bening@1.0.0": BENING,
+  "terang@1.0.0": TERANG,
 };
 
 /**
