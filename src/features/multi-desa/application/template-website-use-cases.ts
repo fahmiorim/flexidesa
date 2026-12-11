@@ -1,5 +1,7 @@
 import "server-only";
 
+import { z } from "zod";
+
 import { requireSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
 import {
   bandingkanVersi,
@@ -30,7 +32,7 @@ import {
 import { recordAuditEvent } from "@/features/pengaturan/audit/application/audit-use-cases";
 import { AUDIT_EVENTS } from "@/features/pengaturan/audit/domain/audit";
 import { conflict, notFound } from "@/lib/errors";
-import { resolveTema, slugTerdaftar } from "@/themes/registry";
+import { daftarPaketTersedia, resolveTema, slugTerdaftar } from "@/themes/registry";
 
 /**
  * Katalog tema website platform.
@@ -98,6 +100,107 @@ export async function buatTemplateWebsiteBaru(input: unknown): Promise<{ id: num
   });
 
   return hasil;
+}
+
+/** Paket berkode yang slug-nya belum ada di katalog `website_templates`. */
+export interface PaketSiapKatalog {
+  paket: string;
+  slug: string;
+  version: string;
+  nama: string;
+  deskripsi: string;
+  preview: string | null;
+  /** false bila manifest tidak membawa isian katalog; tambahkan lewat form manual. */
+  lengkap: boolean;
+}
+
+export async function daftarPaketSiapKatalog(): Promise<PaketSiapKatalog[]> {
+  await requireSuperAdmin();
+  const katalog = await listTemplateWebsite();
+  const slugKatalog = new Set(katalog.map((item) => item.slug));
+  return daftarPaketTersedia()
+    .filter((item) => !slugKatalog.has(item.slug))
+    .map((item) => ({
+      paket: `${item.slug}@${item.version}`,
+      slug: item.slug,
+      version: item.version,
+      nama: item.katalog?.nama ?? item.slug,
+      deskripsi: item.katalog?.deskripsi ?? "",
+      preview: item.preview,
+      lengkap: websiteTemplateInputSchema.safeParse(isianDariManifest(item)).success,
+    }));
+}
+
+function isianDariManifest(item: ReturnType<typeof daftarPaketTersedia>[number]) {
+  return {
+    name: item.katalog?.nama,
+    slug: item.slug,
+    category: item.katalog?.kategori,
+    description: item.katalog?.deskripsi,
+    version: item.version,
+    tags: item.katalog?.tags ?? [],
+    tokens: item.katalog?.tokens,
+  };
+}
+
+const tambahPaketSchema = z.object({
+  paket: z
+    .string()
+    .trim()
+    .regex(/^[a-z0-9-]+@\d+\.\d+\.\d+$/, "Paket tema tidak valid."),
+  terbitkan: z.boolean().default(false),
+});
+
+/**
+ * Tambahkan paket berkode ke katalog dari isian katalog di manifest-nya,
+ * opsional langsung diterbitkan. Menggantikan skrip `tambah-template-*.mjs`
+ * di server: slug/versi tetap harus ada di registry statis, dan isian
+ * divalidasi schema katalog yang sama dengan form manual.
+ */
+export async function tambahkanPaketKeKatalog(
+  input: unknown,
+): Promise<{ id: number; status: StatusTemplate }> {
+  const user = await requireSuperAdmin();
+  const { paket, terbitkan } = tambahPaketSchema.parse(input);
+  const item = daftarPaketTersedia().find((p) => `${p.slug}@${p.version}` === paket);
+  if (!item || !resolveTema(item.slug, item.version)) {
+    throw conflict("Paket tema tidak ada di registry aplikasi.");
+  }
+  if (!item.katalog) {
+    throw conflict("Manifest paket belum memuat isian katalog; tambahkan lewat form manual.");
+  }
+  const isian = websiteTemplateInputSchema.safeParse(isianDariManifest(item));
+  if (!isian.success) {
+    throw conflict(
+      "Isian katalog di manifest paket tidak valid; perbaiki manifest atau pakai form manual.",
+    );
+  }
+  if (await slugTemplateDipakai(item.slug)) {
+    throw conflict("Tema ini sudah ada di katalog.");
+  }
+
+  const hasil = await buatTemplateWebsite({ ...isian.data, createdBy: user.id });
+  await recordAuditEvent({
+    villageId: null,
+    actorId: user.id,
+    event: AUDIT_EVENTS.websiteTemplateCreate,
+    resource: "website_templates",
+    resourceId: String(hasil.id),
+    details: { slug: item.slug, version: item.version, sumber: "manifest" },
+  });
+
+  if (!terbitkan) return { id: hasil.id, status: "draft" };
+
+  await setStatusTemplateWebsite(hasil.id, "published");
+  await recordAuditEvent({
+    villageId: null,
+    actorId: user.id,
+    event: AUDIT_EVENTS.websiteTemplateStatus,
+    resource: "website_templates",
+    resourceId: String(hasil.id),
+    details: { slug: item.slug, status: "published" },
+  });
+  return { id: hasil.id, status: "published" };
 }
 
 export async function ubahTemplateWebsiteData(input: unknown): Promise<{ versiBaru: boolean }> {

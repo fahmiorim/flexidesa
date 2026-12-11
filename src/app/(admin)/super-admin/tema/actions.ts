@@ -7,6 +7,7 @@ import {
   buatTemplateWebsiteBaru,
   distribusikanVersiTemplateWebsite,
   gantiTemplateDesa,
+  tambahkanPaketKeKatalog,
   ubahStatusTemplateWebsiteData,
   ubahTemplateWebsiteData,
 } from "@/features/multi-desa/application/template-website-use-cases";
@@ -164,6 +165,30 @@ export async function distribusiTemplateAction(
     revalidatePath(HALAMAN);
     revalidatePath(`${HALAMAN}/${id}`);
     return successState(`${hasil.jumlah} desa diperbarui ke versi terbaru.`, hasil);
+  } catch (error) {
+    return toErrorState(error);
+  }
+}
+
+export async function tambahPaketKatalogAction(
+  _state: ActionState<{ id: number; status: StatusTemplate }>,
+  formData: FormData,
+): Promise<ActionState<{ id: number; status: StatusTemplate }>> {
+  try {
+    await requireSuperAdmin();
+    const hasil = await tambahkanPaketKeKatalog({
+      paket: formData.get("paket"),
+      terbitkan: formData.get("terbitkan") === "1",
+    });
+
+    revalidatePath(HALAMAN);
+    revalidatePath(`${HALAMAN}/${hasil.id}`);
+    return successState(
+      hasil.status === "published"
+        ? "Tema ditambahkan dan diterbitkan. Desa sudah dapat memilihnya."
+        : "Tema ditambahkan sebagai draf. Periksa lalu terbitkan dari halaman detail.",
+      hasil,
+    );
   } catch (error) {
     return toErrorState(error);
   }

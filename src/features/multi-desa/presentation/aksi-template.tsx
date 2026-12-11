@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 
@@ -63,7 +64,14 @@ export function AksiStatusTemplate({
             className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
             disabled={pending}
             onClick={(event) => {
-              if (!window.confirm(item.status === "archived" ? "Arsipkan tema ini? Tema tidak lagi tersedia untuk dipilih desa baru." : "Terbitkan tema ini agar tersedia untuk dipakai desa?")) event.preventDefault();
+              if (
+                !window.confirm(
+                  item.status === "archived"
+                    ? "Arsipkan tema ini? Tema tidak lagi tersedia untuk dipilih desa baru."
+                    : "Terbitkan tema ini agar tersedia untuk dipakai desa?",
+                )
+              )
+                event.preventDefault();
             }}
             type="submit"
           >
@@ -72,15 +80,23 @@ export function AksiStatusTemplate({
         </form>
       ))}
       {status === "published" && versiTertinggal > 0 ? (
-        <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">{versiTertinggal} tenant tertinggal versi</span>
+        <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">
+          {versiTertinggal} tenant tertinggal versi
+        </span>
       ) : null}
       {state.status === "error" ? (
-        <span className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
+        <span
+          className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
+          role="alert"
+        >
           {state.message}
         </span>
       ) : null}
       {state.status === "success" ? (
-        <span className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800" role="status">
+        <span
+          className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800"
+          role="status"
+        >
           {state.message}
         </span>
       ) : null}
@@ -126,7 +142,10 @@ export function FormDistribusiTemplate({
       action={formAction}
       className="grid gap-4"
       onSubmit={(event) => {
-        if (!window.confirm(`Kirim pembaruan tema versi ${versi} ke ${dipilih.length} desa terpilih?`)) event.preventDefault();
+        if (
+          !window.confirm(`Kirim pembaruan tema versi ${versi} ke ${dipilih.length} desa terpilih?`)
+        )
+          event.preventDefault();
       }}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -153,7 +172,12 @@ export function FormDistribusiTemplate({
           >
             Pilih semua
           </button>
-          <button className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60" disabled={pending} onClick={() => setDipilih([])} type="button">
+          <button
+            className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={pending}
+            onClick={() => setDipilih([])}
+            type="button"
+          >
             Kosongkan
           </button>
         </div>
@@ -225,12 +249,18 @@ export function FormDistribusiTemplate({
       </div>
 
       {state.status === "error" ? (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
+        <p
+          className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
+          role="alert"
+        >
           {state.message}
         </p>
       ) : null}
       {state.status === "success" ? (
-        <p className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800" role="status">
+        <p
+          className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800"
+          role="status"
+        >
           {state.message}
         </p>
       ) : null}
@@ -263,7 +293,12 @@ export function FormGantiTemplateDesa({
       action={formAction}
       className="grid gap-4"
       onSubmit={(event) => {
-        if (!window.confirm("Terapkan tema ini ke desa yang dipilih? Tampilan website publik desa akan berubah.")) event.preventDefault();
+        if (
+          !window.confirm(
+            "Terapkan tema ini ke desa yang dipilih? Tampilan website publik desa akan berubah.",
+          )
+        )
+          event.preventDefault();
       }}
     >
       <p className="text-sm text-slate-500">
@@ -272,7 +307,13 @@ export function FormGantiTemplateDesa({
       </p>
       <label className="grid gap-1.5">
         <span className="text-sm font-medium text-slate-700">Desa</span>
-        <select className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100" disabled={pending} name="villageId" required defaultValue="">
+        <select
+          className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100"
+          disabled={pending}
+          name="villageId"
+          required
+          defaultValue=""
+        >
           <option value="" disabled>
             — Pilih desa —
           </option>
@@ -284,19 +325,138 @@ export function FormGantiTemplateDesa({
         </select>
       </label>
       <input name="id" type="hidden" value={id} />
-      <button className="inline-flex min-h-10 items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60" disabled={pending} type="submit">
+      <button
+        className="inline-flex min-h-10 items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+        disabled={pending}
+        type="submit"
+      >
         {pending ? "Menerapkan..." : "Terapkan ke desa"}
       </button>
       {state.status === "error" ? (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
+        <p
+          className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
+          role="alert"
+        >
           {state.message}
         </p>
       ) : null}
       {state.status === "success" ? (
-        <p className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800" role="status">
+        <p
+          className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800"
+          role="status"
+        >
           {state.message}
         </p>
       ) : null}
     </form>
+  );
+}
+
+type AksiTambahPaket = (
+  state: ActionState<{ id: number; status: StatusTemplate }>,
+  formData: FormData,
+) => Promise<ActionState<{ id: number; status: StatusTemplate }>>;
+
+export interface PaketSiapTampil {
+  paket: string;
+  slug: string;
+  version: string;
+  nama: string;
+  deskripsi: string;
+  preview: string | null;
+  lengkap: boolean;
+}
+
+/**
+ * Satu paket berkode yang belum ada di katalog. Super Admin menambahkannya
+ * sebagai draf atau langsung menerbitkannya; isian katalog berasal dari
+ * manifest paket, jadi tidak perlu skrip di server.
+ */
+export function KartuPaketSiap({ aksi, paket }: { aksi: AksiTambahPaket; paket: PaketSiapTampil }) {
+  const router = useRouter();
+  const [state, formAction, pending] = useActionState(
+    aksi,
+    createIdleActionState<{ id: number; status: StatusTemplate }>(),
+  );
+
+  useEffect(() => {
+    if (state.status === "success") router.push(`/super-admin/tema/${state.data.id}`);
+  }, [router, state]);
+
+  return (
+    <li className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-start">
+      {paket.preview ? (
+        // eslint-disable-next-line @next/next/no-img-element -- pratinjau SVG statis paket
+        <img
+          alt={`Pratinjau tema ${paket.nama}`}
+          className="h-28 w-full shrink-0 rounded-lg border border-slate-200 object-cover sm:w-44"
+          src={paket.preview}
+        />
+      ) : null}
+      <div className="grid min-w-0 flex-1 gap-2">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <h3 className="font-semibold text-slate-900">{paket.nama}</h3>
+          <code className="text-xs text-slate-600">
+            {paket.slug} v{paket.version}
+          </code>
+        </div>
+        {paket.deskripsi ? <p className="text-sm text-slate-600">{paket.deskripsi}</p> : null}
+        {paket.lengkap ? (
+          <form action={formAction} className="flex flex-wrap items-center gap-2">
+            <input name="paket" type="hidden" value={paket.paket} />
+            <button
+              className="inline-flex min-h-9 items-center justify-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              disabled={pending}
+              name="terbitkan"
+              onClick={(event) => {
+                if (
+                  !window.confirm(
+                    `Tambahkan ${paket.nama} ke katalog dan langsung terbitkan? Semua desa dapat memilihnya setelah ini.`,
+                  )
+                )
+                  event.preventDefault();
+              }}
+              type="submit"
+              value="1"
+            >
+              {pending ? "Menyimpan..." : "Tambah & terbitkan"}
+            </button>
+            <button
+              className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+              disabled={pending}
+              name="terbitkan"
+              type="submit"
+              value="0"
+            >
+              Tambah sebagai draf
+            </button>
+          </form>
+        ) : (
+          <p className="text-sm text-slate-600">
+            Manifest paket belum memuat isian katalog. Tambahkan lewat{" "}
+            <Link className="font-semibold text-blue-700 underline" href="/super-admin/tema/baru">
+              form Tambah tema
+            </Link>
+            .
+          </p>
+        )}
+        {state.status === "error" ? (
+          <p
+            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
+            role="alert"
+          >
+            {state.message}
+          </p>
+        ) : null}
+        {state.status === "success" ? (
+          <p
+            className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800"
+            role="status"
+          >
+            {state.message}
+          </p>
+        ) : null}
+      </div>
+    </li>
   );
 }

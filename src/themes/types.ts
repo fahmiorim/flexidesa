@@ -17,12 +17,26 @@ export const SURFACE_WAJIB = ["beranda", "profil", "konten", "data", "media", "l
 
 export type SurfaceKey = (typeof SURFACE_WAJIB)[number];
 
+/**
+ * Data katalog bawaan paket. Super Admin menambahkan paket ke katalog
+ * `website_templates` dari isian ini (tanpa skrip server); nilainya divalidasi
+ * ulang oleh schema katalog sebelum disimpan.
+ */
+export interface ThemeKatalogManifest {
+  nama: string;
+  kategori: string;
+  deskripsi: string;
+  tags: string[];
+  tokens: Record<string, string>;
+}
+
 export interface ThemeManifest {
   slug: string;
   version: string;
   kompatibilitas: string;
   surfaces: SurfaceKey[];
   preview?: string;
+  katalog?: ThemeKatalogManifest;
 }
 
 export interface ThemeLayoutProps {

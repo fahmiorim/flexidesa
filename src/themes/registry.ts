@@ -14,7 +14,13 @@ import manifestLumbung from "./lumbung/1.0.0/manifest.json";
 import { halamanLumbung } from "./lumbung/1.0.0/pages";
 import { ProfilLumbung } from "./lumbung/1.0.0/profil";
 import { StatistikLumbung } from "./lumbung/1.0.0/statistik";
-import { SURFACE_WAJIB, type SurfaceKey, type ThemeDefinition, type ThemeManifest } from "./types";
+import {
+  SURFACE_WAJIB,
+  type SurfaceKey,
+  type ThemeDefinition,
+  type ThemeKatalogManifest,
+  type ThemeManifest,
+} from "./types";
 
 /**
  * Registry statis tema situs publik.
@@ -121,10 +127,20 @@ export function daftarKunciRegistry(): string[] {
  * Paket yang bisa diterbitkan Super Admin (hanya paket berkode, bukan alias).
  * Dipakai form katalog agar slug/versi berasal dari registry, bukan isian bebas.
  */
-export function daftarPaketTersedia(): { slug: string; version: string }[] {
+export interface PaketTersedia {
+  slug: string;
+  version: string;
+  /** Isian katalog bawaan dari manifest; null bila paket tidak menyediakannya. */
+  katalog: ThemeKatalogManifest | null;
+  preview: string | null;
+}
+
+export function daftarPaketTersedia(): PaketTersedia[] {
   return Object.entries(TEMA_REGISTRY).map(([key, paket]) => ({
     slug: paket.manifest.slug || key.split("@")[0]!,
     version: paket.manifest.version || key.split("@")[1]!,
+    katalog: paket.manifest.katalog ?? null,
+    preview: paket.manifest.preview ?? null,
   }));
 }
 

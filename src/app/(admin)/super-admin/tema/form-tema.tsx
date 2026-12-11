@@ -13,6 +13,7 @@ import {
   type TokenTemplate,
 } from "@/features/multi-desa/domain/template-website";
 import { createIdleActionState, type ActionState } from "@/lib/action-state";
+import type { PaketTersedia } from "@/themes/registry";
 
 export interface IsianTema {
   id?: number;
@@ -71,7 +72,7 @@ export function FormTema({
   aksi: AksiFormTema;
   mode: "baru" | "ubah";
   awal?: IsianTema;
-  paketTersedia?: { slug: string; version: string }[];
+  paketTersedia?: Pick<PaketTersedia, "slug" | "version" | "katalog">[];
 }) {
   const [state, formAction, pending] = useActionState(
     aksi,
@@ -82,6 +83,16 @@ export function FormTema({
   const [version, setVersion] = useState(awal?.version ?? "");
   const [tokens, setTokens] = useState<TokenTemplate>({ ...TOKEN_AWAL, ...(awal?.tokens ?? {}) });
   const fieldErrors = state.status === "error" ? (state.fieldErrors ?? {}) : {};
+  const katalogPaket =
+    mode === "baru"
+      ? (paketTersedia.find((item) => `${item.slug}@${item.version}` === paket)?.katalog ?? null)
+      : null;
+  const isian = {
+    name: awal?.name ?? katalogPaket?.nama ?? "",
+    category: awal?.category ?? katalogPaket?.kategori ?? "umum",
+    description: awal?.description ?? katalogPaket?.deskripsi ?? "",
+    tags: (awal?.tags ?? katalogPaket?.tags ?? []).join(", "),
+  };
 
   function ubahToken<K extends keyof TokenTemplate>(kunci: K, nilai: TokenTemplate[K]) {
     setTokens((sebelum) => ({ ...sebelum, [kunci]: nilai }));
@@ -92,6 +103,9 @@ export function FormTema({
     const [paketSlug, paketVersi] = nilai.split("@");
     setSlug(paketSlug ?? "");
     setVersion(paketVersi ?? "");
+    // Isi awal dari manifest paket; Super Admin masih dapat mengubahnya.
+    const katalog = paketTersedia.find((item) => `${item.slug}@${item.version}` === nilai)?.katalog;
+    if (katalog) setTokens({ ...TOKEN_AWAL, ...(katalog.tokens as Partial<TokenTemplate>) });
   }
 
   return (
@@ -124,8 +138,9 @@ export function FormTema({
         <div className="p-5 grid gap-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <FormField
-              defaultValue={awal?.name ?? ""}
+              defaultValue={isian.name}
               error={fieldErrors.name?.[0]}
+              key={`name-${paket}`}
               label="Nama tema"
               maxLength={100}
               name="name"
@@ -162,8 +177,9 @@ export function FormTema({
             )}
             <FormField
               className="[&>option]:bg-white [&>option]:text-slate-900"
-              defaultValue={awal?.category ?? "umum"}
+              defaultValue={isian.category}
               error={fieldErrors.category?.[0]}
+              key={`category-${paket}`}
               kind="select"
               label="Kategori"
               name="category"
@@ -194,8 +210,9 @@ export function FormTema({
           ) : null}
 
           <FormField
-            defaultValue={awal?.description ?? ""}
+            defaultValue={isian.description}
             error={fieldErrors.description?.[0]}
+            key={`description-${paket}`}
             helpText="Minimal 20 karakter, maksimal 600 karakter."
             kind="textarea"
             label="Deskripsi"
@@ -206,8 +223,9 @@ export function FormTema({
           />
 
           <FormField
-            defaultValue={awal?.tags.join(", ") ?? ""}
+            defaultValue={isian.tags}
             error={fieldErrors.tags?.[0]}
+            key={`tags-${paket}`}
             helpText="Pisahkan dengan koma, maksimal enam tag."
             label="Tag"
             maxLength={200}
@@ -235,7 +253,7 @@ export function FormTema({
           <div>
             <h2 className="font-semibold text-slate-900">Token tampilan</h2>
             <p className="mt-1 text-sm text-slate-500">
-              Warna dan susunan bawaan tema; desa dapat menimpa opsi yang diizinkan.
+              Warna dan susunan bawaan tema; desa tidak dapat mengubahnya.
             </p>
           </div>
         </div>

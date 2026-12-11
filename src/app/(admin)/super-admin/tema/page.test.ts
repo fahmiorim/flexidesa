@@ -6,6 +6,7 @@ import { forbidden } from "@/lib/errors";
 const state = vi.hoisted(() => ({
   requireSuperAdmin: vi.fn(),
   daftarTemplateWebsite: vi.fn(),
+  daftarPaketSiapKatalog: vi.fn(async () => [] as unknown[]),
   redirect: vi.fn((tujuan: string) => {
     throw Object.assign(new Error("NEXT_REDIRECT"), {
       digest: `NEXT_REDIRECT;replace;${tujuan};307;`,
@@ -21,6 +22,7 @@ const state = vi.hoisted(() => ({
 vi.mock("next/navigation", () => ({
   redirect: state.redirect,
   forbidden: state.forbidden,
+  useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
 }));
 
 vi.mock("@/features/multi-desa/application/provisioning-use-cases", () => ({
@@ -28,7 +30,9 @@ vi.mock("@/features/multi-desa/application/provisioning-use-cases", () => ({
 }));
 vi.mock("@/features/multi-desa/application/template-website-use-cases", () => ({
   daftarTemplateWebsite: state.daftarTemplateWebsite,
+  daftarPaketSiapKatalog: state.daftarPaketSiapKatalog,
 }));
+vi.mock("./actions", () => ({ tambahPaketKatalogAction: vi.fn() }));
 
 const token = {
   primary: "#2563eb",
@@ -76,7 +80,7 @@ describe("SuperAdminTemaPage", () => {
     expect(state.daftarTemplateWebsite).not.toHaveBeenCalled();
   });
 
-  it("menampilkan keadaan kosong dan menjelaskan pendaftaran lewat skrip", async () => {
+  it("menampilkan keadaan kosong yang mengarahkan ke paket siap ditambahkan", async () => {
     state.requireSuperAdmin.mockResolvedValue({ id: "user-1" });
     state.daftarTemplateWebsite.mockResolvedValue([]);
     const { default: Page } = await import("./page");
@@ -84,7 +88,8 @@ describe("SuperAdminTemaPage", () => {
     const html = renderToStaticMarkup(await Page());
 
     expect(html).toContain("Belum ada tema");
-    expect(html).toContain("tambah-template-");
+    expect(html).toContain("Paket siap ditambahkan");
+    expect(html).not.toContain("tambah-template-");
     expect(html).toContain("Tambah tema");
   });
 
@@ -101,5 +106,29 @@ describe("SuperAdminTemaPage", () => {
     expect(html).toContain("v1.0.0");
     expect(html).toContain("/super-admin/tema/1");
     expect(html).toContain("Menampilkan 1 tema");
+  });
+
+  it("menampilkan paket yang belum dikatalog dengan tombol tambah & terbitkan", async () => {
+    state.requireSuperAdmin.mockResolvedValue({ id: "user-1" });
+    state.daftarTemplateWebsite.mockResolvedValue([template]);
+    state.daftarPaketSiapKatalog.mockResolvedValue([
+      {
+        paket: "lumbung@1.0.0",
+        slug: "lumbung",
+        version: "1.0.0",
+        nama: "Lumbung",
+        deskripsi: "Tema hangat bernuansa lokal.",
+        preview: "/themes/lumbung/preview.svg",
+        lengkap: true,
+      },
+    ]);
+    const { default: Page } = await import("./page");
+
+    const html = renderToStaticMarkup(await Page());
+
+    expect(html).toContain("Paket siap ditambahkan");
+    expect(html).toContain("Lumbung");
+    expect(html).toContain("Tambah &amp; terbitkan");
+    expect(html).toContain("Tambah sebagai draf");
   });
 });

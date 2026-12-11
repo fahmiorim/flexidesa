@@ -1,8 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { websiteTemplateInputSchema } from "@/features/multi-desa/domain/template-website";
+import { daftarPaketTersedia } from "@/themes/registry";
+
 import {
   buatTemplateWebsiteBaru,
+  daftarPaketSiapKatalog,
   distribusikanVersiTemplateWebsite,
+  tambahkanPaketKeKatalog,
   ubahTemplateWebsiteData,
 } from "./template-website-use-cases";
 
@@ -231,5 +236,99 @@ describe("ganti template desa — hanya memilih tema", () => {
       code: "CONFLICT",
     });
     expect(repo.terapkanTemplateKeDesaRepo).not.toHaveBeenCalled();
+  });
+});
+
+describe("tambah paket ke katalog dari Super Admin", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("isian katalog setiap manifest lolos schema katalog", () => {
+    for (const paket of daftarPaketTersedia()) {
+      const hasil = websiteTemplateInputSchema.safeParse({
+        name: paket.katalog?.nama,
+        slug: paket.slug,
+        category: paket.katalog?.kategori,
+        description: paket.katalog?.deskripsi,
+        version: paket.version,
+        tags: paket.katalog?.tags,
+        tokens: paket.katalog?.tokens,
+      });
+      expect(hasil.success, `${paket.slug}@${paket.version}`).toBe(true);
+    }
+  });
+
+  it("hanya menampilkan paket yang slug-nya belum ada di katalog", async () => {
+    const { guard, repo } = await modul();
+    vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
+    vi.mocked(repo.listTemplateWebsite).mockResolvedValue([template] as never);
+
+    const paket = await daftarPaketSiapKatalog();
+
+    expect(paket.map((item) => item.paket)).toEqual(["lumbung@1.0.0"]);
+    expect(paket[0]).toMatchObject({ nama: "Lumbung", lengkap: true });
+  });
+
+  it("menambah dan menerbitkan Lumbung memakai isian manifest", async () => {
+    const { guard, repo, audit } = await modul();
+    vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
+    vi.mocked(repo.slugTemplateDipakai).mockResolvedValue(false);
+    vi.mocked(repo.buatTemplateWebsite).mockResolvedValue({ id: 9 });
+
+    const hasil = await tambahkanPaketKeKatalog({ paket: "lumbung@1.0.0", terbitkan: true });
+
+    expect(hasil).toEqual({ id: 9, status: "published" });
+    expect(repo.buatTemplateWebsite).toHaveBeenCalledWith(
+      expect.objectContaining({
+        slug: "lumbung",
+        version: "1.0.0",
+        name: "Lumbung",
+        category: "pedesaan",
+        createdBy: "user-1",
+        tokens: expect.objectContaining({ primary: "#2e6a46", fontHeading: "serif" }),
+      }),
+    );
+    expect(repo.setStatusTemplateWebsite).toHaveBeenCalledWith(9, "published");
+    expect(audit.recordAuditEvent).toHaveBeenCalledTimes(2);
+  });
+
+  it("menyimpan sebagai draf tanpa menerbitkan", async () => {
+    const { guard, repo } = await modul();
+    vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
+    vi.mocked(repo.slugTemplateDipakai).mockResolvedValue(false);
+    vi.mocked(repo.buatTemplateWebsite).mockResolvedValue({ id: 10 });
+
+    const hasil = await tambahkanPaketKeKatalog({ paket: "lumbung@1.0.0" });
+
+    expect(hasil).toEqual({ id: 10, status: "draft" });
+    expect(repo.setStatusTemplateWebsite).not.toHaveBeenCalled();
+  });
+
+  it("menolak paket di luar registry dan slug yang sudah ada", async () => {
+    const { guard, repo } = await modul();
+    vi.mocked(guard.requireSuperAdmin).mockResolvedValue({ id: "user-1" } as never);
+
+    await expect(tambahkanPaketKeKatalog({ paket: "asing@1.0.0" })).rejects.toMatchObject({
+      code: "CONFLICT",
+    });
+
+    vi.mocked(repo.slugTemplateDipakai).mockResolvedValue(true);
+    await expect(tambahkanPaketKeKatalog({ paket: "lumbung@1.0.0" })).rejects.toMatchObject({
+      code: "CONFLICT",
+    });
+    expect(repo.buatTemplateWebsite).not.toHaveBeenCalled();
+  });
+
+  it("menolak non-Super Admin sebelum menyentuh repository", async () => {
+    const { guard, repo } = await modul();
+    vi.mocked(guard.requireSuperAdmin).mockRejectedValue(
+      Object.assign(new Error("Akses ditolak"), { code: "FORBIDDEN" }),
+    );
+
+    await expect(
+      tambahkanPaketKeKatalog({ paket: "lumbung@1.0.0", terbitkan: true }),
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(repo.slugTemplateDipakai).not.toHaveBeenCalled();
   });
 });

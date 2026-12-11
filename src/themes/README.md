@@ -8,7 +8,7 @@ Theme Engine memisahkan **paket kode tema**, **katalog distribusi**, dan **pilih
 
 - **Paket kode** berada di `src/themes/<slug>/<version>/`: komponen React, CSS, aset, dan `manifest.json`. Paket dikompilasi bersama aplikasi.
 - **Registry** berada di `src/themes/registry.ts`: satu-satunya allowlist yang memetakan pasangan `slug@version` ke komponen yang sudah dikompilasi. Jangan membuat dynamic import dari slug/versi database.
-- **Katalog platform** berada di `website_templates`: metadata, status publikasi, token tampilan, tag, dan riwayat versi. Katalog tidak menyimpan atau mengeksekusi kode React. Paket baru didaftarkan lewat skrip idempoten `scripts/platform/tambah-template-<slug>.mjs`; baris katalog harus memakai slug dan versi yang sama dengan `manifest.json` agar registry menemukan komponennya.
+- **Katalog platform** berada di `website_templates`: metadata, status publikasi, token tampilan, tag, dan riwayat versi. Katalog tidak menyimpan atau mengeksekusi kode React. Paket baru ditambahkan dari Super Admin → Tema (bagian *Paket siap ditambahkan*), memakai isian `katalog` di `manifest.json`, tanpa skrip server; baris katalog harus memakai slug dan versi yang sama dengan `manifest.json` agar registry menemukan komponennya.
 - **Pilihan tenant** disimpan pada baris `theme` per pasangan `villageId + slug`: hanya slug, nama, dan versi. Satu baris aktif dipilih untuk rendering. Token tampilan dibaca dari snapshot `website_template_versions` untuk versi tersebut (jatuh ke token `website_templates` terkini bila snapshot tidak ada).
 - **Renderer** berada di `src/themes/renderer.tsx`: menyelesaikan tema melalui registry, lalu merender layout dan surface dengan token tema.
 
@@ -28,7 +28,7 @@ Komponen seperti hero, footer, beranda, dan profil boleh dipisah menjadi file te
 
 ## 3. Kontrak manifest
 
-`manifest.json` mendeskripsikan identitas paket, kompatibilitas, enam surface wajib, dan path preview opsional. Identitas manifest harus sama persis dengan kunci registry `<slug>@<version>`.
+`manifest.json` mendeskripsikan identitas paket, kompatibilitas, enam surface wajib, path preview opsional, dan isian `katalog` (nama, kategori, deskripsi, tag, token) yang dipakai saat Super Admin menambahkan paket ke katalog. Isian ini divalidasi ulang dengan schema katalog sebelum disimpan. Identitas manifest harus sama persis dengan kunci registry `<slug>@<version>`.
 
 Paket tidak membawa `config.json`. Perilaku yang dulu berupa opsi kini tetap: pintasan masuk selalu tampil, jam dan strip statistik opsional tidak ada, daftar pembangunan/pengaduan memakai 10 item per halaman, dan foto kosong memakai placeholder bawaan paket.
 
@@ -62,7 +62,7 @@ Renderer boleh menggunakan primitive bersama, tetapi susunan dan presentasi visu
 4. Tambahkan import eksplisit serta entri `slug@version` ke `src/themes/registry.ts`.
 5. Tambahkan atau perbarui tes kontrak dan tes isolasi.
 6. Buat preview yang sesuai dengan tampilan aktual paket.
-7. Setelah paket terdaftar dan lolos validasi, buat entri katalog dan publikasikan melalui skrip platform.
+7. Setelah paket di-deploy, buka Super Admin → Tema. Paket muncul di *Paket siap ditambahkan*; pilih **Tambah & terbitkan** atau **Tambah sebagai draf** (terbitkan nanti dari halaman detail).
 8. Distribusikan versi ke tenant yang dipilih setelah memeriksa kompatibilitas.
 
 Jangan mengubah isi versi yang sudah pernah didistribusikan. Perubahan desain yang kompatibel tetap diterbitkan sebagai versi baru agar tenant dapat ditelusuri dan diperbarui secara terkendali. Versi baru wajib sudah tersedia pada registry aplikasi sebelum metadata katalog dapat dinaikkan; katalog tidak boleh menerbitkan referensi ke paket yang belum dikompilasi.
@@ -92,7 +92,6 @@ versi. Versi tujuan wajib sudah terdaftar di registry.
 
 - `arunika@1.0.0` — modern profesional, aksen ungu.
 - `lumbung@1.0.0` — hangat & lokal: hijau hutan, krem, kunyit, judul serif.
-  Katalog didaftarkan lewat `scripts/platform/tambah-template-lumbung.mjs`.
 
 Slug lain yang masih ada di katalog
 tenant ditolak `resolveTema` dan situsnya dirender dengan komponen bersama,
