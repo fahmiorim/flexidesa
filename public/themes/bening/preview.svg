@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Pratinjau tema Bening">
+  <rect width="640" height="400" fill="#ffffff"/>
+  <rect x="0" y="0" width="640" height="34" fill="#ffffff"/>
+  <line x1="0" y1="34" x2="640" y2="34" stroke="#e4e4e7"/>
+  <circle cx="22" cy="17" r="8" fill="#0f766e"/>
+  <rect x="38" y="12" width="90" height="10" rx="5" fill="#18181b"/>
+  <rect x="400" y="13" width="40" height="8" rx="4" fill="#a1a1aa"/>
+  <rect x="452" y="13" width="40" height="8" rx="4" fill="#a1a1aa"/>
+  <rect x="504" y="13" width="40" height="8" rx="4" fill="#a1a1aa"/>
+  <rect x="40" y="62" width="120" height="16" rx="8" fill="#ffffff" stroke="#e4e4e7"/>
+  <rect x="40" y="92" width="330" height="24" rx="5" fill="#18181b"/>
+  <rect x="40" y="124" width="200" height="24" rx="5" fill="#0f766e"/>
+  <rect x="40" y="160" width="300" height="8" rx="4" fill="#a1a1aa"/>
+  <rect x="40" y="174" width="250" height="8" rx="4" fill="#a1a1aa"/>
+  <rect x="40" y="196" width="110" height="26" rx="13" fill="#0f766e"/>
+  <rect x="160" y="196" width="110" height="26" rx="13" fill="#ffffff" stroke="#d4d4d8"/>
+  <line x1="40" y1="240" x2="600" y2="240" stroke="#e4e4e7"/>
+  <g fill="#ffffff" stroke="#e4e4e7">
+    <rect x="40" y="262" width="176" height="50" rx="12"/><rect x="232" y="262" width="176" height="50" rx="12"/><rect x="424" y="262" width="176" height="50" rx="12"/>
+    <rect x="40" y="324" width="176" height="50" rx="12"/><rect x="232" y="324" width="176" height="50" rx="12"/><rect x="424" y="324" width="176" height="50" rx="12"/>
+  </g>
+  <g fill="#f0fdfa"><circle cx="64" cy="287" r="12"/><circle cx="256" cy="287" r="12"/><circle cx="448" cy="287" r="12"/><circle cx="64" cy="349" r="12"/><circle cx="256" cy="349" r="12"/><circle cx="448" cy="349" r="12"/></g>
+</svg>

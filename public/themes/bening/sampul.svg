@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Sampul bawaan">
+  <rect width="640" height="400" fill="#f0fdfa"/>
+  <g fill="none" stroke="#99d5cc" stroke-width="2">
+    <path d="M0 300c80-40 160-40 240 0s160 40 240 0 120-40 160-20"/>
+    <path d="M0 340c80-40 160-40 240 0s160 40 240 0 120-40 160-20"/>
+  </g>
+  <circle cx="500" cy="120" r="44" fill="#ccfbf1"/>
+  <path d="M260 230l60-70 60 70z" fill="#5eead4" opacity=".55"/>
+  <path d="M330 230l50-50 50 50z" fill="#0f766e" opacity=".35"/>
+</svg>

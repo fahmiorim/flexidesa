@@ -23,9 +23,15 @@ describe("registry tema", () => {
     expect(resolveTema(TENANT_TEMPLATE.tema.slug, TENANT_TEMPLATE.tema.versi)).not.toBeNull();
   });
 
-  it("mendaftarkan arunika, lumbung, dan balai", () => {
-    expect(daftarKunciRegistry()).toEqual(["arunika@1.0.0", "lumbung@1.0.0", "balai@1.0.0"]);
-    expect(slugTerdaftar()).toEqual(new Set(["arunika", "lumbung", "balai"]));
+  it("mendaftarkan kelima paket tema", () => {
+    expect(daftarKunciRegistry()).toEqual([
+      "arunika@1.0.0",
+      "lumbung@1.0.0",
+      "balai@1.0.0",
+      "bening@1.0.0",
+      "terang@1.0.0",
+    ]);
+    expect(slugTerdaftar()).toEqual(new Set(["arunika", "lumbung", "balai", "bening", "terang"]));
   });
 
   it("manifest setiap paket harus cocok dengan slug dan versi registry", () => {
