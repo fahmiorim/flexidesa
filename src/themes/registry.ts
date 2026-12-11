@@ -5,11 +5,15 @@ import LayoutArunika from "./arunika/1.0.0/layout";
 import manifestArunika from "./arunika/1.0.0/manifest.json";
 import { halamanArunika } from "./arunika/1.0.0/pages";
 import { BerandaLumbung } from "./lumbung/1.0.0/beranda";
+import { BeritaLumbung } from "./lumbung/1.0.0/berita";
 import { FooterLumbung } from "./lumbung/1.0.0/footer";
+import { AlbumLumbung, GaleriLumbung } from "./lumbung/1.0.0/galeri";
 import { HeroLumbung } from "./lumbung/1.0.0/hero";
 import LayoutLumbung from "./lumbung/1.0.0/layout";
 import manifestLumbung from "./lumbung/1.0.0/manifest.json";
 import { halamanLumbung } from "./lumbung/1.0.0/pages";
+import { ProfilLumbung } from "./lumbung/1.0.0/profil";
+import { StatistikLumbung } from "./lumbung/1.0.0/statistik";
 import { SURFACE_WAJIB, type SurfaceKey, type ThemeDefinition, type ThemeManifest } from "./types";
 
 /**
@@ -65,6 +69,11 @@ const LUMBUNG: ThemeDefinition = definisi(
   HeroLumbung,
   BerandaLumbung,
   FooterLumbung,
+  ProfilLumbung,
+  BeritaLumbung,
+  StatistikLumbung,
+  GaleriLumbung,
+  AlbumLumbung,
 );
 
 /** Pasangan `slug@version` → definisi paket. */

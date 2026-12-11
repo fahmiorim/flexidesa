@@ -148,6 +148,11 @@ bukan hanya memasang atribut `data-surface`.
   galeri). Agenda dan ringkasan APBDes masuk lewat field opsional
   `agenda`/`apbdes` di `ThemeBerandaData`. Footer hijau gelap tanpa tautan
   kabupaten atau media sosial yang di-hardcode.
+  Halaman Profil, Berita, Statistik, Galeri, dan detail album juga native
+  (`profil.tsx`, `berita.tsx`, `statistik.tsx`, `galeri.tsx`) dengan spanduk
+  foto membulat dan bahan bersama di `ui.tsx`. Parameter URL (`q`,
+  `kategori`, `page`, `tipe`) dan anchor bab profil sama dengan halaman
+  bersama.
 
 Kontrak ini dijaga oleh `surface-visuals.test.ts`. Pemetaan route ke surface
 dijaga oleh `route-coverage.test.ts`. Perubahan tampilan visual tetap perlu

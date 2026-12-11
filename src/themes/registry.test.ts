@@ -83,8 +83,11 @@ describe("registry tema", () => {
     expect(typeof paket?.footer, "arunika footer").toBe("function");
   });
 
-  it("lumbung menyediakan hero, beranda, dan footer native", () => {
+  it("lumbung menyediakan hero, beranda, footer, dan halaman native", () => {
     const paket = TEMA_REGISTRY["lumbung@1.0.0"];
+    for (const kunci of ["profil", "berita", "statistik", "galeri", "galeriAlbum"] as const) {
+      expect(typeof paket?.[kunci], `lumbung ${kunci}`).toBe("function");
+    }
     expect(typeof paket?.hero, "lumbung hero").toBe("function");
     expect(typeof paket?.beranda, "lumbung beranda").toBe("function");
     expect(typeof paket?.footer, "lumbung footer").toBe("function");
