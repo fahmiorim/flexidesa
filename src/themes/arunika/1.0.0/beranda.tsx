@@ -18,14 +18,28 @@ import type { ThemeBerandaData } from "../../types";
 /**
  * Isi beranda `arunika@1.0.0` — portal pagi hari (arunika = cahaya fajar).
  *
- * Pintasan layanan menempel tepat di bawah hero, lalu layanan surat berdampingan
- * dengan pengumuman dan agenda. Kabar memakai satu berita utama + daftar ringkas
+ * Pintasan layanan menempel tepat di bawah hero, disusul sambutan kepala desa
+ * dan profil singkat, lalu layanan surat berdampingan dengan pengumuman dan agenda. Kabar memakai satu berita utama + daftar ringkas
  * agar tidak timpang saat berita tanpa foto. Warna dari token `--ed-*`.
  */
 export function BerandaArunika(data: ThemeBerandaData) {
   return (
     <div data-native="arunika" className={`${WADAH} space-y-14 pb-14`}>
       <QuickLinks data={data} className="arunika-quick relative z-10 -mt-10 max-[700px]:mt-8" />
+      <Section
+        id="arunika-sambutan"
+        title="Salam dari kantor desa"
+        kicker="Sambutan kepala desa"
+        className="arunika-greeting rounded-[2rem] p-7 sm:p-9"
+      >
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <Welcome data={data} className="arunika-welcome" />
+          <div className="lg:border-l lg:border-ed-line lg:pl-8">
+            <p className="edition-kicker">Tentang desa</p>
+            <Profile data={data} quote={false} />
+          </div>
+        </div>
+      </Section>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <Section
           id="arunika-layanan"
@@ -60,15 +74,9 @@ export function BerandaArunika(data: ThemeBerandaData) {
           </div>
         </div>
       </Section>
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-        <Section id="arunika-profil" title="Desa yang kita bangun" kicker="Tentang desa">
-          <Profile data={data} quote={false} />
-          <Welcome data={data} className="arunika-welcome mt-6" />
-        </Section>
-        <Section id="arunika-galeri" title="Momen bersama" kicker="Galeri">
-          <Gallery data={data} className="grid grid-cols-2 gap-4" />
-        </Section>
-      </div>
+      <Section id="arunika-galeri" title="Momen bersama" kicker="Galeri">
+        <Gallery data={data} className="grid grid-cols-2 gap-4 sm:grid-cols-4" />
+      </Section>
     </div>
   );
 }

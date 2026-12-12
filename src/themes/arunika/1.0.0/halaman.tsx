@@ -20,8 +20,8 @@ import {
   jejakAlbum,
   Kepala,
   ProfilBab,
-  ProfilDataUmum,
   ProfilFakta,
+  ProfilKades,
   ProfilPotensi,
   ProfilSarana,
   ProfilSejarah,
@@ -67,10 +67,11 @@ export function ProfilArunika(p: ThemeProfilData) {
         eyebrow="Profil Desa"
         judul={nama}
         deskripsi="Mengenal sejarah, arah pembangunan, wilayah, dan potensi desa."
-        samping={<ProfilFakta p={p} varian="kartu" />}
+        samping={<ProfilKades p={p} foto={KADES} />}
       />
-      <ProfilBab varian="pita" />
-      <ProfilTentang p={p} fotoKades={KADES} varian="foto-kanan" fakta={null} />
+      <ProfilFakta p={p} varian="pita" />
+      <ProfilBab varian="pita" kecuali={["#data-umum"]} />
+      <ProfilTentang p={p} fotoKades={KADES} varian="tanpa-foto" fakta={null} />
       <ProfilVisiMisi p={p} varian="dua" />
       <ProfilSejarah p={p} foto={FOTO} varian="split" />
       <div className="hal-baris">
@@ -78,7 +79,6 @@ export function ProfilArunika(p: ThemeProfilData) {
         <ProfilSarana p={p} varian="dua" />
       </div>
       <ProfilPotensi p={p} varian="kisi" />
-      <ProfilDataUmum p={p} varian="kartu" />
     </Halaman>
   );
 }

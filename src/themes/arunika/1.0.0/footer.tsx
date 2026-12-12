@@ -50,7 +50,7 @@ export function FooterArunika({
         width={1440}
         height={120}
         unoptimized
-        className="block h-auto w-full"
+        className="block h-auto w-full bg-(--public-background,#fffaf3)"
       />
       <div className="relative overflow-hidden bg-[color-mix(in_srgb,var(--public-secondary)_78%,black)] text-white">
         <span

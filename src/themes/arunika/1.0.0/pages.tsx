@@ -17,8 +17,8 @@ const PERMUKAAN: Record<SurfaceKey, { lebar: string; aksen?: string; sempit?: bo
   beranda: { lebar: "w-[min(1240px,calc(100%-40px))]", sempit: true },
   profil: { lebar: "w-[min(1180px,calc(100%-40px))]", aksen: "#b4532a" },
   konten: { lebar: "w-[min(1180px,calc(100%-40px))]", aksen: "#9a3412" },
-  data: { lebar: "w-[min(1280px,calc(100%-40px))]", aksen: "#a16207", sempit: true },
-  media: { lebar: "w-[min(1320px,calc(100%-40px))]", aksen: "#c2410c", sempit: true },
+  data: { lebar: "w-[min(1180px,calc(100%-40px))]", aksen: "#a16207", sempit: true },
+  media: { lebar: "w-[min(1180px,calc(100%-40px))]", aksen: "#c2410c", sempit: true },
   layanan: { lebar: "w-[min(1040px,calc(100%-40px))]", aksen: "#b4532a", sempit: true },
 };
 

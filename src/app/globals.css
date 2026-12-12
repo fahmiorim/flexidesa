@@ -19985,9 +19985,89 @@ a.beranda-quick-tile:hover {
 
 /* ---- gaya khas per paket ---- */
 
-/* Arunika: kartu berlapis ungu lembut dengan bayangan halus. */
+/* Arunika: kartu berlapis terakota hangat dengan bayangan halus. */
 .hal-arunika {
   --hal-r: 1.5rem;
+}
+.hal-arunika .hal-galeri-album[data-varian="overlay"] .hal-album-foto {
+  aspect-ratio: 4 / 3;
+}
+.hal-arunika .hal-potensi-daftar {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.hal-arunika-profil .hal-kepala[data-varian="panel"]:has(.hal-kepala-samping) {
+  grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 22rem);
+  align-items: center;
+}
+.hal-arunika-profil .hal-kepala-samping .hal-kades {
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  border-radius: var(--hal-r);
+  background: var(--ed-surface);
+  padding: 1rem;
+  box-shadow: 0 18px 40px -24px rgb(42 29 23 / 0.55);
+}
+.hal-arunika-profil .hal-kepala-samping .hal-kades-foto {
+  aspect-ratio: 1;
+  border-radius: 1rem;
+}
+.hal-arunika-profil .hal-kepala-samping .hal-kades figcaption::before {
+  content: "Kepala Desa";
+  color: var(--ed-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hal-arunika-profil .hal-kepala-samping .hal-kades strong {
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+.hal-arunika-profil > .hal-fakta[data-varian="pita"] {
+  border: 1px solid var(--ed-line);
+  border-radius: var(--hal-r);
+  background: var(--ed-surface);
+  padding-inline: 1rem;
+  box-shadow: 0 18px 40px -30px color-mix(in oklch, var(--ed-primary) 70%, transparent);
+}
+.hal-arunika-profil > .hal-fakta[data-varian="pita"] dd {
+  color: var(--ed-primary);
+}
+.hal-arunika-profil .hal-sejarah-foto {
+  aspect-ratio: 16 / 10;
+}
+.hal-arunika-profil .hal-sejarah .hal-paragraf {
+  font-size: 1.05rem;
+}
+.hal-arunika-profil .hal-sejarah .hal-paragraf:first-child::first-letter {
+  float: left;
+  margin: 0.1rem 0.6rem 0 0;
+  color: var(--ed-primary);
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 0.9;
+}
+.hal-arunika-profil .hal-tentang .hal-paragraf {
+  max-width: 62ch;
+  font-size: 1.12rem;
+}
+.hal-arunika .hal-bab a {
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .hal-arunika-profil .hal-kepala[data-varian="panel"]:has(.hal-kepala-samping) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .hal-arunika-profil > .hal-fakta[data-varian="pita"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hal-arunika-profil > .hal-fakta[data-varian="pita"] > div:nth-child(3) {
+    border-left: 0;
+    padding-left: 0.5rem;
+  }
 }
 .hal-arunika .hal-kepala[data-varian="panel"] {
   background: linear-gradient(
@@ -20860,12 +20940,14 @@ a.beranda-quick-tile:hover {
 }
 
 /* ---- kanvas layout per paket (di luar beranda) ---- */
-[data-tema="arunika"] > section > [data-surface]:not([data-surface="beranda"]) {
-  background: radial-gradient(
-    60rem 30rem at 100% 0,
-    color-mix(in oklch, var(--ed-primary) 7%, transparent),
-    transparent 70%
-  );
+[data-tema="arunika"]:has([data-surface]:not([data-surface="beranda"])) {
+  background:
+    radial-gradient(
+      60rem 30rem at 100% 0,
+      color-mix(in oklch, var(--ed-primary) 7%, transparent),
+      transparent 70%
+    ),
+    var(--public-background, var(--ed-canvas));
 }
 [data-tema="balai"]:has([data-surface]:not([data-surface="beranda"])) {
   border-top: 6px solid var(--bal-gold);
@@ -21476,8 +21558,28 @@ a.beranda-quick-tile:hover {
 .arunika-lead .edition-lead-main {
   box-shadow: 0 18px 40px -30px var(--ed-primary);
 }
-.arunika-welcome {
-  background: color-mix(in oklch, var(--ed-accent) 18%, var(--ed-surface));
+.arunika-greeting {
+  background: linear-gradient(
+    120deg,
+    color-mix(in oklch, var(--ed-primary) 9%, var(--ed-surface)),
+    var(--ed-surface) 70%
+  );
+  border: 1px solid var(--ed-line);
+}
+.arunika-greeting .arunika-welcome {
+  position: relative;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  padding: 0 0 0 1.5rem;
+  border-left: 4px solid var(--ed-primary);
+}
+.arunika-greeting .arunika-welcome::before {
+  content: none;
+}
+.arunika-greeting .arunika-welcome blockquote {
+  font-size: 1.25rem;
+  line-height: 1.7;
 }
 
 .bening-lead .edition-lead-main {

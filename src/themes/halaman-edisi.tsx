@@ -523,15 +523,18 @@ const BAB = [
 export function ProfilBab({
   varian,
   judul,
+  kecuali = [],
 }: {
   varian: "pita" | "samping" | "daftar-isi" | "nomor";
   judul?: string;
+  /** Anchor bab yang tidak dipasang paket ini, mis. `["#data-umum"]`. */
+  kecuali?: string[];
 }) {
   return (
     <nav aria-label="Bab profil desa" className="hal-bab" data-varian={varian}>
       {judul ? <p className="hal-bab-judul">{judul}</p> : null}
       <ol>
-        {BAB.map((bab, i) => (
+        {BAB.filter((bab) => !kecuali.includes(bab.href)).map((bab, i) => (
           <li key={bab.href}>
             <a href={bab.href}>
               {varian === "nomor" || varian === "daftar-isi" ? (

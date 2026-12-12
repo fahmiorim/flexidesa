@@ -222,13 +222,17 @@ describe.each(TEMA)("halaman dalam %s", { timeout: 15_000 }, (_slug, t) => {
       "wilayah",
       "potensi",
       "sarana-prasarana",
-      "data-umum",
     ]) {
       expect(html).toContain(`id="${id}"`);
     }
+    // Setiap tautan bab harus punya tujuan; "Data Umum" boleh dilewati paket
+    // yang sudah menampilkan angka desa di kepala halaman.
+    for (const [, id] of html.matchAll(/<a href="#([a-z-]+)">/g)) {
+      expect(html).toContain(`id="${id}"`);
+    }
+    if (html.includes('id="data-umum"')) expect(html).toContain('href="/statistik"');
     expect(html).toContain("Mengenal");
     expect(html).toContain("Gula aren");
-    expect(html).toContain('href="/statistik"');
   });
 
   it("Profil kosong menampilkan pesan, bukan daftar", () => {
