@@ -1,0 +1,28 @@
+{
+  "slug": "cakrawala",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/cakrawala/preview.svg",
+  "katalog": {
+    "nama": "Cakrawala",
+    "kategori": "layanan",
+    "deskripsi": "Tema modern bergaya dasbor layanan: hero bento berisi sambutan, foto desa, kepala desa, dan status layanan surat dalam ubin-ubin membulat. Navy dan biru langit dengan aksen mint. Cocok untuk desa yang menonjolkan pelayanan digital.",
+    "tags": ["layanan", "modern", "bento", "foto", "sans"],
+    "tokens": {
+      "primary": "#0369a1",
+      "secondary": "#0c1930",
+      "accent": "#10b981",
+      "background": "#f3f6fa",
+      "surface": "#ffffff",
+      "text": "#0c1930",
+      "fontHeading": "sans",
+      "radius": "besar",
+      "style": "terang",
+      "layout": "modern",
+      "judulHero": "Layanan Desa dalam Genggaman",
+      "subHero": "Urus surat, pantau data, dan ikuti kabar desa dari mana saja. Cepat, terbuka, dan mudah dipakai semua warga.",
+      "taglineFooter": "Desa melayani dengan cepat, terbuka, dan terhubung."
+    }
+  }
+}

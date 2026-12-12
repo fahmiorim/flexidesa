@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" role="img" aria-label="Ilustrasi kepala desa">
+  <rect width="200" height="240" fill="#f9eef2"/>
+  <circle cx="100" cy="92" r="40" fill="#f6c1ae"/>
+  <path d="M28 240c6-52 36-80 72-80s66 28 72 80z" fill="#7e3a6d"/>
+  <path d="M88 160l12 28 12-28z" fill="#ffffff"/>
+</svg>

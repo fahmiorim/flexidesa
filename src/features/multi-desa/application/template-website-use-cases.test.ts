@@ -276,6 +276,9 @@ describe("tambah paket ke katalog dari Super Admin", () => {
       "warta@1.0.0",
       "senja@1.0.0",
       "gotong@1.0.0",
+      "cakrawala@1.0.0",
+      "rimba@1.0.0",
+      "kenanga@1.0.0",
     ]);
     expect(paket[0]).toMatchObject({ nama: "Lumbung", lengkap: true });
     expect(paket[1]).toMatchObject({ nama: "Balai", lengkap: true });
@@ -286,6 +289,9 @@ describe("tambah paket ke katalog dari Super Admin", () => {
     expect(paket[6]).toMatchObject({ nama: "Warta", lengkap: true });
     expect(paket[7]).toMatchObject({ nama: "Senja", lengkap: true });
     expect(paket[8]).toMatchObject({ nama: "Gotong", lengkap: true });
+    expect(paket[9]).toMatchObject({ nama: "Cakrawala", lengkap: true });
+    expect(paket[10]).toMatchObject({ nama: "Rimba", lengkap: true });
+    expect(paket[11]).toMatchObject({ nama: "Kenanga", lengkap: true });
   });
 
   it("menambah dan menerbitkan Lumbung memakai isian manifest", async () => {

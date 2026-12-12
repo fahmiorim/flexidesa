@@ -1,0 +1,28 @@
+{
+  "slug": "kenanga",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/kenanga/preview.svg",
+  "katalog": {
+    "nama": "Kenanga",
+    "kategori": "umum",
+    "deskripsi": "Tema anggun dan lembut bergaya editorial: gradasi krem ke lila, judul serif dengan nama desa miring, dan foto dalam jendela melengkung berbingkai garis persik. Cocok untuk desa yang ingin tampil hangat, rapi, dan ramah keluarga.",
+    "tags": ["anggun", "lembut", "serif", "foto", "lengkung"],
+    "tokens": {
+      "primary": "#7e3a6d",
+      "secondary": "#361830",
+      "accent": "#e9967a",
+      "background": "#fdf8f6",
+      "surface": "#ffffff",
+      "text": "#2b1a24",
+      "fontHeading": "serif",
+      "radius": "besar",
+      "style": "terang",
+      "layout": "modern",
+      "judulHero": "Selamat Datang di Desa",
+      "subHero": "Tempat kabar, layanan, dan cerita warga bertemu. Urus surat, sampaikan aspirasi, dan kenali desa kami lebih dekat.",
+      "taglineFooter": "Desa yang hangat, rapi, dan ramah bagi setiap warganya."
+    }
+  }
+}
