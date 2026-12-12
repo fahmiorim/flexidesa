@@ -5,54 +5,29 @@ import type { ReactNode } from "react";
 import type { ThemeBerandaData } from "../../types";
 
 /**
- * Isi beranda `warta@1.0.0` — bergaya koran desa.
+ * Isi beranda `warta@1.0.0` — disusun seperti halaman depan koran.
  *
- * Susunan sama dengan Lumbung dan Balai: Akses cepat, Kabar Desa (berita
- * utama + tiga berita, pengumuman, agenda), Data & Transparansi (statistik,
- * APBDes, IDM), lalu Tentang Desa (sambutan, profil, galeri). Bedanya,
- * Paket ini memakai susunan yang sama dengan bahasa visualnya sendiri: berita samping tanpa gambar, berita
- * utama hanya memakai foto bila desa mengunggahnya, dan galeri berupa jajaran
- * gambar kecil.
+ * Berbeda dari Bening, Lumbung, Balai, dan tema lain (akses → kabar → data →
+ * tentang), Warta membuka dengan HALAMAN DEPAN: kolom indeks rubrik di kiri
+ * (akses layanan), berita utama besar di tengah dengan tiga berita lanjutan
+ * bernomor, dan kolom pojok kanan berisi maklumat (pengumuman) serta agenda.
+ * Lalu LEMBAR DATA bergaya halaman bursa (tabel angka bertitik, neraca
+ * APBDes, rapor IDM), TAJUK RENCANA (sambutan dua kolom dengan huruf
+ * timbul + profil sebagai "Baca juga"), dan LENSA WARGA (mozaik foto).
  *
- * Aturan data kosong: kolom berita/pengumuman/agenda hanya tampil bila ada
- * isinya dan seluruh Kabar Desa hilang bila ketiganya kosong; APBDes tampil
- * sebagai ajakan ke halaman transparansi bila belum ada anggaran; IDM
- * disembunyikan bila skor belum ada; galeri memakai pesan kosong.
+ * Aturan data kosong tetap sama: kolom kabar hilang bila berita, pengumuman,
+ * dan agenda kosong (indeks rubrik lalu melebar); APBDes menjadi ajakan ke
+ * halaman transparansi; IDM disembunyikan bila skor belum ada; galeri memakai
+ * pesan kosong.
  */
 
-const SANS = "font-['Source_Serif_4',Georgia,'Times_New_Roman',serif]";
-const GARIS = "border border-[#d9d2c5]";
-const JUDUL = `m-0 ${SANS} text-[clamp(24px,2.8vw,32px)] font-semibold leading-[1.2] tracking-[-0.025em] text-(--public-text,#141210)`;
-const TAUTAN =
-  "inline-flex items-center gap-1 text-sm font-semibold text-(--public-primary,#b91c1c) no-underline hover:underline";
+const SERIF = "font-['Source_Serif_4',Georgia,'Times_New_Roman',serif]";
+const TINTA = "text-[#141210]";
 const REDUP = "text-[#4b463f]";
-
-function Ikon({ d, className = "size-5" }: { d: string; className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d={d} />
-    </svg>
-  );
-}
-
-const IKON = {
-  surat: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
-  aduan: "M4 5h16v11H9l-5 4zM12 8v3M12 13.5v.01",
-  data: "M12 3v9h9A9 9 0 1112 3zM15 3.5A9 9 0 0120.5 9H15z",
-  apbdes: "M3 7h18v12H3zM3 11h18M16 15h2",
-  agenda: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
-  lainnya: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
-  panah: "M5 12h14M13 6l6 6-6 6",
-};
+const MERAH = "text-[#b91c1c]";
+const RUBRIK = "m-0 text-[11px] font-bold tracking-[0.2em] uppercase";
+const TAUTAN =
+  "inline-flex items-center gap-1 text-[13px] font-semibold text-[#b91c1c] no-underline hover:underline";
 
 function angka(nilai: number): string {
   return new Intl.NumberFormat("id-ID").format(nilai);
@@ -75,24 +50,28 @@ function bagianTanggal(iso: string): { hari: string; bulan: string } {
   };
 }
 
-function KepalaSeksi({
-  label,
-  judul,
+/** Pita nama halaman koran: garis tebal, nama rubrik, nomor halaman. */
+function PitaHalaman({
   id,
+  halaman,
+  judul,
   aksi,
 }: {
-  label: string;
-  judul: string;
   id: string;
+  halaman: string;
+  judul: string;
   aksi?: ReactNode;
 }) {
   return (
-    <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-t-[3px] border-[#141210] pt-3 max-[700px]:mb-6">
-      <div>
-        <p className="m-0 mb-2 text-[12px] font-bold tracking-[0.18em] text-(--public-primary,#b91c1c) uppercase">
-          {label}
-        </p>
-        <h2 id={id} className={JUDUL}>
+    <header className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 border-b border-[#141210] pb-2 shadow-[0_-4px_0_#141210_inset,0_-6px_0_#faf7f0_inset] max-[700px]:mb-5">
+      <div className="flex min-w-0 items-baseline gap-4">
+        <span className={`${RUBRIK} shrink-0 bg-[#141210] px-2 py-1 text-[#faf7f0]`}>
+          {halaman}
+        </span>
+        <h2
+          id={id}
+          className={`m-0 truncate ${SERIF} text-[clamp(22px,2.6vw,30px)] font-black tracking-[-0.02em] uppercase ${TINTA}`}
+        >
           {judul}
         </h2>
       </div>
@@ -120,332 +99,353 @@ export function BerandaWarta({
       href: suratOnline ? "/layanan/surat" : "/layanan",
       label: "Pengajuan Surat",
       keterangan: suratOnline ? "Ajukan surat secara online" : "Syarat & jam layanan surat",
-      ikon: IKON.surat,
     },
-    {
-      href: "/pengaduan",
-      label: "Pengaduan",
-      keterangan: "Sampaikan aspirasi warga",
-      ikon: IKON.aduan,
-    },
-    {
-      href: "/statistik",
-      label: "Data Desa",
-      keterangan: "Kependudukan & wilayah",
-      ikon: IKON.data,
-    },
-    {
-      href: "/transparansi/apbdes",
-      label: "APBDes",
-      keterangan: "Transparansi anggaran",
-      ikon: IKON.apbdes,
-    },
-    {
-      href: "/agenda",
-      label: "Jadwal Kegiatan",
-      keterangan: "Agenda pemerintah desa",
-      ikon: IKON.agenda,
-    },
-    {
-      href: "/layanan",
-      label: "Layanan Lainnya",
-      keterangan: "Semua layanan desa",
-      ikon: IKON.lainnya,
-    },
+    { href: "/pengaduan", label: "Pengaduan", keterangan: "Sampaikan aspirasi warga" },
+    { href: "/statistik", label: "Data Desa", keterangan: "Kependudukan & wilayah" },
+    { href: "/transparansi/apbdes", label: "APBDes", keterangan: "Transparansi anggaran" },
+    { href: "/agenda", label: "Jadwal Kegiatan", keterangan: "Agenda pemerintah desa" },
+    { href: "/layanan", label: "Layanan Lainnya", keterangan: "Semua layanan desa" },
   ];
 
   const utama = berita[0] ?? null;
-  const samping = berita.slice(1, 4);
+  const lanjutan = berita.slice(1, 4);
   const pengumumanTampil = pengumuman.slice(0, 3);
   const agendaTampil = agenda.slice(0, 3);
   const adaKabar = berita.length > 0 || pengumumanTampil.length > 0 || agendaTampil.length > 0;
+  const adaPojok = pengumumanTampil.length > 0 || agendaTampil.length > 0;
   const adaIdm = idm.skor !== null;
   const adaApbdes = apbdes !== null && (apbdes.pendapatan > 0 || apbdes.belanja > 0);
   const persenRealisasi =
     adaApbdes && apbdes.belanja > 0
       ? Math.min(100, Math.round((apbdes.realisasiBelanja / apbdes.belanja) * 100))
       : 0;
-  const cuplikanSambutan =
-    sambutan.teks.length > 260 ? `${sambutan.teks.slice(0, 257).trimEnd()}…` : sambutan.teks;
-  const fotoGaleri = galeri.foto.slice(0, 4);
+  const [fotoBesar, ...fotoKecil] = galeri.foto.slice(0, 5);
+
+  const indeks = (
+    <section
+      aria-labelledby="warta-akses"
+      className={adaKabar ? "lg:col-span-3 lg:border-r lg:border-[#d9d2c5] lg:pr-6" : ""}
+    >
+      <h2 id="warta-akses" className={`${RUBRIK} border-b-2 border-[#141210] pb-2 ${TINTA}`}>
+        Indeks Layanan
+      </h2>
+      <ol
+        className={`m-0 list-none p-0 ${
+          adaKabar
+            ? "divide-y divide-dotted divide-[#9a9286] sm:max-lg:grid sm:max-lg:grid-cols-2 sm:max-lg:gap-x-6 sm:max-lg:divide-y-0"
+            : "grid grid-cols-3 gap-x-8 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1"
+        }`}
+      >
+        {akses.map((item, i) => (
+          <li
+            key={item.label}
+            className={adaKabar ? "" : "border-b border-dotted border-[#9a9286]"}
+          >
+            <Link
+              href={item.href}
+              className={`group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3 py-3 no-underline ${TINTA}`}
+            >
+              <span className="min-w-0">
+                <strong
+                  className={`block ${SERIF} text-[16px] font-bold leading-tight group-hover:text-[#b91c1c]`}
+                >
+                  {item.label}
+                </strong>
+                <small className={`mt-0.5 block text-[12px] leading-snug ${REDUP}`}>
+                  {item.keterangan}
+                </small>
+              </span>
+              <span className={`${SERIF} text-[13px] font-semibold italic ${MERAH}`}>
+                hal. {i + 2}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
 
   return (
     <div
-      className="mx-auto flex w-[min(1080px,calc(100%-40px))] flex-col gap-24 pt-14 pb-24 max-[700px]:w-[calc(100%-32px)] max-[700px]:gap-16 max-[700px]:pt-10"
+      className={`mx-auto flex w-[min(1180px,calc(100%-40px))] flex-col gap-16 pt-10 pb-20 max-[700px]:w-[calc(100%-32px)] max-[700px]:gap-12 ${TINTA}`}
       data-native="warta"
     >
-      {/* Akses cepat: enam kartu layanan setara. */}
-      <section aria-labelledby="warta-akses">
-        <h2 id="warta-akses" className="sr-only">
-          Akses cepat layanan
-        </h2>
-        <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 min-[561px]:grid-cols-2 lg:grid-cols-3">
-          {akses.map((item) => (
-            <li key={item.label}>
-              <Link
-                href={item.href}
-                className={`group flex h-full items-center gap-4 rounded-[2px] ${GARIS} bg-(--public-surface,#ffffff) p-4 text-(--public-text,#141210) no-underline transition-colors hover:border-[#b91c1c]`}
-              >
-                <span className="grid size-11 shrink-0 place-items-center rounded-[2px] bg-[#f5efe3] text-[#b91c1c]">
-                  <Ikon d={item.ikon} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <strong className="block text-[15px] font-semibold leading-tight">
-                    {item.label}
-                  </strong>
-                  <small className={`mt-0.5 block text-[13px] leading-snug ${REDUP}`}>
-                    {item.keterangan}
-                  </small>
-                </span>
-                <span className="text-[#9a9286] transition-transform group-hover:translate-x-0.5 group-hover:text-[#b91c1c]">
-                  <Ikon d={IKON.panah} className="size-4" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {adaKabar ? (
-        <section aria-labelledby="warta-kabar">
-          <KepalaSeksi
-            label="Kabar Desa"
-            judul={`Terbaru dari ${villageName ?? "desa"}`}
-            id="warta-kabar"
-            aksi={
-              <Link href="/berita" className={TAUTAN}>
-                Semua berita <span aria-hidden="true">→</span>
-              </Link>
-            }
-          />
-          {utama ? (
-            <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-10 max-[900px]:grid-cols-1 max-[900px]:gap-6">
-              <Link
-                href={`/berita/${utama.slug}`}
-                className="group block text-(--public-text,#141210) no-underline"
-              >
-                {utama.gambarUrl ? (
-                  <span className="relative mb-5 block aspect-[16/9] overflow-hidden rounded-[2px] bg-[#ebe4d6]">
-                    <Image
-                      src={utama.gambarUrl}
-                      alt=""
-                      fill
-                      unoptimized
-                      sizes="(max-width: 900px) 100vw, 600px"
-                      className="object-cover"
-                    />
-                  </span>
-                ) : null}
-                <span className="flex items-center gap-2 text-[13px]">
-                  <span className="rounded-[2px] bg-[#b91c1c] px-2.5 py-0.5 font-bold text-white uppercase tracking-[0.08em] text-[11px]">
-                    Terbaru
-                  </span>
-                  <span className={REDUP}>{utama.tanggal}</span>
-                </span>
-                <strong
-                  className={`mt-3 block ${SANS} text-[clamp(22px,2.4vw,28px)] font-semibold leading-snug tracking-[-0.02em] group-hover:text-[#b91c1c]`}
-                >
-                  {utama.judul}
-                </strong>
-                <span
-                  className={`mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#b91c1c]`}
-                >
-                  Baca berita <span aria-hidden="true">→</span>
-                </span>
-              </Link>
-              {samping.length > 0 ? (
-                <ul className="m-0 flex list-none flex-col divide-y divide-[#d9d2c5] border-y border-[#d9d2c5] p-0">
-                  {samping.map((item) => (
-                    <li key={item.id}>
-                      <Link
-                        href={`/berita/${item.slug}`}
-                        className="block py-4 text-(--public-text,#141210) no-underline hover:text-[#b91c1c]"
-                      >
-                        <small className={`text-[13px] ${REDUP}`}>{item.tanggal}</small>
-                        <strong className="mt-1 line-clamp-2 block text-[16px] font-semibold leading-snug">
-                          {item.judul}
-                        </strong>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
-          ) : null}
-
-          {pengumumanTampil.length > 0 || agendaTampil.length > 0 ? (
-            <div
-              className={`mt-12 grid gap-10 max-[700px]:mt-10 ${
-                pengumumanTampil.length > 0 && agendaTampil.length > 0
-                  ? "grid-cols-2 max-[900px]:grid-cols-1"
-                  : "grid-cols-1"
-              }`}
+      {/* HALAMAN DEPAN: indeks | berita utama | pojok maklumat. */}
+      <div className={adaKabar ? "grid gap-8 lg:grid-cols-12 lg:gap-6" : ""}>
+        {adaKabar ? (
+          <section aria-labelledby="warta-kabar" className="contents">
+            <h2 id="warta-kabar" className="sr-only">
+              Kabar terbaru dari {villageName ?? "desa"}
+            </h2>
+            <article
+              className={`order-first lg:order-none ${
+                adaPojok ? "lg:col-span-6" : "lg:col-span-9"
+              } lg:col-start-4 lg:row-start-1`}
             >
-              {pengumumanTampil.length > 0 ? (
-                <div>
-                  <div className="mb-3 flex items-center justify-between gap-3">
-                    <h3 className={`m-0 ${SANS} text-lg font-semibold`}>Pengumuman</h3>
-                    <Link href="/pengumuman" className={TAUTAN}>
-                      Lihat semua
-                    </Link>
-                  </div>
-                  <ul className="m-0 flex list-none flex-col divide-y divide-[#d9d2c5] border-t border-[#d9d2c5] p-0">
-                    {pengumumanTampil.map((item) => (
-                      <li key={item.id}>
-                        <Link
-                          href={item.href}
-                          className="flex gap-3 py-4 text-(--public-text,#141210) no-underline hover:text-[#b91c1c]"
-                        >
-                          <span
-                            className="mt-2 size-1.5 shrink-0 rounded-full bg-(--public-primary,#b91c1c) [--public-accent:#ffffff]"
-                            aria-hidden="true"
+              {utama ? (
+                <>
+                  <Link
+                    href={`/berita/${utama.slug}`}
+                    className={`group block no-underline ${TINTA}`}
+                  >
+                    <p className={`${RUBRIK} ${MERAH}`}>Berita Utama · {utama.tanggal}</p>
+                    <strong
+                      className={`mt-2 block ${SERIF} text-[clamp(30px,4vw,48px)] font-black leading-[1.04] tracking-[-0.025em] text-balance group-hover:text-[#b91c1c]`}
+                    >
+                      {utama.judul}
+                    </strong>
+                    {utama.gambarUrl ? (
+                      <figure className="m-0 mt-5">
+                        <span className="relative block aspect-[3/2] overflow-hidden bg-[#ebe4d6]">
+                          <Image
+                            src={utama.gambarUrl}
+                            alt=""
+                            fill
+                            unoptimized
+                            sizes="(max-width: 1024px) 100vw, 580px"
+                            className="object-cover grayscale-[35%] contrast-[1.05]"
                           />
-                          <span>
-                            <strong className="block text-[15px] font-semibold leading-snug">
+                        </span>
+                        <figcaption
+                          className={`mt-2 border-b border-[#d9d2c5] pb-2 text-[12px] italic ${REDUP}`}
+                        >
+                          Foto: Dokumentasi Pemerintah Desa {villageName ?? ""}
+                        </figcaption>
+                      </figure>
+                    ) : (
+                      <span
+                        className="mt-5 block border-y border-[#141210] py-1"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span
+                      className={`mt-3 inline-flex items-center gap-1 ${SERIF} text-[15px] font-semibold italic ${MERAH}`}
+                    >
+                      Baca selengkapnya, bersambung ke hal. 3 →
+                    </span>
+                  </Link>
+                  {lanjutan.length > 0 ? (
+                    <ol className="m-0 mt-8 grid list-none grid-cols-3 border-t-2 border-[#141210] p-0 max-[700px]:grid-cols-1">
+                      {lanjutan.map((item, i) => (
+                        <li
+                          key={item.id}
+                          className={`pt-4 ${
+                            i > 0
+                              ? "border-l border-[#d9d2c5] pl-4 max-[700px]:mt-4 max-[700px]:border-t max-[700px]:border-l-0 max-[700px]:pl-0"
+                              : "pr-4 max-[700px]:pr-0"
+                          } ${i < lanjutan.length - 1 ? "pr-4 max-[700px]:pr-0" : ""}`}
+                        >
+                          <Link
+                            href={`/berita/${item.slug}`}
+                            className={`group block no-underline ${TINTA}`}
+                          >
+                            <span
+                              className={`${SERIF} text-[28px] leading-none font-black ${MERAH}`}
+                            >
+                              {i + 2}
+                            </span>
+                            <strong
+                              className={`mt-2 line-clamp-3 block ${SERIF} text-[17px] font-bold leading-snug group-hover:text-[#b91c1c]`}
+                            >
+                              {item.judul}
+                            </strong>
+                            <small
+                              className={`mt-2 block text-[12px] uppercase tracking-[0.08em] ${REDUP}`}
+                            >
+                              {item.tanggal}
+                            </small>
+                          </Link>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
+                  <Link href="/berita" className={`mt-6 ${TAUTAN}`}>
+                    Semua berita <span aria-hidden="true">→</span>
+                  </Link>
+                </>
+              ) : (
+                <div className="border-y-2 border-[#141210] py-10 text-center">
+                  <p className={`m-0 ${SERIF} text-[22px] italic ${REDUP}`}>
+                    Edisi berita berikutnya sedang disiapkan redaksi desa.
+                  </p>
+                </div>
+              )}
+            </article>
+
+            {adaPojok ? (
+              <aside className="flex flex-col gap-8 lg:col-span-3 lg:row-start-1 lg:col-start-10 lg:border-l lg:border-[#d9d2c5] lg:pl-6">
+                {pengumumanTampil.length > 0 ? (
+                  <div className="border-[3px] border-double border-[#141210] bg-[#fffdf8] p-4">
+                    <p className={`${RUBRIK} border-b border-[#141210] pb-2 text-center ${TINTA}`}>
+                      Maklumat Resmi
+                    </p>
+                    <h3 className="sr-only">Pengumuman</h3>
+                    <ul className="m-0 list-none divide-y divide-dashed divide-[#9a9286] p-0">
+                      {pengumumanTampil.map((item) => (
+                        <li key={item.id}>
+                          <Link
+                            href={item.href}
+                            className={`block py-3 no-underline ${TINTA} hover:text-[#b91c1c]`}
+                          >
+                            <strong className={`block ${SERIF} text-[15px] font-bold leading-snug`}>
                               {item.nama}
                             </strong>
                             {item.keterangan ? (
-                              <small className={`mt-1 block text-[13px] ${REDUP}`}>
+                              <small className={`mt-1 block text-[12px] ${REDUP}`}>
                                 {item.keterangan}
                               </small>
                             ) : null}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-              {agendaTampil.length > 0 ? (
-                <div>
-                  <div className="mb-3 flex items-center justify-between gap-3">
-                    <h3 className={`m-0 ${SANS} text-lg font-semibold`}>Agenda Terdekat</h3>
-                    <Link href="/agenda" className={TAUTAN}>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href="/pengumuman" className={`mt-1 ${TAUTAN}`}>
+                      Lihat semua
+                    </Link>
+                  </div>
+                ) : null}
+                {agendaTampil.length > 0 ? (
+                  <div>
+                    <h3 className={`${RUBRIK} border-b-2 border-[#141210] pb-2 ${TINTA}`}>
+                      Agenda Terdekat
+                    </h3>
+                    <ul className="m-0 list-none p-0">
+                      {agendaTampil.map((item) => {
+                        const t = bagianTanggal(item.tanggal);
+                        return (
+                          <li key={item.id} className="border-b border-[#d9d2c5]">
+                            <Link
+                              href={`/agenda/${item.id}`}
+                              className={`grid grid-cols-[48px_minmax(0,1fr)] items-center gap-3 py-3 no-underline ${TINTA} hover:text-[#b91c1c]`}
+                            >
+                              <span className="grid border border-[#141210] text-center leading-none">
+                                <small className="bg-[#b91c1c] py-0.5 text-[10px] font-bold text-white uppercase">
+                                  {t.bulan}
+                                </small>
+                                <strong className={`py-1 ${SERIF} text-[20px] font-black`}>
+                                  {t.hari}
+                                </strong>
+                              </span>
+                              <span className="min-w-0">
+                                <strong className="block text-[14px] font-semibold leading-snug">
+                                  {item.judul}
+                                </strong>
+                                <small className={`block text-[12px] ${REDUP}`}>
+                                  {[item.jam, item.lokasi].filter(Boolean).join(" · ") ||
+                                    "Waktu menyusul"}
+                                </small>
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <Link href="/agenda" className={`mt-3 ${TAUTAN}`}>
                       Kalender
                     </Link>
                   </div>
-                  <ul className="m-0 flex list-none flex-col divide-y divide-[#d9d2c5] border-t border-[#d9d2c5] p-0">
-                    {agendaTampil.map((item) => {
-                      const t = bagianTanggal(item.tanggal);
-                      return (
-                        <li key={item.id}>
-                          <Link
-                            href={`/agenda/${item.id}`}
-                            className="flex items-center gap-4 py-3 text-(--public-text,#141210) no-underline hover:text-[#b91c1c]"
-                          >
-                            <span className="grid w-12 shrink-0 text-center leading-none">
-                              <strong
-                                className={`${SANS} text-[22px] font-semibold text-[#b91c1c]`}
-                              >
-                                {t.hari}
-                              </strong>
-                              <small className={`mt-1 text-[11px] uppercase ${REDUP}`}>
-                                {t.bulan}
-                              </small>
-                            </span>
-                            <span className="min-w-0 border-l border-[#d9d2c5] pl-4">
-                              <strong className="block text-[15px] font-semibold leading-snug">
-                                {item.judul}
-                              </strong>
-                              <small className={`block text-[13px] ${REDUP}`}>
-                                {[item.jam, item.lokasi].filter(Boolean).join(" · ") ||
-                                  "Waktu menyusul"}
-                              </small>
-                            </span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ) : null}
-            </div>
-          ) : null}
-        </section>
-      ) : null}
+                ) : null}
+              </aside>
+            ) : null}
+          </section>
+        ) : null}
+        <div className={adaKabar ? "lg:col-span-3 lg:col-start-1 lg:row-start-1" : ""}>
+          {indeks}
+        </div>
+      </div>
 
+      {/* LEMBAR DATA: gaya halaman bursa. */}
       <section aria-labelledby="warta-data">
-        <KepalaSeksi
-          label="Data & Transparansi"
-          judul="Desa dalam angka"
+        <PitaHalaman
           id="warta-data"
+          halaman="Hal. 4"
+          judul="Lembar Data Desa"
           aksi={
             <Link href="/statistik" className={TAUTAN}>
               Statistik lengkap <span aria-hidden="true">→</span>
             </Link>
           }
         />
-        <ul className="m-0 grid list-none grid-cols-4 rounded-[2px] border border-[#d9d2c5] p-0 max-[760px]:grid-cols-2">
-          {[
-            { label: "Penduduk", nilai: angka(statistik.penduduk) },
-            { label: "Kepala Keluarga", nilai: angka(statistik.keluarga) },
-            { label: "Dusun", nilai: angka(statistik.dusun) },
-            { label: "Warga Terdata", nilai: angka(statistik.wargaTerdata) },
-          ].map((m, i) => (
-            <li
-              key={m.label}
-              className={`p-6 max-[760px]:p-5 ${i > 0 ? "border-l border-[#d9d2c5]" : ""} ${
-                i === 2 ? "max-[760px]:border-l-0" : ""
-              } ${i > 1 ? "max-[760px]:border-t" : ""}`}
-            >
-              <strong
-                className={`block ${SANS} text-[clamp(28px,3.2vw,36px)] font-semibold leading-none tracking-[-0.03em] text-(--public-text,#141210)`}
-              >
-                {m.nilai}
-              </strong>
-              <small className={`mt-2 block text-sm ${REDUP}`}>{m.label}</small>
-            </li>
-          ))}
-        </ul>
-
         <div
-          className={`mt-4 grid gap-4 ${adaIdm ? "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] max-[900px]:grid-cols-1" : "grid-cols-1"}`}
+          className={`grid gap-8 ${
+            adaIdm
+              ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,0.8fr)]"
+              : "lg:grid-cols-2"
+          }`}
         >
-          <div className="rounded-[2px] bg-[#f5efe3] p-6">
+          <div>
+            <h3 className={`${RUBRIK} mb-2 ${REDUP}`}>Kependudukan</h3>
+            <dl className={`m-0 ${SERIF}`}>
+              {[
+                { label: "Penduduk", nilai: angka(statistik.penduduk) },
+                { label: "Kepala Keluarga", nilai: angka(statistik.keluarga) },
+                { label: "Dusun", nilai: angka(statistik.dusun) },
+                { label: "Warga Terdata", nilai: angka(statistik.wargaTerdata) },
+              ].map((m) => (
+                <div
+                  key={m.label}
+                  className="flex items-baseline gap-2 border-b border-[#d9d2c5] py-2.5"
+                >
+                  <dt className="shrink-0 text-[16px]">{m.label}</dt>
+                  <span
+                    className="h-0 flex-1 border-b-2 border-dotted border-[#9a9286]"
+                    aria-hidden="true"
+                  />
+                  <dd className="m-0 shrink-0 text-[22px] font-black tabular-nums tracking-[-0.02em]">
+                    {m.nilai}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="bg-[#141210] p-6 text-[#faf7f0]">
             {adaApbdes ? (
               <>
-                <p className="m-0 text-[13px] font-semibold text-[#b91c1c]">
-                  APBDes {apbdes.tahun}
-                </p>
-                <dl className="m-0 mt-3 grid grid-cols-2 gap-4">
-                  <div>
-                    <dt className={`text-sm ${REDUP}`}>Pendapatan</dt>
-                    <dd className={`m-0 ${SANS} text-2xl font-semibold tracking-[-0.02em]`}>
-                      {rupiahRingkas(apbdes.pendapatan)}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className={`text-sm ${REDUP}`}>Belanja</dt>
-                    <dd className={`m-0 ${SANS} text-2xl font-semibold tracking-[-0.02em]`}>
-                      {rupiahRingkas(apbdes.belanja)}
-                    </dd>
-                  </div>
-                </dl>
+                <p className={`${RUBRIK} text-[#f87171]`}>APBDes {apbdes.tahun}</p>
+                <table className={`mt-3 w-full border-collapse ${SERIF}`}>
+                  <tbody>
+                    <tr className="border-b border-[#faf7f0]/25">
+                      <th scope="row" className="py-2 text-left text-[15px] font-normal">
+                        Pendapatan
+                      </th>
+                      <td className="py-2 text-right text-[24px] font-black tabular-nums">
+                        {rupiahRingkas(apbdes.pendapatan)}
+                      </td>
+                    </tr>
+                    <tr className="border-b border-[#faf7f0]/25">
+                      <th scope="row" className="py-2 text-left text-[15px] font-normal">
+                        Belanja
+                      </th>
+                      <td className="py-2 text-right text-[24px] font-black tabular-nums">
+                        {rupiahRingkas(apbdes.belanja)}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
                 <div className="mt-5">
-                  <div className={`flex justify-between text-sm ${REDUP}`}>
+                  <div className="flex justify-between text-[13px] uppercase tracking-[0.1em]">
                     <span>Realisasi belanja</span>
-                    <span className="font-semibold text-(--public-text,#141210)">
-                      {persenRealisasi}%
-                    </span>
+                    <span className="font-bold">{persenRealisasi}%</span>
                   </div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#e3d9c6]">
-                    <div
-                      className="h-full rounded-full bg-(--public-primary,#b91c1c) [--public-accent:#ffffff]"
-                      style={{ width: `${persenRealisasi}%` }}
-                    />
+                  <div className="mt-2 h-3 border border-[#faf7f0]/60">
+                    <div className="h-full bg-[#b91c1c]" style={{ width: `${persenRealisasi}%` }} />
                   </div>
                 </div>
               </>
             ) : (
               <>
-                <p className="m-0 text-[13px] font-semibold text-[#b91c1c]">APBDes</p>
-                <p className={`m-0 mt-2 text-[15px] leading-relaxed ${REDUP}`}>
+                <p className={`${RUBRIK} text-[#f87171]`}>APBDes</p>
+                <p className={`m-0 mt-3 ${SERIF} text-[17px] leading-relaxed`}>
                   Rincian anggaran pendapatan dan belanja desa dapat dilihat di halaman
                   transparansi.
                 </p>
               </>
             )}
-            <Link href="/transparansi/apbdes" className={`mt-5 ${TAUTAN}`}>
+            <Link
+              href="/transparansi/apbdes"
+              className="mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#faf7f0] underline underline-offset-4"
+            >
               Lihat transparansi anggaran <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -453,129 +453,139 @@ export function BerandaWarta({
           {adaIdm ? (
             <Link
               href="/desa/status-des"
-              className={`flex flex-col justify-between gap-4 rounded-[2px] ${GARIS} p-6 text-(--public-text,#141210) no-underline hover:border-[#b91c1c]`}
+              className={`group flex flex-col items-center justify-center gap-3 border-2 border-[#141210] p-6 text-center no-underline ${TINTA} hover:border-[#b91c1c]`}
             >
-              <small className={`block text-[13px] ${REDUP}`}>
-                Indeks Desa Membangun {idm.tahun}
-              </small>
-              <span className="flex items-end justify-between gap-3">
-                <strong
-                  className={`${SANS} text-[36px] font-semibold leading-none tracking-[-0.03em]`}
-                >
+              <small className={`${RUBRIK} ${REDUP}`}>Indeks Desa Membangun {idm.tahun}</small>
+              <span className="grid size-32 place-items-center rounded-full border-4 border-double border-[#b91c1c] -rotate-6">
+                <strong className={`${SERIF} text-[34px] font-black leading-none ${MERAH}`}>
                   {idm.skor}
                 </strong>
-                <span className="rounded-full bg-[#f5efe3] px-3 py-1 text-sm font-semibold text-[#b91c1c]">
-                  {idm.status ?? "Status belum ditetapkan"}
-                </span>
+              </span>
+              <span className={`${SERIF} text-[18px] font-bold italic`}>
+                {idm.status ?? "Status belum ditetapkan"}
               </span>
             </Link>
           ) : null}
         </div>
       </section>
 
+      {/* TAJUK RENCANA: sambutan dua kolom + "Baca juga" profil. */}
       <section aria-labelledby="warta-tentang">
-        <KepalaSeksi
-          label="Tentang Desa"
-          judul={`Mengenal ${villageName ?? "desa kami"}`}
-          id="warta-tentang"
-        />
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 max-[900px]:grid-cols-1 max-[900px]:gap-8">
-          <figure className="m-0 border-l-2 border-(--public-primary,#b91c1c) pl-6">
-            <blockquote
-              className={`m-0 ${SANS} text-[19px] leading-relaxed text-(--public-text,#141210)`}
+        <PitaHalaman id="warta-tentang" halaman="Hal. 6" judul="Tajuk Rencana" />
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <article>
+            <p
+              className={`m-0 ${SERIF} text-[clamp(24px,2.8vw,34px)] font-bold italic leading-tight`}
             >
-              “{cuplikanSambutan}”
-            </blockquote>
-            <figcaption className="mt-5 flex items-center gap-3">
-              <span className="relative size-10 overflow-hidden rounded-full bg-[#f5efe3]">
+              Mengenal {villageName ?? "desa kami"}
+            </p>
+            <div
+              className={`mt-5 ${SERIF} text-[17px] leading-[1.7] text-justify hyphens-auto md:columns-2 md:gap-8 md:[column-rule:1px_solid_#d9d2c5] first-letter:float-left first-letter:mr-2 first-letter:text-[64px] first-letter:leading-[0.8] first-letter:font-black first-letter:text-[#b91c1c]`}
+            >
+              <p className="m-0">{sambutan.teks}</p>
+              <p className={`mt-4 mb-0 ${REDUP}`}>{profil.teks}</p>
+            </div>
+            <footer className="mt-6 flex items-center gap-3 border-t border-[#141210] pt-4">
+              <span className="relative size-12 shrink-0 overflow-hidden bg-[#ebe4d6] grayscale">
                 <Image
                   src={sambutan.fotoUrl ?? "/themes/warta/kepala-desa.svg"}
                   alt=""
                   fill
                   unoptimized
-                  sizes="40px"
+                  sizes="48px"
                   className="object-cover"
                 />
               </span>
               <span className="leading-tight">
-                <strong className="block text-[15px] font-semibold">
+                <strong className={`block ${SERIF} text-[16px] font-bold`}>
                   {sambutan.nama ?? "Kepala Desa"}
                 </strong>
-                <small className={`text-[13px] ${REDUP}`}>
+                <small className={`text-[12px] uppercase tracking-[0.1em] ${REDUP}`}>
                   {sambutan.jabatan ?? "Kepala Desa"}
                 </small>
               </span>
-            </figcaption>
-          </figure>
-          <div className="flex flex-col gap-5">
-            <p className={`m-0 line-clamp-5 text-[16px] leading-relaxed ${REDUP}`}>{profil.teks}</p>
-            <ul className="m-0 flex list-none flex-col divide-y divide-[#d9d2c5] border-y border-[#d9d2c5] p-0">
+            </footer>
+          </article>
+          <aside className="border-t-4 border-[#b91c1c] pt-3">
+            <h3 className={`${RUBRIK} ${MERAH}`}>Baca Juga</h3>
+            <ul className="m-0 mt-2 list-none p-0">
               {profil.tautan.slice(0, 3).map((t) => (
-                <li key={t.href}>
-                  <Link
-                    href={t.href}
-                    className="group flex items-center justify-between gap-4 py-3 text-(--public-text,#141210) no-underline"
-                  >
-                    <span>
-                      <strong className="block text-[15px] font-semibold group-hover:text-[#b91c1c]">
-                        {t.label}
-                      </strong>
-                      <small className={`block text-[13px] ${REDUP}`}>{t.deskripsi}</small>
-                    </span>
-                    <span className="text-[#9a9286] group-hover:text-[#b91c1c]">
-                      <Ikon d={IKON.panah} className="size-4" />
-                    </span>
+                <li key={t.href} className="border-b border-[#d9d2c5]">
+                  <Link href={t.href} className={`group block py-3 no-underline ${TINTA}`}>
+                    <strong
+                      className={`block ${SERIF} text-[17px] font-bold group-hover:text-[#b91c1c]`}
+                    >
+                      {t.label}
+                    </strong>
+                    <small className={`block text-[13px] ${REDUP}`}>{t.deskripsi}</small>
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link href="/profil" className={TAUTAN}>
+            <Link href="/profil" className={`mt-4 ${TAUTAN}`}>
               Profil lengkap desa <span aria-hidden="true">→</span>
             </Link>
-          </div>
+          </aside>
         </div>
+      </section>
 
-        <div className="mt-14">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h3 className={`m-0 ${SANS} text-lg font-semibold`}>Galeri</h3>
+      {/* LENSA WARGA: mozaik foto, satu besar dan empat kecil. */}
+      <section aria-labelledby="warta-galeri">
+        <PitaHalaman
+          id="warta-galeri"
+          halaman="Hal. 8"
+          judul="Lensa Warga"
+          aksi={
             <Link
               href={galeri.albumSlug ? `/galeri/${galeri.albumSlug}` : "/galeri"}
               className={TAUTAN}
             >
               Lihat galeri <span aria-hidden="true">→</span>
             </Link>
-          </div>
-          {fotoGaleri.length > 0 ? (
-            <ul className="m-0 grid list-none grid-cols-4 gap-3 p-0 max-[700px]:grid-cols-2">
-              {fotoGaleri.map((foto) => (
-                <li key={foto.id}>
-                  <figure className="m-0">
-                    <span className="relative block aspect-[4/3] overflow-hidden rounded-[2px] bg-[#ebe4d6]">
-                      <Image
-                        src={foto.url}
-                        alt={foto.judul}
-                        fill
-                        unoptimized
-                        loading="lazy"
-                        sizes="(max-width: 700px) 50vw, 260px"
-                        className="object-cover"
-                      />
-                    </span>
-                    <figcaption className={`mt-2 truncate text-[13px] ${REDUP}`}>
-                      {foto.judul}
-                    </figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p
-              className={`m-0 rounded-[2px] border border-dashed border-[#c2b9a8] p-8 text-center ${REDUP}`}
-            >
-              Foto kegiatan desa belum tersedia.
-            </p>
-          )}
-        </div>
+          }
+        />
+        {fotoBesar ? (
+          <ul className="m-0 grid list-none grid-cols-4 grid-rows-2 gap-3 p-0 max-[700px]:grid-cols-2 max-[700px]:grid-rows-none">
+            {[fotoBesar, ...fotoKecil].map((foto, i) => (
+              <li
+                key={foto.id}
+                className={
+                  i === 0
+                    ? "col-span-2 row-span-2"
+                    : i === 3 && fotoKecil.length === 3
+                      ? "col-span-2"
+                      : ""
+                }
+              >
+                <figure className="m-0 flex h-full flex-col">
+                  <span
+                    className={`relative block flex-1 overflow-hidden bg-[#ebe4d6] ${
+                      i === 3 && fotoKecil.length === 3 ? "aspect-[8/3]" : "aspect-[4/3]"
+                    }`}
+                  >
+                    <Image
+                      src={foto.url}
+                      alt={foto.judul}
+                      fill
+                      unoptimized
+                      loading="lazy"
+                      className="object-cover grayscale-[25%]"
+                    />
+                  </span>
+                  <figcaption className={`mt-1.5 truncate text-[12px] italic ${REDUP}`}>
+                    {foto.judul}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p
+            className={`m-0 border border-dashed border-[#9a9286] p-8 text-center ${SERIF} italic ${REDUP}`}
+          >
+            Foto kegiatan desa belum tersedia.
+          </p>
+        )}
       </section>
     </div>
   );

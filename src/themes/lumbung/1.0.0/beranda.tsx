@@ -1,576 +1,355 @@
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- foto tenant berasal dari URL penyimpanan bebas */
 import Link from "next/link";
-import type { ReactNode } from "react";
 
 import type { ThemeBerandaData } from "../../types";
 
-/**
- * Isi beranda `lumbung@1.0.0` — gaya hangat & lokal.
- *
- * Susunan: Akses cepat (enam pintasan setara, menumpang di bawah hero),
- * Kabar Desa (berita utama + tiga berita, pengumuman, agenda), Data &
- * Transparansi (statistik, APBDes, IDM), lalu Tentang Desa (cuplikan
- * sambutan, profil, tautan profil, galeri).
- *
- * Aturan data kosong: kolom berita/pengumuman/agenda hanya tampil bila ada
- * isinya dan seluruh Kabar Desa hilang bila ketiganya kosong; APBDes tampil
- * sebagai ajakan ke halaman transparansi bila belum ada anggaran; IDM
- * disembunyikan bila skor belum ada; galeri memakai pesan kosong.
- */
-
-const SERIF = "font-[Fraunces,Georgia,'Times_New_Roman',serif]";
-const KARTU =
-  "rounded-[24px] border border-[#ead9bd] bg-(--public-surface,#fffdf8) shadow-[0_10px_30px_-22px_rgb(58_42_20/0.45)]";
-const EYEBROW = "m-0 text-[12px] font-bold uppercase tracking-[0.16em] text-[#a8502f]";
-const JUDUL = `m-0 mt-1 ${SERIF} text-[clamp(26px,3vw,36px)] font-bold leading-[1.15] text-(--public-text,#2f241b)`;
-const TAUTAN =
-  "inline-flex items-center gap-1 text-sm font-bold text-(--public-primary,#2e6a46) no-underline hover:underline";
-const REDUP = "text-[#6b5a48]";
-
-function Ikon({ d }: { d: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="size-6"
-      aria-hidden="true"
-    >
-      <path d={d} />
-    </svg>
-  );
+export const realisasiLumbung = (belanja: number, realisasi: number) =>
+  belanja > 0 ? Math.max(0, Math.min(100, Math.round((realisasi / belanja) * 100))) : 0;
+export function tanggalLumbung(iso: string) {
+  const date = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  return Number.isNaN(date.getTime())
+    ? "Tanggal menyusul"
+    : new Intl.DateTimeFormat("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(date);
 }
-
-const IKON = {
-  surat: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
-  aduan: "M4 5h16v11H9l-5 4zM12 8v3M12 13.5v.01",
-  data: "M12 3v9h9A9 9 0 1112 3zM15 3.5A9 9 0 0120.5 9H15z",
-  apbdes: "M3 7h18v12H3zM3 11h18M16 15h2",
-  agenda: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
-  lainnya: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
-};
-
-const WARNA_AKSES = [
-  "bg-[#e6efd9] text-[#2e6a46]",
-  "bg-[#f6e3d6] text-[#a8502f]",
-  "bg-[#fbecc8] text-[#7a5410]",
-  "bg-[#e6efd9] text-[#2e6a46]",
-  "bg-[#f6e3d6] text-[#a8502f]",
-  "bg-[#fbecc8] text-[#7a5410]",
-];
-
-function angka(nilai: number): string {
-  return new Intl.NumberFormat("id-ID").format(nilai);
-}
-
-function rupiahRingkas(nilai: number): string {
-  if (nilai >= 1e9)
-    return `Rp ${(nilai / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 2 })} M`;
-  if (nilai >= 1e6)
-    return `Rp ${(nilai / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt`;
-  return `Rp ${angka(Math.round(nilai))}`;
-}
-
-function bagianTanggal(iso: string): { hari: string; bulan: string } {
-  const tanggal = new Date(`${iso.slice(0, 10)}T00:00:00`);
-  if (Number.isNaN(tanggal.getTime())) return { hari: "–", bulan: "" };
-  return {
-    hari: String(tanggal.getDate()),
-    bulan: new Intl.DateTimeFormat("id-ID", { month: "short" }).format(tanggal),
-  };
-}
-
-function KepalaSeksi({
-  eyebrow,
-  judul,
-  id,
-  aksi,
-}: {
-  eyebrow: string;
-  judul: string;
-  id: string;
-  aksi?: ReactNode;
-}) {
-  return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <p className={EYEBROW}>{eyebrow}</p>
-        <h2 id={id} className={JUDUL}>
-          {judul}
-        </h2>
-      </div>
-      {aksi}
-    </header>
-  );
-}
-
+const rupiah = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
+const eyebrow = "text-[10px] font-semibold uppercase tracking-[0.2em] text-lum-muted";
+const heading = "mt-3 font-lum-display text-3xl leading-tight text-lum-forest sm:text-4xl";
 export function BerandaLumbung({
   villageName,
-  layananSurat,
-  statistik,
-  idm,
-  berita,
-  pengumuman,
-  sambutan,
   profil,
+  statistik,
+  sambutan,
   galeri,
+  pengumuman,
+  berita,
   agenda = [],
+  layananSurat,
   apbdes = null,
+  idm,
 }: ThemeBerandaData) {
-  const suratOnline = layananSurat === undefined || layananSurat.online;
-  const akses = [
-    {
-      href: suratOnline ? "/layanan/surat" : "/layanan",
-      label: "Pengajuan Surat",
-      keterangan: suratOnline ? "Ajukan surat secara online" : "Syarat & jam layanan surat",
-      ikon: IKON.surat,
-    },
-    {
-      href: "/pengaduan",
-      label: "Pengaduan",
-      keterangan: "Sampaikan aspirasi warga",
-      ikon: IKON.aduan,
-    },
-    {
-      href: "/statistik",
-      label: "Data Desa",
-      keterangan: "Kependudukan & wilayah",
-      ikon: IKON.data,
-    },
-    {
-      href: "/transparansi/apbdes",
-      label: "APBDes",
-      keterangan: "Transparansi anggaran",
-      ikon: IKON.apbdes,
-    },
-    {
-      href: "/agenda",
-      label: "Jadwal Kegiatan",
-      keterangan: "Agenda pemerintah desa",
-      ikon: IKON.agenda,
-    },
-    {
-      href: "/layanan",
-      label: "Layanan Lainnya",
-      keterangan: "Semua layanan desa",
-      ikon: IKON.lainnya,
-    },
-  ];
-
-  const utama = berita[0] ?? null;
-  const samping = berita.slice(1, 4);
-  const pengumumanTampil = pengumuman.slice(0, 3);
-  const agendaTampil = agenda.slice(0, 3);
-  const adaKabar = berita.length > 0 || pengumumanTampil.length > 0 || agendaTampil.length > 0;
-  const adaIdm = idm.skor !== null;
-  const adaApbdes = apbdes !== null && (apbdes.pendapatan > 0 || apbdes.belanja > 0);
-  const persenRealisasi =
-    adaApbdes && apbdes.belanja > 0
-      ? Math.min(100, Math.round((apbdes.realisasiBelanja / apbdes.belanja) * 100))
-      : 0;
-  const cuplikanSambutan =
-    sambutan.teks.length > 260 ? `${sambutan.teks.slice(0, 257).trimEnd()}…` : sambutan.teks;
-  const fotoGaleri = galeri.foto.slice(0, 5);
-
+  const online = layananSurat === undefined || layananSurat.online;
+  const adaAnggaran = apbdes !== null && (apbdes.pendapatan > 0 || apbdes.belanja > 0);
+  const persen = apbdes ? realisasiLumbung(apbdes.belanja, apbdes.realisasiBelanja) : 0;
   return (
-    <div className="pb-16" data-native="lumbung">
-      {/* Akses cepat: menumpang di tepi bawah hero. */}
+    <div
+      data-native="lumbung"
+      className="mx-auto w-[min(1180px,calc(100%-40px))] max-[700px]:w-[calc(100%-32px)] space-y-20 pb-16"
+    >
       <section
-        aria-labelledby="lumbung-akses"
-        className="relative z-[2] mx-auto -mt-16 w-[min(1180px,calc(100%-40px))] max-[700px]:w-[calc(100%-32px)]"
+        id="lumbung-cerita"
+        aria-labelledby="lumbung-cerita-judul"
+        className="grid scroll-mt-6 items-start gap-8 pt-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
       >
-        <h2 id="lumbung-akses" className="sr-only">
-          Akses cepat layanan
-        </h2>
-        <ul className="m-0 grid list-none grid-cols-2 gap-2 rounded-[28px] min-[561px]:grid-cols-3 lg:grid-cols-6 lg:gap-3 border border-[#ead9bd] bg-(--public-surface,#fffdf8) p-3 shadow-[0_24px_50px_-28px_rgb(58_42_20/0.55)]">
-          {akses.map((item, i) => (
-            <li key={item.label}>
-              <Link
-                href={item.href}
-                className="group flex h-full flex-col gap-3 rounded-[20px] p-4 text-(--public-text,#2f241b) no-underline transition-colors hover:bg-[#f6efe1]"
-              >
-                <span
-                  className={`grid size-12 place-items-center rounded-[16px] ${WARNA_AKSES[i]} transition-transform group-hover:-rotate-6`}
-                >
-                  <Ikon d={item.ikon} />
-                </span>
-                <span>
-                  <strong className="block text-[15px] leading-tight">{item.label}</strong>
-                  <small className={`mt-1 block text-[13px] leading-snug ${REDUP}`}>
-                    {item.keterangan}
-                  </small>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div>
+          <p className={eyebrow}>Berakar di tanah sendiri</p>
+          <h2 id="lumbung-cerita-judul" className={heading}>
+            Satu desa,
+            <br />
+            <span className="italic">banyak cerita.</span>
+          </h2>
+          <p className="mt-5 max-w-lg text-sm leading-7 text-lum-muted">{profil.teks}</p>
+          <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-lum-line pt-6 sm:grid-cols-4">
+            {[
+              { label: "Penduduk", n: statistik.penduduk },
+              { label: "Keluarga", n: statistik.keluarga },
+              { label: "Dusun", n: statistik.dusun },
+              { label: "Warga terdata", n: statistik.wargaTerdata },
+            ].map((s) => (
+              <div key={s.label}>
+                <dd className="font-lum-display text-3xl text-lum-forest">
+                  {s.n.toLocaleString("id-ID")}
+                </dd>
+                <dt className="mt-2 text-[10px] text-lum-muted">{s.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <figure className="rounded-[2rem] bg-lum-soft p-7 sm:p-9">
+          <span
+            aria-hidden="true"
+            className="font-lum-display text-5xl leading-none text-lum-forest"
+          >
+            “
+          </span>
+          <blockquote className="mt-1 font-lum-display text-xl leading-8 text-lum-forest">
+            {sambutan.teks}
+          </blockquote>
+          <figcaption className="mt-6 border-t border-lum-line pt-5">
+            <strong className="text-xs">{sambutan.nama ?? "Pemerintah Desa"}</strong>
+            <span className="mt-1 block text-[10px] text-lum-muted">
+              {sambutan.jabatan ?? "Kepala Desa"}
+            </span>
+          </figcaption>
+        </figure>
       </section>
-
-      <div className="mx-auto mt-16 flex w-[min(1180px,calc(100%-40px))] flex-col gap-20 max-[700px]:w-[calc(100%-32px)] max-[700px]:gap-14">
-        {adaKabar ? (
-          <section aria-labelledby="lumbung-kabar">
-            <KepalaSeksi
-              eyebrow="Kabar Desa"
-              judul={`Yang terjadi di ${villageName ?? "desa"}`}
-              id="lumbung-kabar"
-              aksi={
-                <Link href="/berita" className={TAUTAN}>
-                  Semua berita <span aria-hidden="true">→</span>
-                </Link>
-              }
-            />
-            {utama ? (
-              <div className="grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-6 max-[900px]:grid-cols-1">
-                <Link
-                  href={`/berita/${utama.slug}`}
-                  className={`${KARTU} group overflow-hidden text-(--public-text,#2f241b) no-underline`}
-                >
-                  <span className="relative block aspect-[16/9] bg-[#f3ead8]">
-                    <Image
-                      src={utama.gambarUrl ?? "/themes/lumbung/pemandangan-desa.webp"}
-                      alt=""
-                      fill
-                      unoptimized
-                      sizes="(max-width: 900px) 100vw, 640px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </span>
-                  <span className="block p-6">
-                    <small className={`text-[13px] font-semibold ${REDUP}`}>{utama.tanggal}</small>
-                    <strong className={`mt-2 block ${SERIF} text-[24px] leading-snug`}>
-                      {utama.judul}
-                    </strong>
-                  </span>
-                </Link>
-                {samping.length > 0 ? (
-                  <ul className="m-0 flex list-none flex-col gap-4 p-0">
-                    {samping.map((item) => (
-                      <li key={item.id}>
-                        <Link
-                          href={`/berita/${item.slug}`}
-                          className={`${KARTU} flex gap-4 p-3 text-(--public-text,#2f241b) no-underline hover:border-[#c9b38a]`}
-                        >
-                          <span className="relative size-24 shrink-0 overflow-hidden rounded-[16px] bg-[#f3ead8]">
-                            <Image
-                              src={item.gambarUrl ?? "/themes/lumbung/pemandangan-desa.webp"}
-                              alt=""
-                              fill
-                              unoptimized
-                              sizes="96px"
-                              className="object-cover"
-                            />
-                          </span>
-                          <span className="min-w-0 self-center">
-                            <small className={`text-[12px] font-semibold ${REDUP}`}>
-                              {item.tanggal}
-                            </small>
-                            <strong className="mt-1 line-clamp-2 block text-[15px] leading-snug">
-                              {item.judul}
-                            </strong>
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            ) : null}
-
-            {pengumumanTampil.length > 0 || agendaTampil.length > 0 ? (
-              <div
-                className={`mt-6 grid gap-6 ${
-                  pengumumanTampil.length > 0 && agendaTampil.length > 0
-                    ? "grid-cols-2 max-[900px]:grid-cols-1"
-                    : "grid-cols-1"
-                }`}
-              >
-                {pengumumanTampil.length > 0 ? (
-                  <div className={`${KARTU} p-6`}>
-                    <div className="mb-4 flex items-center justify-between gap-3">
-                      <h3 className={`m-0 ${SERIF} text-xl font-bold`}>Pengumuman</h3>
-                      <Link href="/pengumuman" className={TAUTAN}>
-                        Lihat semua
-                      </Link>
-                    </div>
-                    <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                      {pengumumanTampil.map((item) => (
-                        <li key={item.id}>
-                          <Link
-                            href={item.href}
-                            className="flex gap-3 rounded-[16px] bg-[#fbf3e2] p-4 text-(--public-text,#2f241b) no-underline hover:bg-[#f6e9cc]"
-                          >
-                            <span
-                              className="mt-1 size-2.5 shrink-0 rounded-full bg-(--public-accent,#e8b04a)"
-                              aria-hidden="true"
-                            />
-                            <span>
-                              <strong className="block text-[15px] leading-snug">
-                                {item.nama}
-                              </strong>
-                              {item.keterangan ? (
-                                <small className={`mt-1 block text-[13px] ${REDUP}`}>
-                                  {item.keterangan}
-                                </small>
-                              ) : null}
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-                {agendaTampil.length > 0 ? (
-                  <div className={`${KARTU} p-6`}>
-                    <div className="mb-4 flex items-center justify-between gap-3">
-                      <h3 className={`m-0 ${SERIF} text-xl font-bold`}>Agenda Terdekat</h3>
-                      <Link href="/agenda" className={TAUTAN}>
-                        Kalender
-                      </Link>
-                    </div>
-                    <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                      {agendaTampil.map((item) => {
-                        const t = bagianTanggal(item.tanggal);
-                        return (
-                          <li key={item.id}>
-                            <Link
-                              href={`/agenda/${item.id}`}
-                              className="flex items-center gap-4 rounded-[16px] p-2 text-(--public-text,#2f241b) no-underline hover:bg-[#f6efe1]"
-                            >
-                              <span className="grid w-14 shrink-0 rounded-[14px] bg-(--public-primary,#2e6a46) py-2 text-center text-[#fbf6ea]">
-                                <strong className={`${SERIF} text-xl leading-none`}>
-                                  {t.hari}
-                                </strong>
-                                <small className="text-[11px] uppercase">{t.bulan}</small>
-                              </span>
-                              <span className="min-w-0">
-                                <strong className="block text-[15px] leading-snug">
-                                  {item.judul}
-                                </strong>
-                                <small className={`block text-[13px] ${REDUP}`}>
-                                  {[item.jam, item.lokasi].filter(Boolean).join(" · ") ||
-                                    "Waktu menyusul"}
-                                </small>
-                              </span>
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                ) : null}
-              </div>
-            ) : null}
-          </section>
-        ) : null}
-
-        <section aria-labelledby="lumbung-data">
-          <KepalaSeksi
-            eyebrow="Data & Transparansi"
-            judul="Desa yang terbuka"
-            id="lumbung-data"
-            aksi={
-              <Link href="/statistik" className={TAUTAN}>
-                Statistik lengkap <span aria-hidden="true">→</span>
-              </Link>
-            }
-          />
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 max-[900px]:grid-cols-1">
-            <ul className="m-0 grid list-none grid-cols-2 gap-4 p-0">
-              {[
-                { label: "Penduduk", nilai: angka(statistik.penduduk) },
-                { label: "Kepala Keluarga", nilai: angka(statistik.keluarga) },
-                { label: "Dusun", nilai: angka(statistik.dusun) },
-                { label: "Warga Terdata", nilai: angka(statistik.wargaTerdata) },
-              ].map((m) => (
-                <li key={m.label} className={`${KARTU} flex flex-col justify-center p-5`}>
-                  <strong
-                    className={`block ${SERIF} text-[32px] leading-none text-(--public-primary,#2e6a46)`}
-                  >
-                    {m.nilai}
-                  </strong>
-                  <small className={`mt-2 block text-sm ${REDUP}`}>{m.label}</small>
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex flex-col gap-4">
-              <div className="rounded-[24px] bg-(--public-secondary,#1f3a2a) p-6 text-[#fbf6ea]">
-                {adaApbdes ? (
-                  <>
-                    <p className="m-0 text-[12px] font-bold tracking-[0.16em] text-(--public-accent,#e8b04a) uppercase">
-                      APBDes {apbdes.tahun}
-                    </p>
-                    <dl className="m-0 mt-3 grid grid-cols-2 gap-4">
-                      <div>
-                        <dt className="text-sm text-[#fbf6ea]/75">Pendapatan</dt>
-                        <dd className={`m-0 ${SERIF} text-2xl font-bold`}>
-                          {rupiahRingkas(apbdes.pendapatan)}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-sm text-[#fbf6ea]/75">Belanja</dt>
-                        <dd className={`m-0 ${SERIF} text-2xl font-bold`}>
-                          {rupiahRingkas(apbdes.belanja)}
-                        </dd>
-                      </div>
-                    </dl>
-                    <div className="mt-4">
-                      <div className="flex justify-between text-sm text-[#fbf6ea]/80">
-                        <span>Realisasi belanja</span>
-                        <span>{persenRealisasi}%</span>
-                      </div>
-                      <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/15">
-                        <div
-                          className="h-full rounded-full bg-(--public-accent,#e8b04a)"
-                          style={{ width: `${persenRealisasi}%` }}
-                        />
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <p className="m-0 text-[12px] font-bold tracking-[0.16em] text-(--public-accent,#e8b04a) uppercase">
-                      APBDes
-                    </p>
-                    <p className="m-0 mt-2 text-[15px] leading-relaxed text-[#fbf6ea]/85">
-                      Rincian anggaran pendapatan dan belanja desa dapat dilihat di halaman
-                      transparansi.
-                    </p>
-                  </>
-                )}
-                <Link
-                  href="/transparansi/apbdes"
-                  className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-(--public-accent,#e8b04a) no-underline hover:underline"
-                >
-                  Lihat transparansi anggaran <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-
-              {adaIdm ? (
-                <Link
-                  href="/desa/status-des"
-                  className={`${KARTU} flex items-center gap-5 p-5 text-(--public-text,#2f241b) no-underline hover:border-[#c9b38a]`}
-                >
-                  <span className="grid size-16 shrink-0 place-items-center rounded-full bg-[#fbecc8] text-[#7a5410]">
-                    <strong className={`${SERIF} text-lg`}>{idm.skor}</strong>
-                  </span>
-                  <span>
-                    <small className={`block text-[13px] ${REDUP}`}>
-                      Indeks Desa Membangun {idm.tahun}
-                    </small>
-                    <strong className="block text-lg">
-                      {idm.status ?? "Status belum ditetapkan"}
-                    </strong>
-                  </span>
-                </Link>
-              ) : null}
-            </div>
+      <section id="lumbung-album" aria-labelledby="lumbung-album-judul" className="scroll-mt-6">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className={eyebrow}>Album kehidupan desa</p>
+            <h2 id="lumbung-album-judul" className={heading}>
+              Dekat dengan keseharian.
+            </h2>
           </div>
-        </section>
-
-        <section aria-labelledby="lumbung-tentang">
-          <KepalaSeksi
-            eyebrow="Tentang Desa"
-            judul={`Mengenal ${villageName ?? "desa kami"}`}
-            id="lumbung-tentang"
-          />
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-6 max-[900px]:grid-cols-1">
-            <figure className={`${KARTU} m-0 bg-[#fbf3e2] p-7`}>
-              <span
-                className={`block ${SERIF} text-6xl leading-none text-(--public-accent,#e8b04a)`}
-                aria-hidden="true"
+          <p className="max-w-60 text-xs leading-6 text-lum-muted">
+            Potret kegiatan, kebersamaan, dan sudut desa yang kita kenal.
+          </p>
+        </div>
+        {galeri.foto.length ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {galeri.foto.slice(0, 4).map((f, i) => (
+              <figure key={f.id} className={i % 2 ? "sm:pt-10" : ""}>
+                <img
+                  src={f.url}
+                  alt={f.judul}
+                  width={400}
+                  height={500}
+                  loading="lazy"
+                  className="aspect-[4/5] w-full rounded-t-[7rem] rounded-b-2xl object-cover"
+                />
+                <figcaption className="mt-4 flex gap-3 text-xs">
+                  <span className="text-lum-muted">0{i + 1}</span>
+                  <strong className="font-normal">{f.judul}</strong>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <p className="rounded-3xl border border-lum-line p-7 text-sm text-lum-muted">
+            Foto kegiatan desa belum tersedia.
+          </p>
+        )}
+      </section>
+      <section id="lumbung-kabar" aria-labelledby="lumbung-kabar-judul" className="scroll-mt-6">
+        <p className={eyebrow}>Dari warga, untuk warga</p>
+        <h2 id="lumbung-kabar-judul" className={heading}>
+          Cerita yang sedang tumbuh.
+        </h2>
+        {berita.length ? (
+          <div className="mt-8 space-y-5">
+            {berita.slice(0, 4).map((b, i) => (
+              <article
+                key={b.id}
+                className={
+                  i === 0
+                    ? "grid overflow-hidden rounded-[2rem] bg-lum-surface md:grid-cols-2"
+                    : "grid items-baseline gap-3 border-b border-lum-line py-4 sm:grid-cols-[130px_minmax(0,1fr)]"
+                }
               >
-                “
-              </span>
-              <blockquote className={`m-0 ${SERIF} text-[19px] leading-relaxed italic`}>
-                {cuplikanSambutan}
-              </blockquote>
-              <figcaption className="mt-5 flex items-center gap-3">
-                <span className="relative size-12 overflow-hidden rounded-full bg-[#f3ead8]">
-                  <Image
-                    src={sambutan.fotoUrl ?? "/themes/lumbung/kepala-desa.svg"}
+                {i === 0 && b.gambarUrl ? (
+                  <img
+                    src={b.gambarUrl}
                     alt=""
-                    fill
-                    unoptimized
-                    sizes="48px"
-                    className="object-cover"
+                    width={700}
+                    height={450}
+                    loading="lazy"
+                    className="aspect-[14/9] h-full w-full object-cover"
                   />
-                </span>
-                <span>
-                  <strong className="block">{sambutan.nama ?? "Kepala Desa"}</strong>
-                  <small className={REDUP}>{sambutan.jabatan ?? "Kepala Desa"}</small>
-                </span>
-              </figcaption>
-            </figure>
-            <div className="flex flex-col gap-4">
-              <p className="m-0 line-clamp-5 text-[16px] leading-relaxed">{profil.teks}</p>
-              <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-3">
-                {profil.tautan.slice(0, 3).map((t) => (
-                  <li key={t.href}>
-                    <Link
-                      href={t.href}
-                      className={`${KARTU} block h-full p-4 text-(--public-text,#2f241b) no-underline hover:border-[#c9b38a]`}
-                    >
-                      <strong className="block text-[15px]">{t.label}</strong>
-                      <small className={`mt-1 block text-[13px] leading-snug ${REDUP}`}>
-                        {t.deskripsi}
-                      </small>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/profil" className={TAUTAN}>
-                Profil lengkap desa <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="mt-8">
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <h3 className={`m-0 ${SERIF} text-xl font-bold`}>Galeri</h3>
-              <Link
-                href={galeri.albumSlug ? `/galeri/${galeri.albumSlug}` : "/galeri"}
-                className={TAUTAN}
-              >
-                Lihat galeri <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-            {fotoGaleri.length > 0 ? (
-              <ul className="m-0 grid list-none auto-rows-[150px] grid-cols-2 gap-3 p-0 min-[701px]:auto-rows-[210px] min-[701px]:grid-cols-4">
-                {fotoGaleri.map((foto, i) => (
-                  <li
-                    key={foto.id}
-                    className={`relative overflow-hidden rounded-[20px] bg-[#f3ead8] ${
-                      i === 0 ? "col-span-2 row-span-2" : ""
-                    }`}
+                ) : null}
+                <div className={i === 0 ? "self-center p-7 sm:p-10" : "contents"}>
+                  <p className="text-[10px] text-lum-muted">{b.tanggal}</p>
+                  <h3
+                    className={
+                      i === 0
+                        ? "mt-4 font-lum-display text-2xl leading-9 text-lum-forest"
+                        : "font-lum-display text-lg leading-7 text-lum-forest"
+                    }
                   >
-                    <Image
-                      src={foto.url}
-                      alt={foto.judul}
-                      fill
-                      unoptimized
-                      sizes="(max-width: 700px) 50vw, 300px"
-                      className="object-cover"
-                    />
-                    <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,rgb(20_32_22/0.85))] px-3 pt-8 pb-2 text-[13px] font-semibold text-[#fbf6ea]">
-                      {foto.judul}
+                    <Link href={`/berita/${b.slug}`} className="underline-offset-4 hover:underline">
+                      {b.judul}
+                    </Link>
+                  </h3>
+                  {i === 0 ? (
+                    <span className="mt-5 inline-block rounded-full bg-lum-soft px-3 py-1 text-[10px] text-lum-forest">
+                      Kabar pilihan desa
                     </span>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-6 text-sm text-lum-muted">Belum ada berita yang diterbitkan.</p>
+        )}
+      </section>
+      <section
+        id="lumbung-temu"
+        aria-labelledby="lumbung-temu-judul"
+        className="scroll-mt-6 rounded-[2rem] bg-lum-soft p-6 sm:p-9"
+      >
+        <div className="mb-7">
+          <p className={eyebrow}>Singgah sebentar</p>
+          <h2 id="lumbung-temu-judul" className={heading}>
+            Ruang temu warga.
+          </h2>
+        </div>
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div>
+            <h3 className="font-lum-display text-xl text-lum-forest">Catatan untuk warga</h3>
+            {pengumuman.length ? (
+              <ul className="mt-4 divide-y divide-lum-line">
+                {pengumuman.slice(0, 3).map((p) => (
+                  <li key={p.id} className="py-4">
+                    <h4 className="text-sm font-semibold leading-6">
+                      <Link href={p.href} className="underline-offset-4 hover:underline">
+                        {p.nama}
+                      </Link>
+                    </h4>
+                    {p.keterangan ? (
+                      <p className="mt-2 text-xs leading-5 text-lum-muted">{p.keterangan}</p>
+                    ) : null}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p
-                className={`m-0 rounded-[20px] border border-dashed border-[#c9b38a] p-8 text-center ${REDUP}`}
-              >
-                Foto kegiatan desa belum tersedia.
-              </p>
+              <p className="mt-4 text-xs text-lum-muted">Belum ada pengumuman.</p>
             )}
           </div>
-        </section>
-      </div>
+          <div id="lumbung-agenda" className="scroll-mt-6">
+            <h3 className="font-lum-display text-xl text-lum-forest">Mari berkumpul</h3>
+            {agenda.length ? (
+              <ol className="mt-4 space-y-5">
+                {agenda.slice(0, 3).map((a) => (
+                  <li key={a.id} className="border-l-2 border-lum-gold pl-4">
+                    <p className="text-[10px] text-lum-muted">{tanggalLumbung(a.tanggal)}</p>
+                    <h4 className="mt-2 text-sm font-semibold leading-6">
+                      <Link href={`/agenda/${a.id}`} className="underline-offset-4 hover:underline">
+                        {a.judul}
+                      </Link>
+                    </h4>
+                    <p className="mt-1 text-xs leading-5 text-lum-muted">
+                      {[a.jam, a.lokasi].filter(Boolean).join(" · ") || "Waktu dan lokasi menyusul"}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="mt-4 text-xs text-lum-muted">Belum ada agenda yang diumumkan.</p>
+            )}
+          </div>
+          <aside
+            id="lumbung-layanan"
+            aria-label="Bantuan layanan surat"
+            className="scroll-mt-6 rounded-3xl bg-lum-forest p-6 text-lum-inverse"
+          >
+            <p className="text-[10px] uppercase tracking-widest text-lum-gold">
+              Kami siap membantu
+            </p>
+            <h3 className="mt-3 font-lum-display text-2xl">Perlu mengurus surat?</h3>
+            <p className="mt-4 text-xs font-semibold">
+              {online ? "Surat online aktif" : "Surat di kantor desa"}
+            </p>
+            <p className="mt-2 text-xs leading-6 text-lum-inverse/80">
+              {layananSurat?.jamLayanan
+                ? `Jam layanan ${layananSurat.jamLayanan}`
+                : "Jam layanan belum tersedia"}
+            </p>
+            <p className="mt-3 text-xs leading-6 text-lum-inverse/80">
+              {online
+                ? "Siapkan dokumen sebelum mengajukan surat mandiri."
+                : "Kunjungi kantor desa untuk bantuan pengajuan surat."}
+            </p>
+            <details className="mt-5 border-t border-lum-inverse/20 pt-4">
+              <summary className="cursor-pointer text-xs font-semibold text-lum-gold">
+                Jenis surat & persyaratan
+              </summary>
+              {layananSurat?.jenisSurat.length ? (
+                <ul className="mt-4 space-y-4 text-xs">
+                  {layananSurat.jenisSurat.map((j) => (
+                    <li key={j.nama}>
+                      <strong>{j.nama}</strong>
+                      <p className="mt-2 leading-5 text-lum-inverse/80">
+                        {j.lampiran.length ? j.lampiran.join(", ") : "Persyaratan belum tersedia."}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-xs leading-5">
+                  Jenis surat dan persyaratan belum tersedia. Konfirmasi ke kantor desa.
+                </p>
+              )}
+            </details>
+            <Link
+              href={online ? "/layanan/surat" : "/layanan"}
+              className="mt-5 inline-flex min-h-11 items-center rounded-full bg-lum-gold px-5 text-xs font-semibold text-lum-forest"
+            >
+              {online ? "Ajukan surat" : "Info layanan surat"}
+            </Link>
+          </aside>
+        </div>
+      </section>
+      <section
+        id="lumbung-anggaran"
+        aria-labelledby="lumbung-anggaran-judul"
+        className="grid scroll-mt-6 gap-8 border-t border-lum-line pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]"
+      >
+        <div>
+          <p className={eyebrow}>Dikelola bersama</p>
+          <h2 id="lumbung-anggaran-judul" className={heading}>
+            Bekal untuk
+            <br />
+            desa kita.
+          </h2>
+          <p className="mt-4 text-sm leading-7 text-lum-muted">
+            Keterbukaan anggaran membantu warga memahami arah pembangunan {villageName ?? "desa"}.
+          </p>
+          {idm.skor !== null ? (
+            <p className="mt-5 text-xs leading-6 text-lum-forest">
+              Indeks Desa Membangun {idm.tahun}
+              <br />
+              <strong className="font-lum-display text-2xl">{idm.skor}</strong> ·{" "}
+              {idm.status ?? "Status belum ditetapkan"}
+            </p>
+          ) : null}
+        </div>
+        <div className="rounded-3xl border border-lum-line bg-lum-surface p-7">
+          {adaAnggaran ? (
+            <>
+              <h3 className="text-sm font-semibold">APBDes {apbdes.tahun}</h3>
+              <dl className="mt-5 grid gap-5 sm:grid-cols-2">
+                {[
+                  { label: "Pendapatan desa", n: apbdes.pendapatan },
+                  { label: "Belanja desa", n: apbdes.belanja },
+                ].map((s) => (
+                  <div key={s.label}>
+                    <dt className="text-xs text-lum-muted">{s.label}</dt>
+                    <dd className="mt-2 font-lum-display text-xl text-lum-forest">{rupiah(s.n)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-7 flex justify-between text-xs">
+                <span>Realisasi belanja</span>
+                <strong>{persen}%</strong>
+              </div>
+              <div
+                role="progressbar"
+                aria-label="Realisasi anggaran Lumbung"
+                aria-valuenow={persen}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className="mt-3 h-3 overflow-hidden rounded-full bg-lum-soft"
+              >
+                <div
+                  className="h-full rounded-full bg-lum-forest"
+                  style={{ width: `${persen}%` }}
+                />
+              </div>
+              <p className="mt-3 text-xs text-lum-muted">
+                {rupiah(apbdes.realisasiBelanja)} terealisasi
+              </p>
+            </>
+          ) : (
+            <p className="text-sm leading-7 text-lum-muted">
+              Ringkasan anggaran belum tersedia. Konfirmasi informasi transparansi ke kantor desa.
+            </p>
+          )}
+        </div>
+      </section>
     </div>
   );
 }
