@@ -27,7 +27,7 @@ describe("HeroTerang", { timeout: 15_000 }, () => {
     expect(html).toContain("Ajukan Surat Online");
   });
 
-  it("menampilkan papan loket bernomor tanpa teks di atas foto", () => {
+  it("menampilkan langkah layanan bernomor tanpa teks di atas foto", () => {
     const html = renderToStaticMarkup(
       <HeroTerang
         {...hero}
@@ -40,7 +40,8 @@ describe("HeroTerang", { timeout: 15_000 }, () => {
     expect(html).toContain('href="/pengaduan"');
     expect(html).toContain('href="/transparansi/apbdes"');
     expect(html).toContain("08.00–15.00");
-    expect(html).toContain("terang-pita");
+    expect(html).not.toContain("terang-pita");
+    expect(html).toContain("terang-matahari");
   });
 
   it("mengganti CTA bila surat tidak dilayani online", () => {

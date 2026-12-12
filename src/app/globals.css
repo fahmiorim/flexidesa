@@ -17276,15 +17276,20 @@ a.beranda-quick-tile:hover {
 }
 
 [data-tema="terang"] {
-  --ed-canvas: oklch(1 0 0);
-  --ed-surface: oklch(1 0 0);
-  --ed-ink: oklch(0.15 0 0);
-  --ed-muted: oklch(0.33 0 0);
-  --ed-primary: oklch(0.15 0 0);
-  --ed-accent: oklch(0.9 0.18 96);
-  --ed-inverse: oklch(1 0 0);
-  --ed-soft: oklch(0.93 0.17 98);
-  --ed-line: oklch(0.15 0 0);
+  --ter-ink: #0b1b3a;
+  --ter-blue: #0a3f99;
+  --ter-sky: #eaf2ff;
+  --ter-sun: #ffc83d;
+  --ter-cream: #fff8e6;
+  --ed-canvas: #ffffff;
+  --ed-surface: #ffffff;
+  --ed-ink: var(--ter-ink);
+  --ed-muted: #33405c;
+  --ed-primary: var(--ter-blue);
+  --ed-accent: var(--ter-sun);
+  --ed-inverse: #ffffff;
+  --ed-soft: var(--ter-cream);
+  --ed-line: #9fb4d9;
   --ed-font: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif;
 }
 
@@ -17502,8 +17507,8 @@ a.beranda-quick-tile:hover {
   font-weight: 800;
 }
 [data-tema="terang"] .edition-panel {
-  border-width: 2px;
-  border-radius: 0;
+  border: 2px solid var(--ed-line);
+  border-radius: 18px;
 }
 [data-tema="terang"] main :is(p, li, summary, dt, figcaption) {
   font-size: max(1rem, 1em);
@@ -17513,7 +17518,8 @@ a.beranda-quick-tile:hover {
   min-height: 44px;
 }
 [data-tema="terang"] .edition-news {
-  border: 2px solid var(--ed-ink);
+  border: 2px solid var(--ed-line);
+  border-radius: 18px;
   padding: 1.5rem;
 }
 [data-tema="terang"] .edition-news h3 {
@@ -21010,9 +21016,6 @@ a.beranda-quick-tile:hover {
     var(--ed-canvas) 26rem
   );
 }
-[data-tema="terang"]:has([data-surface]:not([data-surface="beranda"])) {
-  background: #fff;
-}
 [data-tema="warta"]:has([data-surface]:not([data-surface="beranda"])) {
   background: var(--ed-canvas);
 }
@@ -21073,9 +21076,10 @@ a.beranda-quick-tile:hover {
     gap: 0.2rem;
   }
 }
-/* Terang: kontras tinggi, huruf besar, tombol lebar. */
+/* Terang: biru tua bersih, huruf besar, tombol membulat dan lebar. */
 .ft-terang {
-  background: #000;
+  border-top: 8px solid #ffc83d;
+  background: #0b1b3a;
   color: #fff;
   font-size: 1.05rem;
 }
@@ -21105,29 +21109,31 @@ a.beranda-quick-tile:hover {
   gap: 0.75rem;
 }
 .ft-terang-tombol a {
-  border: 3px solid #fff;
-  background: #ffe600;
-  color: #000 !important;
+  border-radius: 999px;
+  background: #ffc83d;
+  color: #0b1b3a !important;
   font-weight: 800;
-  padding: 0.85rem 1.25rem;
+  padding: 0.85rem 1.4rem;
 }
 .ft-terang-menu {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 .ft-terang-menu a {
   display: block;
-  border: 3px solid #fff;
+  border: 2px solid rgb(255 255 255 / 0.55);
+  border-radius: 14px;
   font-weight: 700;
   padding: 0.8rem 1rem;
 }
 .ft-terang-menu a:hover {
+  border-color: #fff;
   background: #fff;
-  color: #000;
+  color: #0b1b3a;
 }
 .ft-terang-hak {
-  border-top: 3px solid #fff;
+  border-top: 2px solid rgb(255 255 255 / 0.3);
   padding-top: 1rem !important;
 }
 /* Sawah: tiga petak berpematang. */
@@ -21593,22 +21599,23 @@ a.beranda-quick-tile:hover {
   padding-left: 0.9rem;
 }
 
-/* Terang: daftar berita besar dengan tepi tebal, sambutan berbingkai. */
+/* Terang: daftar berita besar dengan tepi biru lembut, sambutan berbingkai. */
 .terang-lead .edition-lead-main {
-  border: 2px solid var(--ed-ink);
-  border-radius: 0;
+  overflow: hidden;
+  border: 2px solid var(--ed-line);
+  border-radius: 18px;
 }
 .terang-lead .edition-lead-item h3 {
   font-size: 1.15rem;
 }
 .terang-lead .edition-lead-thumb,
 .terang-lead .edition-lead-mark {
-  border-radius: 0;
-  border: 2px solid var(--ed-ink);
+  border-radius: 12px;
+  border: 2px solid var(--ed-line);
 }
 .terang-welcome {
-  border: 2px solid var(--ed-ink);
-  border-radius: 0;
+  border: 2px solid var(--ed-line);
+  border-radius: 18px;
 }
 
 /* Sawah, Pesisir, Senja, Rimba, Kenanga: sentuhan pada blok bersama. */
@@ -21715,83 +21722,160 @@ a.beranda-quick-tile:hover {
 }
 
 /* ==========================================================================
-   Terang — "papan loket": bahasa rambu kantor pelayanan.
-   Huruf Atkinson Hyperlegible, papan hitam bernomor, pita garis rambu,
-   kicker sebagai label rambu hitam-kuning, pengumuman sebagai papan maklumat.
+   Terang — "pagi cerah": tema keterbacaan untuk semua umur.
+   Huruf Atkinson Hyperlegible, biru tua di atas langit pagi, matahari lembut
+   sebagai motif, kartu putih bergaris biru tebal, tombol tinggi membulat.
    ========================================================================== */
 [data-tema="terang"],
 [data-hero="terang"],
 .ft-terang {
   font-family: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif;
 }
+.terang-hero {
+  background: linear-gradient(180deg, #eaf2ff 0%, #f5f9ff 55%, #fff8e6 100%);
+  border-bottom: 2px solid #c9d8f2;
+}
+.terang-matahari {
+  position: absolute;
+  top: -9rem;
+  right: -7rem;
+  z-index: -1;
+  width: 30rem;
+  height: 30rem;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    #ffd76a 0 32%,
+    rgb(255 200 61 / 0.45) 33% 44%,
+    rgb(255 200 61 / 0.18) 45% 58%,
+    transparent 59%
+  );
+}
+.terang-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 2px solid #0a3f99;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.35rem 1rem;
+  color: #0a3f99;
+  font-size: 17px;
+  font-weight: 700;
+}
+.terang-titik {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: #ffc83d;
+  box-shadow: 0 0 0 3px rgb(255 200 61 / 0.35);
+}
 .terang-judul {
   font-family: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif;
   letter-spacing: -0.01em;
 }
-.terang-penanda {
-  display: inline-block;
-  width: 0.9rem;
-  height: 0.9rem;
-  background: #ffd400;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+.terang-judul-desa {
+  display: block;
+  margin-top: 0.15em;
+  color: #0a3f99;
+  background: linear-gradient(transparent 68%, #ffd76a 68% 92%, transparent 92%);
+  width: fit-content;
 }
-.terang-pita {
-  height: 18px;
-  border-block: 3px solid #0a0a0a;
-  background: repeating-linear-gradient(-45deg, #0a0a0a 0 16px, #ffd400 16px 32px);
+.terang-tombol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.6rem;
+  border: 2px solid #0a3f99;
+  border-radius: 999px;
+  padding: 0 1.75rem;
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s;
 }
-.terang-pita-tipis {
-  height: 12px;
-  border-block-width: 2px;
+.terang-tombol[data-jenis="utama"] {
+  background: #0a3f99;
+  color: #fff !important;
+}
+.terang-tombol[data-jenis="utama"]:hover {
+  background: #08317a;
+}
+.terang-tombol[data-jenis="kedua"] {
+  background: #fff;
+  color: #0a3f99 !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.terang-tombol[data-jenis="kedua"]:hover {
+  background: #eaf2ff;
+}
+.terang-tombol:focus-visible,
+.terang-loket:focus-visible {
+  outline: 4px solid #ffc83d;
+  outline-offset: 3px;
+}
+.terang-kades {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.5rem 1.5rem 0.5rem 0.5rem;
+  box-shadow: 0 10px 30px -18px rgb(10 63 153 / 0.6);
 }
 .terang-papan {
-  overflow: hidden;
-  border: 4px solid #0a0a0a;
-  border-radius: 10px;
-  background: #0a0a0a;
-  color: #fff;
-  box-shadow: 10px 10px 0 rgb(10 10 10 / 0.9);
+  border: 2px solid #c9d8f2;
+  border-radius: 26px;
+  background: rgb(255 255 255 / 0.9);
+  padding: 0.85rem;
+  box-shadow: 0 30px 60px -40px rgb(10 63 153 / 0.55);
 }
 .terang-lampu {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  border: 2px solid #fff;
   border-radius: 999px;
-  padding: 0.2rem 0.75rem;
-  font-size: 15px;
+  background: #e7f6ec;
+  padding: 0.3rem 0.85rem;
+  color: #14532d;
+  font-size: 16px;
   font-weight: 700;
-  color: #fff;
 }
 .terang-lampu > span {
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 999px;
-  background: #22c55e;
-  box-shadow: 0 0 0 3px rgb(34 197 94 / 0.35);
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgb(22 163 74 / 0.25);
+}
+.terang-lampu[data-buka="tidak"] {
+  background: #fff4d6;
+  color: #713f12;
 }
 .terang-lampu[data-buka="tidak"] > span {
-  background: #ffd400;
-  box-shadow: 0 0 0 3px rgb(255 212 0 / 0.35);
+  background: #d97706;
+  box-shadow: 0 0 0 3px rgb(217 119 6 / 0.25);
 }
 .terang-loket {
   display: flex;
   align-items: center;
   gap: 1rem;
   min-height: 84px;
-  border-top: 2px solid #3a3a3a;
-  padding: 0.9rem 1.25rem;
-  color: #fff !important;
+  border: 2px solid #9fb4d9;
+  border-radius: 18px;
+  background: #fff;
+  padding: 0.85rem 1.1rem;
+  color: #0b1b3a !important;
   text-decoration: none !important;
-  transition: background-color 0.15s;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
 }
-.terang-loket:hover,
-.terang-loket:focus-visible {
-  background: #262626;
-}
-.terang-loket:focus-visible {
-  outline: 4px solid #ffd400;
-  outline-offset: -4px;
+.terang-loket:hover {
+  border-color: #0a3f99;
+  background: #f5f9ff;
 }
 .terang-loket strong {
   text-decoration: underline;
@@ -21802,12 +21886,12 @@ a.beranda-quick-tile:hover {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 6px;
-  background: #ffd400;
-  color: #0a0a0a;
-  font-size: 1.9rem;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 999px;
+  background: #ffc83d;
+  color: #0b1b3a;
+  font-size: 1.6rem;
   font-weight: 700;
   line-height: 1;
 }
@@ -21815,53 +21899,42 @@ a.beranda-quick-tile:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  border-radius: 4px;
-  background: var(--ed-ink);
-  padding: 0.35rem 0.7rem;
-  color: #ffd400;
-  font-size: 14px;
+  border-radius: 999px;
+  background: #eaf2ff;
+  padding: 0.3rem 0.85rem;
+  color: #0a3f99;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
 }
 [data-tema="terang"] .edition-kicker::before {
   content: "";
-  width: 0.65rem;
-  height: 0.65rem;
-  background: currentColor;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: #ffc83d;
 }
 [data-tema="terang"] .edition-heading {
   font-family: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif;
 }
 .terang-maklumat {
-  position: relative;
-  border: 3px solid var(--ed-ink);
-  background: var(--ed-soft);
-  padding: 2.25rem 1.5rem 1.5rem;
-}
-.terang-maklumat::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 12px;
-  border-bottom: 3px solid var(--ed-ink);
-  background: repeating-linear-gradient(-45deg, #0a0a0a 0 12px, #ffd400 12px 24px);
+  border: 2px solid #f0d58a;
+  border-left: 10px solid #ffc83d;
+  border-radius: 18px;
+  background: #fff8e6;
+  padding: 1.75rem 1.5rem 1.5rem;
 }
 .terang-maklumat .edition-kicker {
-  background: #b91c1c;
+  background: #0b1b3a;
   color: #fff;
 }
 [data-tema="terang"]:has([data-surface]:not([data-surface="beranda"])) {
-  border-top: 12px solid transparent;
-  border-image: repeating-linear-gradient(-45deg, #0a0a0a 0 12px, #ffd400 12px 24px) 12;
-}
-.ft-terang {
-  border-top: 12px solid transparent;
-  border-image: repeating-linear-gradient(-45deg, #0a0a0a 0 12px, #ffd400 12px 24px) 12;
+  background: linear-gradient(180deg, #eaf2ff, #ffffff 22rem);
 }
 @media (max-width: 700px) {
-  .terang-papan {
-    box-shadow: 6px 6px 0 rgb(10 10 10 / 0.9);
+  .terang-matahari {
+    top: -12rem;
+    right: -12rem;
   }
   .terang-loket {
     gap: 0.75rem;
@@ -22011,4 +22084,524 @@ a.beranda-quick-tile:hover {
 }
 [data-tema="terang"] main a.inline-flex {
   min-height: 48px;
+}
+
+/* ==========================================================================
+   Halaman bawaan bertema.
+   Rute bersama (Pemerintahan, Layanan, Pengumuman, Agenda, Kontak, APBDes,
+   Potensi, Sejarah, dll.) membawa kepala bergradasi + lengkung generik.
+   Di dalam permukaan tema, kepala itu dibentuk ulang mengikuti bahasa
+   kepala halaman asli tema, dan warna publik dipetakan ke token tema
+   agar ikon, tautan, dan aksen halaman bawaan ikut berganti.
+   ========================================================================== */
+[data-tema][data-surface]:not([data-surface="beranda"]) {
+  --public-primary: var(--ed-primary);
+  --public-secondary: color-mix(in oklch, var(--ed-primary) 78%, black);
+  --public-accent: var(--ed-accent);
+  --public-heading-font: var(--ed-font);
+  --kb-bg: var(--ed-primary);
+  --kb-ink: var(--ed-inverse);
+  --kb-sub: color-mix(in oklch, var(--ed-inverse) 82%, transparent);
+  --kb-r: 1.25rem;
+}
+[data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 0;
+  margin-bottom: 1.75rem;
+  border-radius: var(--kb-r);
+  background-color: var(--kb-bg);
+  color: var(--kb-ink);
+  padding-block: 0.75rem 1.25rem;
+}
+[data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child::before,
+[data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child::after {
+  content: none;
+}
+[data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child > * {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+}
+/* Ilustrasi generik (daftar layanan miring, papan kalender) diganti ornamen tema. */
+[data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child [aria-hidden="true"] {
+  display: none;
+}
+[data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child h1 {
+  font-family: var(--ed-font, inherit);
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: inherit;
+}
+[data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child p {
+  max-width: 62ch;
+  font-size: 1rem;
+  color: var(--kb-sub);
+}
+[data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child nav {
+  font-size: 0.8rem;
+}
+[data-tema][data-surface]:not([data-surface="beranda"])
+  > section:first-child
+  :is(nav, nav a, nav span) {
+  color: var(--kb-sub);
+}
+[data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child h1 + p,
+[data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child nav + h1 {
+  margin-top: 0.6rem;
+}
+[data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child span:not(nav span) {
+  border-color: color-mix(in oklch, currentColor 30%, transparent);
+  background: color-mix(in oklch, var(--ed-accent) 22%, transparent);
+  color: inherit;
+  font-size: 0.72rem;
+}
+[data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child a[class*="rounded"] {
+  border-radius: calc(var(--kb-r) * 0.6);
+  font-size: 0.85rem;
+  padding: 0.65rem 1.1rem;
+}
+[data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child + * {
+  margin-top: 0;
+}
+
+/* — Kepala terang bergaris (Bening, Praja, Terang, Warta, Keraton, Wastra, Gotong) — */
+:is(
+    [data-tema="bening"],
+    [data-tema="praja"],
+    [data-tema="terang"],
+    [data-tema="warta"],
+    [data-tema="keraton"],
+    [data-tema="wastra"],
+    [data-tema="gotong"]
+  )[data-surface]:not([data-surface="beranda"]) {
+  --kb-bg: transparent;
+  --kb-ink: var(--ed-ink);
+  --kb-sub: var(--ed-muted, color-mix(in oklch, var(--ed-ink) 70%, white));
+}
+:is(
+    [data-tema="praja"],
+    [data-tema="warta"],
+    [data-tema="keraton"],
+    [data-tema="gotong"]
+  )[data-surface]:not([data-surface="beranda"])
+  > section:first-child {
+  background-image: none !important;
+}
+:is(
+    [data-tema="bening"],
+    [data-tema="praja"],
+    [data-tema="terang"],
+    [data-tema="warta"],
+    [data-tema="keraton"],
+    [data-tema="wastra"],
+    [data-tema="gotong"]
+  )[data-surface]:not([data-surface="beranda"])
+  > section:first-child
+  a[class*="rounded"] {
+  border: 2px solid var(--ed-primary);
+  background: var(--ed-surface, #fff);
+  color: var(--ed-primary);
+}
+:is(
+    [data-tema="bening"],
+    [data-tema="praja"],
+    [data-tema="terang"],
+    [data-tema="warta"],
+    [data-tema="keraton"],
+    [data-tema="wastra"],
+    [data-tema="gotong"]
+  )[data-surface]:not([data-surface="beranda"])
+  > section:first-child
+  a[class*="rounded"]:first-child {
+  background: var(--ed-primary);
+  color: var(--ed-inverse);
+}
+
+/* Bening: garis rambut, riak air di kanan. */
+[data-tema="bening"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  border-radius: 0;
+  border-bottom: 1px solid var(--ed-line);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cg fill='none' stroke='%230f766e' stroke-opacity='.16'%3E%3Cellipse cx='300' cy='120' rx='40' ry='14'/%3E%3Cellipse cx='300' cy='120' rx='90' ry='32'/%3E%3Cellipse cx='300' cy='120' rx='150' ry='54'/%3E%3Cellipse cx='300' cy='120' rx='220' ry='80'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-position: right center;
+  background-size: 520px auto;
+  background-repeat: no-repeat;
+  padding-block: 1rem 2rem;
+}
+[data-tema="bening"][data-surface]:not([data-surface="beranda"]) > section:first-child h1 {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+[data-tema="bening"][data-surface]:not([data-surface="beranda"])
+  > section:first-child
+  span:not(nav span) {
+  background: var(--ed-soft);
+  color: var(--ed-primary);
+}
+
+/* Praja: portal resmi, garis kiri toska dan garis bawah jingga. */
+[data-tema="praja"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  border-radius: 0.5rem;
+  border-left: 6px solid var(--ed-primary);
+  border-bottom: 3px solid var(--ed-accent);
+  background-color: var(--ed-surface, #fff);
+  box-shadow: 0 12px 30px -24px rgb(0 0 0 / 0.35);
+}
+
+/* Terang: langit pagi dan matahari lembut, huruf besar. */
+[data-tema="terang"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  border: 2px solid #c9d8f2;
+  border-radius: 24px;
+  background-image:
+    radial-gradient(
+      circle at 92% 10%,
+      #ffd76a 0 3.2rem,
+      rgb(255 200 61 / 0.35) 3.3rem 5rem,
+      transparent 5.1rem
+    ),
+    linear-gradient(180deg, #eaf2ff, #fff8e6) !important;
+  padding-block: 1.25rem 2rem;
+}
+[data-tema="terang"][data-surface]:not([data-surface="beranda"]) > section:first-child p {
+  font-size: 1.2rem;
+  color: #1e2b47;
+}
+[data-tema="terang"][data-surface]:not([data-surface="beranda"]) > section:first-child nav {
+  font-size: 1rem;
+}
+[data-tema="terang"][data-surface]:not([data-surface="beranda"])
+  > section:first-child
+  a[class*="rounded"] {
+  min-height: 3.2rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+}
+[data-tema="terang"][data-surface]:not([data-surface="beranda"])
+  > section:first-child
+  span:not(nav span) {
+  border: 2px solid #0a3f99;
+  border-radius: 999px;
+  background: #fff;
+  color: #0a3f99;
+  font-size: 0.9rem;
+}
+
+/* Warta: kop koran bergaris ganda, judul serif besar di tengah. */
+[data-tema="warta"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  border-radius: 0;
+  border-top: 4px double var(--ed-ink);
+  border-bottom: 4px double var(--ed-ink);
+  text-align: center;
+}
+[data-tema="warta"][data-surface]:not([data-surface="beranda"])
+  > section:first-child
+  :is(nav, div) {
+  justify-content: center;
+}
+[data-tema="warta"][data-surface]:not([data-surface="beranda"]) > section:first-child :is(h1, p) {
+  margin-inline: auto;
+}
+[data-tema="warta"][data-surface]:not([data-surface="beranda"]) > section:first-child h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 700;
+}
+[data-tema="warta"][data-surface]:not([data-surface="beranda"])
+  > section:first-child
+  span:not(nav span) {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ed-accent);
+  letter-spacing: 0.2em;
+}
+[data-tema="warta"][data-surface]:not([data-surface="beranda"])
+  > section:first-child
+  a[class*="rounded"] {
+  border-radius: 0;
+}
+
+/* Keraton: pendopo, judul tengah dengan bingkai emas ganda. */
+[data-tema="keraton"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  border-radius: 0;
+  border: 1px solid var(--ed-accent);
+  outline: 1px solid var(--ed-accent);
+  outline-offset: -9px;
+  background-color: var(--ed-soft);
+  text-align: center;
+  padding-block: 1.75rem 2.25rem;
+}
+[data-tema="keraton"][data-surface]:not([data-surface="beranda"])
+  > section:first-child
+  :is(nav, div) {
+  justify-content: center;
+}
+[data-tema="keraton"][data-surface]:not([data-surface="beranda"]) > section:first-child :is(h1, p) {
+  margin-inline: auto;
+}
+[data-tema="keraton"][data-surface]:not([data-surface="beranda"]) > section:first-child h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+}
+
+/* Wastra: kain berbingkai, motif kawung tipis. */
+[data-tema="wastra"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  border-radius: 0.4rem;
+  border: 1px solid var(--ed-accent);
+  border-bottom: 5px solid var(--ed-primary);
+  background-color: var(--ed-canvas);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%23a16207' stroke-opacity='.18'%3E%3Cellipse cx='20' cy='10' rx='6' ry='10'/%3E%3Cellipse cx='20' cy='30' rx='6' ry='10'/%3E%3Cellipse cx='10' cy='20' rx='10' ry='6'/%3E%3Cellipse cx='30' cy='20' rx='10' ry='6'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 40px 40px;
+  background-repeat: repeat;
+  outline: 1px solid var(--ed-accent);
+  outline-offset: -8px;
+}
+[data-tema="wastra"][data-surface]:not([data-surface="beranda"]) > section:first-child h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ed-primary);
+}
+
+/* Gotong: label kuning bergaris tebal dan bayangan geser. */
+[data-tema="gotong"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  border: 3px solid var(--ed-ink);
+  border-radius: 0;
+  background-color: var(--ed-accent);
+  box-shadow: 7px 7px 0 var(--ed-ink);
+  margin-right: 7px;
+}
+[data-tema="gotong"][data-surface]:not([data-surface="beranda"]) > section:first-child h1 {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+[data-tema="gotong"][data-surface]:not([data-surface="beranda"])
+  > section:first-child
+  a[class*="rounded"] {
+  border-color: var(--ed-ink);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--ed-ink);
+}
+[data-tema="gotong"][data-surface]:not([data-surface="beranda"])
+  > section:first-child
+  span:not(nav span) {
+  border: 2px solid var(--ed-ink);
+  border-radius: 0;
+  background: #fff;
+}
+
+/* — Kepala gelap / berfoto — */
+/* Arunika: panel terakota hangat dengan pola dekoratif. */
+[data-tema="arunika"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  --kb-r: 1.75rem;
+  background:
+    url("/themes/arunika/pola-dekoratif.svg") right -40px center / 360px auto no-repeat,
+    linear-gradient(
+      125deg,
+      var(--ed-primary),
+      color-mix(in oklch, var(--ed-primary) 70%, var(--ed-accent))
+    );
+}
+/* Balai: pita biru resmi selebar layar dengan garis emas. */
+[data-tema="balai"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  background-image: none;
+  margin-inline: calc(50% - 50vw);
+  border-radius: 0;
+  border-top: 4px solid var(--ed-accent);
+  border-bottom: 4px solid var(--ed-accent);
+  padding-block: 1.5rem 2rem;
+}
+[data-tema="balai"][data-surface]:not([data-surface="beranda"]) > section:first-child h1 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+/* Cakrawala: dasbor navy dengan kisi titik. */
+[data-tema="cakrawala"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  --kb-r: 1rem;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.14) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    linear-gradient(
+      110deg,
+      var(--ed-primary),
+      color-mix(in oklch, var(--ed-primary) 60%, var(--ed-accent))
+    );
+}
+/* Kenanga: kelopak pastel, sudut sangat membulat, teks ungu. */
+[data-tema="kenanga"][data-surface]:not([data-surface="beranda"]) {
+  --kb-bg: linear-gradient(
+    120deg,
+    var(--ed-soft),
+    color-mix(in oklch, var(--ed-accent) 60%, white)
+  );
+  --kb-ink: var(--ed-ink);
+  --kb-sub: color-mix(in oklch, var(--ed-ink) 75%, white);
+}
+[data-tema="kenanga"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  --kb-r: 2.25rem;
+  border-bottom-left-radius: 0.5rem;
+  background: var(--kb-bg);
+  background-image: var(--kb-bg) !important;
+}
+[data-tema="kenanga"][data-surface]:not([data-surface="beranda"]) > section:first-child h1 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+}
+[data-tema="kenanga"][data-surface]:not([data-surface="beranda"])
+  > section:first-child
+  a[class*="rounded"] {
+  border-color: var(--ed-primary);
+  background: #fff;
+  color: var(--ed-primary);
+}
+/* Lumbung: lanskap kampung, gradasi hutan dari kiri. */
+[data-tema="lumbung"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  --kb-r: 1.5rem;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in oklch, var(--ed-primary) 92%, black) 0 40%,
+      transparent 95%
+    ),
+    url("/themes/lumbung/pemandangan-desa.webp") center 45% / cover;
+  padding-block: 1.5rem 2.5rem;
+}
+[data-tema="lumbung"][data-surface]:not([data-surface="beranda"]) > section:first-child h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+}
+/* Pesisir: laut biru selebar layar bertepi ombak. */
+[data-tema="pesisir"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  margin-inline: calc(50% - 50vw);
+  border-radius: 0;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in oklch, var(--ed-primary) 90%, black) 0 35%,
+      transparent 90%
+    ),
+    url("/themes/pesisir/pemandangan-desa.webp") center / cover;
+  padding-block: 1.5rem 3.5rem;
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 85% 93%, 65% 87%, 45% 94%, 25% 87%, 0 93%);
+}
+/* Rimba: pita hutan gelap dengan aksen lime. */
+[data-tema="rimba"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  margin-inline: calc(50% - 50vw);
+  border-radius: 0;
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      color-mix(in oklch, var(--ed-accent) 30%, transparent),
+      transparent 40%
+    ),
+    color-mix(in oklch, var(--ed-primary) 70%, black);
+  padding-block: 1.5rem 2rem;
+}
+[data-tema="rimba"][data-surface]:not([data-surface="beranda"]) > section:first-child h1 {
+  text-decoration: underline;
+  text-decoration-color: var(--ed-accent);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.18em;
+}
+/* Sawah: hijau padi dengan larik pematang. */
+[data-tema="sawah"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  background:
+    repeating-linear-gradient(-12deg, rgb(255 255 255 / 0.06) 0 2px, transparent 2px 26px),
+    linear-gradient(
+      115deg,
+      var(--ed-primary),
+      color-mix(in oklch, var(--ed-primary) 75%, var(--ed-accent))
+    );
+  border-bottom: 6px solid var(--ed-accent);
+}
+/* Senja: gradasi matahari terbenam yang lembut. */
+[data-tema="senja"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+  --kb-r: 1.75rem;
+  background: linear-gradient(
+    120deg,
+    var(--ed-primary),
+    color-mix(in oklch, var(--ed-primary) 55%, oklch(0.6 0.2 350)) 55%,
+    color-mix(in oklch, var(--ed-accent) 85%, var(--ed-primary))
+  );
+}
+@media (max-width: 640px) {
+  [data-tema][data-surface]:not([data-surface="beranda"]) > section:first-child {
+    --kb-r: 1rem;
+    padding-block: 0.5rem 1rem;
+  }
+  [data-tema="bening"][data-surface]:not([data-surface="beranda"]) > section:first-child {
+    background-size: 300px auto;
+    background-position: right -80px center;
+  }
+}
+
+/* Perbaikan blok bersama halaman dalam: kisi potensi mengisi penuh barisnya,
+   peta wilayah tidak membengkak di layar lebar, mozaik galeri tanpa lubang,
+   dan tab samping galeri rata kiri (ikon + label berdampingan). */
+.hal-potensi-daftar {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.hal-peta-svg {
+  max-height: 22rem;
+}
+.hal-peta[data-varian="lebar"] .hal-peta-isi {
+  justify-items: center;
+}
+.hal-peta[data-varian="lebar"] .hal-peta-legenda {
+  justify-content: center;
+}
+.hal-galeri-foto[data-varian="mozaik"] .hal-foto-daftar {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.hal-galeri-foto[data-varian="mozaik"] li:nth-child(5n + 1) {
+  grid-column: auto;
+  grid-row: auto;
+}
+.hal-galeri-foto[data-varian="mozaik"] li:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+@media (max-width: 640px) {
+  .hal-galeri-foto[data-varian="mozaik"] .hal-foto-daftar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.hal-tab[data-varian="samping"] .hal-pil {
+  justify-content: flex-start;
+  gap: 0.6rem;
+}
+
+/* Lumbung: profil sebagai pembuka cerita — kepala desa bulat di tengah,
+   angka desa dalam satu pita, sejarah berdampingan dengan foto kampung. */
+.hal-lumbung-profil .hal-tentang[data-varian="tengah"] {
+  border-radius: 1.5rem;
+  background: var(--ed-surface, #fff);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+.hal-lumbung-profil .hal-tentang[data-varian="tengah"] .hal-kades {
+  width: min(9rem, 50%);
+}
+.hal-lumbung-profil .hal-tentang[data-varian="tengah"] .hal-kades-foto {
+  border: 4px solid var(--ed-accent);
+}
+.hal-lumbung-profil .hal-tentang-teks > p {
+  max-width: 62ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+.hal-lumbung-profil .hal-sejarah[data-varian="split"] {
+  border-radius: 1.5rem 0.4rem;
+}
+
+/* Balai: kepala desa sebagai potret resmi di atas daftar isi. */
+.hal-balai-profil .hal-samping .hal-kades {
+  border-top: 4px solid var(--ed-accent);
+  background: var(--ed-surface, #fff);
+  padding: 1rem;
+}
+.hal-balai-profil .hal-samping .hal-kades-foto {
+  aspect-ratio: 1;
+  border-radius: 0;
 }

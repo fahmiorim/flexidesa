@@ -15,11 +15,10 @@ import {
 import type { ThemeBerandaData } from "../../types";
 
 /**
- * Isi beranda `terang@1.0.0` — "papan loket": melanjutkan papan loket di hero
- * (loket 1 surat, loket 3 anggaran), setiap bagian diberi label rambu
- * hitam-kuning seperti petunjuk di kantor pelayanan, pita
- * garis rambu memisahkan kelompok besar, dan pengumuman tampil sebagai papan
- * maklumat. Blok data dari `beranda-edisi`, warna dari token `--ed-*`.
+ * Isi beranda `terang@1.0.0` — "pagi cerah": melanjutkan langkah layanan di
+ * hero, setiap bagian diberi label bulat bertitik matahari, kartu putih
+ * bergaris biru tebal, dan pengumuman tampil sebagai kartu maklumat krem
+ * bergaris kuning. Blok data dari `beranda-edisi`, warna dari token `--ed-*`.
  */
 export function BerandaTerang(data: ThemeBerandaData) {
   return (
@@ -27,7 +26,7 @@ export function BerandaTerang(data: ThemeBerandaData) {
       <div className="grid gap-6 pt-10 lg:grid-cols-2">
         <Section
           id="terang-layanan"
-          kicker="Loket 1 · Surat"
+          kicker="Layanan surat"
           title="Informasi layanan surat"
           className="edition-panel"
         >
@@ -50,8 +49,7 @@ export function BerandaTerang(data: ThemeBerandaData) {
       >
         <Notices data={data} className="grid gap-5 md:grid-cols-3" />
       </Section>
-      <span aria-hidden="true" className="terang-pita terang-pita-tipis block" />
-      <Section id="terang-anggaran" kicker="Loket 3 · Anggaran" title="Anggaran dan data desa">
+      <Section id="terang-anggaran" kicker="Keterbukaan anggaran" title="Anggaran dan data desa">
         <div className="grid gap-8 lg:grid-cols-2">
           <Budget data={data} name="Terang" />
           <div>
@@ -60,7 +58,7 @@ export function BerandaTerang(data: ThemeBerandaData) {
           </div>
         </div>
       </Section>
-      <Section id="terang-kabar" kicker="Papan kabar" title="Berita terbaru">
+      <Section id="terang-kabar" kicker="Kabar desa" title="Berita terbaru">
         <NewsLead data={data} className="terang-lead" />
       </Section>
       <div className="grid gap-8 lg:grid-cols-2">

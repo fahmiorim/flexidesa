@@ -20,7 +20,6 @@ import {
   jejakAlbum,
   Kepala,
   ProfilBab,
-  ProfilDataUmum,
   ProfilPotensi,
   ProfilSarana,
   ProfilSejarah,
@@ -68,16 +67,15 @@ export function ProfilLumbung(p: ThemeProfilData) {
         deskripsi="Mengenal sejarah, arah pembangunan, wilayah, dan potensi desa."
         gambarUrl={p.heroImageUrl ?? FOTO}
       />
-      <ProfilBab varian="pita" />
-      <ProfilTentang p={p} fotoKades={KADES} varian="foto-kiri" fakta={"kartu"} />
-      <ProfilSejarah p={p} foto={FOTO} varian="garis-waktu" judul="Cerita dari masa ke masa" />
-      <ProfilPotensi p={p} varian="ubin" />
+      <ProfilBab varian="pita" kecuali={["#data-umum"]} />
+      <ProfilTentang p={p} fotoKades={KADES} varian="tengah" fakta="pita" />
+      <ProfilSejarah p={p} foto={FOTO} varian="split" judul="Cerita dari masa ke masa" />
       <ProfilVisiMisi p={p} varian="dua" />
+      <ProfilPotensi p={p} varian="ubin" />
       <div className="hal-baris">
         <ProfilWilayah p={p} varian="dua" />
         <ProfilSarana p={p} varian="dua" />
       </div>
-      <ProfilDataUmum p={p} varian="kartu" />
     </Halaman>
   );
 }

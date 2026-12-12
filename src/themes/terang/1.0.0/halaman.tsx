@@ -20,7 +20,6 @@ import {
   jejakAlbum,
   Kepala,
   ProfilBab,
-  ProfilDataUmum,
   ProfilPotensi,
   ProfilSarana,
   ProfilSejarah,
@@ -67,8 +66,7 @@ export function ProfilTerang(p: ThemeProfilData) {
         judul={nama}
         deskripsi="Mengenal sejarah, arah pembangunan, wilayah, dan potensi desa."
       />
-      <ProfilBab varian="nomor" />
-      <ProfilDataUmum p={p} varian="pita" />
+      <ProfilBab varian="nomor" kecuali={["#data-umum"]} />
       <ProfilTentang p={p} fotoKades={KADES} varian="foto-kiri" fakta={"daftar"} />
       <ProfilVisiMisi p={p} varian="tumpuk" />
       <ProfilSejarah p={p} foto={FOTO} varian="teks" />

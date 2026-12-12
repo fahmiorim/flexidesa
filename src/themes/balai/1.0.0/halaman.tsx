@@ -20,7 +20,6 @@ import {
   jejakAlbum,
   Kepala,
   ProfilBab,
-  ProfilDataUmum,
   ProfilKades,
   ProfilPotensi,
   ProfilSarana,
@@ -77,16 +76,15 @@ export function ProfilBalai(p: ThemeProfilData) {
             fakta={"daftar"}
             eyebrow="Bab I"
           />
-          <ProfilVisiMisi p={p} varian="tumpuk" eyebrow="Bab II" />
-          <ProfilWilayah p={p} varian="daftar" eyebrow="Bab III" />
-          <ProfilSarana p={p} varian="tabel" eyebrow="Bab IV" />
-          <ProfilPotensi p={p} varian="daftar" eyebrow="Bab V" />
-          <ProfilSejarah p={p} foto={FOTO} varian="teks" eyebrow="Bab VI" />
-          <ProfilDataUmum p={p} varian="pita" eyebrow="Bab VII" />
+          <ProfilSejarah p={p} foto={FOTO} varian="teks" eyebrow="Bab II" />
+          <ProfilVisiMisi p={p} varian="tumpuk" eyebrow="Bab III" />
+          <ProfilWilayah p={p} varian="daftar" eyebrow="Bab IV" />
+          <ProfilSarana p={p} varian="tabel" eyebrow="Bab V" />
+          <ProfilPotensi p={p} varian="daftar" eyebrow="Bab VI" />
         </div>
         <aside className="hal-samping">
-          <ProfilBab varian="daftar-isi" judul="Daftar isi" />
           <ProfilKades p={p} foto={KADES} />
+          <ProfilBab varian="daftar-isi" judul="Daftar isi" kecuali={["#data-umum"]} />
         </aside>
       </div>
     </Halaman>
