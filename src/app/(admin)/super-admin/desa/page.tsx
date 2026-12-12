@@ -29,13 +29,10 @@ import { formatNumber } from "@/lib/format-tanggal";
 import { pastikanSuperAdmin } from "../guard";
 import {
   eksporDataAction,
-  gantiTemaDesaAction,
   masukSebagaiAdminFormAction,
   purgeAction,
   resetAdminAction,
-  ubahKuotaAction,
-  ubahProfilDesaAction,
-  ubahStatusAction,
+  simpanKelolaDesaAction,
 } from "./actions";
 import { PanelKelolaDesa } from "./panel-kelola-desa";
 
@@ -169,11 +166,8 @@ export default async function SuperAdminDesaPage() {
                           <PanelKelolaDesa
                             aksi={{
                               ekspor: eksporDataAction,
-                              kuota: ubahKuotaAction,
-                              profil: ubahProfilDesaAction,
                               reset: resetAdminAction,
-                              status: ubahStatusAction,
-                              tema: gantiTemaDesaAction,
+                              simpan: simpanKelolaDesaAction,
                             }}
                             desa={item}
                             masukSebagaiAdmin={masukSebagaiAdminFormAction}

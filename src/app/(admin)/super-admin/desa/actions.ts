@@ -5,7 +5,9 @@ import { redirect } from "next/navigation";
 
 import { masukSebagaiAdminDesa } from "@/features/multi-desa/application/impersonasi-use-cases";
 import {
+  jadikanDomainUtamaDesa,
   resetAksesAdminDesa,
+  tambahDomain,
   ubahKuotaMedia,
   ubahProfilDesa,
   ubahStatusDesa,
@@ -141,6 +143,54 @@ export async function ubahProfilDesaAction(
  * Memakai use case `terapkanTemaDesa` yang sama dengan halaman Tema, sehingga
  * validasi (slug harus ada di folder tema) dan audit tetap satu jalur.
  */
+/**
+ * Simpan seluruh perubahan desa dari satu popup Kelola.
+ *
+ * Setiap bagian memakai use case yang sudah ada supaya validasi, otorisasi,
+ * dan audit tetap satu jalur. Urutan sengaja: domain lebih dulu (paling rawan
+ * konflik), lalu tema, profil, status, dan kuota. Bila satu langkah gagal,
+ * langkah sebelumnya sudah tersimpan — pesan galat tetap ditampilkan.
+ */
+export async function simpanKelolaDesaAction(
+  _state: ActionState<null>,
+  formData: FormData,
+): Promise<ActionState<null>> {
+  try {
+    await requireSuperAdmin();
+    const villageId = formData.get("villageId");
+
+    const domainBaru = String(formData.get("domain") ?? "").trim();
+    const domainLama = String(formData.get("domainLama") ?? "").trim();
+    if (domainBaru && domainBaru !== domainLama) {
+      const { id } = await tambahDomain({ villageId, domain: domainBaru });
+      await jadikanDomainUtamaDesa({ villageId, domainId: id });
+    }
+
+    const temaBaru = String(formData.get("slug") ?? "");
+    const temaLama = String(formData.get("temaLama") ?? "");
+    if (temaBaru && temaBaru !== temaLama) {
+      await terapkanTemaDesa({ villageId, slug: temaBaru });
+    }
+
+    await ubahProfilDesa({
+      villageId,
+      name: formData.get("name"),
+      district: formData.get("district") ?? "",
+      regency: formData.get("regency") ?? "",
+    });
+    await ubahStatusDesa({ villageId, active: formData.get("active") });
+    await ubahKuotaMedia({
+      villageId,
+      kuotaMediaMb: formData.get("kuotaMediaMb") ?? "",
+    });
+
+    segarkan();
+    return successState("Perubahan desa disimpan.");
+  } catch (error) {
+    return toErrorState(error);
+  }
+}
+
 export async function gantiTemaDesaAction(
   _state: ActionState<{ villageId: number }>,
   formData: FormData,

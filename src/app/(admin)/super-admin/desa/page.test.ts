@@ -26,13 +26,10 @@ vi.mock("@/features/multi-desa/application/tema-use-cases", () => ({
 
 vi.mock("./actions", () => ({
   eksporDataAction: vi.fn(),
-  gantiTemaDesaAction: vi.fn(),
   masukSebagaiAdminFormAction: vi.fn(),
   purgeAction: state.purgeAction,
   resetAdminAction: vi.fn(),
-  ubahKuotaAction: vi.fn(),
-  ubahProfilDesaAction: vi.fn(),
-  ubahStatusAction: vi.fn(),
+  simpanKelolaDesaAction: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
