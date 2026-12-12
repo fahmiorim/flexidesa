@@ -88,3 +88,28 @@ Pilih pemeriksaan terkecil yang relevan, lalu jalankan ulang setelah perubahan t
 - Laporkan tepat pemeriksaan yang dijalankan, hasilnya, dan hal yang belum diverifikasi (misalnya pemeriksaan browser visual).
 
 Perintah proyek yang tersedia tercatat di `package.json`; jangan mengarang nama script. Perintah umum: `npm run dev`, `npm run build`, `npm run lint`, `npm run typecheck`, `npm test`, dan `npm run check`.
+
+## Alur deploy produksi
+
+Server produksi: VPS `103.85.6.232`, host SSH `flexidesa`. Aplikasi di `/opt/flexidesa` (user `flexidesa`), jalan sebagai service systemd `flexidesa` (Next.js di port 3000, di belakang nginx); env service di `/etc/flexidesa/staging.env` dan `/opt/flexidesa/.env`. Domain: platform `flexidesa.id`, desa `*.flexidesa.id`. Backup harian via `flexidesa-backup.timer`.
+
+Langkah deploy setelah `git pull` (kode saja — jalankan satu per satu, berhenti dan periksa bila ada yang merah):
+
+```bash
+# 1. Pull kode (git menolak saat ownership berbeda, jadi jalankan sebagai user flexidesa)
+sudo -u flexidesa git -C /opt/flexidesa pull
+
+# 2. Migrasi database — WAJIB jalankan bila ada file migrasi baru di `src/db/migrations/`
+sudo -u flexidesa bash -c 'cd /opt/flexidesa && npm run db:migrate'
+
+# 3. Build produksi — gunakan wrapper `flexidesa-build` (sudah termasuk heap Node 6144 MB
+#    dari staging.env dan /opt/flexidesa/.env; build tanpa ini bisa OOM di server 8 GB RAM)
+flexidesa-build
+
+# 4. Restart service
+sudo systemctl restart flexidesa
+```
+
+Verifikasi: `systemctl is-active flexidesa`, lalu `curl -sI https://flexidesa.id` (dan host desa bila relevan) harus 200. `package-lock.json` tidak berubah → tidak perlu `npm install`.
+
+JANGAN menjalankan migrasi atau restart tanpa izin eksplisit; keduanya menyentuh data/layanan produksi.
