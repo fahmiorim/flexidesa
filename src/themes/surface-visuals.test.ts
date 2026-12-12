@@ -6,7 +6,17 @@ import { SURFACE_WAJIB } from "./types";
 
 const ROOT = process.cwd();
 const paket: {
-  slug: "arunika" | "lumbung" | "balai" | "bening" | "terang" | "pesisir" | "wastra" | "warta";
+  slug:
+    | "arunika"
+    | "lumbung"
+    | "balai"
+    | "bening"
+    | "terang"
+    | "pesisir"
+    | "wastra"
+    | "warta"
+    | "senja"
+    | "gotong";
   pages: string;
   /** Utilitas latar/lebar per surface. */
   lebar: Record<string, string>;
@@ -107,6 +117,30 @@ const paket: {
       layanan: "w-[min(1040px,calc(100%-40px))]",
     },
   },
+  {
+    slug: "senja",
+    pages: "src/themes/senja/1.0.0/pages.tsx",
+    lebar: {
+      beranda: "w-[min(1240px,calc(100%-40px))]",
+      profil: "w-[min(1180px,calc(100%-40px))]",
+      konten: "w-[min(1180px,calc(100%-40px))]",
+      data: "w-[min(1280px,calc(100%-40px))]",
+      media: "w-[min(1320px,calc(100%-40px))]",
+      layanan: "w-[min(1040px,calc(100%-40px))]",
+    },
+  },
+  {
+    slug: "gotong",
+    pages: "src/themes/gotong/1.0.0/pages.tsx",
+    lebar: {
+      beranda: "w-[min(1240px,calc(100%-40px))]",
+      profil: "w-[min(1180px,calc(100%-40px))]",
+      konten: "w-[min(1180px,calc(100%-40px))]",
+      data: "w-[min(1280px,calc(100%-40px))]",
+      media: "w-[min(1320px,calc(100%-40px))]",
+      layanan: "w-[min(1040px,calc(100%-40px))]",
+    },
+  },
 ];
 
 function source(path: string) {
@@ -142,8 +176,8 @@ describe("visual surface paket tema", () => {
     expect(source("src/themes/terang/1.0.0/layout.tsx")).toContain('data-tema="terang"');
   });
 
-  it("Pesisir, Wastra, dan Warta menandai identitas paket pada root tema", () => {
-    for (const slug of ["pesisir", "wastra", "warta"]) {
+  it("Pesisir, Wastra, Warta, Senja, dan Gotong menandai identitas paket pada root tema", () => {
+    for (const slug of ["pesisir", "wastra", "warta", "senja", "gotong"]) {
       expect(source(`src/themes/${slug}/1.0.0/layout.tsx`)).toContain(`data-tema="${slug}"`);
     }
   });
@@ -158,6 +192,8 @@ describe("visual surface paket tema", () => {
       "pesisir",
       "wastra",
       "warta",
+      "senja",
+      "gotong",
     ]) {
       const tsx = readdirSync(join(ROOT, `src/themes/${slug}/1.0.0`))
         .filter((nama) => nama.endsWith(".tsx"))

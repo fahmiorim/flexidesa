@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Sampul bawaan">
+  <defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c1d95"/><stop offset=".55" stop-color="#db2777"/><stop offset="1" stop-color="#fb923c"/></linearGradient></defs>
+  <rect width="640" height="400" fill="url(#k)"/>
+  <circle cx="320" cy="250" r="70" fill="#fed7aa"/>
+  <path d="M0 270l120-60 110 50 120-80 130 70 160-50v190H0z" fill="#7c2d6b" opacity=".75"/>
+  <path d="M0 310l160-50 140 40 150-60 190 60v100H0z" fill="#1e1b4b"/>
+</svg>

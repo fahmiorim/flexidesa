@@ -24,6 +24,16 @@ import manifestBening from "./bening/1.0.0/manifest.json";
 import { halamanBening } from "./bening/1.0.0/pages";
 import { ProfilBening } from "./bening/1.0.0/profil";
 import { StatistikBening } from "./bening/1.0.0/statistik";
+import { BerandaGotong } from "./gotong/1.0.0/beranda";
+import { BeritaGotong } from "./gotong/1.0.0/berita";
+import { FooterGotong } from "./gotong/1.0.0/footer";
+import { AlbumGotong, GaleriGotong } from "./gotong/1.0.0/galeri";
+import { HeroGotong } from "./gotong/1.0.0/hero";
+import LayoutGotong from "./gotong/1.0.0/layout";
+import manifestGotong from "./gotong/1.0.0/manifest.json";
+import { halamanGotong } from "./gotong/1.0.0/pages";
+import { ProfilGotong } from "./gotong/1.0.0/profil";
+import { StatistikGotong } from "./gotong/1.0.0/statistik";
 import { BerandaLumbung } from "./lumbung/1.0.0/beranda";
 import { BeritaLumbung } from "./lumbung/1.0.0/berita";
 import { FooterLumbung } from "./lumbung/1.0.0/footer";
@@ -44,6 +54,16 @@ import manifestPesisir from "./pesisir/1.0.0/manifest.json";
 import { halamanPesisir } from "./pesisir/1.0.0/pages";
 import { ProfilPesisir } from "./pesisir/1.0.0/profil";
 import { StatistikPesisir } from "./pesisir/1.0.0/statistik";
+import { BerandaSenja } from "./senja/1.0.0/beranda";
+import { BeritaSenja } from "./senja/1.0.0/berita";
+import { FooterSenja } from "./senja/1.0.0/footer";
+import { AlbumSenja, GaleriSenja } from "./senja/1.0.0/galeri";
+import { HeroSenja } from "./senja/1.0.0/hero";
+import LayoutSenja from "./senja/1.0.0/layout";
+import manifestSenja from "./senja/1.0.0/manifest.json";
+import { halamanSenja } from "./senja/1.0.0/pages";
+import { ProfilSenja } from "./senja/1.0.0/profil";
+import { StatistikSenja } from "./senja/1.0.0/statistik";
 import { BerandaTerang } from "./terang/1.0.0/beranda";
 import { BeritaTerang } from "./terang/1.0.0/berita";
 import { FooterTerang } from "./terang/1.0.0/footer";
@@ -226,6 +246,34 @@ const WARTA: ThemeDefinition = definisi(
   AlbumWarta,
 );
 
+const SENJA: ThemeDefinition = definisi(
+  manifestSenja as ThemeManifest,
+  LayoutSenja,
+  halamanSenja,
+  HeroSenja,
+  BerandaSenja,
+  FooterSenja,
+  ProfilSenja,
+  BeritaSenja,
+  StatistikSenja,
+  GaleriSenja,
+  AlbumSenja,
+);
+
+const GOTONG: ThemeDefinition = definisi(
+  manifestGotong as ThemeManifest,
+  LayoutGotong,
+  halamanGotong,
+  HeroGotong,
+  BerandaGotong,
+  FooterGotong,
+  ProfilGotong,
+  BeritaGotong,
+  StatistikGotong,
+  GaleriGotong,
+  AlbumGotong,
+);
+
 /** Pasangan `slug@version` → definisi paket. */
 export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   "arunika@1.0.0": ARUNIKA,
@@ -236,6 +284,8 @@ export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   "pesisir@1.0.0": PESISIR,
   "wastra@1.0.0": WASTRA,
   "warta@1.0.0": WARTA,
+  "senja@1.0.0": SENJA,
+  "gotong@1.0.0": GOTONG,
 };
 
 /**

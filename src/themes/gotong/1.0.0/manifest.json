@@ -1,0 +1,28 @@
+{
+  "slug": "gotong",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/gotong/preview.svg",
+  "katalog": {
+    "nama": "Gotong",
+    "kategori": "sosial",
+    "deskripsi": "Tema ceria bergaya neo-brutalis untuk desa yang aktif dan guyub: kuning cerah, biru kobalt, dan merah muda, garis hitam tebal dengan bayangan tegas, stiker miring, dan foto dalam bingkai tebal. Cocok untuk desa dengan banyak kegiatan warga dan pemuda.",
+    "tags": ["gotong-royong", "ceria", "tebal", "foto", "sans"],
+    "tokens": {
+      "primary": "#2b4acb",
+      "secondary": "#111111",
+      "accent": "#ffd23f",
+      "background": "#fffbea",
+      "surface": "#ffffff",
+      "text": "#111111",
+      "fontHeading": "sans",
+      "radius": "sedang",
+      "style": "terang",
+      "layout": "modern",
+      "judulHero": "Bareng Membangun Desa",
+      "subHero": "Kabar, layanan, dan kegiatan warga dalam satu tempat. Urus surat, sampaikan aspirasi, dan ayo ikut bergotong royong!",
+      "taglineFooter": "Desa guyub yang maju karena warganya bergerak bersama."
+    }
+  }
+}

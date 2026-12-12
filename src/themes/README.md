@@ -98,6 +98,8 @@ versi. Versi tujuan wajib sudah terdaftar di registry.
 - `pesisir@1.0.0` — bahari untuk desa pantai/nelayan: biru laut, pasir hangat, aksen koral, hero foto penuh dengan garis gelombang, kartu membulat lembut.
 - `wastra@1.0.0` — budaya bernuansa kain nusantara: marun, emas, krem, pola kawung halus, judul serif, foto desa dalam bingkai lengkung. Untuk desa adat/desa wisata budaya.
 - `warta@1.0.0` — bergaya koran desa: kertas krem, tinta hitam, aksen merah, kop nama desa bergaris ganda, judul serif, sudut tajam. Untuk desa yang rajin menerbitkan berita.
+- `senja@1.0.0` — sinematis bernuansa matahari terbenam: hero foto penuh berselimut gradasi indigo–magenta, judul di tengah dengan nama desa bergradasi jingga–merah muda, kartu kaca, sudut membulat besar. Untuk desa wisata.
+- `gotong@1.0.0` — ceria bergaya neo-brutalis: kuning, biru kobalt, merah muda, garis hitam tebal dengan bayangan tegas, stiker miring, foto dalam bingkai tebal, pita berjalan. Untuk desa dengan banyak kegiatan warga dan pemuda.
 
 Slug lain yang masih ada di katalog
 tenant ditolak `resolveTema` dan situsnya dirender dengan komponen bersama,
