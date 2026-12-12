@@ -23,7 +23,7 @@ describe("registry tema", () => {
     expect(resolveTema(TENANT_TEMPLATE.tema.slug, TENANT_TEMPLATE.tema.versi)).not.toBeNull();
   });
 
-  it("mendaftarkan kesepuluh paket tema", () => {
+  it("mendaftarkan ketiga belas paket tema", () => {
     expect(daftarKunciRegistry()).toEqual([
       "arunika@1.0.0",
       "lumbung@1.0.0",
@@ -35,6 +35,9 @@ describe("registry tema", () => {
       "warta@1.0.0",
       "senja@1.0.0",
       "gotong@1.0.0",
+      "cakrawala@1.0.0",
+      "rimba@1.0.0",
+      "kenanga@1.0.0",
     ]);
     expect(slugTerdaftar()).toEqual(
       new Set([
@@ -48,6 +51,9 @@ describe("registry tema", () => {
         "warta",
         "senja",
         "gotong",
+        "cakrawala",
+        "rimba",
+        "kenanga",
       ]),
     );
   });
@@ -64,7 +70,7 @@ describe("registry tema", () => {
     const { resolveTema } = await import("./registry");
     expect(resolveTema("kejahatan", "9.9.9")).toBeNull();
     expect(resolveTema("arunika", "9.9.9")).toBeNull();
-    expect(resolveTema("cakrawala", "1.0.0")).toBeNull();
+    expect(resolveTema("nirwana", "1.0.0")).toBeNull();
     expect(resolveTema(null, null)).toBeNull();
   });
 

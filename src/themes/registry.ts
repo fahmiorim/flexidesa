@@ -24,6 +24,16 @@ import manifestBening from "./bening/1.0.0/manifest.json";
 import { halamanBening } from "./bening/1.0.0/pages";
 import { ProfilBening } from "./bening/1.0.0/profil";
 import { StatistikBening } from "./bening/1.0.0/statistik";
+import { BerandaCakrawala } from "./cakrawala/1.0.0/beranda";
+import { BeritaCakrawala } from "./cakrawala/1.0.0/berita";
+import { FooterCakrawala } from "./cakrawala/1.0.0/footer";
+import { AlbumCakrawala, GaleriCakrawala } from "./cakrawala/1.0.0/galeri";
+import { HeroCakrawala } from "./cakrawala/1.0.0/hero";
+import LayoutCakrawala from "./cakrawala/1.0.0/layout";
+import manifestCakrawala from "./cakrawala/1.0.0/manifest.json";
+import { halamanCakrawala } from "./cakrawala/1.0.0/pages";
+import { ProfilCakrawala } from "./cakrawala/1.0.0/profil";
+import { StatistikCakrawala } from "./cakrawala/1.0.0/statistik";
 import { BerandaGotong } from "./gotong/1.0.0/beranda";
 import { BeritaGotong } from "./gotong/1.0.0/berita";
 import { FooterGotong } from "./gotong/1.0.0/footer";
@@ -34,6 +44,16 @@ import manifestGotong from "./gotong/1.0.0/manifest.json";
 import { halamanGotong } from "./gotong/1.0.0/pages";
 import { ProfilGotong } from "./gotong/1.0.0/profil";
 import { StatistikGotong } from "./gotong/1.0.0/statistik";
+import { BerandaKenanga } from "./kenanga/1.0.0/beranda";
+import { BeritaKenanga } from "./kenanga/1.0.0/berita";
+import { FooterKenanga } from "./kenanga/1.0.0/footer";
+import { AlbumKenanga, GaleriKenanga } from "./kenanga/1.0.0/galeri";
+import { HeroKenanga } from "./kenanga/1.0.0/hero";
+import LayoutKenanga from "./kenanga/1.0.0/layout";
+import manifestKenanga from "./kenanga/1.0.0/manifest.json";
+import { halamanKenanga } from "./kenanga/1.0.0/pages";
+import { ProfilKenanga } from "./kenanga/1.0.0/profil";
+import { StatistikKenanga } from "./kenanga/1.0.0/statistik";
 import { BerandaLumbung } from "./lumbung/1.0.0/beranda";
 import { BeritaLumbung } from "./lumbung/1.0.0/berita";
 import { FooterLumbung } from "./lumbung/1.0.0/footer";
@@ -54,6 +74,16 @@ import manifestPesisir from "./pesisir/1.0.0/manifest.json";
 import { halamanPesisir } from "./pesisir/1.0.0/pages";
 import { ProfilPesisir } from "./pesisir/1.0.0/profil";
 import { StatistikPesisir } from "./pesisir/1.0.0/statistik";
+import { BerandaRimba } from "./rimba/1.0.0/beranda";
+import { BeritaRimba } from "./rimba/1.0.0/berita";
+import { FooterRimba } from "./rimba/1.0.0/footer";
+import { AlbumRimba, GaleriRimba } from "./rimba/1.0.0/galeri";
+import { HeroRimba } from "./rimba/1.0.0/hero";
+import LayoutRimba from "./rimba/1.0.0/layout";
+import manifestRimba from "./rimba/1.0.0/manifest.json";
+import { halamanRimba } from "./rimba/1.0.0/pages";
+import { ProfilRimba } from "./rimba/1.0.0/profil";
+import { StatistikRimba } from "./rimba/1.0.0/statistik";
 import { BerandaSenja } from "./senja/1.0.0/beranda";
 import { BeritaSenja } from "./senja/1.0.0/berita";
 import { FooterSenja } from "./senja/1.0.0/footer";
@@ -274,6 +304,48 @@ const GOTONG: ThemeDefinition = definisi(
   AlbumGotong,
 );
 
+const CAKRAWALA: ThemeDefinition = definisi(
+  manifestCakrawala as ThemeManifest,
+  LayoutCakrawala,
+  halamanCakrawala,
+  HeroCakrawala,
+  BerandaCakrawala,
+  FooterCakrawala,
+  ProfilCakrawala,
+  BeritaCakrawala,
+  StatistikCakrawala,
+  GaleriCakrawala,
+  AlbumCakrawala,
+);
+
+const RIMBA: ThemeDefinition = definisi(
+  manifestRimba as ThemeManifest,
+  LayoutRimba,
+  halamanRimba,
+  HeroRimba,
+  BerandaRimba,
+  FooterRimba,
+  ProfilRimba,
+  BeritaRimba,
+  StatistikRimba,
+  GaleriRimba,
+  AlbumRimba,
+);
+
+const KENANGA: ThemeDefinition = definisi(
+  manifestKenanga as ThemeManifest,
+  LayoutKenanga,
+  halamanKenanga,
+  HeroKenanga,
+  BerandaKenanga,
+  FooterKenanga,
+  ProfilKenanga,
+  BeritaKenanga,
+  StatistikKenanga,
+  GaleriKenanga,
+  AlbumKenanga,
+);
+
 /** Pasangan `slug@version` → definisi paket. */
 export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   "arunika@1.0.0": ARUNIKA,
@@ -286,6 +358,9 @@ export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   "warta@1.0.0": WARTA,
   "senja@1.0.0": SENJA,
   "gotong@1.0.0": GOTONG,
+  "cakrawala@1.0.0": CAKRAWALA,
+  "rimba@1.0.0": RIMBA,
+  "kenanga@1.0.0": KENANGA,
 };
 
 /**

@@ -100,6 +100,9 @@ versi. Versi tujuan wajib sudah terdaftar di registry.
 - `warta@1.0.0` — bergaya koran desa: kertas krem, tinta hitam, aksen merah, kop nama desa bergaris ganda, judul serif, sudut tajam. Untuk desa yang rajin menerbitkan berita.
 - `senja@1.0.0` — sinematis bernuansa matahari terbenam: hero foto penuh berselimut gradasi indigo–magenta, judul di tengah dengan nama desa bergradasi jingga–merah muda, kartu kaca, sudut membulat besar. Untuk desa wisata.
 - `gotong@1.0.0` — ceria bergaya neo-brutalis: kuning, biru kobalt, merah muda, garis hitam tebal dengan bayangan tegas, stiker miring, foto dalam bingkai tebal, pita berjalan. Untuk desa dengan banyak kegiatan warga dan pemuda.
+- `cakrawala@1.0.0` — modern bergaya dasbor layanan: hero bento berisi sambutan navy berpola grid, foto desa, kepala desa, dan status layanan surat; biru langit dengan aksen mint. Untuk desa yang menonjolkan pelayanan digital.
+- `rimba@1.0.0` — gelap dan imersif bernuansa hutan tropis: hero hijau rimba dengan pendar limau, nama desa serif miring, foto dalam bingkai berbentuk daun; halaman dalam tetap terang. Untuk desa wisata alam dan ekowisata.
+- `kenanga@1.0.0` — anggun dan lembut bergaya editorial: gradasi krem ke lila, judul serif, foto dalam jendela melengkung berbingkai garis persik. Untuk desa yang ingin tampil hangat dan ramah keluarga.
 
 Slug lain yang masih ada di katalog
 tenant ditolak `resolveTema` dan situsnya dirender dengan komponen bersama,

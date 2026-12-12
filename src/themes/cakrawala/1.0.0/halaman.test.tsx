@@ -1,0 +1,299 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+
+import type {
+  ThemeAlbumDetailData,
+  ThemeBeritaData,
+  ThemeGaleriData,
+  ThemeProfilData,
+  ThemeStatistikData,
+} from "../../types";
+import { BeritaCakrawala } from "./berita";
+import { AlbumCakrawala, GaleriCakrawala } from "./galeri";
+import { ProfilCakrawala } from "./profil";
+import { StatistikCakrawala } from "./statistik";
+
+export const contohProfil: ThemeProfilData = {
+  villageName: "Mangkai Lama",
+  location: "Lima Puluh, Kabupaten Batu Bara, Sumatera Utara",
+  heroImageUrl: null,
+  tentang: {
+    teks: "Mangkai Lama adalah desa agraris di pesisir timur Sumatera Utara dengan hamparan sawah, kebun kelapa, dan tradisi gotong royong yang kuat.",
+    kepalaDesaNama: "H. Ahmad Syafii",
+    kepalaDesaJabatan: "Kepala Desa",
+    fotoUrl: null,
+    fotoAlt: "Kepala Desa Mangkai Lama",
+  },
+  fakta: { tahunBerdiri: "1912", penduduk: "3.582", keluarga: "1.045", luasWilayah: "1.240 Ha" },
+  sejarah: {
+    teks: "Desa ini dibuka oleh para perantau yang menetap di tepi sungai dan membuka sawah.\n\nNama Mangkai diambil dari pohon yang dulu tumbuh di tepi kampung.",
+    fotoUrl: null,
+  },
+  visi: "Terwujudnya Mangkai Lama yang mandiri, sejahtera, dan berbudaya gotong royong.",
+  misi: [
+    "Meningkatkan kualitas pelayanan publik yang cepat dan terbuka.",
+    "Mengembangkan pertanian dan UMKM berbasis potensi lokal.",
+    "Membangun infrastruktur desa yang merata.",
+  ],
+  wilayah: {
+    kecamatan: "Lima Puluh",
+    kabupaten: "Batu Bara",
+    provinsi: "Sumatera Utara",
+    dusun: ["Dusun I", "Dusun II", "Dusun III", "Dusun IV"],
+    mapUrl: "https://www.google.com/maps?q=3.17,99.4",
+  },
+  potensi: [
+    { judul: "Padi sawah", ringkasan: "Dua kali panen setahun.", lokasi: "Dusun II" },
+    { judul: "Gula aren", ringkasan: "Olahan rumah tangga PKK.", lokasi: "Dusun III" },
+    { judul: "Kelapa", ringkasan: null, lokasi: null },
+  ],
+  sarana: [
+    { nama: "Kantor Desa", keterangan: "Pelayanan administrasi", lokasi: "Dusun I" },
+    { nama: "Puskesmas Pembantu", keterangan: null, lokasi: "Dusun II" },
+    { nama: "SD Negeri 01", keterangan: "6 rombel", lokasi: null },
+  ],
+  dataUmum: { penduduk: "3.582", keluarga: "1.045", dusun: "4" },
+};
+
+const item = (id: number, judul: string) => ({
+  id,
+  slug: `berita-${id}`,
+  judul,
+  ringkasan: "Warga bersama perangkat desa menuntaskan pekerjaan lebih cepat dari jadwal.",
+  kategori: id % 2 ? "Pembangunan" : "Kesehatan",
+  tanggal: "12 Des 2026",
+  gambarUrl: null,
+  dibaca: 120 + id * 7,
+});
+
+export const contohBerita: ThemeBeritaData = {
+  villageName: "Mangkai Lama",
+  location: "Lima Puluh",
+  query: "",
+  kategori: "",
+  total: 14,
+  halaman: 1,
+  jumlahHalaman: 3,
+  unggulan: item(1, "Gotong royong perbaikan jalan dusun II rampung lebih cepat"),
+  daftar: [
+    item(2, "Posyandu balita digelar serentak di empat dusun"),
+    item(3, "Panen raya padi sawah meningkat 12 persen"),
+    item(4, "Pelatihan UMKM olahan aren untuk ibu-ibu PKK"),
+    item(5, "Musyawarah desa bahas RKPDes 2027"),
+  ],
+  kategoriDaftar: [
+    { nama: "Semua Berita", slug: "", jumlah: 14 },
+    { nama: "Pembangunan", slug: "pembangunan", jumlah: 6 },
+    { nama: "Kesehatan", slug: "kesehatan", jumlah: 5 },
+  ],
+  populer: [
+    item(3, "Panen raya padi sawah meningkat 12 persen"),
+    item(2, "Posyandu balita digelar serentak"),
+  ],
+  agenda: [
+    {
+      id: 1,
+      judul: "Musyawarah Desa RKPDes 2027",
+      keterangan: null,
+      tanggal: "20 Des 2026",
+      jam: "09.00",
+      lokasi: "Balai Desa",
+    },
+  ],
+};
+
+export const contohStatistik: ThemeStatistikData = {
+  villageName: "Mangkai Lama",
+  location: "Lima Puluh",
+  periode: "Desember 2026",
+  penduduk: { total: 3582, lakiLaki: 1810, perempuan: 1772, keluarga: 1045, areaGis: 2 },
+  bantuan: { program: 4, peserta: 312 },
+  keuangan: {
+    tahun: "2026",
+    pendapatan: "Rp 1.482.000.000",
+    belanja: "Rp 1.455.000.000",
+    realisasiBelanja: "Rp 1.010.000.000",
+    tersedia: true,
+  },
+  kelompokUsia: [
+    { label: "0–14", total: 920 },
+    { label: "15–64", total: 2380 },
+    { label: "65+", total: 282 },
+  ],
+  pendidikan: [
+    { label: "SD", total: 1100 },
+    { label: "SMP", total: 820 },
+    { label: "SMA", total: 960 },
+    { label: "Diploma/Sarjana", total: 210 },
+  ],
+  pekerjaan: [
+    { label: "Petani", total: 1240 },
+    { label: "Wiraswasta", total: 410 },
+    { label: "Buruh", total: 380 },
+  ],
+  perDusun: [
+    { label: "Dusun I", total: 980, lakiLaki: 495, perempuan: 485, keluarga: 290 },
+    { label: "Dusun II", total: 870, lakiLaki: 440, perempuan: 430, keluarga: 250 },
+  ],
+  wilayah: [
+    { nama: "Dusun I", pathD: "M20 20 L200 20 L200 240 L20 240 Z" },
+    { nama: "Dusun II", pathD: "M200 20 L380 20 L380 240 L200 240 Z" },
+  ],
+};
+
+export const contohGaleri: ThemeGaleriData = {
+  villageName: "Mangkai Lama",
+  location: "Lima Puluh",
+  query: "",
+  tipe: "semua",
+  kategori: "",
+  heroCoverUrl: null,
+  album: [1, 2, 3].map((id) => ({
+    id,
+    slug: `album-${id}`,
+    nama: ["HUT RI ke-81", "Gotong royong jalan", "Panen raya"][id - 1] ?? "Album",
+    kategori: id === 1 ? "Perayaan" : "Kegiatan",
+    jumlahFoto: 6 + id,
+    sampulUrl: "/themes/cakrawala/pemandangan-desa.webp",
+    tanggal: "17 Agu 2026",
+  })),
+  kategoriDaftar: [
+    { nama: "Perayaan", jumlah: 1 },
+    { nama: "Kegiatan", jumlah: 2 },
+  ],
+  foto: [1, 2, 3, 4, 5, 6].map((id) => ({
+    id,
+    url: "/themes/cakrawala/pemandangan-desa.webp",
+    judul: `Dokumentasi ${id}`,
+    albumSlug: "album-1",
+    albumNama: "HUT RI ke-81",
+  })),
+  totalFoto: 21,
+  video: [],
+};
+
+export const contohAlbum: ThemeAlbumDetailData = {
+  villageName: "Mangkai Lama",
+  location: "Lima Puluh",
+  album: {
+    slug: "album-1",
+    nama: "HUT RI ke-81",
+    keterangan: "Lomba dan pawai warga di lapangan desa.",
+    kategori: "Perayaan",
+    sampulUrl: null,
+    tanggal: "17 Agu 2026",
+  },
+  foto: [1, 2, 3].map((id) => ({
+    id,
+    url: "/themes/cakrawala/pemandangan-desa.webp",
+    judul: `Lomba ${id}`,
+    keterangan: id === 1 ? "Panjat pinang" : null,
+  })),
+};
+
+describe("halaman native Cakrawala", { timeout: 15_000 }, () => {
+  it("Profil memuat semua bab dengan anchor halaman bersama", () => {
+    const html = renderToStaticMarkup(<ProfilCakrawala {...contohProfil} />);
+    for (const id of [
+      "tentang",
+      "sejarah",
+      "visi-misi",
+      "wilayah",
+      "potensi",
+      "sarana-prasarana",
+      "data-umum",
+    ]) {
+      expect(html).toContain(`id="${id}"`);
+    }
+    expect(html).toContain("Mengenal");
+    expect(html).toContain("Gula aren");
+    expect(html).toContain('href="/statistik"');
+  });
+
+  it("Profil kosong menampilkan pesan, bukan daftar", () => {
+    const html = renderToStaticMarkup(
+      <ProfilCakrawala
+        {...contohProfil}
+        potensi={[]}
+        sarana={[]}
+        misi={[]}
+        sejarah={{ teks: "", fotoUrl: null }}
+      />,
+    );
+    expect(html).toContain("Potensi desa belum dicatat");
+    expect(html).toContain("Data sarana belum tersedia");
+    expect(html).toContain("Misi desa belum diisi.");
+  });
+
+  it("Berita mempertahankan pencarian, kategori, dan paginasi", () => {
+    const html = renderToStaticMarkup(
+      <BeritaCakrawala {...contohBerita} kategori="kesehatan" query="posyandu" halaman={2} />,
+    );
+    expect(html).toContain('action="/berita"');
+    expect(html).toContain('name="kategori" value="kesehatan"');
+    expect(html).toContain('href="/berita?q=posyandu&amp;kategori=kesehatan&amp;page=3"');
+    expect(html).toContain('href="/berita?q=posyandu&amp;kategori=pembangunan"');
+    expect(html).toContain("Hapus filter");
+    expect(html).toContain('href="/agenda/1"');
+  });
+
+  it("Berita kosong dengan filter menawarkan reset", () => {
+    const html = renderToStaticMarkup(
+      <BeritaCakrawala
+        {...contohBerita}
+        query="xyz"
+        unggulan={null}
+        daftar={[]}
+        total={0}
+        jumlahHalaman={1}
+      />,
+    );
+    expect(html).toContain("Berita tidak ditemukan");
+    expect(html).not.toContain('aria-label="Halaman berita"');
+  });
+
+  it("Statistik menampilkan ringkasan, APBDes, grafik, dusun, dan peta", () => {
+    const html = renderToStaticMarkup(
+      <StatistikCakrawala {...contohStatistik} aksiCetak={<button type="button">Cetak</button>} />,
+    );
+    expect(html).toContain("3.582");
+    expect(html).toContain("Rp 1.482.000.000");
+    expect(html).toContain("Diploma/Sarjana");
+    expect(html).toContain("Dusun II");
+    expect(html).toContain('viewBox="0 0 400 260"');
+    expect(html).toContain("Cetak");
+  });
+
+  it("Statistik tanpa anggaran tetap menautkan transparansi", () => {
+    const html = renderToStaticMarkup(
+      <StatistikCakrawala
+        {...contohStatistik}
+        keuangan={{ ...contohStatistik.keuangan, tersedia: false }}
+        wilayah={[]}
+      />,
+    );
+    expect(html).toContain("belum diterbitkan");
+    expect(html).toContain('href="/transparansi/apbdes"');
+    expect(html).not.toContain('<svg viewBox="0 0 400 260"');
+  });
+
+  it("Galeri memfilter berdasarkan tipe dan kategori lewat URL", () => {
+    const html = renderToStaticMarkup(
+      <GaleriCakrawala {...contohGaleri} tipe="foto" kategori="Perayaan" />,
+    );
+    expect(html).toContain('href="/galeri?tipe=album&amp;kategori=Perayaan"');
+    expect(html).toContain("Momen terbaru");
+    expect(html).not.toContain("Cerita dari kegiatan desa");
+    expect(html).toContain('href="/galeri/album-1"');
+  });
+
+  it("Galeri kosong dan detail album", () => {
+    const kosong = renderToStaticMarkup(
+      <GaleriCakrawala {...contohGaleri} album={[]} foto={[]} video={[]} />,
+    );
+    expect(kosong).toContain("Galeri masih kosong");
+    const album = renderToStaticMarkup(<AlbumCakrawala {...contohAlbum} />);
+    expect(album).toContain("Panjat pinang");
+    expect(album).toContain('href="/galeri"');
+  });
+});

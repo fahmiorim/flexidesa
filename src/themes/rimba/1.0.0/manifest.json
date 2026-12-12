@@ -1,0 +1,28 @@
+{
+  "slug": "rimba",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/rimba/preview.svg",
+  "katalog": {
+    "nama": "Rimba",
+    "kategori": "wisata",
+    "deskripsi": "Tema gelap dan imersif bernuansa hutan tropis: hero hijau rimba dengan pendar limau, nama desa bergaya serif miring, dan foto dalam bingkai berbentuk daun. Halaman dalam tetap terang dan lapang. Cocok untuk desa wisata alam, air terjun, dan ekowisata.",
+    "tags": ["alam", "ekowisata", "gelap", "foto", "sans"],
+    "tokens": {
+      "primary": "#166534",
+      "secondary": "#0b2116",
+      "accent": "#c6f432",
+      "background": "#f6f8f1",
+      "surface": "#ffffff",
+      "text": "#132018",
+      "fontHeading": "sans",
+      "radius": "besar",
+      "style": "terang",
+      "layout": "modern",
+      "judulHero": "Jelajahi Alam dan Kehidupan",
+      "subHero": "Hutan, sungai, dan warga yang menjaganya. Temukan kabar, layanan, dan pesona alam desa kami dalam satu tempat.",
+      "taglineFooter": "Desa hijau yang tumbuh bersama alam dan warganya."
+    }
+  }
+}
