@@ -23,6 +23,10 @@
       "judulHero": "Selamat Datang di Desa",
       "subHero": "Merawat warisan leluhur, menyambut setiap tamu, dan melayani warga dengan tata krama. Kenali budaya, kabar, dan layanan desa kami.",
       "taglineFooter": "Luhur budayanya, terbuka pelayanannya, rukun warganya."
+    },
+    "peruntukan": {
+      "label": "Tema budaya",
+      "cocokUntuk": "Desa adat bernuansa Jawa dan desa wisata sejarah"
     }
   }
 }

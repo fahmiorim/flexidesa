@@ -28,6 +28,19 @@ export interface ThemeKatalogManifest {
   deskripsi: string;
   tags: string[];
   tokens: Record<string, string>;
+  /**
+   * Peruntukan khusus tema. Kosong berarti tema cocok untuk sistem informasi
+   * desa mana pun; diisi bila identitas tema hanya pas untuk jenis desa tertentu.
+   */
+  peruntukan?: ThemePeruntukan;
+}
+
+/** Label katalog untuk tema yang identitasnya hanya pas bagi jenis desa tertentu. */
+export interface ThemePeruntukan {
+  /** Label singkat di katalog, mis. "Tema wisata". */
+  label: string;
+  /** Jenis desa yang paling cocok memakai tema ini. */
+  cocokUntuk: string;
 }
 
 export interface ThemeManifest {

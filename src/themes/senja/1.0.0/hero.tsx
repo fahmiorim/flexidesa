@@ -58,7 +58,7 @@ export function HeroSenja({
         <h1 className="mt-7 mb-0 font-['Plus_Jakarta_Sans','Segoe_UI',Arial,sans-serif] max-w-[760px] text-[clamp(38px,5.6vw,68px)] leading-[1.02] font-extrabold tracking-[-0.035em] text-balance text-white">
           {judulHero}
           {villageName ? (
-            <span className="block bg-[linear-gradient(90deg,#fdba74_0%,#fb7185_50%,#f9a8d4_100%)] bg-clip-text pb-1 text-transparent">
+            <span className="block pb-1 text-[#fed7aa] [text-shadow:0_2px_18px_rgb(30_27_75/0.55)] after:mt-3 after:block after:h-1.5 after:w-28 after:rounded-full after:bg-[linear-gradient(90deg,#fdba74_0%,#fb7185_50%,#f9a8d4_100%)] after:content-['']">
               {villageName}
             </span>
           ) : null}

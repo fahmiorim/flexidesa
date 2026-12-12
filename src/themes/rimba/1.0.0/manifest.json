@@ -23,6 +23,10 @@
       "judulHero": "Jelajahi Alam dan Kehidupan",
       "subHero": "Hutan, sungai, dan warga yang menjaganya. Temukan kabar, layanan, dan pesona alam desa kami dalam satu tempat.",
       "taglineFooter": "Desa hijau yang tumbuh bersama alam dan warganya."
+    },
+    "peruntukan": {
+      "label": "Tema wisata",
+      "cocokUntuk": "Desa wisata alam, air terjun, dan ekowisata"
     }
   }
 }

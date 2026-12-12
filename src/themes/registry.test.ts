@@ -105,6 +105,26 @@ describe("registry tema", () => {
     expect(typeof paket?.footer, "lumbung footer").toBe("function");
   });
 
+  it("hanya tema berperuntukan khusus yang diberi label katalog", () => {
+    const berlabel = Object.fromEntries(
+      daftarTemaTersedia()
+        .filter((t) => t.peruntukan)
+        .map((t) => [t.slug, t.peruntukan?.label]),
+    );
+    expect(berlabel).toEqual({
+      gotong: "Tema komunitas",
+      keraton: "Tema budaya",
+      pesisir: "Tema wilayah",
+      rimba: "Tema wisata",
+      sawah: "Tema wilayah",
+      senja: "Tema wisata",
+      wastra: "Tema budaya",
+    });
+    for (const t of daftarTemaTersedia()) {
+      if (t.peruntukan) expect(t.peruntukan.cocokUntuk.length).toBeGreaterThan(10);
+    }
+  });
+
   it("setiap preview manifest menunjuk aset statis yang tersedia", () => {
     for (const paket of Object.values(TEMA_REGISTRY)) {
       const preview = paket.manifest.preview;

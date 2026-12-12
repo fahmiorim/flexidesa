@@ -23,6 +23,10 @@
       "judulHero": "Selamat Datang di Desa",
       "subHero": "Tempat kabar, layanan, dan cerita desa bertemu. Urus surat, sampaikan aspirasi, dan temukan pesona desa kami.",
       "taglineFooter": "Desa yang hangat menyambut setiap pagi dan senja."
+    },
+    "peruntukan": {
+      "label": "Tema wisata",
+      "cocokUntuk": "Desa wisata yang ingin tampil menonjol dan sinematis"
     }
   }
 }

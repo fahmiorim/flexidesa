@@ -150,4 +150,20 @@ describe("beranda 16 tema", { timeout: 30_000 }, () => {
     );
     expect(new Set(sidik).size).toBe(TEMA.length);
   });
+
+  it.each(TEMA)("%s menaruh layanan dan pengumuman sebelum galeri", (_slug, Beranda) => {
+    const html = renderToStaticMarkup(<Beranda {...penuh} />);
+    const galeri = html.indexOf("/foto-1.jpg");
+    expect(galeri).toBeGreaterThan(-1);
+    expect(html.indexOf("Surat Keterangan Domisili")).toBeLessThan(galeri);
+    expect(html.indexOf("Jadwal Posyandu")).toBeLessThan(galeri);
+  });
+
+  it.each(["rimba", "wastra", "kenanga"] as const)(
+    "%s membuka beranda dengan layanan desa",
+    (slug) => {
+      const Beranda = TEMA.find(([s]) => s === slug)![1];
+      expect(susunan(renderToStaticMarkup(<Beranda {...penuh} />), slug)).toMatch(/^layanan>/);
+    },
+  );
 });

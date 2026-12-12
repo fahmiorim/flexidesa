@@ -23,6 +23,10 @@
       "judulHero": "Selamat Datang di Desa",
       "subHero": "Kabar, layanan, dan data desa pesisir dalam satu tempat. Ajukan surat, sampaikan aspirasi, dan ikuti kegiatan warga dengan mudah.",
       "taglineFooter": "Desa pesisir yang terbuka, melayani, dan tumbuh bersama laut."
+    },
+    "peruntukan": {
+      "label": "Tema wilayah",
+      "cocokUntuk": "Desa pantai dan desa nelayan"
     }
   }
 }

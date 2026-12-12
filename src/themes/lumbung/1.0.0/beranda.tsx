@@ -125,98 +125,6 @@ export function BerandaLumbung({
           </figcaption>
         </figure>
       </section>
-      <section id="lumbung-album" aria-labelledby="lumbung-album-judul" className="scroll-mt-6">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className={eyebrow}>Album kehidupan desa</p>
-            <h2 id="lumbung-album-judul" className={heading}>
-              Dekat dengan keseharian.
-            </h2>
-          </div>
-          <p className="max-w-60 text-xs leading-6 text-lum-muted">
-            Potret kegiatan, kebersamaan, dan sudut desa yang kita kenal.
-          </p>
-        </div>
-        {galeri.foto.length ? (
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {galeri.foto.slice(0, 4).map((f, i) => (
-              <figure
-                key={f.id}
-                className={`rounded-2xl bg-lum-surface p-2.5 shadow-[0_18px_40px_-28px_rgb(0_0_0/0.45)] ${i % 2 ? "sm:mt-10" : ""}`}
-              >
-                <img
-                  src={f.url}
-                  alt={f.judul}
-                  width={400}
-                  height={500}
-                  loading="lazy"
-                  className="aspect-[4/5] w-full rounded-xl object-cover"
-                />
-                <figcaption className="mt-4 flex gap-3 text-xs">
-                  <span className="text-lum-muted">0{i + 1}</span>
-                  <strong className="font-normal">{f.judul}</strong>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        ) : (
-          <p className="rounded-3xl border border-lum-line p-7 text-sm text-lum-muted">
-            Foto kegiatan desa belum tersedia.
-          </p>
-        )}
-      </section>
-      <section id="lumbung-kabar" aria-labelledby="lumbung-kabar-judul" className="scroll-mt-6">
-        <p className={eyebrow}>Dari warga, untuk warga</p>
-        <h2 id="lumbung-kabar-judul" className={heading}>
-          Cerita yang sedang tumbuh.
-        </h2>
-        {berita.length ? (
-          <div className="mt-8 space-y-5">
-            {berita.slice(0, 4).map((b, i) => (
-              <article
-                key={b.id}
-                className={
-                  i === 0
-                    ? "grid overflow-hidden rounded-[2rem] bg-lum-surface md:grid-cols-2"
-                    : "grid items-baseline gap-3 border-b border-lum-line py-4 sm:grid-cols-[130px_minmax(0,1fr)]"
-                }
-              >
-                {i === 0 && b.gambarUrl ? (
-                  <img
-                    src={b.gambarUrl}
-                    alt=""
-                    width={700}
-                    height={450}
-                    loading="lazy"
-                    className="aspect-[14/9] h-full w-full object-cover"
-                  />
-                ) : null}
-                <div className={i === 0 ? "self-center p-7 sm:p-10" : "contents"}>
-                  <p className="text-[10px] text-lum-muted">{b.tanggal}</p>
-                  <h3
-                    className={
-                      i === 0
-                        ? "mt-4 font-lum-display text-2xl leading-9 text-lum-forest"
-                        : "font-lum-display text-lg leading-7 text-lum-forest"
-                    }
-                  >
-                    <Link href={`/berita/${b.slug}`} className="underline-offset-4 hover:underline">
-                      {b.judul}
-                    </Link>
-                  </h3>
-                  {i === 0 ? (
-                    <span className="mt-5 inline-block rounded-full bg-lum-soft px-3 py-1 text-[10px] text-lum-forest">
-                      Kabar pilihan desa
-                    </span>
-                  ) : null}
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <p className="mt-6 text-sm text-lum-muted">Belum ada berita yang diterbitkan.</p>
-        )}
-      </section>
       <section
         id="lumbung-temu"
         aria-labelledby="lumbung-temu-judul"
@@ -323,6 +231,98 @@ export function BerandaLumbung({
             </Link>
           </aside>
         </div>
+      </section>
+      <section id="lumbung-album" aria-labelledby="lumbung-album-judul" className="scroll-mt-6">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className={eyebrow}>Album kehidupan desa</p>
+            <h2 id="lumbung-album-judul" className={heading}>
+              Dekat dengan keseharian.
+            </h2>
+          </div>
+          <p className="max-w-60 text-xs leading-6 text-lum-muted">
+            Potret kegiatan, kebersamaan, dan sudut desa yang kita kenal.
+          </p>
+        </div>
+        {galeri.foto.length ? (
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {galeri.foto.slice(0, 4).map((f, i) => (
+              <figure
+                key={f.id}
+                className={`rounded-2xl bg-lum-surface p-2.5 shadow-[0_18px_40px_-28px_rgb(0_0_0/0.45)] ${i % 2 ? "sm:mt-10" : ""}`}
+              >
+                <img
+                  src={f.url}
+                  alt={f.judul}
+                  width={400}
+                  height={500}
+                  loading="lazy"
+                  className="aspect-[4/5] w-full rounded-xl object-cover"
+                />
+                <figcaption className="mt-4 flex gap-3 text-xs">
+                  <span className="text-lum-muted">0{i + 1}</span>
+                  <strong className="font-normal">{f.judul}</strong>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <p className="rounded-3xl border border-lum-line p-7 text-sm text-lum-muted">
+            Foto kegiatan desa belum tersedia.
+          </p>
+        )}
+      </section>
+      <section id="lumbung-kabar" aria-labelledby="lumbung-kabar-judul" className="scroll-mt-6">
+        <p className={eyebrow}>Dari warga, untuk warga</p>
+        <h2 id="lumbung-kabar-judul" className={heading}>
+          Cerita yang sedang tumbuh.
+        </h2>
+        {berita.length ? (
+          <div className="mt-8 space-y-5">
+            {berita.slice(0, 4).map((b, i) => (
+              <article
+                key={b.id}
+                className={
+                  i === 0
+                    ? "grid overflow-hidden rounded-[2rem] bg-lum-surface md:grid-cols-2"
+                    : "grid items-baseline gap-3 border-b border-lum-line py-4 sm:grid-cols-[130px_minmax(0,1fr)]"
+                }
+              >
+                {i === 0 && b.gambarUrl ? (
+                  <img
+                    src={b.gambarUrl}
+                    alt=""
+                    width={700}
+                    height={450}
+                    loading="lazy"
+                    className="aspect-[14/9] h-full w-full object-cover"
+                  />
+                ) : null}
+                <div className={i === 0 ? "self-center p-7 sm:p-10" : "contents"}>
+                  <p className="text-[10px] text-lum-muted">{b.tanggal}</p>
+                  <h3
+                    className={
+                      i === 0
+                        ? "mt-4 font-lum-display text-2xl leading-9 text-lum-forest"
+                        : "font-lum-display text-lg leading-7 text-lum-forest"
+                    }
+                  >
+                    <Link href={`/berita/${b.slug}`} className="underline-offset-4 hover:underline">
+                      {b.judul}
+                    </Link>
+                  </h3>
+                  {i === 0 ? (
+                    <span className="mt-5 inline-block rounded-full bg-lum-soft px-3 py-1 text-[10px] text-lum-forest">
+                      Kabar pilihan desa
+                    </span>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-6 text-sm text-lum-muted">Belum ada berita yang diterbitkan.</p>
+        )}
       </section>
       <section
         id="lumbung-anggaran"

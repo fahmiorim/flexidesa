@@ -75,7 +75,10 @@ export function PemilihTema({
         )}
       </PlatformCard>
 
-      <PlatformCard description="Klik satu tema, lalu tekan Terapkan tema." title="Tema tersedia">
+      <PlatformCard
+        description="Klik satu tema, lalu tekan Terapkan tema. Tema berlabel wisata, wilayah, budaya, atau komunitas paling pas untuk jenis desa tertentu."
+        title="Tema tersedia"
+      >
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {tema.map((item) => {
             const dipilih = item.slug === slug;
@@ -110,6 +113,16 @@ export function PemilihTema({
                   <strong className="text-slate-900">{item.nama}</strong>
                   <span className="text-xs text-slate-500">{item.jumlahDesa} desa</span>
                 </span>
+                {item.peruntukan ? (
+                  <span className="grid gap-1 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                    <strong className="font-semibold">{item.peruntukan.label}</strong>
+                    <span>Cocok untuk: {item.peruntukan.cocokUntuk}</span>
+                  </span>
+                ) : (
+                  <span className="w-fit rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
+                    Cocok untuk semua desa
+                  </span>
+                )}
                 <span className="text-sm text-slate-600">{item.deskripsi}</span>
                 <span className="mt-auto text-xs font-semibold text-blue-700">
                   {dipilih ? "✓ Dipilih" : "Pilih tema ini"}

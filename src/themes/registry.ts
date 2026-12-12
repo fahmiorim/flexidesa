@@ -181,7 +181,13 @@ import LayoutTerang from "./terang/1.0.0/layout";
 import manifestTerang from "./terang/1.0.0/manifest.json";
 import { halamanTerang } from "./terang/1.0.0/pages";
 import { bacaTokenTema, type TokenTema } from "./tokens";
-import { SURFACE_WAJIB, type SurfaceKey, type ThemeDefinition, type ThemeManifest } from "./types";
+import {
+  SURFACE_WAJIB,
+  type SurfaceKey,
+  type ThemeDefinition,
+  type ThemeManifest,
+  type ThemePeruntukan,
+} from "./types";
 import { BerandaWarta } from "./warta/1.0.0/beranda";
 import { FooterWarta } from "./warta/1.0.0/footer";
 import {
@@ -517,6 +523,8 @@ export interface TemaTersedia {
   tags: string[];
   preview: string | null;
   tokens: TokenTema;
+  /** Null berarti cocok untuk desa mana pun. */
+  peruntukan: ThemePeruntukan | null;
 }
 
 export function daftarTemaTersedia(): TemaTersedia[] {
@@ -528,6 +536,7 @@ export function daftarTemaTersedia(): TemaTersedia[] {
     tags: paket.manifest.katalog?.tags ?? [],
     preview: paket.manifest.preview ?? null,
     tokens: bacaTokenTema(paket.manifest.katalog?.tokens),
+    peruntukan: paket.manifest.katalog?.peruntukan ?? null,
   }));
 }
 

@@ -23,6 +23,10 @@
       "judulHero": "Selamat Datang di Desa",
       "subHero": "Dari pematang sawah sampai kantor desa, kami melayani warga dengan sepenuh hati. Temukan layanan, kabar panen, dan agenda desa di sini.",
       "taglineFooter": "Tumbuh dari tanah sendiri, bekerja bersama, panen bersama."
+    },
+    "peruntukan": {
+      "label": "Tema wilayah",
+      "cocokUntuk": "Desa pertanian dan lumbung pangan"
     }
   }
 }

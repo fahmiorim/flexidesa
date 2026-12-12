@@ -23,6 +23,10 @@
       "judulHero": "Bareng Membangun Desa",
       "subHero": "Kabar, layanan, dan kegiatan warga dalam satu tempat. Urus surat, sampaikan aspirasi, dan ayo ikut bergotong royong!",
       "taglineFooter": "Desa guyub yang maju karena warganya bergerak bersama."
+    },
+    "peruntukan": {
+      "label": "Tema komunitas",
+      "cocokUntuk": "Desa dengan banyak kegiatan warga dan pemuda; nadanya santai"
     }
   }
 }
