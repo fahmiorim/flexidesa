@@ -243,4 +243,23 @@ describe("isolasi aset tema", () => {
     expect(css).toContain('.admin-sidebar[data-desa="true"] .admin-nav-link[aria-current="page"]');
     expect(css).toContain("--admin-border: var(--admin-line)");
   });
+
+  it("reset warna tautan global tidak menimpa utilitas warna tema", () => {
+    const css = source("src/app/globals.css");
+    expect(css).toMatch(/@layer base \{\s*a \{\s*color: inherit;/);
+    expect(css).not.toMatch(/^a \{\s*color: inherit;/m);
+  });
+
+  it("preview paket merender footer tema dan varian header yang dipilih", () => {
+    const preview = source("src/features/multi-desa/presentation/template-package-preview.tsx");
+    const css = source("src/features/multi-desa/presentation/template-package-preview.module.css");
+    expect(preview).toContain("const Footer = paket.footer");
+    expect(preview).toContain("<Footer");
+    expect(preview).toContain("data-varian={tokens.layout}");
+    expect(preview).toContain('data-gelap={tokens.style === "gelap" ? "ya" : undefined}');
+    expect(preview).toContain("sharedFooter");
+    expect(css).toContain('.siteHeader[data-varian="modern"]');
+    expect(css).toContain('.siteHeader[data-varian="ringkas"]');
+    expect(css).toContain(".sharedFooter");
+  });
 });
