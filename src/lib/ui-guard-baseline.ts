@@ -8,6 +8,9 @@
  * angka tabel di sini hanya tersisa untuk halaman cetak.
  */
 export const BASELINE_UI_ADMIN: Record<string, { tombol: number; tabel: number }> = {
+  // Shell konsol: tombol ikon buka/tutup navigasi dan keluar; gayanya khusus
+  // (overlay penuh dan header), jadi belum diganti komponen Button.
+  "src/app/(admin)/super-admin/super-admin-shell.tsx": { tombol: 3, tabel: 0 },
   "src/app/(admin)/(administrasi-desa)/bumindes/buku-administrasi/[id]/cetak/page.tsx": {
     tombol: 0,
     tabel: 1,

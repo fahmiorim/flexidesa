@@ -22,6 +22,8 @@ const CETAK = /\/cetak\//;
 const POLA_TOMBOL = /<button(?=[\s>])/g;
 const POLA_TABEL = /<table(?=[\s>])/g;
 const POLA_DATA_TABLE = /data-table/;
+/** Primitive tabel bersama; justru tempat <table> mentah memang berada. */
+const PRIMITIF_TABEL = new Set(["src/features/multi-desa/presentation/platform-table.tsx"]);
 
 function daftarBerkas(direktori: string): string[] {
   return readdirSync(direktori, { withFileTypes: true }).flatMap((entri) => {
@@ -55,6 +57,7 @@ describe("guard UI admin", () => {
   it("tidak memakai tabel mentah di halaman non-cetak admin maupun fitur", () => {
     const pelanggaran = [...BERKAS_ADMIN, ...BERKAS_FITUR]
       .filter((berkas) => !CETAK.test(jalurRelatif(berkas)))
+      .filter((berkas) => !PRIMITIF_TABEL.has(jalurRelatif(berkas)))
       .filter((berkas) => (readFileSync(berkas, "utf8").match(POLA_TABEL) ?? []).length > 0)
       .map(jalurRelatif);
 

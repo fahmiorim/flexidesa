@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
 import { EmptyState } from "@/components/ui/empty-state";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -159,19 +160,22 @@ export default async function SuperAdminDesaPage() {
                       <Cell>
                         <div className="flex flex-wrap items-center gap-2">
                           {item.slug ? (
-                            <Link
-                              className="inline-flex min-h-8 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                            <ButtonLink
                               href={`/super-admin/desa/${item.slug}`}
+                              size="sm"
+                              variant="secondary"
                             >
                               Ubah
-                            </Link>
+                            </ButtonLink>
                           ) : (
-                            <span
-                              className="inline-flex min-h-8 cursor-not-allowed items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-400 opacity-60"
+                            <Button
+                              disabled
+                              size="sm"
                               title="Desa ini belum punya slug, jadi halaman detailnya belum bisa dibuka."
+                              variant="secondary"
                             >
                               Ubah
-                            </span>
+                            </Button>
                           )}
                           {alasanHapus === null ? (
                             <DialogFormTenant
@@ -205,14 +209,9 @@ export default async function SuperAdminDesaPage() {
                               </label>
                             </DialogFormTenant>
                           ) : (
-                            <button
-                              className="inline-flex min-h-8 items-center justify-center rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700"
-                              disabled
-                              title={alasanHapus}
-                              type="button"
-                            >
+                            <Button disabled size="sm" title={alasanHapus} variant="danger">
                               Hapus
-                            </button>
+                            </Button>
                           )}
                         </div>
                       </Cell>

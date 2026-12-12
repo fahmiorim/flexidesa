@@ -234,7 +234,8 @@ describe("SuperAdminDetailDesaPage", () => {
 
     expect(html).toContain("Siap purge");
     expect(html).toContain("Purge data desa");
-    expect(html).toContain("Ketik slug desa: sukamaju");
+    expect(html).toContain("Ketik slug desa");
+    expect(html).toContain("sukamaju");
     expect(html).toContain("Buat ekspor data");
   });
 

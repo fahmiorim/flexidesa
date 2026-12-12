@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { CardGrid } from "@/components/ui/card";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { DefinitionItem, DefinitionList } from "@/components/ui/definition-list";
+import { FormField } from "@/components/ui/form-field";
 import { StatCard, StatGrid } from "@/components/ui/stat-card";
 import { StatusBadge } from "@/components/ui/status-badge";
 import {
@@ -158,31 +159,9 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
               stateAwal={createIdleActionState<{ name: string }>()}
             >
               <input type="hidden" name="villageId" value={villageId} />
-              <label className="grid gap-1.5">
-                <span className="text-sm font-medium text-slate-700">Nama desa</span>
-                <input
-                  className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
-                  defaultValue={desa.name ?? ""}
-                  name="name"
-                  required
-                />
-              </label>
-              <label className="grid gap-1.5">
-                <span className="text-sm font-medium text-slate-700">Kecamatan</span>
-                <input
-                  className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
-                  defaultValue={desa.district ?? ""}
-                  name="district"
-                />
-              </label>
-              <label className="grid gap-1.5">
-                <span className="text-sm font-medium text-slate-700">Kabupaten</span>
-                <input
-                  className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
-                  defaultValue={desa.regency ?? ""}
-                  name="regency"
-                />
-              </label>
+              <FormField defaultValue={desa.name ?? ""} label="Nama desa" name="name" required />
+              <FormField defaultValue={desa.district ?? ""} label="Kecamatan" name="district" />
+              <FormField defaultValue={desa.regency ?? ""} label="Kabupaten" name="regency" />
             </DialogFormTenant>
           </div>
         </PlatformCard>
@@ -229,24 +208,17 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
                 stateAwal={createIdleActionState<{ villageId: number; slug: string }>()}
               >
                 <input type="hidden" name="villageId" value={villageId} />
-                <label className="grid gap-1.5">
-                  <span className="text-sm font-medium text-slate-700">Tema</span>
-                  <select
-                    className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
-                    defaultValue={temaAktif?.slug ?? ""}
-                    name="slug"
-                    required
-                  >
-                    <option value="" disabled>
-                      — Pilih tema —
-                    </option>
-                    {temaTersedia.map((item) => (
-                      <option key={item.slug} value={item.slug}>
-                        {item.nama}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <FormField
+                  defaultValue={temaAktif?.slug ?? ""}
+                  kind="select"
+                  label="Tema"
+                  name="slug"
+                  options={[
+                    { value: "", label: "— Pilih tema —", disabled: true },
+                    ...temaTersedia.map((item) => ({ value: item.slug, label: item.nama })),
+                  ]}
+                  required
+                />
               </DialogFormTenant>
             ) : (
               <p className="text-xs text-slate-500">Belum ada tema di folder tema aplikasi.</p>
@@ -280,17 +252,16 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
               stateAwal={createIdleActionState<{ active: boolean }>()}
             >
               <input type="hidden" name="villageId" value={villageId} />
-              <label className="grid gap-1.5">
-                <span className="text-sm font-medium text-slate-700">Status desa</span>
-                <select
-                  className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
-                  defaultValue={String(desa.active)}
-                  name="active"
-                >
-                  <option value="true">Aktif</option>
-                  <option value="false">Nonaktif</option>
-                </select>
-              </label>
+              <FormField
+                defaultValue={String(desa.active)}
+                kind="select"
+                label="Status desa"
+                name="active"
+                options={[
+                  { value: "true", label: "Aktif" },
+                  { value: "false", label: "Nonaktif" },
+                ]}
+              />
             </DialogFormTenant>
             <DialogFormTenant
               aksi={ubahKuotaAction}
@@ -301,17 +272,14 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
               stateAwal={createIdleActionState<{ kuotaMediaMb: number | null }>()}
             >
               <input type="hidden" name="villageId" value={villageId} />
-              <label className="grid gap-1.5">
-                <span className="text-sm font-medium text-slate-700">Kuota media (MB)</span>
-                <input
-                  className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
-                  defaultValue={desa.kuotaMediaMb ?? ""}
-                  min={1}
-                  name="kuotaMediaMb"
-                  placeholder="Kosongkan untuk tanpa batas"
-                  type="number"
-                />
-              </label>
+              <FormField
+                defaultValue={desa.kuotaMediaMb ?? ""}
+                label="Kuota media (MB)"
+                min={1}
+                name="kuotaMediaMb"
+                placeholder="Kosongkan untuk tanpa batas"
+                type="number"
+              />
             </DialogFormTenant>
           </div>
         </PlatformCard>
@@ -502,18 +470,14 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
                   tutupSetelahSukses={false}
                 >
                   <input type="hidden" name="villageId" value={villageId} />
-                  <label className="grid gap-1.5">
-                    <span className="text-sm font-medium text-slate-700">
-                      Ketik slug desa: {desa.slug ?? "—"}
-                    </span>
-                    <input
-                      autoComplete="off"
-                      className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
-                      name="konfirmasi"
-                      placeholder={desa.slug ?? ""}
-                      required
-                    />
-                  </label>
+                  <FormField
+                    autoComplete="off"
+                    label="Ketik slug desa"
+                    helpText={desa.slug ?? "—"}
+                    name="konfirmasi"
+                    placeholder={desa.slug ?? ""}
+                    required
+                  />
                 </DialogFormTenant>
               )}
             </div>
