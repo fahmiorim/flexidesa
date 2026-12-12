@@ -1,3 +1,4 @@
+/* eslint-disable no-restricted-syntax -- komponen bersama pembungkus tabel platform */
 import type { HTMLAttributes, ReactNode, TdHTMLAttributes, ThHTMLAttributes } from "react";
 
 export function TableScroll({
@@ -10,7 +11,9 @@ export function TableScroll({
   frame?: boolean;
 }) {
   return (
-    <div className={`w-full overflow-x-auto ${frame ? "rounded-lg border border-slate-200" : ""} ${className}`}>
+    <div
+      className={`w-full overflow-x-auto ${frame ? "rounded-lg border border-slate-200" : ""} ${className}`}
+    >
       {children}
     </div>
   );
@@ -73,7 +76,10 @@ export function Cell({
   ...props
 }: TdHTMLAttributes<HTMLTableCellElement> & { numeric?: boolean; strong?: boolean }) {
   return (
-    <td className={`px-4 py-3 align-middle text-slate-700 ${numeric ? "text-right tabular-nums" : ""} ${className}`} {...props}>
+    <td
+      className={`px-4 py-3 align-middle text-slate-700 ${numeric ? "text-right tabular-nums" : ""} ${className}`}
+      {...props}
+    >
       {strong ? <strong className="font-semibold text-slate-900">{children}</strong> : children}
     </td>
   );

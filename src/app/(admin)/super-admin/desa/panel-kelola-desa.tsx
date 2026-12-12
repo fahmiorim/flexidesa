@@ -364,7 +364,6 @@ export function PanelKelolaDesa({
     if (!selesai) return;
     router.refresh();
     dialogRef.current?.close();
-    setTerbuka(false);
   }, [selesai, router]);
 
   return (
