@@ -33,10 +33,7 @@ describe("headerPlatform", () => {
     expect(headerPlatform("/super-admin").title).toBe("Ringkasan");
   });
 
-  it("memberi konteks detail desa pada sub-rute ber-slug", () => {
-    const header = headerPlatform("/super-admin/desa/sukamaju");
-    expect(header.title).toBe("Detail Desa");
-    expect(header.remah).toEqual([{ label: "Desa", href: "/super-admin/desa" }]);
+  it("memberi konteks menu Desa pada sub-rute", () => {
     expect(headerPlatform("/super-admin/desa/tambah").title).toBe("Tambah desa");
   });
 

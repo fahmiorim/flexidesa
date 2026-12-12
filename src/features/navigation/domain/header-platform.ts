@@ -86,16 +86,6 @@ export function headerPlatform(pathname: string): HeaderPlatform {
   const persis = HEADER_PLATFORM[pathname];
   if (persis) return persis;
 
-  // Detail desa (`/super-admin/desa/sukamaju`) memakai konteks menu Desa.
-  if (/^\/super-admin\/desa\/[a-z0-9-]+$/.test(pathname)) {
-    return {
-      eyebrow: "Desa",
-      title: "Detail Desa",
-      description: "Profil desa, domain, pengguna, kuota, dan riwayat audit desa.",
-      remah: [{ label: "Desa", href: "/super-admin/desa" }],
-    };
-  }
-
   const induk = Object.keys(HEADER_PLATFORM)
     .filter((href) => href !== "/super-admin" && pathname.startsWith(`${href}/`))
     .sort((a, b) => b.length - a.length)[0];

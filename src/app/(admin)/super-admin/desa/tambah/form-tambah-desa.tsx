@@ -51,8 +51,8 @@ export function FormTambahDesa({
           role="status"
         >
           {state.message}{" "}
-          <ButtonLink href={`/super-admin/desa/${state.data.slug}`} variant="secondary">
-            Lihat desa
+          <ButtonLink href="/super-admin/desa" variant="secondary">
+            Lihat daftar desa
           </ButtonLink>
         </p>
       ) : null}

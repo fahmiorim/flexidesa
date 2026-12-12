@@ -17,11 +17,10 @@
  */
 export const RUTE_ADMIN_TERSEDIA: readonly string[] = [
   "/beranda",
-  // Konsol Super Admin (7 bagian inti; detail desa/tema ber-id dinamis).
+  // Konsol Super Admin (tujuh bagian inti).
   "/super-admin",
   "/super-admin/desa",
   "/super-admin/desa/tambah",
-  "/super-admin/desa/[slug]",
   "/super-admin/domain",
   "/super-admin/tema",
   "/super-admin/pengguna",

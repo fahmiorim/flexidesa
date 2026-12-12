@@ -41,17 +41,6 @@ function segarkan(): void {
   revalidatePath("/super-admin/desa");
 }
 
-/**
- * Segarkan daftar, ringkasan, dan semua halaman detail desa.
- *
- * Rute detail memakai slug (`/super-admin/desa/[slug]`), jadi revalidasi
- * memakai pola rute dinamis — bukan id numerik per desa.
- */
-function segarkanDesa(): void {
-  segarkan();
-  revalidatePath("/super-admin/desa/[slug]", "page");
-}
-
 export async function buatDesaAction(
   _state: ActionState<{ id: number; slug: string }>,
   formData: FormData,
@@ -91,7 +80,7 @@ export async function ubahStatusAction(
       active: formData.get("active"),
     });
 
-    segarkanDesa();
+    segarkan();
     return successState(
       hasil.active
         ? "Desa diaktifkan kembali; masa tenggang retensi direset."
@@ -114,7 +103,7 @@ export async function ubahKuotaAction(
       kuotaMediaMb: formData.get("kuotaMediaMb") ?? "",
     });
 
-    segarkanDesa();
+    segarkan();
     return successState(
       hasil.kuotaMediaMb === null
         ? "Kuota media dihapus (tanpa batas)."
@@ -139,7 +128,7 @@ export async function ubahProfilDesaAction(
       regency: formData.get("regency") ?? "",
     });
 
-    segarkanDesa();
+    segarkan();
     return successState(`Profil desa diperbarui menjadi ${hasil.name}.`, hasil);
   } catch (error) {
     return toErrorState(error);
@@ -163,7 +152,7 @@ export async function gantiTemaDesaAction(
       slug: formData.get("slug"),
     });
 
-    segarkanDesa();
+    segarkan();
     revalidatePath("/super-admin/tema");
     return successState(`Tema diterapkan ke desa #${hasil.villageId}.`, hasil);
   } catch (error) {
@@ -179,7 +168,7 @@ export async function resetAdminAction(
     await requireSuperAdmin();
     const hasil = await resetAksesAdminDesa(formData.get("villageId"));
 
-    segarkanDesa();
+    segarkan();
     return successState(
       "Akses administrator desa direset. Sandi sementara hanya ditampilkan sekali ini.",
       hasil,
@@ -216,14 +205,13 @@ export async function masukSebagaiAdminAction(
 }
 
 /**
- * Pembungkus void untuk form impersonasi di halaman detail desa.
+ * Pembungkus void untuk form impersonasi di panel Kelola desa.
  *
  * `masukSebagaiAdminAction` mengembalikan `ActionState` sehingga tidak bisa
  * dipakai langsung sebagai `action` form; dan form action inline TIDAK BOLEH
- * dipakai — ia gagal diserialisasi di produksi (500 di /super-admin/desa/[slug],
- * Des 2026) walau tidak menutup variabel apa pun. Pembungkus bernama di file
- * "use server" ini adalah satu-satunya pola yang benar, sama seperti
- * pembungkus void di Domain.
+ * dipakai — ia gagal diserialisasi di produksi walau tidak menutup variabel apa
+ * pun. Pembungkus bernama di file "use server" ini adalah satu-satunya pola yang
+ * benar, sama seperti pembungkus void di Domain.
  */
 export async function masukSebagaiAdminFormAction(formData: FormData): Promise<void> {
   await masukSebagaiAdminAction(
@@ -240,7 +228,7 @@ export async function eksporDataAction(
     await requireSuperAdmin();
     const hasil = await eksporDataDesa(formData.get("villageId"));
 
-    segarkanDesa();
+    segarkan();
     return successState(
       `Ekspor selesai: ${formatNumber(hasil.jumlahBaris)} baris. Berkas ${hasil.berkas} (${formatNumber(hasil.ukuranByte)} byte), berlaku sampai ${formatTanggal(hasil.kedaluwarsaPada)}.`,
       hasil,

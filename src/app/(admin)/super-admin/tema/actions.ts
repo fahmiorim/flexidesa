@@ -20,7 +20,6 @@ export async function terapkanTemaAction(
 
     revalidatePath("/super-admin/tema");
     revalidatePath("/super-admin/desa");
-    revalidatePath("/super-admin/desa/[slug]", "page");
     return successState("Tema diterapkan. Situs publik desa langsung memakainya.", hasil);
   } catch (error) {
     return toErrorState(error);

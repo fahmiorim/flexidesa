@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -7,6 +6,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { daftarPenetapanPaketPlatform } from "@/features/multi-desa/application/paket-langganan-use-cases";
 import { daftarDesaSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
+import { daftarTemaPlatform } from "@/features/multi-desa/application/tema-use-cases";
 import {
   hariMenujuPurge,
   statusRetensi,
@@ -27,7 +27,17 @@ import { createIdleActionState } from "@/lib/action-state";
 import { formatNumber } from "@/lib/format-tanggal";
 
 import { pastikanSuperAdmin } from "../guard";
-import { purgeAction } from "./actions";
+import {
+  eksporDataAction,
+  gantiTemaDesaAction,
+  masukSebagaiAdminFormAction,
+  purgeAction,
+  resetAdminAction,
+  ubahKuotaAction,
+  ubahProfilDesaAction,
+  ubahStatusAction,
+} from "./actions";
+import { PanelKelolaDesa } from "./panel-kelola-desa";
 
 export const metadata: Metadata = {
   title: "Desa",
@@ -55,9 +65,10 @@ function alasanHapusDesa(retensi: StatusRetensi, hari: number | null): string | 
 export default async function SuperAdminDesaPage() {
   await pastikanSuperAdmin();
 
-  const [desa, penetapanPaket] = await Promise.all([
+  const [desa, penetapanPaket, tema] = await Promise.all([
     daftarDesaSuperAdmin(),
     daftarPenetapanPaketPlatform(),
+    daftarTemaPlatform().catch(() => []),
   ]);
   const paketPerDesa = new Map(
     penetapanPaket.map((item) => [item.villageId, item.planName ?? item.planSlug]),
@@ -106,11 +117,7 @@ export default async function SuperAdminDesaPage() {
                   return (
                     <Row key={item.id}>
                       <Cell strong>
-                        {item.slug ? (
-                          <Link href={`/super-admin/desa/${item.slug}`}>{item.name ?? "—"}</Link>
-                        ) : (
-                          (item.name ?? "—")
-                        )}
+                        {item.name ?? "—"}
                         <br />
                         <span className="text-xs text-slate-500">
                           {item.code ?? "tanpa kode"}
@@ -159,24 +166,19 @@ export default async function SuperAdminDesaPage() {
                       <Cell>{paketPerDesa.get(item.id) ?? "—"}</Cell>
                       <Cell>
                         <div className="flex flex-wrap items-center gap-2">
-                          {item.slug ? (
-                            <ButtonLink
-                              href={`/super-admin/desa/${item.slug}`}
-                              size="sm"
-                              variant="secondary"
-                            >
-                              Ubah
-                            </ButtonLink>
-                          ) : (
-                            <Button
-                              disabled
-                              size="sm"
-                              title="Desa ini belum punya slug, jadi halaman detailnya belum bisa dibuka."
-                              variant="secondary"
-                            >
-                              Ubah
-                            </Button>
-                          )}
+                          <PanelKelolaDesa
+                            aksi={{
+                              ekspor: eksporDataAction,
+                              kuota: ubahKuotaAction,
+                              profil: ubahProfilDesaAction,
+                              reset: resetAdminAction,
+                              status: ubahStatusAction,
+                              tema: gantiTemaDesaAction,
+                            }}
+                            desa={item}
+                            masukSebagaiAdmin={masukSebagaiAdminFormAction}
+                            tema={tema}
+                          />
                           {alasanHapus === null ? (
                             <DialogFormTenant
                               aksi={purgeAction}
