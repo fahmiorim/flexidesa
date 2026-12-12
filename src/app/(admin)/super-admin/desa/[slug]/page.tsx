@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 
 import { ButtonLink } from "@/components/ui/button-link";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
-import { DefinitionItem, DefinitionList } from "@/components/ui/definition-list";
 import { FormField } from "@/components/ui/form-field";
 import { StatusBadge } from "@/components/ui/status-badge";
 import {
@@ -27,7 +26,7 @@ import {
   TBody,
   THead,
 } from "@/features/multi-desa/presentation/platform-table";
-import { PlatformCard, PlatformPageHeader } from "@/features/multi-desa/presentation/platform-ui";
+import { PlatformPageHeader } from "@/features/multi-desa/presentation/platform-ui";
 import { ResetAksesAdmin } from "@/features/multi-desa/presentation/reset-akses-admin-tenant";
 import { createIdleActionState } from "@/lib/action-state";
 import { isAppError } from "@/lib/errors";
@@ -60,29 +59,32 @@ const LABEL_RETENSI: Record<StatusRetensi, string> = {
 /** Slug desa: huruf kecil, angka, dan tanda hubung — sama seperti validasi use case. */
 const FORMAT_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** Bagian lipat agar halaman ringkas; isinya tetap dirender untuk pembaca layar. */
+function Info({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-wrap justify-between gap-2 border-b border-slate-100 py-2 text-sm">
+      <dt className="text-slate-500">{label}</dt>
+      <dd className="min-w-0 text-right font-medium text-slate-800">{children}</dd>
+    </div>
+  );
+}
+
 function Bagian({
   judul,
-  catatan,
+  aksi,
   children,
 }: {
   judul: string;
-  catatan?: string;
+  aksi?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <details className="mb-4 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-semibold text-slate-900 hover:bg-slate-50">
-        <span>
-          {judul}
-          {catatan ? <span className="ml-2 font-normal text-slate-500">{catatan}</span> : null}
-        </span>
-        <span aria-hidden className="text-slate-400">
-          ▾
-        </span>
-      </summary>
-      <div className="border-t border-slate-200 p-5">{children}</div>
-    </details>
+    <section className="mt-8 border-t border-slate-200 pt-6">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-base font-semibold text-slate-900">{judul}</h2>
+        {aksi}
+      </div>
+      {children}
+    </section>
   );
 }
 
@@ -140,162 +142,153 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
         path={`/super-admin/desa/${desa.slug ?? slug}`}
       />
 
-      <PlatformCard title="Ringkasan desa">
-        <DefinitionList>
-          <DefinitionItem label="Domain utama">
-            {desa.domain ? (
-              <a
-                className="font-medium text-blue-700 hover:text-blue-800 hover:underline"
-                href={`https://${desa.domain}`}
-                rel="noreferrer"
-                target="_blank"
-              >
-                {desa.domain}
-              </a>
-            ) : (
-              "—"
-            )}
-          </DefinitionItem>
-          <DefinitionItem label="Tema aktif">{desa.temaNama ?? "—"}</DefinitionItem>
-          <DefinitionItem label="Status">
-            <StatusBadge tone={desa.active ? "success" : "warning"}>
-              {desa.active ? "Aktif" : "Nonaktif"}
-            </StatusBadge>
-            {data.statusRetensi === "aktif" ? null : ` · ${LABEL_RETENSI[data.statusRetensi]}`}
-          </DefinitionItem>
-          <DefinitionItem label="Kuota media">
-            {desa.kuotaMediaMb === null ? "Tanpa batas" : `${formatNumber(desa.kuotaMediaMb)} MB`}
-          </DefinitionItem>
-          <DefinitionItem label="Paket">
-            {paket ? `${paket.nama ?? paket.slug} (v${paket.versi ?? "?"})` : "—"}
-          </DefinitionItem>
-        </DefinitionList>
-
-        <div className="flex flex-wrap justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
-          <DialogFormTenant
-            aksi={ubahProfilDesaAction}
-            deskripsi="Nama, kecamatan, dan kabupaten desa. Slug, kode desa, dan domain tidak diubah di sini."
-            judul="Ubah profil desa"
-            labelPemicu="Ubah profil"
-            labelSubmit="Simpan profil"
-            stateAwal={createIdleActionState<{ name: string }>()}
-          >
-            <input type="hidden" name="villageId" value={villageId} />
-            <FormField defaultValue={desa.name ?? ""} label="Nama desa" name="name" required />
-            <FormField defaultValue={desa.district ?? ""} label="Kecamatan" name="district" />
-            <FormField defaultValue={desa.regency ?? ""} label="Kabupaten" name="regency" />
-          </DialogFormTenant>
-
-          {temaTersedia.length > 0 ? (
-            <DialogFormTenant
-              aksi={gantiTemaDesaAction}
-              deskripsi={
-                temaAktif
-                  ? `Tema aktif saat ini: ${temaAktif.nama}. Situs publik desa langsung memakai tema ini.`
-                  : "Desa ini belum memakai tema. Pilih satu tema dari folder tema aplikasi."
-              }
-              judul="Ganti tema desa"
-              labelPemicu="Ganti tema"
-              labelSubmit="Terapkan tema"
-              stateAwal={createIdleActionState<{ villageId: number; slug: string }>()}
+      <dl className="grid gap-x-10 sm:grid-cols-2">
+        <Info label="Domain">
+          {desa.domain ? (
+            <a
+              className="text-blue-700 hover:text-blue-800 hover:underline"
+              href={`https://${desa.domain}`}
+              rel="noreferrer"
+              target="_blank"
             >
-              <input type="hidden" name="villageId" value={villageId} />
-              <FormField
-                defaultValue={temaAktif?.slug ?? ""}
-                kind="select"
-                label="Tema"
-                name="slug"
-                options={[
-                  { value: "", label: "— Pilih tema —", disabled: true },
-                  ...temaTersedia.map((item) => ({ value: item.slug, label: item.nama })),
-                ]}
-                required
-              />
-            </DialogFormTenant>
+              {desa.domain}
+            </a>
           ) : (
-            <p className="self-center text-xs text-slate-500">
-              Belum ada tema di folder tema aplikasi.
-            </p>
+            "—"
           )}
+        </Info>
+        <Info label="Status">
+          <StatusBadge tone={desa.active ? "success" : "warning"}>
+            {desa.active ? "Aktif" : "Nonaktif"}
+          </StatusBadge>
+          {data.statusRetensi === "aktif" ? null : ` · ${LABEL_RETENSI[data.statusRetensi]}`}
+        </Info>
+        <Info label="Tema">{desa.temaNama ?? "—"}</Info>
+        <Info label="Paket">
+          {paket ? `${paket.nama ?? paket.slug} (v${paket.versi ?? "?"})` : "—"}
+        </Info>
+        <Info label="Kuota media">
+          {desa.kuotaMediaMb === null ? "Tanpa batas" : `${formatNumber(desa.kuotaMediaMb)} MB`}
+        </Info>
+        <Info label="Kode desa">{desa.code ?? "—"}</Info>
+        <Info label="Kecamatan">{desa.district ?? "—"}</Info>
+        <Info label="Kabupaten">{desa.regency ?? "—"}</Info>
+        <Info label="Pengguna / penduduk">
+          {formatNumber(desa.pengguna)} akun · {formatNumber(desa.penduduk)} jiwa
+        </Info>
+        <Info label="Jenis surat / terdaftar">
+          {formatNumber(desa.jenisSurat)} jenis · {formatTanggal(desa.createdAt)}
+        </Info>
+      </dl>
 
-          <DialogFormTenant
-            aksi={ubahStatusAction}
-            konfirmasi={
-              desa.active
-                ? "Nonaktifkan desa ini? Masa tenggang retensi 90 hari akan dimulai dan layanan publik desa dapat terdampak."
-                : undefined
-            }
-            deskripsi="Menonaktifkan desa memulai masa tenggang retensi 90 hari; mengaktifkan kembali meresetnya."
-            judul="Ubah status desa"
-            labelPemicu="Ubah status"
-            labelSubmit="Simpan status"
-            stateAwal={createIdleActionState<{ active: boolean }>()}
-          >
-            <input type="hidden" name="villageId" value={villageId} />
-            <FormField
-              defaultValue={String(desa.active)}
-              kind="select"
-              label="Status desa"
-              name="active"
-              options={[
-                { value: "true", label: "Aktif" },
-                { value: "false", label: "Nonaktif" },
-              ]}
-            />
-          </DialogFormTenant>
-
-          <DialogFormTenant
-            aksi={ubahKuotaAction}
-            deskripsi="Kuota membatasi total berkas media yang dapat diunggah desa."
-            judul="Ubah kuota media"
-            labelPemicu="Ubah kuota"
-            labelSubmit="Simpan kuota"
-            stateAwal={createIdleActionState<{ kuotaMediaMb: number | null }>()}
-          >
-            <input type="hidden" name="villageId" value={villageId} />
-            <FormField
-              defaultValue={desa.kuotaMediaMb ?? ""}
-              label="Kuota media (MB)"
-              min={1}
-              name="kuotaMediaMb"
-              placeholder="Kosongkan untuk tanpa batas"
-              type="number"
-            />
-          </DialogFormTenant>
-        </div>
-      </PlatformCard>
-
-      <Bagian judul="Data desa">
-        <DefinitionList>
-          <DefinitionItem label="Nama desa">{desa.name ?? "—"}</DefinitionItem>
-          <DefinitionItem label="Slug">{desa.slug ?? "—"}</DefinitionItem>
-          <DefinitionItem label="Kode desa">{desa.code ?? "—"}</DefinitionItem>
-          <DefinitionItem label="Kecamatan">{desa.district ?? "—"}</DefinitionItem>
-          <DefinitionItem label="Kabupaten">{desa.regency ?? "—"}</DefinitionItem>
-          <DefinitionItem label="Pengguna">{formatNumber(desa.pengguna)} akun</DefinitionItem>
-          <DefinitionItem label="Penduduk">{formatNumber(desa.penduduk)} jiwa</DefinitionItem>
-          <DefinitionItem label="Jenis surat">{formatNumber(desa.jenisSurat)} jenis</DefinitionItem>
-          <DefinitionItem label="Terdaftar">{formatTanggal(desa.createdAt)}</DefinitionItem>
-        </DefinitionList>
-      </Bagian>
-
-      <Bagian judul="Akses administrator">
-        <ResetAksesAdmin aksi={resetAdminAction} villageId={villageId} />
-        <form action={masukSebagaiAdminFormAction} className="mt-4">
+      <div className="mt-4 flex flex-wrap gap-2">
+        <DialogFormTenant
+          aksi={ubahProfilDesaAction}
+          deskripsi="Nama, kecamatan, dan kabupaten desa. Slug, kode desa, dan domain tidak diubah di sini."
+          judul="Ubah profil desa"
+          labelPemicu="Ubah profil"
+          labelSubmit="Simpan profil"
+          stateAwal={createIdleActionState<{ name: string }>()}
+        >
           <input type="hidden" name="villageId" value={villageId} />
-          <ConfirmSubmit
-            message="Masuk sebagai administrator desa ini? Sesi super admin akan beralih ke admin desa sampai keluar dari impersonasi."
-            variant="secondary"
-          >
-            Masuk sebagai admin desa
-          </ConfirmSubmit>
-          <span className="mt-2 block text-xs text-slate-500">
-            Dipakai untuk membantu desa dari dalam akun administratornya.
-          </span>
-        </form>
-      </Bagian>
+          <FormField defaultValue={desa.name ?? ""} label="Nama desa" name="name" required />
+          <FormField defaultValue={desa.district ?? ""} label="Kecamatan" name="district" />
+          <FormField defaultValue={desa.regency ?? ""} label="Kabupaten" name="regency" />
+        </DialogFormTenant>
 
-      <Bagian catatan={`${pengguna.length} akun`} judul="Pengguna desa">
+        {temaTersedia.length > 0 ? (
+          <DialogFormTenant
+            aksi={gantiTemaDesaAction}
+            deskripsi={
+              temaAktif
+                ? `Tema aktif saat ini: ${temaAktif.nama}. Situs publik desa langsung memakai tema ini.`
+                : "Desa ini belum memakai tema. Pilih satu tema dari folder tema aplikasi."
+            }
+            judul="Ganti tema desa"
+            labelPemicu="Ganti tema"
+            labelSubmit="Terapkan tema"
+            stateAwal={createIdleActionState<{ villageId: number; slug: string }>()}
+          >
+            <input type="hidden" name="villageId" value={villageId} />
+            <FormField
+              defaultValue={temaAktif?.slug ?? ""}
+              kind="select"
+              label="Tema"
+              name="slug"
+              options={[
+                { value: "", label: "— Pilih tema —", disabled: true },
+                ...temaTersedia.map((item) => ({ value: item.slug, label: item.nama })),
+              ]}
+              required
+            />
+          </DialogFormTenant>
+        ) : (
+          <p className="self-center text-xs text-slate-500">
+            Belum ada tema di folder tema aplikasi.
+          </p>
+        )}
+
+        <DialogFormTenant
+          aksi={ubahStatusAction}
+          konfirmasi={
+            desa.active
+              ? "Nonaktifkan desa ini? Masa tenggang retensi 90 hari akan dimulai dan layanan publik desa dapat terdampak."
+              : undefined
+          }
+          deskripsi="Menonaktifkan desa memulai masa tenggang retensi 90 hari; mengaktifkan kembali meresetnya."
+          judul="Ubah status desa"
+          labelPemicu="Ubah status"
+          labelSubmit="Simpan status"
+          stateAwal={createIdleActionState<{ active: boolean }>()}
+        >
+          <input type="hidden" name="villageId" value={villageId} />
+          <FormField
+            defaultValue={String(desa.active)}
+            kind="select"
+            label="Status desa"
+            name="active"
+            options={[
+              { value: "true", label: "Aktif" },
+              { value: "false", label: "Nonaktif" },
+            ]}
+          />
+        </DialogFormTenant>
+
+        <DialogFormTenant
+          aksi={ubahKuotaAction}
+          deskripsi="Kuota membatasi total berkas media yang dapat diunggah desa."
+          judul="Ubah kuota media"
+          labelPemicu="Ubah kuota"
+          labelSubmit="Simpan kuota"
+          stateAwal={createIdleActionState<{ kuotaMediaMb: number | null }>()}
+        >
+          <input type="hidden" name="villageId" value={villageId} />
+          <FormField
+            defaultValue={desa.kuotaMediaMb ?? ""}
+            label="Kuota media (MB)"
+            min={1}
+            name="kuotaMediaMb"
+            placeholder="Kosongkan untuk tanpa batas"
+            type="number"
+          />
+        </DialogFormTenant>
+
+        <a
+          className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          href="#akses"
+        >
+          Akses administrator
+        </a>
+      </div>
+
+      <Bagian
+        aksi={
+          <ButtonLink href="/super-admin/pengguna" variant="secondary">
+            Kelola pengguna
+          </ButtonLink>
+        }
+        judul={`Pengguna desa (${formatNumber(pengguna.length)})`}
+      >
         {pengguna.length === 0 ? (
           <p className="text-xs text-slate-500">Desa ini belum punya pengguna.</p>
         ) : (
@@ -330,14 +323,16 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             </Table>
           </TableScroll>
         )}
-        <div className="mt-4">
-          <ButtonLink href="/super-admin/pengguna" variant="secondary">
-            Kelola pengguna
-          </ButtonLink>
-        </div>
       </Bagian>
 
-      <Bagian catatan={`${domain.length} domain`} judul="Domain">
+      <Bagian
+        aksi={
+          <ButtonLink href="/super-admin/domain" variant="secondary">
+            Kelola domain
+          </ButtonLink>
+        }
+        judul={`Domain (${formatNumber(domain.length)})`}
+      >
         {domain.length === 0 ? (
           <p className="text-xs text-slate-500">Desa ini belum punya domain alias.</p>
         ) : (
@@ -377,101 +372,92 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             </Table>
           </TableScroll>
         )}
-        <div className="mt-4">
-          <ButtonLink href="/super-admin/domain" variant="secondary">
-            Kelola domain
-          </ButtonLink>
-        </div>
       </Bagian>
 
+      <section className="mt-8 border-t border-slate-200 pt-6" id="akses">
+        <h2 className="mb-3 text-base font-semibold text-slate-900">Akses administrator</h2>
+        <ResetAksesAdmin aksi={resetAdminAction} villageId={villageId} />
+        <form action={masukSebagaiAdminFormAction} className="mt-4">
+          <input type="hidden" name="villageId" value={villageId} />
+          <ConfirmSubmit
+            message="Masuk sebagai administrator desa ini? Sesi super admin akan beralih ke admin desa sampai keluar dari impersonasi."
+            variant="secondary"
+          >
+            Masuk sebagai admin desa
+          </ConfirmSubmit>
+          <span className="mt-2 block text-xs text-slate-500">
+            Dipakai untuk membantu desa dari dalam akun administratornya.
+          </span>
+        </form>
+      </section>
+
       <Bagian judul="Retensi & data">
-        <DefinitionList>
-          <DefinitionItem label="Status retensi">{LABEL_RETENSI[lifecycle.status]}</DefinitionItem>
-          <DefinitionItem label="Nonaktif sejak">
-            {formatTanggal(lifecycle.nonaktifSejak)}
-          </DefinitionItem>
-          <DefinitionItem label="Purge dalam">
+        <dl className="grid gap-x-10 sm:grid-cols-2">
+          <Info label="Status retensi">{LABEL_RETENSI[lifecycle.status]}</Info>
+          <Info label="Nonaktif sejak">{formatTanggal(lifecycle.nonaktifSejak)}</Info>
+          <Info label="Purge dalam">
             {lifecycle.hariMenujuPurge === null
               ? "—"
               : `${formatNumber(lifecycle.hariMenujuPurge)} hari`}
-          </DefinitionItem>
-          <DefinitionItem label="Ekspor berlaku">
-            {lifecycle.adaEksporBerlaku ? "Ya" : "Belum ada"}
-          </DefinitionItem>
-        </DefinitionList>
+          </Info>
+          <Info label="Ekspor berlaku">{lifecycle.adaEksporBerlaku ? "Ya" : "Belum ada"}</Info>
+        </dl>
 
-        <div className="mt-5 border-t border-slate-200 pt-5">
-          <h3 className="font-semibold text-slate-900">Ekspor data</h3>
-          <p className="mt-1 text-xs text-slate-500">
-            Ekspor wajib dibuat sebelum purge dan berlaku 30 hari. Berkas tidak memuat sandi atau
-            token.
-          </p>
-          <div className="mt-3">
+        <div className="mt-4 flex flex-wrap gap-2">
+          <DialogFormTenant
+            aksi={eksporDataAction}
+            deskripsi="Seluruh data desa diekspor ke berkas JSON."
+            judul="Ekspor data desa"
+            labelPemicu="Buat ekspor data"
+            labelSubmit="Buat ekspor"
+            nonaktif={lifecycle.status === "sudah-purge"}
+            stateAwal={createIdleActionState<HasilEkspor>()}
+            tutupSetelahSukses={false}
+          >
+            <input type="hidden" name="villageId" value={villageId} />
+          </DialogFormTenant>
+
+          {lifecycle.status === "sudah-purge" ? null : alasanPurge ? (
+            <p className="self-center text-xs text-slate-500">{alasanPurge}</p>
+          ) : (
             <DialogFormTenant
-              aksi={eksporDataAction}
-              deskripsi="Seluruh data desa diekspor ke berkas JSON."
-              judul="Ekspor data desa"
-              labelPemicu="Buat ekspor data"
-              labelSubmit="Buat ekspor"
-              nonaktif={lifecycle.status === "sudah-purge"}
-              stateAwal={createIdleActionState<HasilEkspor>()}
+              aksi={purgeAction}
+              deskripsi="Data desa, pengguna, penduduk, dan media akan dihapus permanen. Tindakan ini tidak dapat dibatalkan."
+              judul="Purge data desa"
+              kelasPemicu="inline-flex min-h-9 items-center justify-center rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+              kelasSubmit="inline-flex min-h-10 items-center justify-center rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+              labelPemicu="Purge data desa"
+              labelPending="Mem-purge..."
+              labelSubmit="Purge permanen"
+              stateAwal={createIdleActionState<{
+                jumlahBarisDihapus: number;
+                tabelDiproses: number;
+                mediaDihapus: boolean;
+              }>()}
               tutupSetelahSukses={false}
             >
               <input type="hidden" name="villageId" value={villageId} />
+              <FormField
+                autoComplete="off"
+                label="Ketik slug desa"
+                helpText={desa.slug ?? "—"}
+                name="konfirmasi"
+                placeholder={desa.slug ?? ""}
+                required
+              />
             </DialogFormTenant>
-          </div>
-        </div>
-
-        <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4">
-          <h3 className="font-semibold text-red-700">Purge permanen</h3>
-          <p className="mt-1 text-xs text-slate-500">
-            Menghapus seluruh data desa dan media. Yang tersisa hanya tombstone desa/domain,
-            statistik agregat, catatan ekspor, dan audit log. Tindakan ini tidak dapat dibatalkan.
-          </p>
-          <div className="mt-3">
-            {lifecycle.status === "sudah-purge" ? (
-              <p
-                className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800"
-                role="status"
-              >
-                Data desa ini sudah di-purge
-                {lifecycle.purgedAt ? ` pada ${formatTanggal(lifecycle.purgedAt)}` : ""}.
-              </p>
-            ) : alasanPurge ? (
-              <p className="text-xs text-slate-500">{alasanPurge}</p>
-            ) : (
-              <DialogFormTenant
-                aksi={purgeAction}
-                deskripsi="Data desa, pengguna, penduduk, dan media akan dihapus permanen. Tindakan ini tidak dapat dibatalkan."
-                judul="Purge data desa"
-                kelasPemicu="inline-flex min-h-9 items-center justify-center rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
-                kelasSubmit="inline-flex min-h-10 items-center justify-center rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
-                labelPemicu="Purge data desa"
-                labelPending="Mem-purge..."
-                labelSubmit="Purge permanen"
-                stateAwal={createIdleActionState<{
-                  jumlahBarisDihapus: number;
-                  tabelDiproses: number;
-                  mediaDihapus: boolean;
-                }>()}
-                tutupSetelahSukses={false}
-              >
-                <input type="hidden" name="villageId" value={villageId} />
-                <FormField
-                  autoComplete="off"
-                  label="Ketik slug desa"
-                  helpText={desa.slug ?? "—"}
-                  name="konfirmasi"
-                  placeholder={desa.slug ?? ""}
-                  required
-                />
-              </DialogFormTenant>
-            )}
-          </div>
+          )}
         </div>
       </Bagian>
 
-      <Bagian judul="Aktivitas terakhir">
+      <Bagian
+        aksi={
+          <ButtonLink href="/super-admin/audit" variant="secondary">
+            Lihat semua
+          </ButtonLink>
+        }
+        judul="Aktivitas terakhir"
+      >
         {audit.rows.length === 0 ? (
           <p className="text-xs text-slate-500">Belum ada aktivitas tercatat untuk desa ini.</p>
         ) : (
@@ -496,11 +482,6 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             </Table>
           </TableScroll>
         )}
-        <div className="mt-4">
-          <ButtonLink href="/super-admin/audit" variant="secondary">
-            Lihat semua
-          </ButtonLink>
-        </div>
       </Bagian>
     </>
   );
