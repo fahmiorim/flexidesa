@@ -83,18 +83,39 @@ function PilihWilayah({ desa }: { desa: DesaKelolaRingkas }) {
         setProvinsi(daftarProvinsi);
 
         if (!awal) return;
+        const kodeProvinsi = cocokkanKode(daftarProvinsi, awal.provinsi);
+        if (!kodeProvinsi) return;
 
-        const daftarKabupaten = await muatWilayah("kabupaten", awal.provinsi, kontrol.signal);
+        const daftarKabupaten = await muatWilayah("kabupaten", kodeProvinsi, kontrol.signal);
         if (kontrol.signal.aborted) return;
         setKabupaten(daftarKabupaten);
 
-        const daftarKecamatan = await muatWilayah("kecamatan", awal.kabupaten, kontrol.signal);
+        const kodeKabupaten = cocokkanKode(daftarKabupaten, awal.kabupaten, desa.regency);
+        if (!kodeKabupaten) {
+          setKode({ provinsi: kodeProvinsi, kabupaten: "", kecamatan: "", desa: "" });
+          return;
+        }
+
+        const daftarKecamatan = await muatWilayah("kecamatan", kodeKabupaten, kontrol.signal);
         if (kontrol.signal.aborted) return;
         setKecamatan(daftarKecamatan);
 
-        const daftarDesa = await muatWilayah("desa", awal.kecamatan, kontrol.signal);
+        const kodeKecamatan = cocokkanKode(daftarKecamatan, awal.kecamatan, desa.district);
+        if (!kodeKecamatan) {
+          setKode({ provinsi: kodeProvinsi, kabupaten: kodeKabupaten, kecamatan: "", desa: "" });
+          return;
+        }
+
+        const daftarDesa = await muatWilayah("desa", kodeKecamatan, kontrol.signal);
         if (kontrol.signal.aborted) return;
         setKelurahan(daftarDesa);
+
+        setKode({
+          provinsi: kodeProvinsi,
+          kabupaten: kodeKabupaten,
+          kecamatan: kodeKecamatan,
+          desa: cocokkanKode(daftarDesa, awal.desa, desa.name),
+        });
       } catch {
         if (!kontrol.signal.aborted) setGalat(true);
       } finally {
@@ -104,7 +125,7 @@ function PilihWilayah({ desa }: { desa: DesaKelolaRingkas }) {
 
     void muatSemua();
     return () => kontrol.abort();
-  }, [awal]);
+  }, [awal, desa.name, desa.district, desa.regency]);
 
   async function isi(tingkat: Tingkat, induk: string, terapkan: (daftar: Wilayah[]) => void) {
     pembatal.current?.abort();
@@ -229,6 +250,32 @@ function PilihWilayah({ desa }: { desa: DesaKelolaRingkas }) {
       )}
     </>
   );
+}
+
+/** Bentuk nama untuk pencocokan longgar: huruf kecil tanpa spasi/tanda baca. */
+function normalNama(nama: string) {
+  return nama.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+/**
+ * Pilih kode wilayah yang cocok.
+ *
+ * Kode diutamakan; bila tidak ada di daftar, nama dipakai sebagai cadangan
+ * karena kode desa di database bisa berbeda versi dengan dataset wilayah.
+ */
+function cocokkanKode(daftar: Wilayah[], kode: string, nama?: string | null) {
+  const target = nama ? normalNama(nama) : "";
+  if (target.length >= 3) {
+    const persis = daftar.find((item) => normalNama(item.nama) === target);
+    if (persis) return persis.kode;
+  }
+  if (kode && daftar.some((item) => item.kode === kode)) return kode;
+  if (target.length < 3) return "";
+  const mirip = daftar.find((item) => {
+    const kandidat = normalNama(item.nama);
+    return kandidat.length >= 3 && (kandidat.includes(target) || target.includes(kandidat));
+  });
+  return mirip?.kode ?? "";
 }
 
 /**
