@@ -5,11 +5,13 @@ import { ServiceStatus } from "../../beranda-edisi";
 import type { ThemeHeroProps } from "../../types";
 
 /**
- * Hero beranda `bening@1.0.0` — minimalis dan ringan.
+ * Hero beranda `bening@1.0.0` — "mata air": minimalis dan ringan.
  *
- * Kanvas putih dengan pola titik tipis dari CSS (tanpa gambar), label situs
- * resmi, judul besar, dua tombol, dan satu baris kepala desa dengan foto
- * bundar kecil. Foto hero desa sengaja tidak dipakai agar halaman pertama
+ * Identitas Bening adalah air jernih: riak melingkar dari SVG garis (tanpa
+ * gambar raster) di sisi kanan dengan kartu status layanan berlapis kaca di
+ * pusat riak, gelombang tipis di bawah nama desa, dan tepi bawah hero yang
+ * bergelombang. Huruf Outfit yang ringan menjaga kesan bening. Satu baris
+ * kepala desa dengan foto bundar kecil. Foto hero desa sengaja tidak dipakai agar halaman pertama
  * tetap cepat di koneksi lambat dan rapi untuk desa yang belum punya foto
  * bagus. CTA utama adaptif: pengajuan surat online hanya bila desa melayani
  * surat mandiri.
@@ -33,14 +35,10 @@ export function HeroBening({
       data-hero="bening"
       data-native="bening"
       aria-label="Sambutan beranda"
-      className="relative isolate border-b border-[#e4e4e7] bg-(--public-background,#ffffff)"
+      className="bening-hero relative isolate overflow-hidden"
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgb(15_118_110/0.14)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,#000_20%,transparent_95%)]"
-      />
       <div className="mx-auto w-[min(1080px,calc(100%-40px))] pt-16 pb-14 max-[700px]:w-[calc(100%-32px)] max-[700px]:pt-12 max-[700px]:pb-12">
-        <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="min-w-0">
             <p className="m-0 inline-flex items-center gap-2 rounded-full border border-[#e4e4e7] bg-(--public-surface,#ffffff) py-1 pr-3 pl-1.5 text-[13px] font-medium text-[#52525b]">
               <span
@@ -49,10 +47,12 @@ export function HeroBening({
               />
               Situs resmi {villageName ? `Desa ${villageName}` : "pemerintah desa"}
             </p>
-            <h1 className="mt-6 mb-0 max-w-[820px] font-['Inter',system-ui,'Segoe_UI',Arial,sans-serif] text-[clamp(36px,5.6vw,64px)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-(--public-text,#18181b)">
+            <h1 className="bening-judul mt-6 mb-0 max-w-[820px] text-[clamp(38px,5.8vw,68px)] leading-[1.02] font-medium tracking-[-0.035em] text-balance text-(--public-text,#18181b)">
               {judulHero}
               {villageName ? (
-                <span className="block text-(--public-primary,#0f766e)">{villageName}</span>
+                <span className="bening-riak-teks block text-(--public-primary,#0f766e)">
+                  {villageName}
+                </span>
               ) : null}
             </h1>
             <p className="mt-6 mb-0 max-w-[620px] text-[18px] leading-relaxed text-[#52525b] max-[620px]:text-[16px]">
@@ -73,10 +73,35 @@ export function HeroBening({
               </Link>
             </div>
           </div>
-          <ServiceStatus
-            layananSurat={layananSurat}
-            className="bening-status max-lg:max-w-[420px]"
-          />
+          <div data-hero-kolam="bening" className="bening-kolam">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 400 400"
+              className="bening-kolam-riak"
+              fill="none"
+              stroke="currentColor"
+            >
+              {[40, 72, 104, 136, 168, 196].map((r, i) => (
+                <ellipse
+                  key={r}
+                  cx="200"
+                  cy="200"
+                  rx={r}
+                  ry={r * 0.92}
+                  strokeWidth={i === 0 ? 2 : 1.25}
+                  opacity={1 - i * 0.14}
+                />
+              ))}
+              <path
+                d="M200 120c14 20 22 34 22 46a22 22 0 01-44 0c0-12 8-26 22-46z"
+                strokeWidth="2"
+              />
+            </svg>
+            <ServiceStatus
+              layananSurat={layananSurat}
+              className="bening-status relative max-lg:max-w-[420px]"
+            />
+          </div>
         </div>
         <ul className="mt-10 mb-0 grid list-none grid-cols-3 gap-3 p-0 max-[700px]:grid-cols-1">
           {[
@@ -92,9 +117,9 @@ export function HeroBening({
             <li key={p.n}>
               <Link
                 href={p.href}
-                className="group flex h-full items-center gap-4 rounded-[14px] border border-[#e4e4e7] bg-(--public-surface,#ffffff) p-4 text-(--public-text,#18181b) no-underline transition-colors hover:border-[#0f766e]"
+                className="group flex h-full items-center gap-4 rounded-[14px] border border-[#ccebe6] bg-white/80 p-4 backdrop-blur-sm text-(--public-text,#18181b) no-underline transition-colors hover:border-[#0f766e]"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-[#f0fdfa] text-[13px] font-semibold text-[#0f766e]">
+                <span className="bening-tetes grid size-10 shrink-0 place-items-center text-[13px] font-semibold text-[#0f766e]">
                   {p.n}
                 </span>
                 <span className="min-w-0 leading-tight">
@@ -111,7 +136,7 @@ export function HeroBening({
             </li>
           ))}
         </ul>
-        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[#e4e4e7] pt-6 max-[700px]:mt-10">
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[#ccebe6] pt-6 max-[700px]:mt-10">
           <figure className="m-0 flex min-w-0 items-center gap-3">
             <span className="relative block size-11 shrink-0 overflow-hidden rounded-full bg-[#f0fdfa]">
               <Image
@@ -151,6 +176,14 @@ export function HeroBening({
           ) : null}
         </div>
       </div>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 48"
+        preserveAspectRatio="none"
+        className="bening-tepi block h-8 w-full max-[700px]:h-5"
+      >
+        <path d="M0 24c120-18 240-18 360 0s240 18 360 0 240-18 360 0 240 18 360 0v24H0z" />
+      </svg>
     </section>
   );
 }

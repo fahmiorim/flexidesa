@@ -27,11 +27,20 @@ describe("HeroTerang", { timeout: 15_000 }, () => {
     expect(html).toContain("Ajukan Surat Online");
   });
 
-  it("menaruh kartu kepala desa di bawah foto, bukan di atasnya", () => {
-    const html = renderToStaticMarkup(<HeroTerang {...hero} />);
+  it("menampilkan papan loket bernomor tanpa teks di atas foto", () => {
+    const html = renderToStaticMarkup(
+      <HeroTerang
+        {...hero}
+        layananSurat={{ online: true, jenisSurat: [], jamLayanan: "08.00–15.00" }}
+      />,
+    );
     const media = html.slice(html.indexOf('data-hero-media="terang"'));
     expect(media).not.toMatch(/absolute -bottom/);
-    expect(html).toContain("max-[700px]:aspect-[16/9]");
+    expect(html.match(/class="terang-loket"/g)).toHaveLength(3);
+    expect(html).toContain('href="/pengaduan"');
+    expect(html).toContain('href="/transparansi/apbdes"');
+    expect(html).toContain("08.00–15.00");
+    expect(html).toContain("terang-pita");
   });
 
   it("mengganti CTA bila surat tidak dilayani online", () => {

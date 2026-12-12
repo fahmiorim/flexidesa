@@ -28,6 +28,14 @@ describe("HeroBening", { timeout: 15_000 }, () => {
     expect(html).toContain("Ajukan Surat Online");
   });
 
+  it("memakai motif riak SVG dan tepi gelombang, bukan gambar raster", () => {
+    const html = renderToStaticMarkup(<HeroBening {...hero} />);
+    expect(html).toContain('data-hero-kolam="bening"');
+    expect(html.match(/<ellipse/g)?.length).toBeGreaterThanOrEqual(5);
+    expect(html).toContain("bening-tepi");
+    expect(html).not.toMatch(/\.(webp|jpe?g|png)"/);
+  });
+
   it("mengganti CTA bila surat tidak dilayani online", () => {
     const html = renderToStaticMarkup(
       <HeroBening {...hero} layananSurat={{ online: false, jenisSurat: [], jamLayanan: null }} />,
