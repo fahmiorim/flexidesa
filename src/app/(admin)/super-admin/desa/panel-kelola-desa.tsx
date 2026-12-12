@@ -6,6 +6,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -53,11 +54,14 @@ async function muatWilayah(
  * desa/kelurahan mengisi ketiga nilai itu sekaligus.
  */
 function PilihWilayah({ desa }: { desa: DesaKelolaRingkas }) {
+  const awal = useMemo(() => kodeWilayahAwal(desa.code), [desa.code]);
   const [provinsi, setProvinsi] = useState<Wilayah[]>([]);
   const [kabupaten, setKabupaten] = useState<Wilayah[]>([]);
   const [kecamatan, setKecamatan] = useState<Wilayah[]>([]);
   const [kelurahan, setKelurahan] = useState<Wilayah[]>([]);
-  const [kode, setKode] = useState({ provinsi: "", kabupaten: "", kecamatan: "", desa: "" });
+  const [kode, setKode] = useState(
+    awal ?? { provinsi: "", kabupaten: "", kecamatan: "", desa: "" },
+  );
   const [nilai, setNilai] = useState({
     name: desa.name ?? "",
     district: desa.district ?? "",
@@ -67,19 +71,40 @@ function PilihWilayah({ desa }: { desa: DesaKelolaRingkas }) {
   const [galat, setGalat] = useState(false);
   const pembatal = useRef<AbortController | null>(null);
 
+  // Muat provinsi, lalu turun ke tingkat yang sudah tersimpan di desa.
   useEffect(() => {
     const kontrol = new AbortController();
     pembatal.current = kontrol;
-    muatWilayah("provinsi", undefined, kontrol.signal)
-      .then(setProvinsi)
-      .catch(() => {
+
+    async function muatSemua() {
+      try {
+        const daftarProvinsi = await muatWilayah("provinsi", undefined, kontrol.signal);
+        if (kontrol.signal.aborted) return;
+        setProvinsi(daftarProvinsi);
+
+        if (!awal) return;
+
+        const daftarKabupaten = await muatWilayah("kabupaten", awal.provinsi, kontrol.signal);
+        if (kontrol.signal.aborted) return;
+        setKabupaten(daftarKabupaten);
+
+        const daftarKecamatan = await muatWilayah("kecamatan", awal.kabupaten, kontrol.signal);
+        if (kontrol.signal.aborted) return;
+        setKecamatan(daftarKecamatan);
+
+        const daftarDesa = await muatWilayah("desa", awal.kecamatan, kontrol.signal);
+        if (kontrol.signal.aborted) return;
+        setKelurahan(daftarDesa);
+      } catch {
         if (!kontrol.signal.aborted) setGalat(true);
-      })
-      .finally(() => {
+      } finally {
         if (!kontrol.signal.aborted) setMemuat(null);
-      });
+      }
+    }
+
+    void muatSemua();
     return () => kontrol.abort();
-  }, []);
+  }, [awal]);
 
   async function isi(tingkat: Tingkat, induk: string, terapkan: (daftar: Wilayah[]) => void) {
     pembatal.current?.abort();
@@ -206,10 +231,23 @@ function PilihWilayah({ desa }: { desa: DesaKelolaRingkas }) {
   );
 }
 
+/**
+ * Pecah kode Kemendagri 10 digit menjadi kode tiap tingkat wilayah.
+ * Contoh: 1101012001 → 11, 11.01, 11.01.01, 11.01.01.2001.
+ */
+function kodeWilayahAwal(code: string | null) {
+  if (!code || !/^\d{10}$/.test(code)) return null;
+  const provinsi = code.slice(0, 2);
+  const kabupaten = `${provinsi}.${code.slice(2, 4)}`;
+  const kecamatan = `${kabupaten}.${code.slice(4, 6)}`;
+  return { provinsi, kabupaten, kecamatan, desa: `${kecamatan}.${code.slice(6)}` };
+}
+
 export interface DesaKelolaRingkas {
   id: number;
   name: string | null;
   slug: string | null;
+  code: string | null;
   domain: string | null;
   district: string | null;
   regency: string | null;
