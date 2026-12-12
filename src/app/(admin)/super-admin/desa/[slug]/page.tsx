@@ -6,7 +6,6 @@ import { CardGrid } from "@/components/ui/card";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { DefinitionItem, DefinitionList } from "@/components/ui/definition-list";
 import { FormField } from "@/components/ui/form-field";
-import { StatCard, StatGrid } from "@/components/ui/stat-card";
 import { StatusBadge } from "@/components/ui/status-badge";
 import {
   statusLifecycleDesa,
@@ -115,59 +114,14 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
         path={`/super-admin/desa/${desa.slug ?? slug}`}
       />
 
-      <StatGrid ariaLabel="Ringkasan data desa" className="mb-5" columns={3}>
-        <StatCard
-          icon="♙"
-          label="Pengguna"
-          note="akun terdaftar"
-          tone="biru"
-          value={formatNumber(desa.pengguna)}
-        />
-        <StatCard
-          icon="▦"
-          label="Penduduk"
-          note="jiwa terdata"
-          tone="hijau"
-          value={formatNumber(desa.penduduk)}
-        />
-        <StatCard
-          icon="✉"
-          label="Jenis surat"
-          note="jenis layanan surat"
-          tone="ungu"
-          value={formatNumber(desa.jenisSurat)}
-        />
-      </StatGrid>
-
       <CardGrid columns={2}>
-        <PlatformCard title="Profil desa">
+        <PlatformCard title="Ringkasan desa">
           <DefinitionList>
             <DefinitionItem label="Nama desa">{desa.name ?? "—"}</DefinitionItem>
             <DefinitionItem label="Slug">{desa.slug ?? "—"}</DefinitionItem>
             <DefinitionItem label="Kode desa">{desa.code ?? "—"}</DefinitionItem>
             <DefinitionItem label="Kecamatan">{desa.district ?? "—"}</DefinitionItem>
             <DefinitionItem label="Kabupaten">{desa.regency ?? "—"}</DefinitionItem>
-            <DefinitionItem label="Terdaftar">{formatTanggal(desa.createdAt)}</DefinitionItem>
-          </DefinitionList>
-          <div className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
-            <DialogFormTenant
-              aksi={ubahProfilDesaAction}
-              deskripsi="Nama, kecamatan, dan kabupaten desa. Slug, kode desa, dan domain tidak diubah di sini."
-              judul="Ubah profil desa"
-              labelPemicu="Ubah profil"
-              labelSubmit="Simpan profil"
-              stateAwal={createIdleActionState<{ name: string }>()}
-            >
-              <input type="hidden" name="villageId" value={villageId} />
-              <FormField defaultValue={desa.name ?? ""} label="Nama desa" name="name" required />
-              <FormField defaultValue={desa.district ?? ""} label="Kecamatan" name="district" />
-              <FormField defaultValue={desa.regency ?? ""} label="Kabupaten" name="regency" />
-            </DialogFormTenant>
-          </div>
-        </PlatformCard>
-
-        <PlatformCard title="Layanan">
-          <DefinitionList>
             <DefinitionItem label="Domain utama">
               {desa.domain ? (
                 <a
@@ -189,11 +143,35 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             <DefinitionItem label="Status">
               <StatusBadge tone={desa.active ? "success" : "warning"}>
                 {desa.active ? "Aktif" : "Nonaktif"}
-              </StatusBadge>{" "}
-              {LABEL_RETENSI[data.statusRetensi]}
+              </StatusBadge>
+              {data.statusRetensi === "aktif" ? null : ` · ${LABEL_RETENSI[data.statusRetensi]}`}
             </DefinitionItem>
+            <DefinitionItem label="Kuota media">
+              {desa.kuotaMediaMb === null ? "Tanpa batas" : `${formatNumber(desa.kuotaMediaMb)} MB`}
+            </DefinitionItem>
+            <DefinitionItem label="Pengguna">{formatNumber(desa.pengguna)} akun</DefinitionItem>
+            <DefinitionItem label="Penduduk">{formatNumber(desa.penduduk)} jiwa</DefinitionItem>
+            <DefinitionItem label="Jenis surat">
+              {formatNumber(desa.jenisSurat)} jenis
+            </DefinitionItem>
+            <DefinitionItem label="Terdaftar">{formatTanggal(desa.createdAt)}</DefinitionItem>
           </DefinitionList>
-          <div className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
+
+          <div className="flex flex-wrap justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
+            <DialogFormTenant
+              aksi={ubahProfilDesaAction}
+              deskripsi="Nama, kecamatan, dan kabupaten desa. Slug, kode desa, dan domain tidak diubah di sini."
+              judul="Ubah profil desa"
+              labelPemicu="Ubah profil"
+              labelSubmit="Simpan profil"
+              stateAwal={createIdleActionState<{ name: string }>()}
+            >
+              <input type="hidden" name="villageId" value={villageId} />
+              <FormField defaultValue={desa.name ?? ""} label="Nama desa" name="name" required />
+              <FormField defaultValue={desa.district ?? ""} label="Kecamatan" name="district" />
+              <FormField defaultValue={desa.regency ?? ""} label="Kabupaten" name="regency" />
+            </DialogFormTenant>
+
             {temaTersedia.length > 0 ? (
               <DialogFormTenant
                 aksi={gantiTemaDesaAction}
@@ -221,23 +199,11 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
                 />
               </DialogFormTenant>
             ) : (
-              <p className="text-xs text-slate-500">Belum ada tema di folder tema aplikasi.</p>
+              <p className="self-center text-xs text-slate-500">
+                Belum ada tema di folder tema aplikasi.
+              </p>
             )}
-          </div>
-        </PlatformCard>
-      </CardGrid>
 
-      <CardGrid columns={2}>
-        <PlatformCard title="Status & kuota">
-          <DefinitionList>
-            <DefinitionItem label="Status operasional">
-              {desa.active ? "Aktif" : "Nonaktif"}
-            </DefinitionItem>
-            <DefinitionItem label="Kuota media">
-              {desa.kuotaMediaMb === null ? "Tanpa batas" : `${formatNumber(desa.kuotaMediaMb)} MB`}
-            </DefinitionItem>
-          </DefinitionList>
-          <div className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
             <DialogFormTenant
               aksi={ubahStatusAction}
               konfirmasi={
@@ -263,6 +229,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
                 ]}
               />
             </DialogFormTenant>
+
             <DialogFormTenant
               aksi={ubahKuotaAction}
               deskripsi="Kuota membatasi total berkas media yang dapat diunggah desa."
