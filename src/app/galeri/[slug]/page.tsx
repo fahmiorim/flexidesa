@@ -46,7 +46,7 @@ export default async function DetailGaleriPage({ params }: Props) {
   const location = [desa.namaKecamatan, desa.namaKabupaten, desa.namaPropinsi]
     .filter(Boolean)
     .join(", ");
-  const definisiTema = tema ? resolveTema(tema.slug, tema.versi) : null;
+  const definisiTema = tema ? resolveTema(tema.slug) : null;
   const AlbumTema = definisiTema?.galeriAlbum ?? null;
   const dataAlbum: ThemeAlbumDetailData | null = AlbumTema
     ? {

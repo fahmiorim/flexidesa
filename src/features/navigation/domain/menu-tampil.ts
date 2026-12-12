@@ -24,8 +24,6 @@ export const RUTE_ADMIN_TERSEDIA: readonly string[] = [
   "/super-admin/desa/[slug]",
   "/super-admin/domain",
   "/super-admin/tema",
-  "/super-admin/tema/baru",
-  "/super-admin/tema/[id]",
   "/super-admin/pengguna",
   "/super-admin/audit",
   "/super-admin/sistem",

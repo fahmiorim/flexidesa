@@ -57,7 +57,7 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
   // Hanya paket yang terdaftar boleh memasok token ke shell Admin Desa.
   // Warna berasal dari token tema terpilih (tanpa override per desa);
   // tenant tanpa tema valid memakai fallback global.
-  const themeDefinition = activeTheme ? resolveTema(activeTheme.slug, activeTheme.versi) : null;
+  const themeDefinition = activeTheme ? resolveTema(activeTheme.slug) : null;
   const tenantBrand = themeDefinition ? (activeTheme?.primary ?? null) : null;
   const tenantThemeStyle: CSSProperties | undefined =
     !isPlatformAdmin && tenantBrand

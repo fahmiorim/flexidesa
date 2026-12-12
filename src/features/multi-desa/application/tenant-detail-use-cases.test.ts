@@ -38,7 +38,6 @@ const desaDasar = {
   kuotaMediaMb: null,
   tema: "tegar",
   temaNama: "Tegar",
-  temaVersi: "1.0.0",
   pengguna: 1,
   penduduk: 10,
   jenisSurat: 0,

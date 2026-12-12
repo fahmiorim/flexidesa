@@ -34,7 +34,7 @@ function template(overrides: Partial<TemplateTenant> = {}): TemplateTenant {
       },
     ],
     akses: [{ roleSlug: ROLE_ADMINISTRATOR, moduleSlug: "penduduk", access: "manage" }],
-    tema: { slug: "arunika", nama: "Arunika", versi: "1.0.0" },
+    tema: { slug: "arunika", nama: "Arunika" },
     menuPublik: [],
     ...overrides,
   };

@@ -20,7 +20,6 @@ export interface DesaKonsolRow {
   kuotaMediaMb: number | null;
   tema: string | null;
   temaNama: string | null;
-  temaVersi: string | null;
   pengguna: number;
   penduduk: number;
   jenisSurat: number;

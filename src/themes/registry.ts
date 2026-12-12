@@ -104,13 +104,8 @@ import manifestTerang from "./terang/1.0.0/manifest.json";
 import { halamanTerang } from "./terang/1.0.0/pages";
 import { ProfilTerang } from "./terang/1.0.0/profil";
 import { StatistikTerang } from "./terang/1.0.0/statistik";
-import {
-  SURFACE_WAJIB,
-  type SurfaceKey,
-  type ThemeDefinition,
-  type ThemeKatalogManifest,
-  type ThemeManifest,
-} from "./types";
+import { bacaTokenTema, type TokenTema } from "./tokens";
+import { SURFACE_WAJIB, type SurfaceKey, type ThemeDefinition, type ThemeManifest } from "./types";
 import { BerandaWarta } from "./warta/1.0.0/beranda";
 import { BeritaWarta } from "./warta/1.0.0/berita";
 import { FooterWarta } from "./warta/1.0.0/footer";
@@ -346,76 +341,61 @@ const KENANGA: ThemeDefinition = definisi(
   AlbumKenanga,
 );
 
-/** Pasangan `slug@version` → definisi paket. */
+/** Paket tema terdeteksi dari folder `src/themes/<slug>/`, dikunci per slug. */
 export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
-  "arunika@1.0.0": ARUNIKA,
-  "lumbung@1.0.0": LUMBUNG,
-  "balai@1.0.0": BALAI,
-  "bening@1.0.0": BENING,
-  "terang@1.0.0": TERANG,
-  "pesisir@1.0.0": PESISIR,
-  "wastra@1.0.0": WASTRA,
-  "warta@1.0.0": WARTA,
-  "senja@1.0.0": SENJA,
-  "gotong@1.0.0": GOTONG,
-  "cakrawala@1.0.0": CAKRAWALA,
-  "rimba@1.0.0": RIMBA,
-  "kenanga@1.0.0": KENANGA,
+  arunika: ARUNIKA,
+  lumbung: LUMBUNG,
+  balai: BALAI,
+  bening: BENING,
+  terang: TERANG,
+  pesisir: PESISIR,
+  wastra: WASTRA,
+  warta: WARTA,
+  senja: SENJA,
+  gotong: GOTONG,
+  cakrawala: CAKRAWALA,
+  rimba: RIMBA,
+  kenanga: KENANGA,
 };
 
-/**
- * Alias slug lama → paket berkode. Kosong saat ini, sehingga tidak ada slug
- * katalog yang jatuh ke tema lain.
- * Mekanisme tetap ada untuk slug legacy yang kelak perlu dipetakan.
- */
-export const ALIAS_SLUG_TEMA: Record<string, string> = {};
-
-export function resolveTema(
-  slug: string | null | undefined,
-  version: string | null | undefined,
-): ThemeDefinition | null {
-  if (!slug || !version) return null;
-  const key = `${slug}@${version}`;
-  return TEMA_REGISTRY[key] ?? TEMA_REGISTRY[ALIAS_SLUG_TEMA[key] ?? ""] ?? null;
+/** Paket tema yang terdaftar di build. Slug asing ditolak. */
+export function resolveTema(slug: string | null | undefined): ThemeDefinition | null {
+  if (!slug) return null;
+  return TEMA_REGISTRY[slug] ?? null;
 }
 
-/** Slug/versi yang benar-benar ada dalam build registry. */
-export function slugTerdaftar(): Set<string> {
-  return new Set(Object.keys(TEMA_REGISTRY).map((key) => key.split("@")[0]!));
+/** Nama tampilan tema; `null` bila slug tidak terdaftar. */
+export function namaTema(slug: string | null | undefined): string | null {
+  const paket = resolveTema(slug);
+  return paket ? paket.manifest.katalog?.nama || paket.manifest.slug : null;
 }
 
-export function versiTerdaftar(slug: string): string[] {
-  return Object.keys(TEMA_REGISTRY)
-    .map((key) => {
-      const [s, v] = key.split("@");
-      return s === slug ? v! : null;
-    })
-    .filter((v): v is string => Boolean(v));
+/** Token tampilan langsung dari manifest paket tema. */
+export function tokenTema(slug: string | null | undefined): TokenTema | null {
+  const paket = resolveTema(slug);
+  return paket ? bacaTokenTema(paket.manifest.katalog?.tokens) : null;
 }
 
-/** Daftar kunci registry untuk validasi/build/CI. */
-export function daftarKunciRegistry(): string[] {
-  return Object.keys(TEMA_REGISTRY);
-}
-
-/**
- * Paket yang bisa diterbitkan Super Admin (hanya paket berkode, bukan alias).
- * Dipakai form katalog agar slug/versi berasal dari registry, bukan isian bebas.
- */
-export interface PaketTersedia {
+/** Tema yang sudah ada di folder dan siap dipasang ke desa. */
+export interface TemaTersedia {
   slug: string;
-  version: string;
-  /** Isian katalog bawaan dari manifest; null bila paket tidak menyediakannya. */
-  katalog: ThemeKatalogManifest | null;
+  nama: string;
+  kategori: string;
+  deskripsi: string;
+  tags: string[];
   preview: string | null;
+  tokens: TokenTema;
 }
 
-export function daftarPaketTersedia(): PaketTersedia[] {
-  return Object.entries(TEMA_REGISTRY).map(([key, paket]) => ({
-    slug: paket.manifest.slug || key.split("@")[0]!,
-    version: paket.manifest.version || key.split("@")[1]!,
-    katalog: paket.manifest.katalog ?? null,
+export function daftarTemaTersedia(): TemaTersedia[] {
+  return Object.entries(TEMA_REGISTRY).map(([slug, paket]) => ({
+    slug,
+    nama: paket.manifest.katalog?.nama || slug,
+    kategori: paket.manifest.katalog?.kategori ?? "umum",
+    deskripsi: paket.manifest.katalog?.deskripsi ?? "",
+    tags: paket.manifest.katalog?.tags ?? [],
     preview: paket.manifest.preview ?? null,
+    tokens: bacaTokenTema(paket.manifest.katalog?.tokens),
   }));
 }
 
@@ -428,17 +408,11 @@ export function validasiRegistry(): string[] {
     seen.add(key);
     const manifest = d.manifest as unknown as Record<string, unknown>;
     const manifestSlug = typeof manifest.slug === "string" ? manifest.slug : "";
-    const manifestVersion = typeof manifest.version === "string" ? manifest.version : "";
-    const kompatibilitas =
-      typeof manifest.kompatibilitas === "string" ? manifest.kompatibilitas.trim() : "";
-    if (!manifestSlug || !manifestVersion || !kompatibilitas) {
+    if (!manifestSlug) {
       errors.push(`Manifest tidak lengkap pada ${key}`);
     }
-    const [slugRegistry, versiRegistry] = key.split("@");
-    if (manifestSlug !== slugRegistry || manifestVersion !== versiRegistry) {
-      errors.push(
-        `${key} tidak cocok dengan identitas manifest ${manifestSlug}@${manifestVersion}`,
-      );
+    if (manifestSlug !== key) {
+      errors.push(`${key} tidak cocok dengan slug manifest ${manifestSlug}`);
     }
     const preview = manifest.preview;
     if (

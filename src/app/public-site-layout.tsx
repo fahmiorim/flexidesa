@@ -368,7 +368,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
 
 export async function PublicSiteFooter({ desa, location, logoUrl }: Props) {
   const tema = await muatTemaPublik(desa.id);
-  const definisi = tema ? resolveTema(tema.slug, tema.versi) : null;
+  const definisi = tema ? resolveTema(tema.slug) : null;
   // Paket tema boleh menyediakan footer sendiri (seperti hero/beranda);
   // Arunika menyediakan footer paket; tema tanpa footer memakai footer bersama.
   if (tema && definisi?.footer) {

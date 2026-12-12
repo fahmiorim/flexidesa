@@ -478,7 +478,7 @@ export function TambahTenantWizard({
                           ? "domain-wizard-type is-selected"
                           : "domain-wizard-type"
                       }
-                      key={item.id}
+                      key={item.slug}
                     >
                       <input
                         checked={themeSlug === item.slug}
@@ -487,11 +487,9 @@ export function TambahTenantWizard({
                         type="radio"
                       />
                       <span className="domain-wizard-radio" aria-hidden="true" />
-                      <strong>{item.name}</strong>
-                      <p>
-                        {item.description} · v{item.version}
-                      </p>
-                      <TemplatePreview name={item.name} tokens={item.tokens} />
+                      <strong>{item.nama}</strong>
+                      <p>{item.deskripsi}</p>
+                      <TemplatePreview name={item.nama} tokens={item.tokens} />
                     </label>
                   ))}
                 </div>

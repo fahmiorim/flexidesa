@@ -46,7 +46,7 @@ export default async function LayananSuratPage() {
   const formulirSurat = (
     <LayananSuratOnline desa={desa.namaDesa ?? "desa"} faq={faq} jenisSurat={jenisSuratKlien} />
   );
-  const definisiTema = tema ? resolveTema(tema.slug, tema.versi) : null;
+  const definisiTema = tema ? resolveTema(tema.slug) : null;
   const SuratTema = definisiTema?.surat ?? null;
   const dataSurat: ThemeSuratData | null = SuratTema
     ? {

@@ -117,7 +117,7 @@ export function TenantConsole({
       const slug = item.tema?.trim();
       if (!slug) continue;
       const nama = item.temaNama?.trim() || slug;
-      label.set(slug, item.temaVersi ? `${nama} v${item.temaVersi}` : nama);
+      label.set(slug, nama);
     }
     return [...label.entries()].sort((a, b) => a[1].localeCompare(b[1], "id-ID"));
   }, [desa]);
@@ -335,10 +335,7 @@ function TrTenant({
           {desa.temaNama || desa.tema ? (
             <>
               <span>{desa.temaNama || desa.tema}</span>
-              <SecondaryText>
-                {desa.tema}
-                {desa.temaVersi ? ` · v${desa.temaVersi}` : ""}
-              </SecondaryText>
+              <SecondaryText>{desa.tema}</SecondaryText>
             </>
           ) : (
             <SecondaryText>Belum memilih</SecondaryText>

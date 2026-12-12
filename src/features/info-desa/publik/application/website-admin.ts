@@ -34,7 +34,6 @@ import {
 } from "@/features/info-desa/publik/infrastructure/halaman-admin-repository";
 import {
   ambilTemaAktif,
-  ambilTemaAktifDenganToken,
   barisKunjunganSejak,
   totalKunjungan,
   totalKunjunganSejak,
@@ -46,6 +45,8 @@ import {
 } from "@/features/info-desa/publik/infrastructure/tampilan-repository";
 import { hasPermission } from "@/features/pengaturan/rbac/application/authorization";
 import { requireAnyPermission, type CurrentUser } from "@/lib/dal";
+import { tokenTema } from "@/themes/registry";
+import { TOKEN_TEMA_BAWAAN } from "@/themes/tokens";
 
 /** Izin pengguna atas satu modul, dipakai halaman untuk menyembunyikan form/aksi. */
 interface IzinBagian {
@@ -143,7 +144,7 @@ export async function getWebsiteSettingsData() {
   const { villageId } = await tenantWebsite(MODUL_WEBSITE_PENGATURAN);
   const [identitas, selectedTheme] = await Promise.all([
     getIdentitasDesa(villageId),
-    ambilTemaAktifDenganToken(villageId),
+    ambilTemaAktif(villageId),
   ]);
   return { identitas, tema: selectedTheme ?? null };
 }
@@ -221,49 +222,29 @@ export async function muatMenuPublik(villageId: number): Promise<MenuPublikRingk
 /**
  * Token tema aktif tenant untuk rendering situs publik.
  *
- * Token berasal dari katalog tema (bukan dari pengaturan desa); hanya nilai
- * HEX/enum tervalidasi yang diteruskan ke CSS. Cache per-request agar
- * header/footer/renderer membaca sekali.
+ * Token berasal dari manifest paket tema, bukan dari database atau pengaturan
+ * desa. Cache per-request agar header/footer/renderer membaca sekali.
  */
 export const muatTemaPublik = cache(async function muatTemaPublik(villageId: number) {
-  const active = await ambilTemaAktifDenganToken(villageId);
+  const active = await ambilTemaAktif(villageId);
   if (!active) return null;
-  let token: Record<string, unknown> = {};
-  try {
-    // Tema tanpa token katalog tetap dirender dengan nilai bawaan.
-    const parsed: unknown = JSON.parse(active.tokens ?? "{}");
-    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-      token = parsed as Record<string, unknown>;
-    }
-  } catch {
-    token = {};
-  }
-  const layout: "klasik" | "modern" | "ringkas" =
-    token.layout === "modern" || token.layout === "ringkas" ? token.layout : "klasik";
-  const fontHeading: "serif" | "sans" = token.fontHeading === "serif" ? "serif" : "sans";
-  const color = (key: string, fallback: string) => {
-    const value = token[key];
-    return typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value) ? value : fallback;
-  };
-  const teks = (key: string) =>
-    typeof token[key] === "string" ? (token[key] as string).trim() : "";
+  const token = tokenTema(active.slug) ?? TOKEN_TEMA_BAWAAN;
   return {
     slug: active.slug,
-    versi: active.versi,
-    primary: color("primary", "#075cf0"),
-    secondary: color("secondary", "#0d2136"),
-    accent: color("accent", "#f59e0b"),
-    background: color("background", "#f1f6ff"),
-    surface: color("surface", "#ffffff"),
-    text: color("text", "#101b4b"),
-    judulHero: teks("judulHero"),
-    subHero: teks("subHero"),
-    taglineFooter: teks("taglineFooter"),
-    fontHeading,
+    primary: token.primary,
+    secondary: token.secondary,
+    accent: token.accent,
+    background: token.background,
+    surface: token.surface,
+    text: token.text,
+    judulHero: token.judulHero,
+    subHero: token.subHero,
+    taglineFooter: token.taglineFooter,
+    fontHeading: token.fontHeading,
     radius: token.radius === "kecil" ? "10px" : token.radius === "besar" ? "22px" : "15px",
-    style: token.style === "gelap" ? ("gelap" as const) : ("terang" as const),
+    style: token.style,
     // Varian susunan desain: menentukan komposisi header dan hero beranda.
-    layout,
+    layout: token.layout,
     templateName: active.nama,
   };
 });

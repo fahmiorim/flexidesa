@@ -5,14 +5,10 @@ import { villages } from "./village";
 /**
  * `theme` — tema situs publik per desa.
  *
- * Tema **dikompilasi saat build** di `src/themes/<slug>` (lihat
- * `src/themes/registry.ts`); tabel ini hanya menyimpan pilihan tema per desa.
- * Desa tidak dapat mengatur warna/opsi: tampilan sepenuhnya ditentukan paket
- * tema dan token katalog (`website_templates`).
- *
- * `slug` merujuk tema yang benar-benar ada di registry; slug asing ditolak saat
- * dibaca sehingga tidak ada kode/aset tak tepercaya yang dieksekusi (unggah ZIP
- * tema saat runtime memang tidak didukung).
+ * Tema adalah paket kode di `src/themes/<slug>/` yang sudah dikompilasi saat
+ * build. Tabel ini hanya menyimpan pilihan tema per desa; nama dan token
+ * tampilan dibaca dari registry paket, bukan dari database. Slug asing ditolak
+ * saat dibaca sehingga tidak ada kode tak tepercaya yang dieksekusi.
  */
 export const theme = mysqlTable(
   "theme",
@@ -26,10 +22,6 @@ export const theme = mysqlTable(
     slug: varchar("slug", { length: 50 }).notNull(),
     /** Nama tampilan tema (cache dari manifest agar mudah ditampilkan). */
     nama: varchar("nama", { length: 100 }).notNull(),
-    /** Versi tema saat baris terakhir disimpan (informasional). */
-    versi: varchar("versi", { length: 20 }).notNull().default("1.0.0"),
-    /** Asal tema: `bawaan` (kompilasi) — cadangan untuk sumber lain kelak. */
-    sumber: varchar("sumber", { length: 20 }).notNull().default("bawaan"),
 
     /** Hanya boleh ada satu tema aktif per desa, dijaga di lapisan aplikasi. */
     aktif: boolean("aktif").notNull().default(true),

@@ -447,9 +447,7 @@ export function PengaturanDesaClient({ initialSection }: { initialSection?: stri
                           <span style={{ background: t.tokens.primary ?? "#175de8" }} />
                           <span style={{ background: t.tokens.secondary ?? "#7b36ef" }} />
                           <b>{t.nama}</b>
-                          <small>
-                            {t.kategori} · v{t.versi}
-                          </small>
+                          <small>{t.kategori}</small>
                         </div>
                         <strong>{t.nama}</strong>
                         <small>{t.deskripsi}</small>

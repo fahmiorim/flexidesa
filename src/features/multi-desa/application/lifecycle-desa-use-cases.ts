@@ -23,6 +23,9 @@ import { recordAuditEvent } from "@/features/pengaturan/audit/application/audit-
 import { AUDIT_EVENTS } from "@/features/pengaturan/audit/domain/audit";
 import { conflict, notFound } from "@/lib/errors";
 
+/** Dipakai route detail desa tanpa mengimpor repository langsung. */
+export type { HasilEkspor } from "@/features/multi-desa/infrastructure/lifecycle-tenant-repository";
+
 /**
  * Use case lifecycle tenant: status retensi, ekspor wajib sebelum purge, purge,
  * dan pembersihan berkas ekspor kedaluwarsa.

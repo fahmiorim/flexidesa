@@ -64,55 +64,34 @@ describe("isolasi aset tema", () => {
     }
   });
 
-  it("pergantian tema hanya menyimpan slug/nama/versi tanpa opsi per desa", () => {
+  it("pergantian tema hanya menyimpan slug/nama tanpa opsi per desa", () => {
     for (const path of [
-      "src/features/multi-desa/infrastructure/template-website-repository.ts",
+      "src/features/multi-desa/infrastructure/tema-repository.ts",
       "src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts",
     ]) {
       const repository = source(path);
       expect(repository).toContain('.for("update")');
       expect(repository).not.toContain("theme.opsi");
       expect(repository).not.toContain("opsi:");
+      expect(repository).not.toContain("theme.versi");
     }
     expect(source("src/db/schema/theme.ts")).not.toContain('text("opsi")');
   });
 
-  it("distribusi versi mengunci tenant dan hanya memperbarui tema yang masih aktif", () => {
-    const repository = source(
-      "src/features/multi-desa/infrastructure/template-website-repository.ts",
-    );
-    const distribusi = repository.slice(
-      repository.indexOf("export async function distribusikanVersiTemplate("),
-    );
-    expect(distribusi).toContain("[...new Set(villageIds)].sort((a, b) => a - b)");
-    expect(distribusi).toContain('.for("update")');
-    expect(distribusi).toContain("eq(theme.villageId, villageId)");
-    expect(distribusi).toContain("eq(theme.slug, template.slug)");
-    expect(distribusi).toContain("eq(theme.aktif, true)");
-    const useCase = source("src/features/multi-desa/application/template-website-use-cases.ts");
-    expect(useCase).toContain("distribusikanVersiTemplate(template, target)");
-    expect(useCase).toContain("Versi tema baru belum tersedia di registry aplikasi");
-    expect(useCase).toContain("Versi paket tema tidak tersedia di registry aplikasi");
+  it("penerapan tema hanya menerima slug yang ada di registry", () => {
+    const useCase = source("src/features/multi-desa/application/tema-use-cases.ts");
+    expect(useCase).toContain("resolveTema(parsed.slug)");
+    expect(useCase).toContain("Tema tidak ditemukan di folder tema aplikasi.");
+    expect(useCase).not.toContain("StatusTemplate");
   });
 
-  it("pergantian tema menolak snapshot tema aktif yang sudah kedaluwarsa", () => {
-    const superAdminRepo = source(
-      "src/features/multi-desa/infrastructure/template-website-repository.ts",
-    );
-    const superAdminUseCase = source(
-      "src/features/multi-desa/application/template-website-use-cases.ts",
-    );
+  it("pergantian tema dari pengaturan desa memeriksa tema aktif sebelumnya", () => {
     const settingsRepo = source(
       "src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts",
     );
     const settingsUseCase = source(
       "src/features/pengaturan/pengaturan/application/pengaturan-desa-use-cases.ts",
     );
-    expect(superAdminRepo).toContain("expectedActiveThemeId: number | null");
-    expect(superAdminRepo).toContain("(currentActive?.id ?? null) !== expectedActiveThemeId");
-    expect(superAdminRepo).toContain("id: theme.id,");
-    expect(superAdminRepo).toContain("villageId: theme.villageId,");
-    expect(superAdminUseCase).toContain("sebelum?.id ?? null");
     expect(settingsRepo).toContain("(currentActive?.id ?? null) !== expectedActiveThemeId");
     expect(settingsUseCase).toContain("lama?.id ?? null");
   });
@@ -124,9 +103,7 @@ describe("isolasi aset tema", () => {
     const repository = source(
       "src/features/pengaturan/pengaturan/infrastructure/pengaturan-desa-repository.ts",
     );
-    expect(useCase).toContain(
-      "Tema dalam backup tidak tersedia pada versi Theme Registry aplikasi",
-    );
+    expect(useCase).toContain("Tema dalam backup tidak tersedia di folder tema aplikasi.");
     const restore = repository.slice(
       repository.indexOf("export async function pulihkanDataBackupDesa("),
     );
@@ -135,10 +112,10 @@ describe("isolasi aset tema", () => {
     expect(restore).toContain("await tx.update(theme).set({ aktif: false })");
   });
 
-  it("tema aktif tanpa token katalog tetap memakai token bawaan tema", () => {
+  it("tema aktif membaca token dari manifest paket", () => {
     const loader = source("src/features/info-desa/publik/application/website-admin.ts");
     expect(loader).toContain("if (!active) return null");
-    expect(loader).toContain('JSON.parse(active.tokens ?? "{}")');
+    expect(loader).toContain("tokenTema(active.slug)");
     expect(loader).not.toContain("templateOptions");
   });
 
@@ -256,7 +233,7 @@ describe("isolasi aset tema", () => {
   it("Admin Desa memakai token tema aktif yang sudah divalidasi registry", () => {
     const layout = source("src/app/(admin)/layout.tsx");
     expect(layout).toContain("muatTemaPublik(villageId)");
-    expect(layout).toContain("resolveTema(activeTheme.slug, activeTheme.versi)");
+    expect(layout).toContain("resolveTema(activeTheme.slug)");
     expect(layout).toContain("activeTheme?.primary ?? null");
     expect(layout).not.toContain("templateOptions");
     expect(layout).toContain("!isPlatformAdmin && tenantBrand");
@@ -265,18 +242,5 @@ describe("isolasi aset tema", () => {
     expect(css).toContain("color-mix(in srgb, var(--admin-brand)");
     expect(css).toContain('.admin-sidebar[data-desa="true"] .admin-nav-link[aria-current="page"]');
     expect(css).toContain("--admin-border: var(--admin-line)");
-  });
-
-  it("preview paket merender footer tema dan varian header yang dipilih", () => {
-    const preview = source("src/features/multi-desa/presentation/template-package-preview.tsx");
-    const css = source("src/features/multi-desa/presentation/template-package-preview.module.css");
-    expect(preview).toContain("const Footer = paket.footer");
-    expect(preview).toContain("<Footer");
-    expect(preview).toContain("data-varian={tokens.layout}");
-    expect(preview).toContain('data-gelap={tokens.style === "gelap" ? "ya" : undefined}');
-    expect(preview).toContain("sharedFooter");
-    expect(css).toContain('.siteHeader[data-varian="modern"]');
-    expect(css).toContain('.siteHeader[data-varian="ringkas"]');
-    expect(css).toContain(".sharedFooter");
   });
 });

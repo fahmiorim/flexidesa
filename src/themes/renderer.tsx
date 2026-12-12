@@ -40,7 +40,7 @@ export async function TemaRenderer({
   children,
 }: TemaRendererProps) {
   const tema = await muatTemaPublik(villageId);
-  const definisi = resolveTema(tema?.slug, tema?.versi);
+  const definisi = resolveTema(tema?.slug);
   if (!definisi || !tema) {
     return (
       <div data-tema-fallback="ya" style={{ display: "contents" }}>

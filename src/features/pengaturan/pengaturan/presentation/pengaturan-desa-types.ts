@@ -106,12 +106,11 @@ export type Umum = {
 };
 
 export type Template = {
-  id: number;
   slug: string;
   nama: string;
   kategori: string;
   deskripsi: string;
-  versi: string;
+  preview: string | null;
   tokens: Record<string, string>;
   tags: string[];
 };
@@ -138,7 +137,7 @@ export type Data = {
   faqSurat: FaqItem[];
   favicon: string | null;
   templates: Template[];
-  temaAktif: { slug: string; nama: string; versi: string } | null;
+  temaAktif: { slug: string; nama: string } | null;
   umum: Umum;
   sebutan: Sebutan;
   layanan: Layanan[];

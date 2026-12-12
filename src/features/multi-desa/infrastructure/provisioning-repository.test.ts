@@ -20,13 +20,13 @@ describe("listDesaSuperAdmin: subquery tema", () => {
   });
 
   it("subquery tema mengaitkan baris tema ke desa lewat villages.id literal", () => {
-    for (const kolom of ["t.slug", "t.nama", "t.versi"]) {
+    for (const kolom of ["t.slug", "t.nama"]) {
       expect(SUMBER).toContain(`SELECT ${kolom} FROM theme t`);
     }
-    expect(SUMBER.match(/t\.village_id = villages\.id AND t\.aktif = 1/g)).toHaveLength(3);
+    expect(SUMBER.match(/t\.village_id = villages\.id AND t\.aktif = 1/g)).toHaveLength(2);
   });
 
   it("subquery tema deterministik bila ada dua baris aktif", () => {
-    expect(SUMBER.match(/ORDER BY t\.id DESC/g)).toHaveLength(3);
+    expect(SUMBER.match(/ORDER BY t\.id DESC/g)).toHaveLength(2);
   });
 });

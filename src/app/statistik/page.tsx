@@ -145,7 +145,7 @@ export default async function StatistikPage() {
 
   // Paket tema boleh merender halaman statistik sendiri; angka tetap berasal dari
   // use case publik yang sama, termasuk tombol cetak milik halaman ini.
-  const definisiTema = tema ? resolveTema(tema.slug, tema.versi) : null;
+  const definisiTema = tema ? resolveTema(tema.slug) : null;
   const StatistikTema = definisiTema?.statistik ?? null;
   const dataStatistik: ThemeStatistikData | null = StatistikTema
     ? {

@@ -15,6 +15,13 @@
       "when": 1797024402613,
       "tag": "0001_hapus_opsi_tema",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1797096650411,
+      "tag": "0002_hapus_katalog_tema",
+      "breakpoints": true
     }
   ]
 }

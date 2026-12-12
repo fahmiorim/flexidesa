@@ -1,17 +1,15 @@
 import Link from "next/link";
 
-import type { TokenTemplate } from "@/features/multi-desa/domain/template-website";
 import type { ActionState } from "@/lib/action-state";
+import type { TokenTema } from "@/themes/tokens";
 
 import { PlatformCard } from "./platform-ui";
 
 export interface PilihanTemplateTenant {
-  id: number;
   slug: string;
-  name: string;
-  description: string;
-  version: string;
-  tokens: TokenTemplate;
+  nama: string;
+  deskripsi: string;
+  tokens: TokenTema;
 }
 
 export interface PilihanPaketTenant {
@@ -177,11 +175,7 @@ export function RingkasanTenant({
         </div>
         <div>
           <dt>Template</dt>
-          <dd>
-            {templateTerpilih
-              ? `${templateTerpilih.name} · v${templateTerpilih.version}`
-              : "Tema bawaan platform"}
-          </dd>
+          <dd>{templateTerpilih ? templateTerpilih.nama : "Tema bawaan platform"}</dd>
         </div>
         <div>
           <dt>Paket</dt>
@@ -258,11 +252,7 @@ export function TenantSelesai({
           </div>
           <div>
             <dt>Template</dt>
-            <dd>
-              {templateTerpilih
-                ? `${templateTerpilih.name} · v${templateTerpilih.version}`
-                : "Tema bawaan platform"}
-            </dd>
+            <dd>{templateTerpilih ? templateTerpilih.nama : "Tema bawaan platform"}</dd>
           </div>
           <div>
             <dt>Paket</dt>

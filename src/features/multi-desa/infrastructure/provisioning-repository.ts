@@ -15,7 +15,6 @@ import {
   villageDomains,
   villagePlanSubscriptions,
   villages,
-  websiteTemplates,
 } from "@/db/schema";
 import type { DesaBaruInput } from "@/features/multi-desa/domain/desa-baru";
 import { susunSubdomainPlatform } from "@/features/multi-desa/domain/jenis-domain";
@@ -25,6 +24,7 @@ import {
 } from "@/features/multi-desa/infrastructure/template-tenant-repository";
 import { env } from "@/lib/env";
 import { conflict, isDuplicateKeyError } from "@/lib/errors";
+import { namaTema } from "@/themes/registry";
 
 export interface DesaSuperAdminRow {
   id: number;
@@ -40,7 +40,6 @@ export interface DesaSuperAdminRow {
   tema: string | null;
   /** Nama tampilan tema aktif; cache dari manifest tema. */
   temaNama: string | null;
-  temaVersi: string | null;
   pengguna: number;
   penduduk: number;
   jenisSurat: number;
@@ -75,11 +74,6 @@ export async function listDesaSuperAdmin(): Promise<DesaSuperAdminRow[]> {
         LIMIT 1 )`,
       temaNama: sql<string | null>`(
         SELECT t.nama FROM theme t
-        WHERE t.village_id = villages.id AND t.aktif = 1
-        ORDER BY t.id DESC
-        LIMIT 1 )`,
-      temaVersi: sql<string | null>`(
-        SELECT t.versi FROM theme t
         WHERE t.village_id = villages.id AND t.aktif = 1
         ORDER BY t.id DESC
         LIMIT 1 )`,
@@ -227,34 +221,20 @@ export async function provisionDesa(
     .limit(1);
   if (!paket) throw conflict("Versi paket yang dipilih tidak tersedia atau belum terbit.");
 
-  // Template pilihan dari katalog wajib terbit; diperiksa sebelum menulis apa
-  // pun agar pilihan yang salah tidak meninggalkan desa setengah jadi.
-  // Tanpa pilihan eksplisit, tema bawaan fondasi (Arunika) ikut diselesaikan
-  // dari katalog agar versi baris `theme` desa baru sama dengan versi terbit.
-  // Token tampilan dibaca langsung dari katalog saat render.
+  // Tema pilihan wajib ada di folder tema; diperiksa sebelum menulis apa pun
+  // agar pilihan yang salah tidak meninggalkan desa setengah jadi. Tanpa
+  // pilihan eksplisit, desa baru memakai tema bawaan fondasi.
   const template = muatTemplateTenant();
   const slugTemaEfektif = input.themeSlug ?? template.tema?.slug ?? null;
-  let temaPilihan: { slug: string; name: string; version: string } | null = null;
+  let temaPilihan: { slug: string; nama: string } | null = null;
   if (slugTemaEfektif) {
-    const [katalog] = await db
-      .select({
-        slug: websiteTemplates.slug,
-        name: websiteTemplates.name,
-        version: websiteTemplates.version,
-      })
-      .from(websiteTemplates)
-      .where(
-        and(eq(websiteTemplates.slug, slugTemaEfektif), eq(websiteTemplates.status, "published")),
-      )
-      .limit(1);
-    if (!katalog) {
+    const nama = namaTema(slugTemaEfektif);
+    if (!nama) {
       if (input.themeSlug) {
-        throw conflict("Template tema yang dipilih tidak tersedia atau belum terbit.");
+        throw conflict("Tema yang dipilih tidak ada di folder tema aplikasi.");
       }
-      // Tema bawaan belum terdaftar di katalog: biarkan baris tema fondasi;
-      // tema bisa diterapkan ulang lewat konsol setelah katalog diperbaiki.
     } else {
-      temaPilihan = katalog;
+      temaPilihan = { slug: slugTemaEfektif, nama };
     }
   }
 
@@ -289,7 +269,7 @@ export async function provisionDesa(
 async function provisionDesaDalamTransaksi(
   input: DesaBaruInput,
   template: ReturnType<typeof muatTemplateTenant>,
-  temaPilihan: { slug: string; name: string; version: string } | null,
+  temaPilihan: { slug: string; nama: string } | null,
   passwordHash: string,
   slug: string,
   domain: string,
@@ -328,16 +308,12 @@ async function provisionDesaDalamTransaksi(
 
     const { adminRoleId } = await tulisFondasiTenant(tx, villageId, template);
 
-    // Template pilihan menggantikan tema bawaan fondasi. Baris tema dibuat
-    // fondasi; perbarui slug/nama/versi dari katalog terbit.
+    // Tema pilihan menggantikan tema bawaan fondasi. Baris tema dibuat fondasi;
+    // perbarui slug dan nama dari paket tema terpilih.
     if (temaPilihan) {
       await tx
         .update(theme)
-        .set({
-          slug: temaPilihan.slug,
-          nama: temaPilihan.name,
-          versi: temaPilihan.version,
-        })
+        .set({ slug: temaPilihan.slug, nama: temaPilihan.nama })
         .where(eq(theme.villageId, villageId));
     }
 

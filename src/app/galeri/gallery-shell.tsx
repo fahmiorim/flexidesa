@@ -48,7 +48,7 @@ export async function GalleryShell({
   children,
 }: GalleryShellProps) {
   const tema = typeof villageId === "number" ? await muatTemaPublik(villageId) : null;
-  const definisiTema = tema ? resolveTema(tema.slug, tema.versi) : null;
+  const definisiTema = tema ? resolveTema(tema.slug) : null;
   return (
     <main
       className="site min-h-screen bg-(--public-background) text-(--public-text)"

@@ -1,34 +1,36 @@
 # Arsitektur Theme Engine FlexiDesa
 
-Theme Engine memisahkan **paket kode tema**, **katalog distribusi**, dan **pilihan tema tenant**. Ketiganya memiliki tanggung jawab berbeda dan tidak boleh dijadikan satu sumber kode.
+Theme Engine hanya punya dua bagian: **paket kode tema** dan **pilihan tema tenant**. Tidak ada katalog database, versi, status terbit, atau penyuntingan warna.
 
-**Desa hanya memilih tema.** Tidak ada opsi per desa (warna dasar, font, widget, jumlah per halaman, visibilitas logo, foto pengganti). Warna dan tampilan sepenuhnya ditentukan paket tema dan token katalognya, agar setiap desa yang memakai tema yang sama tampil konsisten dan mudah diuji. Logo dan foto desa tetap berasal dari Identitas Desa.
+**Desa hanya memilih tema.** Warna, font, dan susunan halaman sepenuhnya ditentukan paket tema, agar semua desa yang memakai tema yang sama tampil konsisten. Logo dan foto desa tetap berasal dari Identitas Desa.
 
 ## 1. Batas tanggung jawab
 
-- **Paket kode** berada di `src/themes/<slug>/<version>/`: komponen React, CSS, aset, dan `manifest.json`. Paket dikompilasi bersama aplikasi.
-- **Registry** berada di `src/themes/registry.ts`: satu-satunya allowlist yang memetakan pasangan `slug@version` ke komponen yang sudah dikompilasi. Jangan membuat dynamic import dari slug/versi database.
-- **Katalog platform** berada di `website_templates`: metadata, status publikasi, token tampilan, tag, dan riwayat versi. Katalog tidak menyimpan atau mengeksekusi kode React. Paket baru ditambahkan dari Super Admin → Tema (bagian *Paket siap ditambahkan*), memakai isian `katalog` di `manifest.json`, tanpa skrip server; baris katalog harus memakai slug dan versi yang sama dengan `manifest.json` agar registry menemukan komponennya.
-- **Pilihan tenant** disimpan pada baris `theme` per pasangan `villageId + slug`: hanya slug, nama, dan versi. Satu baris aktif dipilih untuk rendering. Token tampilan dibaca dari snapshot `website_template_versions` untuk versi tersebut (jatuh ke token `website_templates` terkini bila snapshot tidak ada).
+- **Paket kode** berada di `src/themes/<slug>/`: komponen React, CSS, aset, dan `manifest.json`. Paket dikompilasi bersama aplikasi.
+- **Registry** berada di `src/themes/registry.ts`: satu-satunya allowlist yang memetakan slug ke komponen yang sudah dikompilasi. Jangan membuat dynamic import dari slug database.
+- **Tema tersedia** adalah semua paket di registry. Super Admin → Tema hanya menampilkan daftar itu; tidak ada form tambah, status, atau versi.
+- **Pilihan tenant** disimpan pada baris `theme` per `villageId`: hanya slug, nama, dan flag aktif. Token tampilan dibaca dari `manifest.json` paket lewat `src/themes/tokens.ts`.
 - **Renderer** berada di `src/themes/renderer.tsx`: menyelesaikan tema melalui registry, lalu merender layout dan surface dengan token tema.
 
 ## 2. Struktur paket
 
-Setiap versi tema harus memiliki struktur minimal berikut:
+Setiap tema harus memiliki struktur minimal berikut:
 
 ```text
-src/themes/<slug>/<version>/
+src/themes/<slug>/
 ├── manifest.json
 ├── layout.tsx
 ├── pages.tsx
 └── assets/
 ```
 
+Folder versi lama (`<slug>/1.0.0/`) tetap didukung sebagai lokasi berkas; versi itu bukan lagi bagian dari model data.
+
 Komponen seperti hero, footer, beranda, dan profil boleh dipisah menjadi file tersendiri. Semua aset visual dan CSS khusus tema harus tetap berada di direktori paketnya.
 
 ## 3. Kontrak manifest
 
-`manifest.json` mendeskripsikan identitas paket, kompatibilitas, enam surface wajib, path preview opsional, dan isian `katalog` (nama, kategori, deskripsi, tag, token) yang dipakai saat Super Admin menambahkan paket ke katalog. Isian ini divalidasi ulang dengan schema katalog sebelum disimpan. Identitas manifest harus sama persis dengan kunci registry `<slug>@<version>`.
+`manifest.json` mendeskripsikan identitas paket, enam surface wajib, path preview opsional, dan isian `katalog` (nama, kategori, deskripsi, tag, token) yang dibaca langsung sebagai metadata dan token tema. Identitas `slug` manifest harus sama persis dengan kunci registry.
 
 Paket tidak membawa `config.json`. Perilaku yang dulu berupa opsi kini tetap: pintasan masuk selalu tampil, jam dan strip statistik opsional tidak ada, daftar pembangunan/pengaduan memakai 10 item per halaman, dan foto kosong memakai placeholder bawaan paket.
 
@@ -54,55 +56,47 @@ Renderer boleh menggunakan primitive bersama, tetapi susunan dan presentasi visu
 - Preview katalog disajikan sebagai aset statis di `public/themes/<slug>/`; jangan menganggap gambar preview sebagai bukti bahwa renderer aktual sudah benar.
 - Jangan memindahkan aset platform (logo FlexiDesa, ilustrasi login platform, dan dashboard platform) ke paket tema.
 
-## 6. Cara menambahkan versi tema baru
+## 6. Cara menambahkan tema baru
 
-1. Buat direktori versi baru tanpa menimpa versi lama, misalnya `src/themes/arunika/1.1.0/`.
+1. Buat direktori tema, misalnya `src/themes/nirwana/1.0.0/`.
 2. Salin kontrak paket, lalu perbarui `manifest.json`.
 3. Implementasikan layout, enam surface, stylesheet, dan aset.
-4. Tambahkan import eksplisit serta entri `slug@version` ke `src/themes/registry.ts`.
+4. Tambahkan import eksplisit serta entri slug ke `src/themes/registry.ts`.
 5. Tambahkan atau perbarui tes kontrak dan tes isolasi.
 6. Buat preview yang sesuai dengan tampilan aktual paket.
-7. Setelah paket di-deploy, buka Super Admin → Tema. Paket muncul di *Paket siap ditambahkan*; pilih **Tambah & terbitkan** atau **Tambah sebagai draf** (terbitkan nanti dari halaman detail).
-8. Distribusikan versi ke tenant yang dipilih setelah memeriksa kompatibilitas.
-
-Jangan mengubah isi versi yang sudah pernah didistribusikan. Perubahan desain yang kompatibel tetap diterbitkan sebagai versi baru agar tenant dapat ditelusuri dan diperbarui secara terkendali. Versi baru wajib sudah tersedia pada registry aplikasi sebelum metadata katalog dapat dinaikkan; katalog tidak boleh menerbitkan referensi ke paket yang belum dikompilasi.
+7. Deploy. Tema langsung muncul di Super Admin → Tema dan dapat dipasang ke desa tanpa langkah tambahan.
 
 ## Pergantian tema
 
 Provisioning tenant merupakan jalur tulis khusus: baris desa, fondasi tenant,
-dan tema bawaan dibuat dalam satu transaksi yang sama. Jika tema katalog dipilih
-saat membuat tenant, slug/nama/versi baris tema fondasi diperbarui sebelum
-transaksi di-commit.
+dan tema bawaan dibuat dalam satu transaksi yang sama. Jika tema dipilih saat
+membuat tenant, slug/nama baris tema fondasi diperbarui sebelum transaksi
+di-commit.
 
-Semua jalur pergantian tema (konsol Super Admin maupun Pengaturan Desa) mengunci
-baris induk desa di dalam transaksi sebelum membaca dan mengganti tema aktif,
-lalu membandingkan ulang ID tema aktif yang dibaca sebelumnya dan menolak
-perubahan bila sudah berganti. Ini mencegah dua pergantian bersamaan
-meninggalkan lebih dari satu tema aktif.
+Semua jalur pergantian tema (konsol Super Admin maupun Pengaturan Desa)
+mengunci baris induk desa di dalam transaksi sebelum mengganti tema aktif, lalu
+membandingkan ulang ID tema aktif yang dibaca sebelumnya. Ini mencegah dua
+pergantian bersamaan meninggalkan lebih dari satu tema aktif.
 
 Restore backup desa juga mengunci baris induk tenant sebelum memulihkan tema.
-Slug dan versi tema dari backup harus tersedia pada registry yang dikompilasi;
-kolom `opsi` dari backup lama diabaikan.
+Slug tema dari backup wajib tersedia di registry; kolom `versi`/`opsi` dari
+backup lama diabaikan.
 
-Distribusi versi memakai lock tenant yang sama, memproses ID desa dalam urutan
-deterministik, lalu memeriksa ulang slug dan status aktif sebelum menaikkan
-versi. Versi tujuan wajib sudah terdaftar di registry.
+## 7. Tema yang terdaftar
 
-## 7. Paket yang terdaftar
-
-- `arunika@1.0.0` — modern profesional, aksen ungu.
-- `lumbung@1.0.0` — hangat & lokal: hijau hutan, krem, kunyit, judul serif.
-- `balai@1.0.0` — formal pemerintahan: navy, emas, aksen merah-putih, judul sans tebal.
-- `bening@1.0.0` — minimalis dan ringan: putih bersih, satu aksen teal, garis tipis tanpa bayangan, hero tanpa foto. Untuk sinyal lemah/HP murah atau desa yang belum punya foto bagus.
-- `terang@1.0.0` — kontras tinggi ramah lansia: hitam-putih-kuning dengan aksen biru tua, huruf dan tombol besar, tautan bergaris bawah, tidak ada teks di atas foto.
-- `pesisir@1.0.0` — bahari untuk desa pantai/nelayan: biru laut, pasir hangat, aksen koral, hero foto penuh dengan garis gelombang, kartu membulat lembut.
-- `wastra@1.0.0` — budaya bernuansa kain nusantara: marun, emas, krem, pola kawung halus, judul serif, foto desa dalam bingkai lengkung. Untuk desa adat/desa wisata budaya.
-- `warta@1.0.0` — bergaya koran desa: kertas krem, tinta hitam, aksen merah, kop nama desa bergaris ganda, judul serif, sudut tajam. Untuk desa yang rajin menerbitkan berita.
-- `senja@1.0.0` — sinematis bernuansa matahari terbenam: hero foto penuh berselimut gradasi indigo–magenta, judul di tengah dengan nama desa bergradasi jingga–merah muda, kartu kaca, sudut membulat besar. Untuk desa wisata.
-- `gotong@1.0.0` — ceria bergaya neo-brutalis: kuning, biru kobalt, merah muda, garis hitam tebal dengan bayangan tegas, stiker miring, foto dalam bingkai tebal, pita berjalan. Untuk desa dengan banyak kegiatan warga dan pemuda.
-- `cakrawala@1.0.0` — modern bergaya dasbor layanan: hero bento berisi sambutan navy berpola grid, foto desa, kepala desa, dan status layanan surat; biru langit dengan aksen mint. Untuk desa yang menonjolkan pelayanan digital.
-- `rimba@1.0.0` — gelap dan imersif bernuansa hutan tropis: hero hijau rimba dengan pendar limau, nama desa serif miring, foto dalam bingkai berbentuk daun; halaman dalam tetap terang. Untuk desa wisata alam dan ekowisata.
-- `kenanga@1.0.0` — anggun dan lembut bergaya editorial: gradasi krem ke lila, judul serif, foto dalam jendela melengkung berbingkai garis persik. Untuk desa yang ingin tampil hangat dan ramah keluarga.
+- `arunika` — modern profesional, aksen ungu.
+- `lumbung` — hangat & lokal: hijau hutan, krem, kunyit, judul serif.
+- `balai` — formal pemerintahan: navy, emas, aksen merah-putih, judul sans tebal.
+- `bening` — minimalis dan ringan: putih bersih, satu aksen teal, garis tipis tanpa bayangan, hero tanpa foto. Untuk sinyal lemah/HP murah atau desa yang belum punya foto bagus.
+- `terang` — kontras tinggi ramah lansia: hitam-putih-kuning dengan aksen biru tua, huruf dan tombol besar, tautan bergaris bawah, tidak ada teks di atas foto.
+- `pesisir` — bahari untuk desa pantai/nelayan: biru laut, pasir hangat, aksen koral, hero foto penuh dengan garis gelombang, kartu membulat lembut.
+- `wastra` — budaya bernuansa kain nusantara: marun, emas, krem, pola kawung halus, judul serif, foto desa dalam bingkai lengkung. Untuk desa adat/desa wisata budaya.
+- `warta` — bergaya koran desa: kertas krem, tinta hitam, aksen merah, kop nama desa bergaris ganda, judul serif, sudut tajam. Untuk desa yang rajin menerbitkan berita.
+- `senja` — sinematis bernuansa matahari terbenam: hero foto penuh berselimut gradasi indigo–magenta, judul di tengah dengan nama desa bergradasi jingga–merah muda, kartu kaca, sudut membulat besar. Untuk desa wisata.
+- `gotong` — ceria bergaya neo-brutalis: kuning, biru kobalt, merah muda, garis hitam tebal dengan bayangan tegas, stiker miring, foto dalam bingkai tebal, pita berjalan. Untuk desa dengan banyak kegiatan warga dan pemuda.
+- `cakrawala` — modern bergaya dasbor layanan: hero bento berisi sambutan navy berpola grid, foto desa, kepala desa, dan status layanan surat; biru langit dengan aksen mint. Untuk desa yang menonjolkan pelayanan digital.
+- `rimba` — gelap dan imersif bernuansa hutan tropis: hero hijau rimba dengan pendar limau, nama desa serif miring, foto dalam bingkai berbentuk daun; halaman dalam tetap terang. Untuk desa wisata alam dan ekowisata.
+- `kenanga` — anggun dan lembut bergaya editorial: gradasi krem ke lila, judul serif, foto dalam jendela melengkung berbingkai garis persik. Untuk desa yang ingin tampil hangat dan ramah keluarga.
 
 Slug lain yang masih ada di katalog
 tenant ditolak `resolveTema` dan situsnya dirender dengan komponen bersama,

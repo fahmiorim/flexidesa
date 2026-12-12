@@ -77,7 +77,7 @@ export default async function GaleriPage({ searchParams }: Props) {
   const heroAlbum = albums.find((album) => mediaUrl(album.sampul, desa.id)) ?? albums[0] ?? null;
   const tema = await muatTemaPublik(desa.id);
   const heroCover = heroAlbum ? mediaUrl(heroAlbum.sampul, desa.id) : null;
-  const definisiTema = tema ? resolveTema(tema.slug, tema.versi) : null;
+  const definisiTema = tema ? resolveTema(tema.slug) : null;
   const GaleriTema = definisiTema?.galeri ?? null;
   const dataGaleri: ThemeGaleriData | null = GaleriTema
     ? {

@@ -46,7 +46,6 @@ const desaAktif = {
   kuotaMediaMb: 512,
   tema: "arunika",
   temaNama: "Arunika",
-  temaVersi: "1.0.0",
   pengguna: 4,
   penduduk: 1234,
   jenisSurat: 12,
@@ -66,7 +65,6 @@ const desaMasaTenggang = {
   active: false,
   tema: null,
   temaNama: null,
-  temaVersi: null,
   pengguna: 1,
   nonaktifSejak: new Date(Date.now() - 10 * 86_400_000),
 };
@@ -81,7 +79,6 @@ const desaSiapPurge = {
   active: false,
   tema: null,
   temaNama: null,
-  temaVersi: null,
   pengguna: 0,
   nonaktifSejak: new Date(Date.now() - 100 * 86_400_000),
   adaEksporBerlaku: true,

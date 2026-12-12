@@ -51,14 +51,7 @@ export const HEADER_PLATFORM: Readonly<Record<string, HeaderPlatform>> = {
   "/super-admin/tema": {
     eyebrow: "Katalog",
     title: "Tema",
-    description:
-      "Katalog tema website: token tampilan, status publikasi, dan penggunaan tiap desa.",
-  },
-  "/super-admin/tema/baru": {
-    eyebrow: "Katalog",
-    title: "Tambah tema",
-    description:
-      "Buat metadata tema baru dari token tampilan yang tervalidasi. Tema tersimpan sebagai draf sampai diterbitkan.",
+    description: "Tema website yang ada di folder tema aplikasi dan desa yang memakainya.",
   },
   "/super-admin/pengguna": {
     eyebrow: "Akses",
@@ -100,16 +93,6 @@ export function headerPlatform(pathname: string): HeaderPlatform {
       title: "Detail Desa",
       description: "Profil desa, domain, pengguna, kuota, dan riwayat audit desa.",
       remah: [{ label: "Desa", href: "/super-admin/desa" }],
-    };
-  }
-
-  // Detail tema (`/super-admin/tema/12`) memakai konteks menu Tema.
-  if (/^\/super-admin\/tema\/\d+$/.test(pathname)) {
-    return {
-      eyebrow: "Katalog",
-      title: "Detail Tema",
-      description: "Token tampilan, versi, status publikasi, dan desa yang memakai tema ini.",
-      remah: [{ label: "Tema", href: "/super-admin/tema" }],
     };
   }
 

@@ -93,7 +93,7 @@ export default async function ProfilDesaPage() {
   const dusun = statistik.perDusun.filter((item) => item.label !== "Belum diisi");
   // Paket tema boleh merender Profil Desa sendiri; data tetap dari use case
   // yang sama sehingga tidak ada field yang hilang.
-  const definisiTema = tema ? resolveTema(tema.slug, tema.versi) : null;
+  const definisiTema = tema ? resolveTema(tema.slug) : null;
   const ProfilTema = definisiTema?.profil ?? null;
   const profilTema: ThemeProfilData | null = ProfilTema
     ? {

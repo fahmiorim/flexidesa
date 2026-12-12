@@ -7,14 +7,16 @@ import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { DefinitionItem, DefinitionList } from "@/components/ui/definition-list";
 import { StatCard, StatGrid } from "@/components/ui/stat-card";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { statusLifecycleDesa } from "@/features/multi-desa/application/lifecycle-desa-use-cases";
-import { daftarTemplateWebsite } from "@/features/multi-desa/application/template-website-use-cases";
+import {
+  statusLifecycleDesa,
+  type HasilEkspor,
+} from "@/features/multi-desa/application/lifecycle-desa-use-cases";
+import { daftarTemaPlatform } from "@/features/multi-desa/application/tema-use-cases";
 import { ambilDetailTenantBerdasarkanSlug } from "@/features/multi-desa/application/tenant-detail-use-cases";
 import {
   alasanTidakBolehPurge,
   type StatusRetensi,
 } from "@/features/multi-desa/domain/lifecycle-tenant";
-import type { HasilEkspor } from "@/features/multi-desa/infrastructure/lifecycle-tenant-repository";
 import { DialogFormTenant } from "@/features/multi-desa/presentation/dialog-form-tenant";
 import {
   Cell,
@@ -74,19 +76,19 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
 
   const { desa, domain, paket, pengguna, audit } = data;
   const villageId = desa.id;
-  const [lifecycle, template] = await Promise.all([
+  const [lifecycle, daftarTema] = await Promise.all([
     statusLifecycleDesa(villageId).catch((error) => {
       if (isAppError(error) && error.code === "NOT_FOUND") return null;
       throw error;
     }),
     // Daftar tema untuk dialog ganti tema; halaman tetap tampil bila gagal dimuat.
-    daftarTemplateWebsite().catch(() => null),
+    daftarTemaPlatform().catch(() => null),
   ]);
 
   if (!lifecycle) notFound();
 
-  const temaTerbit = (template ?? []).filter((item) => item.status === "published");
-  const temaAktif = temaTerbit.find((item) => item.slug === desa.tema) ?? null;
+  const temaTersedia = daftarTema ?? [];
+  const temaAktif = temaTersedia.find((item) => item.slug === desa.tema) ?? null;
   const alasanPurge = alasanTidakBolehPurge(desa, {
     adaEksporBerlaku: lifecycle.adaEksporBerlaku,
   });
@@ -201,9 +203,7 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
                 "—"
               )}
             </DefinitionItem>
-            <DefinitionItem label="Tema aktif">
-              {desa.temaNama ? `${desa.temaNama} (v${desa.temaVersi ?? "?"})` : "—"}
-            </DefinitionItem>
+            <DefinitionItem label="Tema aktif">{desa.temaNama ?? "—"}</DefinitionItem>
             <DefinitionItem label="Paket">
               {paket ? `${paket.nama ?? paket.slug} (v${paket.versi ?? "?"})` : "—"}
             </DefinitionItem>
@@ -215,41 +215,41 @@ export default async function SuperAdminDetailDesaPage({ params }: Props) {
             </DefinitionItem>
           </DefinitionList>
           <div className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
-            {temaTerbit.length > 0 ? (
+            {temaTersedia.length > 0 ? (
               <DialogFormTenant
                 aksi={gantiTemaDesaAction}
                 deskripsi={
                   temaAktif
-                    ? `Tema aktif saat ini: ${temaAktif.name} (v${temaAktif.version}). Situs publik desa langsung memakai token tema yang dipilih.`
-                    : "Desa ini belum memakai tema. Situs publik desa langsung memakai token tema yang dipilih."
+                    ? `Tema aktif saat ini: ${temaAktif.nama}. Situs publik desa langsung memakai tema ini.`
+                    : "Desa ini belum memakai tema. Pilih satu tema dari folder tema aplikasi."
                 }
                 judul="Ganti tema desa"
                 labelPemicu="Ganti tema"
                 labelSubmit="Terapkan tema"
-                stateAwal={createIdleActionState<{ villageId: number; templateId: number }>()}
+                stateAwal={createIdleActionState<{ villageId: number; slug: string }>()}
               >
                 <input type="hidden" name="villageId" value={villageId} />
                 <label className="grid gap-1.5">
                   <span className="text-sm font-medium text-slate-700">Tema</span>
                   <select
                     className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
-                    defaultValue={temaAktif ? String(temaAktif.id) : ""}
-                    name="templateId"
+                    defaultValue={temaAktif?.slug ?? ""}
+                    name="slug"
                     required
                   >
                     <option value="" disabled>
                       — Pilih tema —
                     </option>
-                    {temaTerbit.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.name} (v{item.version})
+                    {temaTersedia.map((item) => (
+                      <option key={item.slug} value={item.slug}>
+                        {item.nama}
                       </option>
                     ))}
                   </select>
                 </label>
               </DialogFormTenant>
             ) : (
-              <p className="text-xs text-slate-500">Belum ada tema terbit yang dapat diterapkan.</p>
+              <p className="text-xs text-slate-500">Belum ada tema di folder tema aplikasi.</p>
             )}
           </div>
         </PlatformCard>

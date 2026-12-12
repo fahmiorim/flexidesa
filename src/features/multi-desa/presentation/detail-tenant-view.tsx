@@ -165,9 +165,7 @@ export function DetailTenantView({
                 <CardBody>
                   <DefinitionList>
                     <DefinitionItem label="Tema website">
-                      {desa.tema
-                        ? `${desa.temaNama ?? desa.tema}${desa.temaVersi ? ` · v${desa.temaVersi}` : ""}`
-                        : "Belum memilih tema"}
+                      {desa.tema ? (desa.temaNama ?? desa.tema) : "Belum memilih tema"}
                     </DefinitionItem>
                     <DefinitionItem label="Paket langganan">
                       {data.paket?.nama
@@ -263,7 +261,7 @@ export function DetailTenantView({
                     </DefinitionItem>
                     <DefinitionItem label="Slug">{desa.tema ?? "—"}</DefinitionItem>
                     <DefinitionItem label="Versi">
-                      {desa.temaVersi ? `v${desa.temaVersi}` : "—"}
+                      {desa.temaNama ? desa.temaNama : "—"}
                     </DefinitionItem>
                   </DefinitionList>
                 </CardBody>

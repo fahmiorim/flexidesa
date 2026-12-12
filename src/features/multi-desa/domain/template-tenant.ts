@@ -59,7 +59,6 @@ const aksesSchema = z.object({
 const temaSchema = z.object({
   slug: z.string().trim().min(1).max(50),
   nama: z.string().trim().min(1).max(100),
-  versi: z.string().trim().min(1).max(20),
 });
 
 const menuPublikSchema = z.object({

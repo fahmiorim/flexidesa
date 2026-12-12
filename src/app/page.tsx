@@ -115,7 +115,7 @@ export default async function PublicHomePage() {
   const heroImage = mediaUrl(slider[0]?.gambar, desa.id);
   // Paket tema boleh menyediakan hero sendiri; data hero tetap dari use case
   // yang sama sehingga identitas, kepala desa, dan aksi tidak berubah.
-  const definisiTema = tema ? resolveTema(tema.slug, tema.versi) : null;
+  const definisiTema = tema ? resolveTema(tema.slug) : null;
   const heroTema = definisiTema?.hero
     ? {
         villageId: desa.id,

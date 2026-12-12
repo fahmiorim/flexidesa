@@ -18,9 +18,9 @@ export const SURFACE_WAJIB = ["beranda", "profil", "konten", "data", "media", "l
 export type SurfaceKey = (typeof SURFACE_WAJIB)[number];
 
 /**
- * Data katalog bawaan paket. Super Admin menambahkan paket ke katalog
- * `website_templates` dari isian ini (tanpa skrip server); nilainya divalidasi
- * ulang oleh schema katalog sebelum disimpan.
+ * Metadata tampilan bawaan paket tema: nama, kategori, deskripsi, tag, dan
+ * token warna/teks. Dibaca langsung dari manifest; tidak ada katalog database
+ * atau penyuntingan token dari UI.
  */
 export interface ThemeKatalogManifest {
   nama: string;

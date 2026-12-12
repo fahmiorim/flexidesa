@@ -12,9 +12,8 @@ import {
   parseFaq,
 } from "@/features/info-desa/publik/domain/faq";
 import { hitungUkuranMedia } from "@/features/media/infrastructure/media-storage";
-import { tokenTemplateSchema } from "@/features/multi-desa/domain/template-website";
-import { conflict, notFound, validationError } from "@/lib/errors";
-import { resolveTema } from "@/themes/registry";
+import { notFound, validationError } from "@/lib/errors";
+import { daftarTemaTersedia, namaTema, resolveTema } from "@/themes/registry";
 
 import {
   backupDesaSchema,
@@ -30,11 +29,9 @@ import {
   bacaDataBackupDesa,
   bacaKuotaMedia,
   bacaTemaAktif,
-  bacaTemplateTerbit,
   createLayananDesa,
   listLayananAdminDesa,
   listLayananDesa,
-  listTemplateTerbit,
   nonaktifkanLayananDesa as nonaktifkanLayananDesaRepo,
   pulihkanDataBackupDesa,
   simpanIntegrasiDesa as simpanIntegrasiDesaRepo,
@@ -50,12 +47,11 @@ import { bacaPengaturan, simpanPengaturanTenant } from "./pengaturan-use-cases";
 
 /** Data lengkap halaman Pengaturan Desa (satu kali baca paralel). */
 export async function getDataPengaturanDesa(villageId: number) {
-  const [desa, profil, layanan, templates, temaAktif, umum, mediaUsage, mediaQuotaMb, sebutan] =
+  const [desa, profil, layanan, temaAktif, umum, mediaUsage, mediaQuotaMb, sebutan] =
     await Promise.all([
       bacaIdentitasDesa(villageId),
       bacaProfilDesa(villageId),
       listLayananAdminDesa(villageId),
-      listTemplateTerbit(),
       bacaTemaAktif(villageId),
       bacaPengaturan(villageId),
       hitungUkuranMedia(villageId),
@@ -85,24 +81,7 @@ export async function getDataPengaturanDesa(villageId: number) {
     favicon,
     faqKontak: parseFaq(faqKontak, FAQ_KONTAK_DEFAULT),
     faqSurat: parseFaq(faqSurat, FAQ_SURAT_DEFAULT),
-    templates: templates.map((template) => ({
-      ...template,
-      tokens: (() => {
-        try {
-          const parsed = tokenTemplateSchema.safeParse(JSON.parse(template.tokens));
-          return parsed.success ? parsed.data : {};
-        } catch {
-          return {};
-        }
-      })(),
-      tags: (() => {
-        try {
-          return JSON.parse(template.tags) as unknown;
-        } catch {
-          return [];
-        }
-      })(),
-    })),
+    templates: daftarTemaTersedia(),
     temaAktif,
     umum,
     sebutan,
@@ -177,25 +156,18 @@ export async function simpanIntegrasiDesa(villageId: number, input: unknown): Pr
 }
 
 /**
- * Terapkan template tampilan terbit; pesan hasil dipakai route untuk respons.
+ * Terapkan tema; pesan hasil dipakai route untuk respons.
  *
- * Slug wajib punya paket kode di registry. Desa hanya memilih tema; warna dan
- * tampilan sepenuhnya mengikuti paket tema dan token katalog.
+ * Slug wajib punya paket kode di folder tema. Desa hanya memilih tema; warna
+ * dan tampilan sepenuhnya mengikuti paket tema.
  */
 export async function terapkanTemplateDesa(villageId: number, input: unknown): Promise<string> {
   const parsed = tampilanDesaSchema.safeParse(input);
   if (!parsed.success) throw validationError("Template tidak valid.");
-  const template = await bacaTemplateTerbit(parsed.data.templateSlug);
-  if (!template) throw notFound("Template tidak tersedia atau belum diterbitkan.");
-  if (!resolveTema(template.slug, template.version)) {
-    throw conflict("Template ini belum memiliki paket tema berkode di registry aplikasi.");
-  }
+  const slug = parsed.data.templateSlug;
+  if (!resolveTema(slug)) throw notFound("Tema tidak tersedia di folder tema aplikasi.");
   const lama = await bacaTemaAktif(villageId);
-  await terapkanTemaDesa(
-    villageId,
-    { slug: template.slug, nama: template.name, versi: template.version },
-    lama?.id ?? null,
-  );
+  await terapkanTemaDesa(villageId, { slug, nama: namaTema(slug) ?? slug }, lama?.id ?? null);
   return "Tema website berhasil diterapkan.";
 }
 
@@ -258,10 +230,10 @@ export async function pulihkanBackupDesa(
     throw validationError(parsed.error.issues[0]?.message ?? "Format backup tidak sesuai.");
   }
   const backup = parsed.data;
-  if (backup.tema && !resolveTema(backup.tema.slug, backup.tema.versi)) {
-    // Backup bisa berasal dari instalasi lama. Jangan aktifkan slug/versi yang
-    // tidak lagi dikompilasi di Theme Registry.
-    throw conflict("Tema dalam backup tidak tersedia pada versi Theme Registry aplikasi.");
+  if (backup.tema && !resolveTema(backup.tema.slug)) {
+    // Backup bisa berasal dari instalasi lama. Jangan aktifkan slug yang tidak
+    // lagi dikompilasi di registry tema.
+    throw notFound("Tema dalam backup tidak tersedia di folder tema aplikasi.");
   }
   if (!mediaBackupValid(backup.desa.logo, villageId, ["jpg", "png", "svg"]))
     return { status: "media-logo-tidak-valid" };

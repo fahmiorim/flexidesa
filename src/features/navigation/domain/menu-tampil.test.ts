@@ -87,8 +87,6 @@ describe("ruteTersedia", () => {
     expect(ruteTersedia("/super-admin/desa/sukamaju")).toBe(true);
     expect(ruteTersedia("/super-admin/domain")).toBe(true);
     expect(ruteTersedia("/super-admin/tema")).toBe(true);
-    expect(ruteTersedia("/super-admin/tema/baru")).toBe(true);
-    expect(ruteTersedia("/super-admin/tema/12")).toBe(true);
     expect(ruteTersedia("/super-admin/pengguna")).toBe(true);
     expect(ruteTersedia("/super-admin/audit")).toBe(true);
     expect(ruteTersedia("/super-admin/sistem")).toBe(true);

@@ -78,7 +78,6 @@ const desaSukamaju = {
   kuotaMediaMb: null,
   tema: null,
   temaNama: null,
-  temaVersi: null,
   pengguna: 1,
   penduduk: 10,
   jenisSurat: 0,

@@ -18,7 +18,7 @@ import {
   buatDesaBaru,
   requireSuperAdmin,
 } from "@/features/multi-desa/application/provisioning-use-cases";
-import { gantiTemplateDesa } from "@/features/multi-desa/application/template-website-use-cases";
+import { terapkanTemaDesa } from "@/features/multi-desa/application/tema-use-cases";
 import {
   createIdleActionState,
   successState,
@@ -149,20 +149,18 @@ export async function ubahProfilDesaAction(
 /**
  * Ganti tema desa dari menu Desa.
  *
- * Memakai use case `gantiTemplateDesa` yang sama dengan halaman detail Tema,
- * sehingga validasi (hanya tema terbit), migrasi opsi tenant, dan audit tetap
- * satu jalur. Hanya pemetaan FormData dan revalidasi yang berbeda: halaman
- * detail desa disegarkan, begitu pula katalog tema.
+ * Memakai use case `terapkanTemaDesa` yang sama dengan halaman Tema, sehingga
+ * validasi (slug harus ada di folder tema) dan audit tetap satu jalur.
  */
 export async function gantiTemaDesaAction(
-  _state: ActionState<{ villageId: number; templateId: number }>,
+  _state: ActionState<{ villageId: number }>,
   formData: FormData,
-): Promise<ActionState<{ villageId: number; templateId: number }>> {
+): Promise<ActionState<{ villageId: number }>> {
   try {
     await requireSuperAdmin();
-    const hasil = await gantiTemplateDesa({
+    const hasil = await terapkanTemaDesa({
       villageId: formData.get("villageId"),
-      templateId: formData.get("templateId"),
+      slug: formData.get("slug"),
     });
 
     segarkanDesa();

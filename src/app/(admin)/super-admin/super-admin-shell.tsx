@@ -17,7 +17,7 @@ const MENU = [
       { href: "/super-admin/desa", label: "Desa / Tenant", icon: "▦" },
       { href: "/super-admin/domain", label: "Domain", icon: "◎" },
       { href: "/super-admin/pengguna", label: "Pengguna", icon: "♙" },
-      { href: "/super-admin/tema", label: "Template & Tema", icon: "▧" },
+      { href: "/super-admin/tema", label: "Tema", icon: "▧" },
     ],
   },
   {
@@ -35,13 +35,7 @@ function aktif(pathname: string, href: string) {
     : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function SuperAdminShell({
-  children,
-  name,
-}: {
-  children: ReactNode;
-  name: string;
-}) {
+export function SuperAdminShell({ children, name }: { children: ReactNode; name: string }) {
   const pathname = usePathname();
   const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -67,7 +61,9 @@ export function SuperAdminShell({
   const sidebar = (
     <aside className="flex h-full w-64 shrink-0 flex-col border-r border-slate-200 bg-white">
       <div className="flex h-16 items-center gap-3 border-b border-slate-200 px-5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-lg font-bold text-white">F</div>
+        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-lg font-bold text-white">
+          F
+        </div>
         <div>
           <p className="text-base font-bold leading-5 text-slate-900">FlexiDesa</p>
           <p className="text-xs text-slate-500">Super Admin</p>
@@ -94,7 +90,9 @@ export function SuperAdminShell({
                     key={item.href}
                     onClick={() => setDrawerOpen(false)}
                   >
-                    <span aria-hidden="true" className="w-5 text-center text-base">{item.icon}</span>
+                    <span aria-hidden="true" className="w-5 text-center text-base">
+                      {item.icon}
+                    </span>
                     {item.label}
                   </Link>
                 );
@@ -134,7 +132,14 @@ export function SuperAdminShell({
                 onClick={() => setDrawerOpen(true)}
                 type="button"
               >
-                <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+                <svg
+                  aria-hidden="true"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  viewBox="0 0 24 24"
+                >
                   <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
                 </svg>
               </button>
@@ -158,9 +163,7 @@ export function SuperAdminShell({
               </button>
             </div>
           </header>
-          <main className="mx-auto w-full max-w-[1600px] p-4 sm:p-6 lg:p-8">
-            {children}
-          </main>
+          <main className="mx-auto w-full max-w-[1600px] p-4 sm:p-6 lg:p-8">{children}</main>
         </div>
       </div>
     </div>

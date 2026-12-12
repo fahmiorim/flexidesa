@@ -40,13 +40,6 @@ describe("headerPlatform", () => {
     expect(headerPlatform("/super-admin/desa/tambah").title).toBe("Tambah desa");
   });
 
-  it("memberi konteks detail tema pada sub-rute ber-id", () => {
-    const header = headerPlatform("/super-admin/tema/12");
-    expect(header.title).toBe("Detail Tema");
-    expect(header.remah).toEqual([{ label: "Tema", href: "/super-admin/tema" }]);
-    expect(headerPlatform("/super-admin/tema/baru").title).toBe("Tambah tema");
-  });
-
   it("memberi remah Domain pada halaman domain", () => {
     expect(headerPlatform("/super-admin/domain").remah).toEqual([{ label: "Domain" }]);
     expect(headerPlatform("/super-admin/domain").title).toBe("Domain");

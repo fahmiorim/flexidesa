@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
-import type { TokenTemplate } from "@/features/multi-desa/domain/template-website";
+import type { TokenTema } from "@/themes/tokens";
 
 export function TemplateThumb({
   name,
@@ -11,7 +11,7 @@ export function TemplateThumb({
 }: {
   name: string;
   category: string;
-  tokens: TokenTemplate;
+  tokens: TokenTema;
   /** Path SVG pratinjau paket tema (`manifest.preview`); null bila paket tak menyediakannya. */
   preview?: string | null;
 }) {
@@ -75,7 +75,7 @@ export function TemplatePreview({
   preview,
 }: {
   name: string;
-  tokens: TokenTemplate;
+  tokens: TokenTema;
   compact?: boolean;
   preview?: string | null;
 }) {

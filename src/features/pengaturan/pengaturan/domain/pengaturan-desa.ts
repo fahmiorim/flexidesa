@@ -123,9 +123,8 @@ export const backupDesaSchema = z.object({
     .object({
       slug: z.string().max(50),
       nama: z.string().max(100),
-      versi: z.string().max(20),
-      // Backup lama dapat memuat `opsi`; sejak desa hanya memilih tema,
-      // nilai itu diabaikan saat pemulihan (kunci asing dibuang Zod).
+      // Backup lama dapat memuat `versi`/`opsi`; keduanya diabaikan saat
+      // pemulihan karena desa hanya menyimpan slug dan nama tema.
     })
     .nullable(),
   layanan: z

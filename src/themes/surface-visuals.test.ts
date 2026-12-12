@@ -252,10 +252,5 @@ describe("visual surface paket tema", () => {
         .join("\n");
       expect(tsx, slug).toContain("max-[700px]:");
     }
-    const preview = source(
-      "src/features/multi-desa/presentation/template-package-preview.module.css",
-    );
-    expect(preview).toContain("@media (max-width: 620px)");
-    expect(preview).toContain(".siteHeader nav");
   });
 });

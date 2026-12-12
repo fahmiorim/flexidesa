@@ -129,7 +129,7 @@ export default async function BeritaPage({ searchParams }: Props) {
 
   // Paket tema boleh merender halaman berita sendiri; data tetap dari use case
   // yang sama sehingga pencarian, filter kategori, paginasi, dan agenda tetap ada.
-  const definisiTema = tema ? resolveTema(tema.slug, tema.versi) : null;
+  const definisiTema = tema ? resolveTema(tema.slug) : null;
   const BeritaTema = definisiTema?.berita ?? null;
   const dataBerita: ThemeBeritaData | null = BeritaTema
     ? {

@@ -100,8 +100,6 @@ export async function tulisFondasiTenant(
       villageId,
       slug: template.tema.slug,
       nama: template.tema.nama,
-      versi: template.tema.versi,
-      sumber: "bawaan",
       aktif: true,
     });
   }

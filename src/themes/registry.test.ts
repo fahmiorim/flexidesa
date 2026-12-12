@@ -5,14 +5,29 @@ import { describe, expect, it } from "vitest";
 import { TENANT_TEMPLATE } from "@/features/multi-desa/domain/tenant-template-data";
 
 import {
-  ALIAS_SLUG_TEMA,
-  daftarKunciRegistry,
+  daftarTemaTersedia,
   resolveTema,
-  slugTerdaftar,
   TEMA_REGISTRY,
+  tokenTema,
   validasiRegistry,
 } from "./registry";
 import { SURFACE_WAJIB } from "./types";
+
+const SLUG_TERDAFTAR = [
+  "arunika",
+  "lumbung",
+  "balai",
+  "bening",
+  "terang",
+  "pesisir",
+  "wastra",
+  "warta",
+  "senja",
+  "gotong",
+  "cakrawala",
+  "rimba",
+  "kenanga",
+];
 
 describe("registry tema", () => {
   it("memvalidasi semua paket: surface wajib lengkap", () => {
@@ -20,62 +35,35 @@ describe("registry tema", () => {
   });
 
   it("tema bawaan provisioning tenant tersedia di registry", () => {
-    expect(resolveTema(TENANT_TEMPLATE.tema.slug, TENANT_TEMPLATE.tema.versi)).not.toBeNull();
+    expect(resolveTema(TENANT_TEMPLATE.tema.slug)).not.toBeNull();
   });
 
-  it("mendaftarkan ketiga belas paket tema", () => {
-    expect(daftarKunciRegistry()).toEqual([
-      "arunika@1.0.0",
-      "lumbung@1.0.0",
-      "balai@1.0.0",
-      "bening@1.0.0",
-      "terang@1.0.0",
-      "pesisir@1.0.0",
-      "wastra@1.0.0",
-      "warta@1.0.0",
-      "senja@1.0.0",
-      "gotong@1.0.0",
-      "cakrawala@1.0.0",
-      "rimba@1.0.0",
-      "kenanga@1.0.0",
-    ]);
-    expect(slugTerdaftar()).toEqual(
-      new Set([
-        "arunika",
-        "lumbung",
-        "balai",
-        "bening",
-        "terang",
-        "pesisir",
-        "wastra",
-        "warta",
-        "senja",
-        "gotong",
-        "cakrawala",
-        "rimba",
-        "kenanga",
-      ]),
-    );
+  it("mendaftarkan ketiga belas paket tema dari folder tema", () => {
+    expect(Object.keys(TEMA_REGISTRY)).toEqual(SLUG_TERDAFTAR);
+    expect(daftarTemaTersedia().map((tema) => tema.slug)).toEqual(SLUG_TERDAFTAR);
   });
 
-  it("manifest setiap paket harus cocok dengan slug dan versi registry", () => {
-    for (const [key, paket] of Object.entries(TEMA_REGISTRY)) {
-      expect(`${paket.manifest.slug}@${paket.manifest.version}`).toBe(key);
+  it("manifest setiap paket harus cocok dengan slug registry", () => {
+    for (const [slug, paket] of Object.entries(TEMA_REGISTRY)) {
+      expect(paket.manifest.slug).toBe(slug);
       expect(paket.manifest.kompatibilitas.trim().length).toBeGreaterThan(0);
       expect(new Set(paket.manifest.surfaces).size).toBe(paket.manifest.surfaces.length);
     }
   });
 
-  it("menolak slug/versi asing (tidak terdaftar)", async () => {
-    const { resolveTema } = await import("./registry");
-    expect(resolveTema("kejahatan", "9.9.9")).toBeNull();
-    expect(resolveTema("arunika", "9.9.9")).toBeNull();
-    expect(resolveTema("nirwana", "1.0.0")).toBeNull();
-    expect(resolveTema(null, null)).toBeNull();
+  it("menolak slug asing (tidak terdaftar)", () => {
+    expect(resolveTema("kejahatan")).toBeNull();
+    expect(resolveTema("nirwana")).toBeNull();
+    expect(resolveTema(null)).toBeNull();
   });
 
-  it("tidak memiliki alias slug", () => {
-    expect(ALIAS_SLUG_TEMA).toEqual({});
+  it("menyediakan token tampilan dari manifest paket", () => {
+    for (const slug of SLUG_TERDAFTAR) {
+      const token = tokenTema(slug);
+      expect(token, `${slug} tanpa token`).not.toBeNull();
+      expect(token?.primary).toMatch(/^#[0-9a-fA-F]{6}$/);
+    }
+    expect(tokenTema("tidak-ada")).toBeNull();
   });
 
   it("paket tema tidak membawa config opsi per desa", () => {
@@ -87,8 +75,7 @@ describe("registry tema", () => {
     for (const d of SURFACE_WAJIB) expect(d).toBeDefined();
   });
 
-  it("setiap paket memiliki renderer komponen untuk semua surface wajib", async () => {
-    const { TEMA_REGISTRY } = await import("./registry");
+  it("setiap paket memiliki renderer komponen untuk semua surface wajib", () => {
     for (const definisi of Object.values(TEMA_REGISTRY)) {
       for (const surface of SURFACE_WAJIB) {
         expect(typeof definisi.pages[surface], `${definisi.manifest.slug}.pages.${surface}`).toBe(
@@ -98,23 +85,15 @@ describe("registry tema", () => {
     }
   });
 
-  it("arunika menyediakan hero native", () => {
-    const paket = TEMA_REGISTRY["arunika@1.0.0"];
+  it("arunika menyediakan hero, beranda, dan footer native", () => {
+    const paket = TEMA_REGISTRY.arunika;
     expect(typeof paket?.hero, "arunika hero").toBe("function");
-  });
-
-  it("arunika menyediakan beranda native", () => {
-    const paket = TEMA_REGISTRY["arunika@1.0.0"];
     expect(typeof paket?.beranda, "arunika beranda").toBe("function");
-  });
-
-  it("arunika menyediakan footer native", () => {
-    const paket = TEMA_REGISTRY["arunika@1.0.0"];
     expect(typeof paket?.footer, "arunika footer").toBe("function");
   });
 
   it("lumbung menyediakan hero, beranda, footer, dan halaman native", () => {
-    const paket = TEMA_REGISTRY["lumbung@1.0.0"];
+    const paket = TEMA_REGISTRY.lumbung;
     for (const kunci of ["profil", "berita", "statistik", "galeri", "galeriAlbum"] as const) {
       expect(typeof paket?.[kunci], `lumbung ${kunci}`).toBe("function");
     }
