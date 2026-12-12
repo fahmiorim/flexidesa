@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ServiceStatus } from "../../beranda-edisi";
 import type { ThemeHeroProps } from "../../types";
 
 /**
@@ -57,7 +58,7 @@ export function HeroSawah({
           </p>
         ) : null}
       </div>
-      <div className="relative mx-auto -mt-44 w-[min(1180px,calc(100%-40px))] max-[700px]:-mt-16 max-[700px]:w-[calc(100%-32px)]">
+      <div className="relative mx-auto -mt-44 w-[min(1180px,calc(100%-40px))] max-[700px]:-mt-16 max-[700px]:w-[calc(100%-32px)] lg:grid lg:grid-cols-[minmax(0,640px)_minmax(0,340px)] lg:items-end lg:justify-between lg:gap-8">
         <div className="max-w-[640px] rounded-[28px] border border-[#dfe3cf] bg-[#f8f7ee] p-9 shadow-[0_24px_60px_rgb(23_53_26/0.18)] max-[700px]:p-6">
           <p className="m-0 inline-flex items-center gap-2 rounded-full bg-[#f1f5e4] px-3 py-1 text-[13px] font-bold text-[#2f6b2a]">
             <span aria-hidden="true" className="size-2 rounded-full bg-[#c8961e]" />
@@ -104,6 +105,7 @@ export function HeroSawah({
             </figcaption>
           </figure>
         </div>
+        <ServiceStatus layananSurat={layananSurat} className="sawah-status mt-6 lg:mt-0" />
       </div>
       <span
         aria-hidden="true"

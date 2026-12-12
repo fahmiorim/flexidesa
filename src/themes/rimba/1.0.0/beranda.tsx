@@ -6,10 +6,12 @@ import {
   News,
   Notices,
   Profile,
+  QuickLinks,
   Section,
   Service,
   Stats,
   WADAH,
+  Welcome,
 } from "../../beranda-edisi";
 import type { ThemeBerandaData } from "../../types";
 
@@ -27,7 +29,8 @@ export function BerandaRimba(data: ThemeBerandaData) {
           kicker="Mulai dari sini"
           className="rimba-trail border-l-2 border-ed-primary pl-6"
         >
-          <Profile data={data} />
+          <Profile data={data} quote={false} />
+          <Welcome data={data} className="rimba-welcome mt-6" />
           <div className="mt-7 space-y-4">
             {[
               { id: "kabar", label: "01 / Baca kabar warga" },
@@ -54,7 +57,10 @@ export function BerandaRimba(data: ThemeBerandaData) {
         kicker="Layanan desa"
         className="rimba-service rounded-[2rem_0.6rem] border-2 border-dashed border-ed-primary bg-ed-surface p-7 sm:p-9"
       >
-        <Service data={data} />
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <Service data={data} />
+          <QuickLinks data={data} className="rimba-quick" />
+        </div>
       </Section>
       <Section
         id="rimba-data"

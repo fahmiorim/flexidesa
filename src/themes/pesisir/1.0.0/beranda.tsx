@@ -3,13 +3,14 @@ import {
   Budget,
   Gallery,
   IDM,
-  News,
+  NewsLead,
   Notices,
   Profile,
   Section,
   Service,
   Stats,
   WADAH,
+  Welcome,
 } from "../../beranda-edisi";
 import type { ThemeBerandaData } from "../../types";
 
@@ -33,17 +34,6 @@ export function BerandaPesisir(data: ThemeBerandaData) {
         </Section>
       </div>
       <Section
-        id="pesisir-profil"
-        title="Mengenal bentang desa"
-        kicker="Tempat, warga, dan cerita"
-        className="pesisir-place"
-      >
-        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
-          <Profile data={data} />
-          <Gallery data={data} className="pesisir-destination grid gap-4 sm:grid-cols-2" />
-        </div>
-      </Section>
-      <Section
         id="pesisir-data"
         title="Kehidupan di balik pemandangan"
         className="pesisir-facts rounded-[3rem] bg-ed-soft p-7"
@@ -51,10 +41,28 @@ export function BerandaPesisir(data: ThemeBerandaData) {
         <Stats data={data} />
       </Section>
       <Section id="pesisir-kabar" title="Cerita dari tepian hari" kicker="Kabar warga">
-        <News data={data} className="pesisir-news grid gap-5 md:grid-cols-4" feature />
+        <NewsLead data={data} className="pesisir-lead" />
+      </Section>
+      <Section
+        id="pesisir-profil"
+        title="Mengenal bentang desa"
+        kicker="Tempat, warga, dan cerita"
+        className="pesisir-place"
+      >
+        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+          <div>
+            <Profile data={data} quote={false} />
+            <Welcome data={data} className="pesisir-welcome mt-6" />
+          </div>
+          <Gallery data={data} className="pesisir-destination grid gap-4 sm:grid-cols-2" />
+        </div>
       </Section>
       <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <Section id="pesisir-agenda" title="Temui warga">
+        <Section
+          id="pesisir-agenda"
+          title="Temui warga"
+          className="pesisir-tide rounded-[2rem] p-7"
+        >
           <Agenda data={data} />
         </Section>
         <Section id="pesisir-anggaran" title="Arah pembangunan" className="edition-panel">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ServiceStatus } from "../../beranda-edisi";
 import type { ThemeHeroProps } from "../../types";
 
 /**
@@ -39,35 +40,43 @@ export function HeroBening({
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgb(15_118_110/0.14)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,#000_20%,transparent_95%)]"
       />
       <div className="mx-auto w-[min(1080px,calc(100%-40px))] pt-16 pb-14 max-[700px]:w-[calc(100%-32px)] max-[700px]:pt-12 max-[700px]:pb-12">
-        <p className="m-0 inline-flex items-center gap-2 rounded-full border border-[#e4e4e7] bg-(--public-surface,#ffffff) py-1 pr-3 pl-1.5 text-[13px] font-medium text-[#52525b]">
-          <span
-            className="size-2 rounded-full bg-(--public-primary,#0f766e) [--public-accent:#ffffff]"
-            aria-hidden="true"
+        <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="min-w-0">
+            <p className="m-0 inline-flex items-center gap-2 rounded-full border border-[#e4e4e7] bg-(--public-surface,#ffffff) py-1 pr-3 pl-1.5 text-[13px] font-medium text-[#52525b]">
+              <span
+                className="size-2 rounded-full bg-(--public-primary,#0f766e) [--public-accent:#ffffff]"
+                aria-hidden="true"
+              />
+              Situs resmi {villageName ? `Desa ${villageName}` : "pemerintah desa"}
+            </p>
+            <h1 className="mt-6 mb-0 max-w-[820px] font-['Inter',system-ui,'Segoe_UI',Arial,sans-serif] text-[clamp(36px,5.6vw,64px)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-(--public-text,#18181b)">
+              {judulHero}
+              {villageName ? (
+                <span className="block text-(--public-primary,#0f766e)">{villageName}</span>
+              ) : null}
+            </h1>
+            <p className="mt-6 mb-0 max-w-[620px] text-[18px] leading-relaxed text-[#52525b] max-[620px]:text-[16px]">
+              {subHero}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href={aksiUtama.href}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-(--public-primary,#0f766e) px-6 font-semibold text-white no-underline transition-colors hover:bg-[#115e59] [--public-accent:#ffffff]"
+              >
+                {aksiUtama.label}
+              </Link>
+              <Link
+                href={ctaSekunder.href}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#d4d4d8] bg-(--public-surface,#ffffff) px-6 font-semibold text-(--public-text,#18181b) no-underline transition-colors hover:border-[#0f766e] hover:text-[#0f766e]"
+              >
+                {ctaSekunder.label} <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+          <ServiceStatus
+            layananSurat={layananSurat}
+            className="bening-status max-lg:max-w-[420px]"
           />
-          Situs resmi {villageName ? `Desa ${villageName}` : "pemerintah desa"}
-        </p>
-        <h1 className="mt-6 mb-0 max-w-[820px] font-['Inter',system-ui,'Segoe_UI',Arial,sans-serif] text-[clamp(36px,5.6vw,64px)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-(--public-text,#18181b)">
-          {judulHero}
-          {villageName ? (
-            <span className="block text-(--public-primary,#0f766e)">{villageName}</span>
-          ) : null}
-        </h1>
-        <p className="mt-6 mb-0 max-w-[620px] text-[18px] leading-relaxed text-[#52525b] max-[620px]:text-[16px]">
-          {subHero}
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link
-            href={aksiUtama.href}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-(--public-primary,#0f766e) px-6 font-semibold text-white no-underline transition-colors hover:bg-[#115e59] [--public-accent:#ffffff]"
-          >
-            {aksiUtama.label}
-          </Link>
-          <Link
-            href={ctaSekunder.href}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#d4d4d8] bg-(--public-surface,#ffffff) px-6 font-semibold text-(--public-text,#18181b) no-underline transition-colors hover:border-[#0f766e] hover:text-[#0f766e]"
-          >
-            {ctaSekunder.label} <span aria-hidden="true">→</span>
-          </Link>
         </div>
         <ul className="mt-10 mb-0 grid list-none grid-cols-3 gap-3 p-0 max-[700px]:grid-cols-1">
           {[

@@ -3,7 +3,7 @@ import {
   Budget,
   Gallery,
   IDM,
-  News,
+  NewsLead,
   Notices,
   Profile,
   Section,
@@ -40,7 +40,7 @@ export function BerandaKenanga(data: ThemeBerandaData) {
       </Section>
       <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Section id="kenanga-kabar" title="Cerita untuk dibagikan">
-          <News data={data} className="kenanga-stories grid gap-4 sm:grid-cols-2" feature />
+          <NewsLead data={data} className="kenanga-lead" />
         </Section>
         <div className="space-y-7">
           <Section
@@ -70,7 +70,11 @@ export function BerandaKenanga(data: ThemeBerandaData) {
           <Profile data={data} quote={false} />
           <Stats data={data} className="mt-7 grid grid-cols-2 gap-4" />
         </Section>
-        <Section id="kenanga-agenda" title="Waktu untuk bertemu">
+        <Section
+          id="kenanga-agenda"
+          title="Waktu untuk bertemu"
+          className="self-start rounded-[2rem] border border-ed-line bg-ed-surface p-6"
+        >
           <Agenda data={data} />
         </Section>
       </div>

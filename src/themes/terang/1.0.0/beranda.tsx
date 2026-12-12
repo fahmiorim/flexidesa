@@ -3,13 +3,14 @@ import {
   Budget,
   Gallery,
   IDM,
-  News,
+  NewsLead,
   Notices,
   Profile,
   Section,
   Service,
   Stats,
   WADAH,
+  Welcome,
 } from "../../beranda-edisi";
 import type { ThemeBerandaData } from "../../types";
 
@@ -110,11 +111,12 @@ export function BerandaTerang(data: ThemeBerandaData) {
         </div>
       </Section>
       <Section id="terang-kabar" title="Berita terbaru">
-        <News data={data} className="terang-news grid gap-6 md:grid-cols-2" />
+        <NewsLead data={data} className="terang-lead" />
       </Section>
       <div className="grid gap-8 lg:grid-cols-2">
         <Section id="terang-profil" title="Kenali desa">
-          <Profile data={data} />
+          <Profile data={data} quote={false} />
+          <Welcome data={data} className="terang-welcome mt-6" />
         </Section>
         <Section id="terang-galeri" title="Foto kegiatan">
           <Gallery data={data} className="grid grid-cols-2 gap-4" />

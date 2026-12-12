@@ -1,5 +1,13 @@
 /* eslint-disable @next/next/no-img-element -- foto tenant berasal dari URL penyimpanan bebas */
-import { ArrowRight, Building2, Clock3, FileText, MapPin, Megaphone } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  CalendarDays,
+  Clock3,
+  FileText,
+  MapPin,
+  Megaphone,
+} from "lucide-react";
 import Link from "next/link";
 
 import type { ThemeBerandaData } from "../../types";
@@ -263,24 +271,30 @@ export function BerandaBalai({
               label: "Informasi pemerintahan",
               text: "Profil desa dan sambutan",
               href: "#balai-pemerintahan",
+              Ikon: Megaphone,
             },
             {
               label: "Jadwal pemerintah desa",
               text: "Agenda yang diumumkan",
               href: "#balai-agenda",
+              Ikon: CalendarDays,
             },
             {
               label: "Informasi kantor desa",
               text: "Bantuan surat dan aspirasi",
               href: "#balai-kontak",
+              Ikon: Building2,
             },
           ].map((s) => (
             <a
               key={s.label}
               href={s.href}
-              className="flex items-center justify-between gap-3 border-b border-bal-border p-4 last:border-b-0 hover:bg-bal-soft sm:border-r sm:border-b-0 sm:last:border-r-0"
+              className="flex items-center gap-3 border-b border-bal-border p-4 last:border-b-0 hover:bg-bal-soft sm:border-r sm:border-b-0 sm:last:border-r-0"
             >
-              <span>
+              <span className="grid size-9 shrink-0 place-items-center rounded-md bg-bal-soft text-bal-primary">
+                <s.Ikon size={18} aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
                 <strong className="block text-xs">{s.label}</strong>
                 <small className="mt-1 block text-[11px] text-bal-muted">{s.text}</small>
               </span>

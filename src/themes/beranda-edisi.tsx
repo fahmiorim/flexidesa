@@ -1,7 +1,8 @@
+import { ArrowRight, CalendarDays, Clock3, FileText, MessageCircle, PieChart } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import type { ThemeBerandaData } from "./types";
+import type { InfoLayananSurat, ThemeBerandaData } from "./types";
 
 /**
  * Blok data bersama untuk beranda Arunika, Bening, Terang, Pesisir, Wastra,
@@ -365,6 +366,172 @@ export function Gallery({
     </div>
   ) : (
     <p className="text-sm text-ed-muted">Foto kegiatan desa belum tersedia.</p>
+  );
+}
+
+/**
+ * Berita utama + daftar ringkas. Dipakai tema yang kartunya timpang ketika
+ * sebagian berita tidak berfoto: hanya berita pertama yang memakai foto besar,
+ * sisanya baris ringkas (foto kecil bila ada, penanda tanggal bila tidak).
+ */
+export function NewsLead({ data, className = "" }: { data: ThemeBerandaData; className?: string }) {
+  const [utama, ...lain] = data.berita.slice(0, 4);
+  if (!utama) return <p className="text-sm text-ed-muted">Belum ada berita yang diterbitkan.</p>;
+  return (
+    <div className={`edition-lead ${className}`}>
+      <article className="edition-lead-main">
+        {utama.gambarUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={utama.gambarUrl}
+            alt=""
+            width={800}
+            height={500}
+            loading="lazy"
+            className="edition-lead-image aspect-[16/10] w-full object-cover"
+          />
+        ) : null}
+        <div className="edition-lead-copy">
+          <p className="text-[11px] text-ed-muted">{utama.tanggal}</p>
+          <h3 className="mt-2 font-ed-display text-2xl leading-snug">
+            <Link href={`/berita/${utama.slug}`} className="underline-offset-4 hover:underline">
+              {utama.judul}
+            </Link>
+          </h3>
+        </div>
+      </article>
+      {lain.length ? (
+        <ul className="edition-lead-list">
+          {lain.map((b) => (
+            <li key={b.id} className="edition-lead-item">
+              {b.gambarUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={b.gambarUrl}
+                  alt=""
+                  width={160}
+                  height={120}
+                  loading="lazy"
+                  className="edition-lead-thumb aspect-[4/3] object-cover"
+                />
+              ) : (
+                <span aria-hidden="true" className="edition-lead-mark">
+                  <FileText className="size-5" />
+                </span>
+              )}
+              <div className="min-w-0">
+                <p className="text-[11px] text-ed-muted">{b.tanggal}</p>
+                <h3 className="mt-1 text-base font-semibold leading-6">
+                  <Link href={`/berita/${b.slug}`} className="underline-offset-4 hover:underline">
+                    {b.judul}
+                  </Link>
+                </h3>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <Link href="/berita" className={TAUTAN}>
+        Semua berita →
+      </Link>
+    </div>
+  );
+}
+
+/** Pintasan empat kebutuhan warga yang paling sering dicari. */
+export function QuickLinks({
+  data,
+  className = "",
+}: {
+  data: Pick<ThemeBerandaData, "layananSurat">;
+  className?: string;
+}) {
+  const online = data.layananSurat === undefined || data.layananSurat.online;
+  const daftar = [
+    {
+      href: online ? "/layanan/surat" : "/layanan",
+      label: online ? "Ajukan surat" : "Info layanan surat",
+      ket: online ? "Pengajuan mandiri" : "Dibantu di kantor desa",
+      Ikon: FileText,
+    },
+    { href: "/pengaduan", label: "Pengaduan", ket: "Sampaikan aspirasi", Ikon: MessageCircle },
+    { href: "/transparansi/apbdes", label: "APBDes", ket: "Anggaran terbuka", Ikon: PieChart },
+    { href: "/agenda", label: "Agenda", ket: "Kegiatan terdekat", Ikon: CalendarDays },
+  ];
+  return (
+    <nav aria-label="Pintasan layanan warga" className={`edition-quick ${className}`}>
+      <ul>
+        {daftar.map(({ href, label, ket, Ikon }) => (
+          <li key={href}>
+            <Link href={href} className="edition-quick-link">
+              <span aria-hidden="true" className="edition-quick-icon">
+                <Ikon className="size-5" />
+              </span>
+              <span className="min-w-0">
+                <strong className="block text-sm">{label}</strong>
+                <small className="block text-xs text-ed-muted">{ket}</small>
+              </span>
+              <ArrowRight aria-hidden="true" className="edition-quick-arrow size-4" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+/** Sambutan kepala desa yang langsung terbaca (bukan disembunyikan di `<details>`). */
+export function Welcome({ data, className = "" }: { data: ThemeBerandaData; className?: string }) {
+  return (
+    <figure className={`edition-welcome ${className}`}>
+      <blockquote className="font-ed-display text-lg leading-8">“{data.sambutan.teks}”</blockquote>
+      <figcaption className="mt-5 text-sm">
+        <strong className="block">{data.sambutan.nama ?? "Kepala Desa"}</strong>
+        <span className="text-xs text-ed-muted">{data.sambutan.jabatan ?? "Kepala Desa"}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Kartu status layanan surat ringkas untuk sisi hero. */
+export function ServiceStatus({
+  layananSurat,
+  className = "",
+}: {
+  layananSurat?: InfoLayananSurat;
+  className?: string;
+}) {
+  const online = layananSurat === undefined || layananSurat.online;
+  const jumlah = layananSurat?.jenisSurat.length ?? 0;
+  return (
+    <section aria-label="Status layanan surat" className={`edition-status ${className}`}>
+      <p className="edition-status-badge">
+        <span aria-hidden="true" className="edition-status-dot" />
+        {online ? "Surat online aktif" : "Layanan di kantor desa"}
+      </p>
+      <dl className="mt-4 grid grid-cols-2 gap-3">
+        <div>
+          <dt className="text-xs text-ed-muted">Jam layanan</dt>
+          <dd className="mt-1 flex items-center gap-1.5 text-sm font-semibold">
+            <Clock3 aria-hidden="true" className="size-4" />
+            {layananSurat?.jamLayanan ?? "Menyusul"}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs text-ed-muted">Jenis surat</dt>
+          <dd className="mt-1 text-sm font-semibold">
+            {jumlah ? `${jumlah} jenis tersedia` : "Tanyakan ke kantor"}
+          </dd>
+        </div>
+      </dl>
+      <Link
+        href={online ? "/layanan/surat" : "/layanan"}
+        className="edition-status-cta mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold"
+      >
+        {online ? "Mulai ajukan surat" : "Lihat info layanan"}
+        <ArrowRight aria-hidden="true" className="size-4" />
+      </Link>
+    </section>
   );
 }
 

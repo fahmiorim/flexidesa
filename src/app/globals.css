@@ -18254,7 +18254,8 @@ a.beranda-quick-tile:hover {
 }
 .hal-kepala[data-varian="panel"] .hal-kepala-samping {
   color: var(--ed-ink);
-  --ed-muted: inherit;
+  /* Panel samping berlatar terang: jangan mewarisi muted putih milik panel gelap. */
+  --ed-muted: color-mix(in oklch, var(--ed-ink) 64%, var(--ed-surface));
 }
 .hal-kepala[data-varian="tengah"],
 .hal-kepala[data-varian="bingkai"] {
@@ -19702,7 +19703,7 @@ a.beranda-quick-tile:hover {
   padding: 0;
 }
 .hal-album-daftar {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 }
 .hal-album {
   position: relative;
@@ -20271,6 +20272,8 @@ a.beranda-quick-tile:hover {
 .hal-pesisir .hal-dataumum .hal-angka > div {
   border: 0;
   background: linear-gradient(160deg, var(--ed-soft), var(--ed-surface));
+  color: var(--ed-ink);
+  --ed-muted: color-mix(in oklch, var(--ed-ink) 64%, var(--ed-surface));
 }
 
 /* Praja: transparansi; garis toska tebal dan tabel di depan. */
@@ -21277,4 +21280,343 @@ a.beranda-quick-tile:hover {
 }
 .senja-senjakala [role="progressbar"] > div {
   background: var(--ed-accent);
+}
+
+/* ===== Blok beranda bersama: berita utama, pintasan, sambutan, status ===== */
+.edition-lead {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 900px) {
+  .edition-lead {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .edition-lead > a {
+    grid-column: 1 / -1;
+  }
+}
+.edition-lead-main {
+  overflow: hidden;
+  border: 1px solid var(--ed-line);
+  border-radius: 1.4rem;
+  background: var(--ed-surface);
+}
+.edition-lead-copy {
+  padding: 1.25rem 1.4rem 1.5rem;
+}
+.edition-lead-main:not(:has(img)) .edition-lead-copy {
+  min-height: 12rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(150deg, var(--ed-soft), var(--ed-surface));
+}
+.edition-lead-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.edition-lead-item {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  border-bottom: 1px solid var(--ed-line);
+  padding: 1rem 0;
+}
+.edition-lead-item:first-child {
+  padding-top: 0;
+}
+.edition-lead-thumb,
+.edition-lead-mark {
+  width: 5.5rem;
+  border-radius: 0.8rem;
+}
+.edition-lead-mark {
+  display: grid;
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  background: var(--ed-soft);
+  color: var(--ed-primary);
+}
+.edition-quick ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .edition-quick ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.edition-quick-link {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.8rem;
+  border: 1px solid var(--ed-line);
+  border-radius: 1rem;
+  background: var(--ed-surface);
+  padding: 0.85rem 1rem;
+  color: var(--ed-ink);
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.edition-quick-link:hover {
+  border-color: var(--ed-primary);
+  transform: translateY(-2px);
+}
+.edition-quick-link:focus-visible {
+  outline: 2px solid var(--ed-primary);
+  outline-offset: 2px;
+}
+.edition-quick-icon {
+  display: grid;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: var(--ed-soft);
+  color: var(--ed-primary);
+}
+.edition-quick-arrow {
+  margin-left: auto;
+  flex: none;
+  color: var(--ed-primary);
+}
+.edition-welcome {
+  position: relative;
+  margin: 0;
+  border-radius: 1.4rem;
+  background: var(--ed-soft);
+  padding: 1.6rem 1.6rem 1.4rem 3.4rem;
+}
+.edition-welcome::before {
+  content: "“";
+  position: absolute;
+  left: 1.1rem;
+  top: 0.4rem;
+  font-family: var(--ed-font, Georgia, serif);
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--ed-primary);
+}
+.edition-status {
+  border: 1px solid var(--ed-line);
+  border-radius: 1.25rem;
+  background: var(--ed-surface);
+  padding: 1.25rem 1.35rem;
+  color: var(--ed-ink);
+  --ed-muted: color-mix(in oklch, var(--ed-ink) 64%, var(--ed-surface));
+  box-shadow: 0 24px 50px -36px var(--ed-primary);
+}
+.edition-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: var(--ed-soft);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ed-primary);
+}
+.edition-status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in oklch, currentColor 25%, transparent);
+}
+.edition-status-cta {
+  color: var(--ed-primary);
+}
+
+/* Arunika: pintasan menempel ke hero seperti matahari terbit di garis cakrawala. */
+.arunika-quick ul {
+  border-radius: 1.6rem;
+  background: var(--ed-surface);
+  padding: 0.9rem;
+  box-shadow: 0 30px 60px -40px var(--ed-primary);
+}
+@media (min-width: 1024px) {
+  .arunika-quick ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.arunika-quick .edition-quick-link {
+  border-color: transparent;
+  background: var(--ed-soft);
+}
+[data-tema="arunika"] .edition-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ed-primary);
+}
+[data-tema="arunika"] .edition-kicker::before {
+  content: "";
+  width: 1.1rem;
+  height: 0.55rem;
+  border-radius: 1.1rem 1.1rem 0 0;
+  background: var(--ed-accent);
+}
+.arunika-notices {
+  border-top: 4px solid var(--ed-accent);
+}
+.arunika-facts .edition-stat {
+  padding: 1.1rem 1.25rem;
+}
+.arunika-lead .edition-lead-main {
+  box-shadow: 0 18px 40px -30px var(--ed-primary);
+}
+.arunika-welcome {
+  background: color-mix(in oklch, var(--ed-accent) 18%, var(--ed-surface));
+}
+
+/* Bening: garis toska tipis di puncak tiap bab, nomor bab jadi penanda. */
+[data-tema="bening"] [data-native="bening"] > section,
+[data-tema="bening"] .bening-duo > section {
+  border-top: 2px solid var(--ed-primary);
+  padding-top: 1.5rem;
+}
+[data-tema="bening"] .bening-duo {
+  border-top: 0;
+}
+.bening-lead .edition-lead-main {
+  border-radius: 14px;
+}
+.bening-open {
+  background: linear-gradient(180deg, var(--ed-soft), var(--ed-surface) 55%);
+}
+.bening-stats .edition-stat {
+  border-left: 3px solid var(--ed-primary);
+  padding-left: 0.9rem;
+}
+
+/* Terang: daftar berita besar dengan tepi tebal, sambutan berbingkai. */
+.terang-lead .edition-lead-main {
+  border: 2px solid var(--ed-ink);
+  border-radius: 0;
+}
+.terang-lead .edition-lead-item h3 {
+  font-size: 1.15rem;
+}
+.terang-lead .edition-lead-thumb,
+.terang-lead .edition-lead-mark {
+  border-radius: 0;
+  border: 2px solid var(--ed-ink);
+}
+.terang-welcome {
+  border: 2px solid var(--ed-ink);
+  border-radius: 0;
+}
+
+/* Sawah, Pesisir, Senja, Rimba, Kenanga: sentuhan pada blok bersama. */
+.sawah-subjudul {
+  font-family: var(--ed-font, Georgia, serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-top: 1px dashed var(--ed-line);
+  padding-top: 1.25rem;
+}
+.sawah-lead .edition-lead-main {
+  border-radius: 1.75rem;
+  border-left: 6px solid var(--ed-primary);
+}
+.sawah-lead .edition-lead-mark {
+  border-radius: 1rem;
+}
+.sawah-welcome {
+  border-left: 6px solid var(--ed-accent);
+  border-radius: 1.25rem;
+}
+.pesisir-lead .edition-lead-main {
+  border-radius: 2rem 0.6rem 2rem 0.6rem;
+}
+.pesisir-lead .edition-lead-mark,
+.pesisir-lead .edition-lead-thumb {
+  border-radius: 1rem 0.3rem;
+}
+.pesisir-welcome {
+  border-radius: 2rem 0.6rem;
+}
+.pesisir-tide {
+  background:
+    radial-gradient(
+      120% 90% at 0% 100%,
+      color-mix(in oklch, var(--ed-accent) 22%, transparent),
+      transparent 60%
+    ),
+    var(--ed-soft);
+}
+.senja-quick ul {
+  grid-template-columns: minmax(0, 1fr);
+}
+.senja-quick .edition-quick-link {
+  border-color: transparent;
+  background: var(--ed-soft);
+}
+.senja-date {
+  margin: 0;
+}
+.senja-horizon {
+  background: linear-gradient(
+    120deg,
+    var(--ed-soft),
+    color-mix(in oklch, var(--ed-accent) 16%, var(--ed-surface))
+  );
+}
+.senja-horizon .edition-stat {
+  border-radius: 1rem;
+  background: var(--ed-surface);
+  padding: 1rem 1.1rem;
+}
+.senja-welcome {
+  border-radius: 1.75rem;
+}
+.rimba-service > div {
+  max-width: none;
+}
+.rimba-quick ul {
+  grid-template-columns: minmax(0, 1fr);
+}
+.rimba-quick .edition-quick-link {
+  border-radius: 1rem 0.3rem;
+  border-style: dashed;
+}
+.rimba-welcome {
+  border-radius: 1.6rem 0.4rem;
+  font-style: normal;
+}
+.kenanga-lead .edition-lead-main {
+  border-radius: 1.5rem;
+}
+.kenanga-lead .edition-lead-mark {
+  border-radius: 999px;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+@media (max-width: 639px) {
+  .arunika-quick ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0.6rem;
+  }
+  .arunika-quick :is(small, .edition-quick-arrow) {
+    display: none;
+  }
+  .edition-lead-item {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+  .edition-lead-thumb,
+  .edition-lead-mark {
+    width: 4.5rem;
+  }
 }

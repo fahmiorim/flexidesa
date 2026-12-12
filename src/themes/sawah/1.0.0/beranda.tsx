@@ -3,13 +3,14 @@ import {
   Budget,
   Gallery,
   IDM,
-  News,
+  NewsLead,
   Notices,
   Profile,
   Section,
   Service,
   Stats,
   WADAH,
+  Welcome,
 } from "../../beranda-edisi";
 import type { ThemeBerandaData } from "../../types";
 
@@ -33,26 +34,28 @@ export function BerandaSawah(data: ThemeBerandaData) {
       >
         <Stats data={data} className="sawah-terrace grid grid-cols-2 gap-3 lg:grid-cols-4" />
       </Section>
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <Section id="sawah-layanan" title="Petak layanan" className="sawah-petak sawah-petak-hijau">
           <Service data={data} />
         </Section>
         <Section id="sawah-pengumuman" title="Papan di pematang" className="sawah-petak">
           <Notices data={data} className="space-y-3" />
+          <h3 id="sawah-musim" className="sawah-subjudul mt-7 scroll-mt-6">
+            Kalender musim desa
+          </h3>
+          <Agenda data={data} className="sawah-season mt-4 grid gap-3" />
         </Section>
       </div>
-      <Section id="sawah-musim" title="Kalender musim desa" kicker="Agenda" className="sawah-petak">
-        <Agenda data={data} className="sawah-season grid gap-4 md:grid-cols-3" />
-      </Section>
       <Section id="sawah-kabar" title="Kabar dari ladang" kicker="Berita desa">
-        <News data={data} className="sawah-harvest grid gap-5 sm:grid-cols-2 lg:grid-cols-4" />
+        <NewsLead data={data} className="sawah-lead" />
       </Section>
       <Section id="sawah-galeri" title="Hamparan kegiatan warga">
         <Gallery data={data} className="sawah-field grid grid-cols-2 gap-3 md:grid-cols-4" />
       </Section>
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid items-stretch gap-6 lg:grid-cols-2">
         <Section id="sawah-profil" title="Tanah kelahiran kami" className="sawah-petak">
-          <Profile data={data} />
+          <Profile data={data} quote={false} />
+          <Welcome data={data} className="sawah-welcome mt-6" />
         </Section>
         <Section
           id="sawah-lumbung"
