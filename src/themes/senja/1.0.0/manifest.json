@@ -1,0 +1,28 @@
+{
+  "slug": "senja",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/senja/preview.svg",
+  "katalog": {
+    "nama": "Senja",
+    "kategori": "wisata",
+    "deskripsi": "Tema sinematis bernuansa matahari terbenam: langit indigo, jingga, dan merah muda. Hero foto penuh dengan judul bergradasi di tengah, kartu kaca, dan sudut membulat besar. Cocok untuk desa wisata dan desa yang ingin tampil memukau.",
+    "tags": ["senja", "gradasi", "foto", "wisata", "sans"],
+    "tokens": {
+      "primary": "#c2410c",
+      "secondary": "#1e1b4b",
+      "accent": "#db2777",
+      "background": "#fffaf5",
+      "surface": "#ffffff",
+      "text": "#1c1433",
+      "fontHeading": "sans",
+      "radius": "besar",
+      "style": "terang",
+      "layout": "modern",
+      "judulHero": "Selamat Datang di Desa",
+      "subHero": "Tempat kabar, layanan, dan cerita desa bertemu. Urus surat, sampaikan aspirasi, dan temukan pesona desa kami.",
+      "taglineFooter": "Desa yang hangat menyambut setiap pagi dan senja."
+    }
+  }
+}
