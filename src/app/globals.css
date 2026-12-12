@@ -22605,3 +22605,1275 @@ a.beranda-quick-tile:hover {
   aspect-ratio: 1;
   border-radius: 0;
 }
+
+/* ==========================================================================
+   Tata letak halaman bawaan per tema — Pemerintahan (`.pmr[data-tata]`).
+   Resep per tema ada di `src/themes/tata-halaman.ts`. Aturan di luar layer
+   sehingga mengalahkan utilitas Tailwind pada markup bersama.
+   ========================================================================== */
+.pmr {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-areas:
+    "nav struktur"
+    "perangkat perangkat"
+    "bpd bpd"
+    "lembaga lembaga"
+    "tugas tugas";
+  gap: 14px;
+  align-items: start;
+  padding-bottom: 8px;
+}
+.pmr > section {
+  margin-top: 0;
+}
+.pmr > .pmr-nav {
+  grid-area: nav;
+}
+.pmr > #struktur {
+  grid-area: struktur;
+}
+.pmr > #perangkat {
+  grid-area: perangkat;
+}
+.pmr > #bpd {
+  grid-area: bpd;
+}
+.pmr > #lembaga {
+  grid-area: lembaga;
+}
+.pmr > #tugas {
+  grid-area: tugas;
+}
+.pmr .pmr-tautan {
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.pmr .pmr-tautan:hover {
+  background: color-mix(in srgb, var(--public-primary) 10%, transparent);
+}
+
+/* samping — daftar isi lengket di kiri, bagan di kanan */
+.pmr[data-tata="samping"] > .pmr-nav {
+  position: sticky;
+  top: 16px;
+  min-height: 0;
+}
+
+/* direktori — konten utama di kiri, daftar isi di kanan, perangkat berupa baris bernomor */
+.pmr[data-tata="direktori"] {
+  grid-template-columns: minmax(0, 1fr) 236px;
+  grid-template-areas:
+    "struktur nav"
+    "perangkat nav"
+    "bpd nav"
+    "lembaga nav"
+    "tugas nav";
+}
+.pmr[data-tata="direktori"] > .pmr-nav {
+  grid-row: 1 / span 5;
+  position: sticky;
+  top: 16px;
+  min-height: 0;
+}
+.pmr[data-tata="direktori"] > .pmr-nav::before {
+  content: "Daftar isi";
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--public-text) 60%, transparent);
+}
+.pmr[data-tata="direktori"] #perangkat .pmr-grid,
+.pmr[data-tata="direktori"] #lembaga .pmr-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  counter-reset: pmr;
+  border-top: 1px solid color-mix(in srgb, var(--public-text) 14%, transparent);
+}
+.pmr[data-tata="direktori"] :is(#perangkat, #lembaga) .pmr-kartu {
+  min-height: 0;
+  padding: 10px 6px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--public-text) 12%, transparent);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.pmr[data-tata="direktori"] :is(#perangkat, #lembaga) .pmr-kartu::before {
+  counter-increment: pmr;
+  content: counter(pmr, decimal-leading-zero);
+  flex: none;
+  width: 26px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--public-primary);
+  font-variant-numeric: tabular-nums;
+}
+.pmr[data-tata="direktori"] :is(#perangkat, #lembaga) .pmr-kartu .pmr-foto {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 15px;
+}
+.pmr[data-tata="direktori"] :is(#perangkat, #lembaga) .pmr-kartu > div {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.9fr) minmax(130px, 0.7fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.pmr[data-tata="direktori"] :is(#perangkat, #lembaga) .pmr-kartu :is(h3, p) {
+  margin: 0;
+}
+.pmr[data-tata="direktori"] :is(#perangkat, #lembaga) .pmr-kartu > div > span {
+  justify-self: start;
+}
+.pmr[data-tata="direktori"] .pmr-tugas {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.pmr[data-tata="direktori"] .pmr-fungsi {
+  display: grid;
+  grid-template-columns: 34px 190px minmax(0, 1fr);
+  align-items: baseline;
+  min-height: 0;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--public-text) 12%, transparent);
+  border-radius: 0;
+  box-shadow: none;
+}
+.pmr[data-tata="direktori"] .pmr-fungsi h3 {
+  margin: 0;
+}
+
+/* bagan — bagan organisasi penuh lebar, navigasi berupa pil, perangkat kartu potret */
+.pmr[data-tata="bagan"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "nav" "struktur" "perangkat" "bpd" "lembaga" "tugas";
+}
+.pmr[data-tata="bagan"] > .pmr-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  padding: 8px 10px;
+}
+.pmr[data-tata="bagan"] > .pmr-nav h2 {
+  margin: 0 8px 0 2px;
+  font-size: 14px;
+}
+.pmr[data-tata="bagan"] .pmr-tautan {
+  margin: 0;
+  padding: 7px 13px;
+  border: 1px solid color-mix(in srgb, var(--public-primary) 25%, transparent);
+  border-radius: 999px;
+}
+.pmr[data-tata="bagan"] .pmr-bagan {
+  min-height: 330px;
+  padding-top: 14px;
+}
+.pmr[data-tata="bagan"] #perangkat .pmr-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.pmr[data-tata="bagan"] #perangkat .pmr-kartu {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  text-align: center;
+}
+.pmr[data-tata="bagan"] #perangkat .pmr-kartu .pmr-foto {
+  width: 100%;
+  height: 150px;
+  border-radius: 0;
+  font-size: 34px;
+}
+.pmr[data-tata="bagan"] #perangkat .pmr-kartu > div {
+  padding: 10px 12px 14px;
+}
+
+/* koran — perangkat dalam kolom koran, BPD & lembaga di kolom samping, bagan di bawah */
+.pmr[data-tata="koran"] {
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-areas:
+    "nav nav"
+    "perangkat bpd"
+    "perangkat lembaga"
+    "struktur struktur"
+    "tugas tugas";
+  gap: 18px 26px;
+}
+.pmr[data-tata="koran"] > section {
+  border-width: 3px 0 0;
+  border-style: double;
+  border-color: var(--public-text);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+}
+.pmr[data-tata="koran"] > .pmr-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 0;
+  padding: 7px 0;
+  border-width: 1px 0;
+  border-style: solid;
+  border-color: var(--public-text);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.pmr[data-tata="koran"] > .pmr-nav h2 {
+  margin: 0 14px 0 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.pmr[data-tata="koran"] > .pmr-nav h2 > span,
+.pmr[data-tata="koran"] .pmr-tautan > span {
+  display: none;
+}
+.pmr[data-tata="koran"] .pmr-tautan {
+  margin: 0;
+  padding: 2px 14px;
+  border-left: 1px solid color-mix(in srgb, var(--public-text) 35%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--public-text);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+}
+.pmr[data-tata="koran"] #perangkat .pmr-grid {
+  display: block;
+  column-count: 2;
+  column-gap: 26px;
+  column-rule: 1px solid color-mix(in srgb, var(--public-text) 22%, transparent);
+}
+.pmr[data-tata="koran"] .pmr-kartu {
+  break-inside: avoid;
+  min-height: 0;
+  margin-bottom: 0;
+  padding: 9px 0;
+  border: 0;
+  border-bottom: 1px dotted color-mix(in srgb, var(--public-text) 40%, transparent);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.pmr[data-tata="koran"] .pmr-kartu .pmr-foto {
+  width: 52px;
+  height: 62px;
+  border-radius: 0;
+  filter: grayscale(0.35);
+}
+.pmr[data-tata="koran"] :is(#bpd, #lembaga) .pmr-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.pmr[data-tata="koran"] #bpd article {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.pmr[data-tata="koran"] .pmr-tugas {
+  display: block;
+  column-count: 3;
+  column-gap: 26px;
+  column-rule: 1px solid color-mix(in srgb, var(--public-text) 22%, transparent);
+}
+.pmr[data-tata="koran"] .pmr-fungsi {
+  break-inside: avoid;
+  min-height: 0;
+  padding: 0 0 12px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* papan — perangkat dulu sebagai papan bernomor besar, navigasi berupa ubin */
+.pmr[data-tata="papan"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "nav" "perangkat" "struktur" "bpd" "lembaga" "tugas";
+}
+.pmr[data-tata="papan"] > .pmr-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 0;
+  padding: 8px;
+  counter-reset: pmrnav;
+}
+.pmr[data-tata="papan"] > .pmr-nav h2 {
+  display: none;
+}
+.pmr[data-tata="papan"] .pmr-tautan {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 12px 12px 48px;
+  min-height: 58px;
+  justify-content: center;
+  border: 2px solid color-mix(in srgb, var(--public-primary) 30%, transparent);
+  border-radius: var(--public-radius);
+  font-size: 14px;
+}
+.pmr[data-tata="papan"] .pmr-tautan > span {
+  display: none;
+}
+.pmr[data-tata="papan"] .pmr-tautan::before {
+  counter-increment: pmrnav;
+  content: counter(pmrnav);
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--public-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.pmr[data-tata="papan"] #perangkat .pmr-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  counter-reset: pmr;
+}
+.pmr[data-tata="papan"] #perangkat .pmr-kartu {
+  position: relative;
+  min-height: 124px;
+  padding: 12px;
+  border-width: 2px;
+}
+.pmr[data-tata="papan"] #perangkat .pmr-kartu::after {
+  counter-increment: pmr;
+  content: counter(pmr, decimal-leading-zero);
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  color: color-mix(in srgb, var(--public-primary) 28%, transparent);
+}
+.pmr[data-tata="papan"] #perangkat .pmr-kartu .pmr-foto {
+  width: 92px;
+  height: 98px;
+}
+.pmr[data-tata="papan"] #perangkat .pmr-kartu h3 {
+  font-size: 15px;
+  padding-right: 30px;
+}
+.pmr[data-tata="papan"] #perangkat .pmr-kartu p {
+  font-size: 12px;
+}
+
+/* potret — dinding foto bulat di depan, bagan dan tugas berdampingan */
+.pmr[data-tata="potret"] {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-areas:
+    "perangkat perangkat"
+    "struktur tugas"
+    "bpd lembaga";
+  gap: 18px;
+}
+.pmr[data-tata="potret"] > .pmr-nav {
+  display: none;
+}
+.pmr[data-tata="potret"] #perangkat > div:first-child {
+  justify-content: center;
+  text-align: center;
+}
+.pmr[data-tata="potret"] #perangkat > div:first-child > div p {
+  margin-left: 0;
+}
+.pmr[data-tata="potret"] #perangkat .pmr-grid {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 22px 16px;
+  padding: 8px 4px 4px;
+}
+.pmr[data-tata="potret"] #perangkat .pmr-kartu {
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+.pmr[data-tata="potret"] #perangkat .pmr-kartu .pmr-foto {
+  width: 112px;
+  height: 112px;
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 4px var(--public-surface),
+    0 0 0 6px color-mix(in srgb, var(--public-accent) 55%, transparent);
+  font-size: 30px;
+}
+.pmr[data-tata="potret"] #perangkat .pmr-kartu p {
+  display: none;
+}
+.pmr[data-tata="potret"] .pmr-tugas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pmr[data-tata="potret"] .pmr-fungsi:last-child {
+  grid-column: 1 / -1;
+  min-height: 0;
+}
+.pmr[data-tata="potret"] :is(#bpd, #lembaga) .pmr-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pmr[data-tata="potret"] #bpd article {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 900px) {
+  .pmr[data-tata="direktori"] :is(#perangkat, #lembaga) .pmr-kartu > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+  .pmr[data-tata="bagan"] #perangkat .pmr-grid,
+  .pmr[data-tata="papan"] #perangkat .pmr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pmr[data-tata="papan"] > .pmr-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .pmr,
+  .pmr[data-tata] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pmr[data-tata="samping"],
+  .pmr[data-tata="direktori"],
+  .pmr[data-tata="bagan"] {
+    grid-template-areas: "nav" "struktur" "perangkat" "bpd" "lembaga" "tugas";
+  }
+  .pmr[data-tata="koran"] {
+    grid-template-areas: "nav" "perangkat" "bpd" "lembaga" "struktur" "tugas";
+  }
+  .pmr[data-tata="papan"] {
+    grid-template-areas: "nav" "perangkat" "struktur" "bpd" "lembaga" "tugas";
+  }
+  .pmr[data-tata="potret"] {
+    grid-template-areas: "perangkat" "struktur" "tugas" "bpd" "lembaga";
+  }
+  .pmr[data-tata="direktori"] > .pmr-nav {
+    grid-row: auto;
+    position: static;
+  }
+  .pmr[data-tata="samping"] > .pmr-nav {
+    position: static;
+  }
+  .pmr[data-tata="papan"] > .pmr-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pmr[data-tata="papan"] #perangkat .pmr-grid,
+  .pmr[data-tata="bagan"] #perangkat .pmr-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pmr[data-tata="bagan"] #perangkat .pmr-kartu {
+    flex-direction: row;
+    text-align: left;
+  }
+  .pmr[data-tata="bagan"] #perangkat .pmr-kartu .pmr-foto {
+    width: 96px;
+    height: 100px;
+  }
+  .pmr[data-tata="potret"] #perangkat .pmr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pmr[data-tata="potret"] #perangkat .pmr-kartu .pmr-foto {
+    width: 88px;
+    height: 88px;
+  }
+  .pmr[data-tata="koran"] #perangkat .pmr-grid,
+  .pmr[data-tata="koran"] .pmr-tugas {
+    column-count: 1;
+  }
+  .pmr[data-tata="direktori"] .pmr-fungsi {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+  .pmr[data-tata="direktori"] .pmr-fungsi p {
+    grid-column: 2;
+  }
+  .pmr[data-tata="potret"] :is(#bpd, #lembaga) .pmr-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Tata letak halaman bawaan per tema — Katalog Layanan (`.lyn[data-tata]`).
+   ========================================================================== */
+.lyn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lyn > section {
+  margin: 0;
+}
+.lyn > .lyn-unggul {
+  order: 1;
+}
+.lyn > .lyn-katalog {
+  order: 2;
+}
+.lyn > .lyn-alur {
+  order: 3;
+}
+.lyn > .lyn-bantuan {
+  order: 4;
+}
+.lyn .lyn-tubuh {
+  grid-template-columns: minmax(0, 1fr) 260px;
+  grid-template-areas: "filter filter" "daftar samping";
+  align-items: start;
+}
+.lyn .lyn-filter {
+  grid-area: filter;
+}
+.lyn .lyn-daftar {
+  grid-area: daftar;
+}
+.lyn .lyn-samping {
+  grid-area: samping;
+}
+.lyn .lyn-kartu {
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+.lyn .lyn-kartu:hover {
+  border-color: color-mix(in srgb, var(--public-primary) 45%, transparent);
+}
+
+/* daftar — alur dulu, layanan berupa baris bernomor besar, info di bawah */
+.lyn[data-tata="daftar"] > .lyn-alur {
+  order: 1;
+}
+.lyn[data-tata="daftar"] > .lyn-katalog {
+  order: 2;
+}
+.lyn[data-tata="daftar"] > .lyn-unggul {
+  order: 3;
+}
+.lyn[data-tata="daftar"] .lyn-tubuh {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "filter" "daftar" "samping";
+}
+.lyn[data-tata="daftar"] .lyn-daftar {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  counter-reset: lyn;
+}
+.lyn[data-tata="daftar"] .lyn-kartu {
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-width: 2px;
+}
+.lyn[data-tata="daftar"] .lyn-kartu::before {
+  counter-increment: lyn;
+  content: counter(lyn);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: var(--public-primary);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+.lyn[data-tata="daftar"] .lyn-ikon {
+  display: none;
+}
+.lyn[data-tata="daftar"] .lyn-teks {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  column-gap: 18px;
+}
+.lyn[data-tata="daftar"] .lyn-teks > h3 {
+  font-size: 15px;
+}
+.lyn[data-tata="daftar"] .lyn-teks > :not(h3):not(a) {
+  grid-column: 1;
+}
+.lyn[data-tata="daftar"] .lyn-teks > p {
+  font-size: 12px;
+}
+.lyn[data-tata="daftar"] .lyn-teks > a {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--public-primary) 10%, transparent);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.lyn[data-tata="daftar"] .lyn-samping {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* tabel — tanpa pita keunggulan, kategori di kolom kiri, layanan berupa tabel padat */
+.lyn[data-tata="tabel"] > .lyn-unggul {
+  display: none;
+}
+.lyn[data-tata="tabel"] .lyn-tubuh {
+  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-areas: "filter daftar" "samping samping";
+}
+.lyn[data-tata="tabel"] .lyn-filter {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 2px;
+  padding-right: 12px;
+  border-right: 1px solid color-mix(in srgb, var(--public-text) 12%, transparent);
+}
+.lyn[data-tata="tabel"] .lyn-filter > button {
+  justify-content: space-between;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 12px;
+  text-align: left;
+}
+.lyn[data-tata="tabel"] .lyn-filter > button[class*="bg-(--public-primary)"] {
+  background: var(--public-primary);
+}
+.lyn[data-tata="tabel"] .lyn-daftar {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-top: 2px solid var(--public-text);
+}
+.lyn[data-tata="tabel"] .lyn-kartu {
+  align-items: center;
+  padding: 10px 8px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--public-text) 12%, transparent);
+  border-radius: 0;
+  box-shadow: none;
+}
+.lyn[data-tata="tabel"] .lyn-kartu:nth-child(even) {
+  background: color-mix(in srgb, var(--public-primary) 4%, var(--public-surface));
+}
+.lyn[data-tata="tabel"] .lyn-ikon {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  font-size: 16px;
+}
+.lyn[data-tata="tabel"] .lyn-teks {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.55fr) minmax(0, 1.5fr) auto;
+  align-items: center;
+  width: 100%;
+  column-gap: 14px;
+}
+.lyn[data-tata="tabel"] .lyn-teks > h3 {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin: 0;
+}
+.lyn[data-tata="tabel"] .lyn-teks > span {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.lyn[data-tata="tabel"] .lyn-teks > p,
+.lyn[data-tata="tabel"] .lyn-teks > div {
+  grid-column: 3;
+}
+.lyn[data-tata="tabel"] .lyn-teks > a {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  white-space: nowrap;
+}
+.lyn[data-tata="tabel"] .lyn-samping {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lyn[data-tata="tabel"] .lyn-langkah {
+  border-radius: 0;
+  background: transparent;
+  border-top: 3px solid var(--public-primary);
+}
+
+/* loket — kategori seperti loket di kiri, karcis layanan 2 kolom, info di kanan */
+.lyn[data-tata="loket"] > .lyn-katalog {
+  order: 1;
+}
+.lyn[data-tata="loket"] > .lyn-unggul {
+  order: 2;
+}
+.lyn[data-tata="loket"] .lyn-tubuh {
+  grid-template-columns: 180px minmax(0, 1fr) 240px;
+  grid-template-areas: "filter daftar samping";
+}
+.lyn[data-tata="loket"] .lyn-filter {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 6px;
+  position: sticky;
+  top: 16px;
+}
+.lyn[data-tata="loket"] .lyn-filter > button {
+  justify-content: space-between;
+  padding: 11px 12px;
+  font-size: 12px;
+  border-radius: 12px;
+}
+.lyn[data-tata="loket"] .lyn-daftar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.lyn[data-tata="loket"] .lyn-kartu {
+  position: relative;
+  border-left: 6px solid var(--public-accent);
+  border-radius: 6px 14px 14px 6px;
+}
+.lyn[data-tata="loket"] .lyn-kartu::after {
+  content: "";
+  position: absolute;
+  left: 70px;
+  top: 10px;
+  bottom: 10px;
+  border-left: 2px dashed color-mix(in srgb, var(--public-text) 14%, transparent);
+}
+.lyn[data-tata="loket"] .lyn-ikon {
+  width: 52px;
+  border-radius: 10px;
+}
+.lyn[data-tata="loket"] .lyn-teks {
+  padding-left: 12px;
+}
+.lyn[data-tata="loket"] .lyn-teks > h3 {
+  font-size: 13px;
+}
+
+/* ubin — kategori di tengah, ubin besar 4 kolom dengan ikon di atas, alur bergaris */
+.lyn[data-tata="ubin"] > .lyn-unggul {
+  order: 3;
+}
+.lyn[data-tata="ubin"] > .lyn-alur {
+  order: 2;
+}
+.lyn[data-tata="ubin"] > .lyn-katalog {
+  order: 1;
+}
+.lyn[data-tata="ubin"] .lyn-katalog > div:first-child {
+  flex-direction: column;
+  text-align: center;
+  gap: 12px;
+}
+.lyn[data-tata="ubin"] .lyn-katalog > div:first-child > div:first-child {
+  flex-direction: column;
+}
+.lyn[data-tata="ubin"] .lyn-tubuh {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "filter" "daftar" "samping";
+}
+.lyn[data-tata="ubin"] .lyn-filter {
+  justify-content: center;
+}
+.lyn[data-tata="ubin"] .lyn-filter > button {
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+.lyn[data-tata="ubin"] .lyn-daftar {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.lyn[data-tata="ubin"] .lyn-kartu {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 14px 16px;
+  text-align: center;
+  border-radius: calc(var(--public-radius) + 6px);
+}
+.lyn[data-tata="ubin"] .lyn-ikon {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  font-size: 30px;
+}
+.lyn[data-tata="ubin"] .lyn-teks {
+  justify-items: center;
+}
+.lyn[data-tata="ubin"] .lyn-teks > div {
+  justify-content: center;
+}
+.lyn[data-tata="ubin"] .lyn-samping {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lyn[data-tata="ubin"] .lyn-langkah-daftar {
+  position: relative;
+  gap: 0;
+}
+.lyn[data-tata="ubin"] .lyn-langkah-daftar::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 33px;
+  border-top: 2px dashed color-mix(in srgb, var(--public-primary) 35%, transparent);
+}
+.lyn[data-tata="ubin"] .lyn-langkah {
+  position: relative;
+  background: transparent;
+}
+.lyn[data-tata="ubin"] .lyn-langkah > span:first-child {
+  background: var(--public-surface);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--public-primary) 30%, transparent);
+}
+
+@media (max-width: 980px) {
+  .lyn .lyn-tubuh,
+  .lyn[data-tata] .lyn-tubuh {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "filter" "daftar" "samping";
+  }
+  .lyn[data-tata] .lyn-filter {
+    flex-direction: row;
+    flex-wrap: wrap;
+    position: static;
+    border-right: 0;
+    padding-right: 0;
+  }
+  .lyn[data-tata="ubin"] .lyn-daftar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lyn[data-tata="tabel"] .lyn-teks {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .lyn[data-tata="tabel"] .lyn-teks > :is(h3, span, p, div) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .lyn[data-tata="tabel"] .lyn-teks > a {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+  .lyn[data-tata] .lyn-samping {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .lyn[data-tata] .lyn-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .lyn[data-tata] .lyn-filter > button {
+    flex: none;
+  }
+  .lyn[data-tata] .lyn-daftar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lyn[data-tata] .lyn-samping {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lyn[data-tata="daftar"] .lyn-teks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lyn[data-tata="daftar"] .lyn-teks > a {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+  .lyn[data-tata="daftar"] .lyn-kartu::before {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  .lyn[data-tata="ubin"] .lyn-langkah-daftar::before {
+    display: none;
+  }
+  .lyn[data-tata="loket"] .lyn-kartu::after {
+    left: 62px;
+  }
+}
+
+/* Pembeda antartema yang berbagi resep tata letak yang sama */
+[data-tema="cakrawala"] .pmr[data-tata="direktori"] {
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-areas: "nav struktur" "nav perangkat" "nav bpd" "nav lembaga" "nav tugas";
+}
+[data-tema="cakrawala"] .pmr[data-tata="direktori"] > .pmr-nav {
+  background: var(--public-primary);
+  color: #fff;
+  border: 0;
+}
+[data-tema="cakrawala"] .pmr[data-tata="direktori"] > .pmr-nav :is(h2, .pmr-tautan, span) {
+  color: #fff;
+}
+[data-tema="cakrawala"] .pmr[data-tata="direktori"] .pmr-tautan:first-of-type {
+  background: rgb(255 255 255 / 0.16);
+}
+[data-tema="praja"] .pmr[data-tata="direktori"] > section {
+  border-top: 4px solid var(--public-accent);
+}
+[data-tema="wastra"] .pmr[data-tata="potret"] #perangkat .pmr-kartu .pmr-foto {
+  width: 108px;
+  height: 132px;
+  border-radius: 999px 999px 10px 10px;
+}
+[data-tema="rimba"] .pmr[data-tata="potret"] #perangkat .pmr-kartu .pmr-foto {
+  border-radius: 22px;
+  box-shadow: 0 0 0 3px var(--public-accent);
+}
+[data-tema="senja"] .pmr[data-tata="potret"] #perangkat .pmr-kartu .pmr-foto {
+  box-shadow:
+    0 0 0 4px var(--public-surface),
+    0 0 0 7px var(--public-accent),
+    0 10px 24px color-mix(in srgb, var(--public-primary) 30%, transparent);
+}
+[data-tema="bening"] .pmr[data-tata="potret"] #perangkat .pmr-kartu .pmr-foto {
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--public-primary) 10%, transparent),
+    0 0 0 12px color-mix(in srgb, var(--public-primary) 6%, transparent);
+}
+[data-tema="sawah"] .pmr[data-tata="bagan"] #perangkat .pmr-kartu {
+  border-radius: 4px 28px 4px 28px;
+}
+[data-tema="sawah"] .pmr[data-tata="bagan"] #perangkat .pmr-kartu .pmr-foto {
+  height: 120px;
+}
+[data-tema="pesisir"] .pmr[data-tata="bagan"] #perangkat .pmr-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+[data-tema="pesisir"] .pmr[data-tata="bagan"] #perangkat .pmr-kartu .pmr-foto {
+  height: 170px;
+  border-radius: 0 0 50% 50% / 0 0 18px 18px;
+}
+[data-tema="kenanga"] .pmr[data-tata="samping"] {
+  grid-template-columns: minmax(0, 1fr) 210px;
+  grid-template-areas: "struktur nav" "perangkat perangkat" "bpd bpd" "lembaga lembaga" "tugas tugas";
+}
+[data-tema="kenanga"] .pmr[data-tata="samping"] #perangkat .pmr-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+[data-tema="gotong"] .pmr[data-tata="papan"] :is(.pmr-tautan, #perangkat .pmr-kartu) {
+  border: 3px solid var(--public-text);
+  box-shadow: 4px 4px 0 var(--public-text);
+  border-radius: 0;
+}
+
+[data-tema="praja"] .lyn[data-tata="tabel"] .lyn-daftar {
+  border-top-color: var(--public-accent);
+}
+[data-tema="cakrawala"] .lyn[data-tata="tabel"] .lyn-filter {
+  background: color-mix(in srgb, var(--public-primary) 6%, transparent);
+  border-radius: 12px;
+  padding: 8px;
+  border: 0;
+}
+[data-tema="gotong"] .lyn[data-tata="loket"] .lyn-kartu {
+  border: 3px solid var(--public-text);
+  border-left-width: 8px;
+  box-shadow: 4px 4px 0 var(--public-text);
+  border-radius: 0;
+}
+[data-tema="bening"] .lyn[data-tata="loket"] .lyn-kartu {
+  border-left-color: color-mix(in srgb, var(--public-primary) 50%, transparent);
+  border-radius: 18px;
+}
+[data-tema="pesisir"] .lyn[data-tata="loket"] .lyn-kartu {
+  border-left-color: var(--public-primary);
+}
+[data-tema="keraton"] .lyn[data-tata="ubin"] .lyn-kartu {
+  border: 1px solid var(--public-accent);
+  box-shadow:
+    inset 0 0 0 4px var(--public-surface),
+    inset 0 0 0 5px color-mix(in srgb, var(--public-accent) 50%, transparent);
+  border-radius: 4px;
+}
+[data-tema="wastra"] .lyn[data-tata="ubin"] .lyn-kartu {
+  border-radius: 999px 999px 14px 14px;
+  padding-top: 28px;
+}
+[data-tema="rimba"] .lyn[data-tata="ubin"] .lyn-ikon {
+  border-radius: 16px;
+}
+[data-tema="sawah"] .lyn[data-tata="ubin"] .lyn-kartu {
+  border-radius: 4px 30px 4px 30px;
+}
+[data-tema="senja"] .lyn[data-tata="kisi"] .lyn-kartu {
+  border-radius: 18px;
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--public-primary) 12%, transparent);
+}
+[data-tema="kenanga"] .lyn[data-tata="kisi"] .lyn-daftar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 640px) {
+  [data-tema] .pmr[data-tata] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-tema="cakrawala"] .pmr[data-tata="direktori"],
+  [data-tema="kenanga"] .pmr[data-tata="samping"] {
+    grid-template-areas: "nav" "struktur" "perangkat" "bpd" "lembaga" "tugas";
+  }
+  [data-tema] .pmr[data-tata] #perangkat .pmr-grid:not(.pmr-x) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-tema] .pmr[data-tata="potret"] #perangkat .pmr-grid:not(.pmr-x) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-tema] .lyn[data-tata] .lyn-daftar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Tata letak halaman bawaan per tema — Pengumuman & Agenda (`.png[data-tata]`).
+   ========================================================================== */
+.png .png-tubuh {
+  grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.75fr);
+  grid-template-areas: "utama samping";
+}
+.png .png-utama {
+  grid-area: utama;
+}
+.png .png-samping {
+  grid-area: samping;
+}
+.png .png-umum {
+  order: 1;
+}
+.png .png-agenda {
+  order: 2;
+}
+
+/* kartu — pengumuman berupa kartu bersusun tiga dengan ikon di atas */
+.png[data-tata="kartu"] .png-umum .png-daftar {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.png[data-tata="kartu"] .png-umum .png-item {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+}
+.png[data-tata="kartu"] .png-umum .png-ikon {
+  width: 46px;
+  height: 46px;
+  font-size: 22px;
+  border-radius: 12px;
+}
+.png[data-tata="kartu"] .png-umum .png-item > a:last-child {
+  display: none;
+}
+
+/* papan — panel kategori di kiri, pengumuman bernomor besar */
+.png[data-tata="papan"] .png-tubuh {
+  grid-template-columns: 250px minmax(0, 1fr);
+  grid-template-areas: "samping utama";
+}
+.png[data-tata="papan"] .png-samping {
+  position: sticky;
+  top: 16px;
+}
+.png[data-tata="papan"] .png-umum .png-daftar {
+  counter-reset: png;
+  gap: 10px;
+}
+.png[data-tata="papan"] .png-umum .png-ikon {
+  display: none;
+}
+.png[data-tata="papan"] .png-umum .png-item {
+  padding: 14px 16px;
+  border-width: 2px;
+}
+.png[data-tata="papan"] .png-umum .png-item::before {
+  counter-increment: png;
+  content: counter(png, decimal-leading-zero);
+  flex: none;
+  width: 52px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--public-primary);
+  font-variant-numeric: tabular-nums;
+}
+.png[data-tata="papan"] .png-hias {
+  display: none;
+}
+
+/* kolom — pengumuman dan agenda berdampingan tanpa kartu, sisi bawah tiga kolom */
+.png[data-tata="kolom"] .png-tubuh {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "utama" "samping";
+}
+.png[data-tata="kolom"] .png-utama {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 26px;
+}
+.png[data-tata="kolom"] .png-samping {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.png[data-tata="kolom"] :is(.png-umum, .png-agenda) {
+  border-width: 3px 0 0;
+  border-style: solid;
+  border-color: var(--public-text);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+}
+.png[data-tata="kolom"] .png-daftar {
+  gap: 0;
+}
+.png[data-tata="kolom"] .png-item {
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--public-text) 15%, transparent);
+  border-radius: 0;
+  background: transparent;
+  padding: 12px 0;
+}
+.png[data-tata="kolom"] .png-ikon,
+.png[data-tata="kolom"] .png-hias {
+  display: none;
+}
+.png[data-tata="kolom"] .png-tgl {
+  width: 58px;
+  height: 64px;
+  border-radius: 0;
+  background: transparent;
+  border-right: 2px solid var(--public-accent);
+}
+
+/* linimasa — agenda dulu, butir tersusun di garis waktu */
+.png[data-tata="linimasa"] .png-agenda {
+  order: 1;
+}
+.png[data-tata="linimasa"] .png-umum {
+  order: 2;
+}
+.png[data-tata="linimasa"] .png-daftar {
+  position: relative;
+  gap: 12px;
+  padding-left: 26px;
+}
+.png[data-tata="linimasa"] .png-daftar::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  bottom: 6px;
+  border-left: 2px solid color-mix(in srgb, var(--public-primary) 30%, transparent);
+}
+.png[data-tata="linimasa"] .png-item {
+  position: relative;
+  overflow: visible;
+}
+.png[data-tata="linimasa"] .png-item::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--public-surface);
+  border: 3px solid var(--public-primary);
+}
+.png[data-tata="linimasa"] .png-ikon {
+  width: 52px;
+  height: 52px;
+  font-size: 22px;
+  border-radius: 999px;
+}
+.png[data-tata="linimasa"] .png-hias {
+  display: none;
+}
+.png[data-tata="linimasa"] .png-tgl {
+  border-radius: 999px;
+  width: 72px;
+  height: 72px;
+}
+
+[data-tema="gotong"] .png[data-tata="papan"] :is(.png-item, .png-samping > section) {
+  border: 3px solid var(--public-text);
+  box-shadow: 4px 4px 0 var(--public-text);
+  border-radius: 0;
+}
+[data-tema="cakrawala"] .png[data-tata="papan"] .png-samping > section:first-child {
+  background: var(--public-primary);
+  color: #fff;
+}
+[data-tema="cakrawala"] .png[data-tata="papan"] .png-samping > section:first-child h2 {
+  color: #fff;
+}
+[data-tema="warta"] .png[data-tata="kolom"] :is(.png-umum, .png-agenda) {
+  border-top-style: double;
+  border-top-width: 5px;
+}
+[data-tema="keraton"] .png[data-tata="kolom"] :is(.png-umum, .png-agenda) {
+  border-top-color: var(--public-accent);
+}
+[data-tema="praja"] .png[data-tata="kolom"] :is(.png-umum, .png-agenda) {
+  border-top-color: var(--public-primary);
+}
+[data-tema="wastra"] .png[data-tata="kolom"] :is(.png-umum, .png-agenda) {
+  border-top: 4px double var(--public-accent);
+}
+[data-tema="rimba"] .png[data-tata="kartu"] .png-umum .png-item {
+  border-top: 4px solid var(--public-accent);
+}
+[data-tema="senja"] .png[data-tata="kartu"] .png-umum .png-item {
+  border-radius: 20px;
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--public-primary) 12%, transparent);
+}
+[data-tema="sawah"] .png[data-tata="linimasa"] .png-item {
+  border-radius: 4px 24px 4px 24px;
+}
+[data-tema="pesisir"] .png[data-tata="linimasa"] .png-daftar::before {
+  border-left-style: dashed;
+}
+
+@media (max-width: 900px) {
+  .png[data-tata] .png-tubuh {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "utama" "samping";
+  }
+  .png[data-tata="papan"] .png-samping {
+    position: static;
+  }
+  .png[data-tata="kolom"] .png-samping {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .png[data-tata="kartu"] .png-umum .png-daftar,
+  .png[data-tata="kolom"] .png-utama,
+  .png[data-tata="kolom"] .png-samping {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .png[data-tata="papan"] .png-umum .png-item::before {
+    width: 34px;
+    font-size: 20px;
+  }
+}

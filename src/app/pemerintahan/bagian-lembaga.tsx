@@ -43,17 +43,17 @@ export function PerangkatDesaSection({
         </Link>
       </div>
       {perangkat.length ? (
-        <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[10px] max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:grid-cols-1 max-[640px]:gap-[7px]">
+        <div className="pmr-grid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[10px] max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:grid-cols-1 max-[640px]:gap-[7px]">
           {perangkat.map((item) => (
             <Link
               href={`/perangkat/${item.id}`}
-              className="flex min-h-[92px] min-w-0 items-center gap-3 rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-2 shadow-[0_2px_5px_rgb(0_0_0/0.04)] max-[640px]:min-h-[82px]"
+              className="pmr-kartu flex min-h-[92px] min-w-0 items-center gap-3 rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-2 shadow-[0_2px_5px_rgb(0_0_0/0.04)] max-[640px]:min-h-[82px]"
               key={item.id}
             >
               <FotoPerangkat
                 item={item}
                 desaId={desaId}
-                className="relative grid h-[76px] w-[82px] flex-none place-items-center overflow-hidden rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] text-[24px] font-black text-(--public-primary) max-[640px]:h-[66px] max-[640px]:w-[70px]"
+                className="pmr-foto relative grid h-[76px] w-[82px] flex-none place-items-center overflow-hidden rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] text-[24px] font-black text-(--public-primary) max-[640px]:h-[66px] max-[640px]:w-[70px]"
               />
               <div className="min-w-0">
                 <h3 className="mb-1 text-[12px] font-black leading-[1.3]">{namaLengkap(item)}</h3>
@@ -116,7 +116,7 @@ export function BpdSection({
           >
             <div>
               {mediaUrl(item.logo, desaId) ? (
-                <div className="relative grid h-[76px] w-[82px] flex-none place-items-center overflow-hidden rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] text-[24px] font-black text-(--public-primary) max-[640px]:h-[66px] max-[640px]:w-[70px]">
+                <div className="pmr-foto relative grid h-[76px] w-[82px] flex-none place-items-center overflow-hidden rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] text-[24px] font-black text-(--public-primary) max-[640px]:h-[66px] max-[640px]:w-[70px]">
                   <Image
                     src={mediaUrl(item.logo, desaId)!}
                     alt={item.nama}
@@ -149,13 +149,13 @@ export function BpdSection({
               </p>
             </div>
             {item.anggota.length ? (
-              <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[10px] max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:grid-cols-1 max-[640px]:gap-[7px]">
+              <div className="pmr-grid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[10px] max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:grid-cols-1 max-[640px]:gap-[7px]">
                 {item.anggota.map((person) => (
                   <article
-                    className="flex min-h-[92px] min-w-0 items-center gap-3 rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-2 shadow-[0_2px_5px_rgb(0_0_0/0.04)] max-[640px]:min-h-[82px]"
+                    className="pmr-kartu flex min-h-[92px] min-w-0 items-center gap-3 rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-2 shadow-[0_2px_5px_rgb(0_0_0/0.04)] max-[640px]:min-h-[82px]"
                     key={person.id}
                   >
-                    <div className="relative grid h-[76px] w-[82px] flex-none place-items-center overflow-hidden rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] text-[24px] font-black text-(--public-primary) max-[640px]:h-[66px] max-[640px]:w-[70px]">
+                    <div className="pmr-foto relative grid h-[76px] w-[82px] flex-none place-items-center overflow-hidden rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] text-[24px] font-black text-(--public-primary) max-[640px]:h-[66px] max-[640px]:w-[70px]">
                       {mediaUrl(person.foto, desaId) ? (
                         <Image
                           src={mediaUrl(person.foto, desaId)!}
@@ -225,14 +225,14 @@ export function LembagaDesaSection({
         </div>
       </div>
       {lainnya.length ? (
-        <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[10px] max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:grid-cols-1 max-[640px]:gap-[7px]">
+        <div className="pmr-grid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[10px] max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:grid-cols-1 max-[640px]:gap-[7px]">
           {lainnya.map((item) => (
             <article
-              className="flex min-h-[92px] min-w-0 items-center gap-3 rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-2 shadow-[0_2px_5px_rgb(0_0_0/0.04)] max-[640px]:min-h-[82px]"
+              className="pmr-kartu flex min-h-[92px] min-w-0 items-center gap-3 rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-2 shadow-[0_2px_5px_rgb(0_0_0/0.04)] max-[640px]:min-h-[82px]"
               key={item.id}
             >
               {mediaUrl(item.logo, desaId) ? (
-                <div className="relative grid h-[76px] w-[82px] flex-none place-items-center overflow-hidden rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] text-[24px] font-black text-(--public-primary) max-[640px]:h-[66px] max-[640px]:w-[70px]">
+                <div className="pmr-foto relative grid h-[76px] w-[82px] flex-none place-items-center overflow-hidden rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] text-[24px] font-black text-(--public-primary) max-[640px]:h-[66px] max-[640px]:w-[70px]">
                   <Image
                     src={mediaUrl(item.logo, desaId)!}
                     alt={item.nama}

@@ -87,7 +87,7 @@ export function StrukturOrganisasi({
         </span>
       </div>
       {perangkat.length ? (
-        <div className="relative flex min-h-[275px] flex-col items-center px-1 pt-2 max-[640px]:min-h-0 max-[640px]:pt-[5px]">
+        <div className="pmr-bagan relative flex min-h-[275px] flex-col items-center px-1 pt-2 max-[640px]:min-h-0 max-[640px]:pt-[5px]">
           {kepalaDesa ? (
             <div className="flex min-h-[65px] w-[min(270px,100%)] items-center gap-3 rounded-[13px] border border-[color-mix(in_srgb,var(--public-accent)_35%,transparent)] bg-[color-mix(in_srgb,var(--public-accent)_10%,transparent)] p-[7px_12px] shadow-[0_4px_10px_rgb(0_0_0/0.06)] max-[640px]:w-[min(250px,100%)]">
               <FotoPerangkat

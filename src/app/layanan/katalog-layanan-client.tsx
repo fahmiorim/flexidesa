@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 
 type Service = {
   source: "surat" | "desa";
@@ -19,6 +19,15 @@ type Service = {
   metode?: string;
 };
 type Props = { layanan: Service[] };
+export type LayananKatalog = Service;
+
+const NADA = [
+  "var(--public-primary)",
+  "var(--public-accent)",
+  "var(--public-secondary)",
+  "color-mix(in srgb, var(--public-primary) 60%, var(--public-accent))",
+  "color-mix(in srgb, var(--public-secondary) 55%, var(--public-text))",
+];
 
 const categories = [
   "Semua Layanan",
@@ -94,7 +103,7 @@ export function KatalogLayanan({ layanan }: Props) {
   return (
     <>
       <section
-        className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_15px_rgb(26_58_112/0.05)] max-[640px]:p-[11px]"
+        className="lyn-katalog rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_15px_rgb(26_58_112/0.05)] max-[640px]:p-[11px]"
         id="daftar-layanan"
       >
         <div className="flex items-center justify-between gap-4 max-[640px]:flex-col max-[640px]:items-stretch">
@@ -122,63 +131,54 @@ export function KatalogLayanan({ layanan }: Props) {
             />
           </label>
         </div>
-        <div
-          className="my-[15px] flex flex-wrap gap-[7px] max-[640px]:flex-nowrap max-[640px]:overflow-x-auto max-[640px]:pb-1"
-          role="group"
-          aria-label="Filter kategori layanan"
-        >
-          {availableCategories
-            .filter((item) => item.name === "Semua Layanan" || item.count > 0)
-            .map((item) => (
-              <button
-                type="button"
-                key={item.name}
-                onClick={() => setCategory(item.name)}
-                className={
-                  category === item.name
-                    ? "flex cursor-pointer items-center gap-2 rounded-lg border-(--public-primary) bg-(--public-primary) px-3 py-2 text-[10px] font-extrabold text-white max-[640px]:whitespace-nowrap"
-                    : "flex cursor-pointer items-center gap-2 rounded-lg border border-[color-mix(in_srgb,var(--public-text)_15%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_6%,transparent)] px-3 py-2 text-[10px] font-extrabold text-(--public-text) max-[640px]:whitespace-nowrap"
-                }
-              >
-                {item.name}
-                <small
+        <div className="lyn-tubuh mt-[15px] grid grid-cols-[minmax(0,1fr)_260px] gap-[14px] max-[980px]:grid-cols-1">
+          <div
+            className="lyn-filter flex flex-wrap gap-[7px] max-[640px]:flex-nowrap max-[640px]:overflow-x-auto max-[640px]:pb-1"
+            role="group"
+            aria-label="Filter kategori layanan"
+          >
+            {availableCategories
+              .filter((item) => item.name === "Semua Layanan" || item.count > 0)
+              .map((item) => (
+                <button
+                  type="button"
+                  key={item.name}
+                  onClick={() => setCategory(item.name)}
                   className={
                     category === item.name
-                      ? "grid h-[18px] min-w-[18px] place-items-center rounded-[10px] bg-white/20 text-[9px] text-white"
-                      : "grid h-[18px] min-w-[18px] place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[9px] text-(--public-primary)"
+                      ? "flex cursor-pointer items-center gap-2 rounded-lg border-(--public-primary) bg-(--public-primary) px-3 py-2 text-[10px] font-extrabold text-white max-[640px]:whitespace-nowrap"
+                      : "flex cursor-pointer items-center gap-2 rounded-lg border border-[color-mix(in_srgb,var(--public-text)_15%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_6%,transparent)] px-3 py-2 text-[10px] font-extrabold text-(--public-text) max-[640px]:whitespace-nowrap"
                   }
                 >
-                  {item.count}
-                </small>
-              </button>
-            ))}
-        </div>
-        <div className="grid grid-cols-[minmax(0,1fr)_260px] gap-[14px] max-[980px]:grid-cols-1">
-          <div className="grid grid-cols-3 content-start gap-[10px] max-[980px]:grid-cols-2 max-[640px]:grid-cols-1">
+                  {item.name}
+                  <small
+                    className={
+                      category === item.name
+                        ? "grid h-[18px] min-w-[18px] place-items-center rounded-[10px] bg-white/20 text-[9px] text-white"
+                        : "grid h-[18px] min-w-[18px] place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[9px] text-(--public-primary)"
+                    }
+                  >
+                    {item.count}
+                  </small>
+                </button>
+              ))}
+          </div>
+          <div className="lyn-daftar grid grid-cols-3 content-start gap-[10px] max-[980px]:grid-cols-2 max-[640px]:grid-cols-1">
             {filtered.length ? (
               filtered.map((item, index) => {
                 const tone = index % 5;
                 return (
                   <article
-                    className="flex min-w-0 gap-[10px] rounded-xl border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[13px] shadow-[0_2px_7px_rgb(25_62_114/0.04)] max-[640px]:p-[11px]"
+                    className="lyn-kartu flex min-w-0 gap-[10px] rounded-xl border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[13px] shadow-[0_2px_7px_rgb(25_62_114/0.04)] max-[640px]:p-[11px]"
                     key={item.source + "-" + item.id}
                   >
                     <div
-                      className={
-                        tone === 1
-                          ? "grid h-12 w-12 flex-none place-items-center rounded-[13px] bg-green-100 text-[25px] font-black text-green-600 max-[640px]:h-[43px] max-[640px]:w-[43px]"
-                          : tone === 2
-                            ? "grid h-12 w-12 flex-none place-items-center rounded-[13px] bg-purple-100 text-[25px] font-black text-purple-600 max-[640px]:h-[43px] max-[640px]:w-[43px]"
-                            : tone === 3
-                              ? "grid h-12 w-12 flex-none place-items-center rounded-[13px] bg-rose-100 text-[25px] font-black text-rose-600 max-[640px]:h-[43px] max-[640px]:w-[43px]"
-                              : tone === 4
-                                ? "grid h-12 w-12 flex-none place-items-center rounded-[13px] bg-amber-100 text-[25px] font-black text-amber-600 max-[640px]:h-[43px] max-[640px]:w-[43px]"
-                                : "grid h-12 w-12 flex-none place-items-center rounded-[13px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[25px] font-black text-(--public-primary) max-[640px]:h-[43px] max-[640px]:w-[43px]"
-                      }
+                      className="lyn-ikon grid h-12 w-12 flex-none place-items-center rounded-[13px] bg-[color-mix(in_srgb,var(--lyn-nada)_14%,transparent)] text-[25px] font-black text-(--lyn-nada) max-[640px]:h-[43px] max-[640px]:w-[43px]"
+                      style={{ "--lyn-nada": NADA[tone] } as CSSProperties}
                     >
                       {iconFor(item)}
                     </div>
-                    <div className="grid min-w-0 content-start justify-items-start gap-[6px]">
+                    <div className="lyn-teks grid min-w-0 content-start justify-items-start gap-[6px]">
                       <h3 className="m-0 mt-[1px] text-xs font-[950] leading-[1.35] text-(--public-text)">
                         {item.nama}
                       </h3>
@@ -246,7 +246,7 @@ export function KatalogLayanan({ layanan }: Props) {
               </div>
             )}
           </div>
-          <aside className="grid content-start gap-[10px] max-[980px]:grid-cols-2 max-[640px]:grid-cols-1">
+          <aside className="lyn-samping grid content-start gap-[10px] max-[980px]:grid-cols-2 max-[640px]:grid-cols-1">
             <section className="rounded-xl border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_4%,transparent)] p-[13px]">
               <h3 className="m-0 mb-[7px] text-[13px] font-[950] text-(--public-text)">
                 Jenis Layanan Tersedia
@@ -276,16 +276,16 @@ export function KatalogLayanan({ layanan }: Props) {
                 Informasi Penting
               </h3>
               <ul className="m-0 mt-2 grid list-none gap-2 p-0">
-                <li className="relative pl-[19px] text-[9px] leading-[1.45] text-(--public-text)/80 before:absolute before:left-0 before:top-0 before:grid before:h-[14px] before:w-[14px] before:place-items-center before:rounded-full before:bg-green-200 before:text-[9px] before:font-black before:text-green-700 before:content-['✓']">
+                <li className="relative pl-[19px] text-[9px] leading-[1.45] text-(--public-text)/80 before:absolute before:left-0 before:top-0 before:grid before:h-[14px] before:w-[14px] before:place-items-center before:rounded-full before:bg-[color-mix(in_srgb,var(--public-accent)_20%,transparent)] before:text-[9px] before:font-black before:text-(--public-accent) before:content-['✓']">
                   Periksa persyaratan sebelum mengajukan layanan.
                 </li>
-                <li className="relative pl-[19px] text-[9px] leading-[1.45] text-(--public-text)/80 before:absolute before:left-0 before:top-0 before:grid before:h-[14px] before:w-[14px] before:place-items-center before:rounded-full before:bg-green-200 before:text-[9px] before:font-black before:text-green-700 before:content-['✓']">
+                <li className="relative pl-[19px] text-[9px] leading-[1.45] text-(--public-text)/80 before:absolute before:left-0 before:top-0 before:grid before:h-[14px] before:w-[14px] before:place-items-center before:rounded-full before:bg-[color-mix(in_srgb,var(--public-accent)_20%,transparent)] before:text-[9px] before:font-black before:text-(--public-accent) before:content-['✓']">
                   Gunakan data yang benar dan sesuai dokumen resmi.
                 </li>
-                <li className="relative pl-[19px] text-[9px] leading-[1.45] text-(--public-text)/80 before:absolute before:left-0 before:top-0 before:grid before:h-[14px] before:w-[14px] before:place-items-center before:rounded-full before:bg-green-200 before:text-[9px] before:font-black before:text-green-700 before:content-['✓']">
+                <li className="relative pl-[19px] text-[9px] leading-[1.45] text-(--public-text)/80 before:absolute before:left-0 before:top-0 before:grid before:h-[14px] before:w-[14px] before:place-items-center before:rounded-full before:bg-[color-mix(in_srgb,var(--public-accent)_20%,transparent)] before:text-[9px] before:font-black before:text-(--public-accent) before:content-['✓']">
                   Pengajuan online dilakukan melalui akun Area Warga.
                 </li>
-                <li className="relative pl-[19px] text-[9px] leading-[1.45] text-(--public-text)/80 before:absolute before:left-0 before:top-0 before:grid before:h-[14px] before:w-[14px] before:place-items-center before:rounded-full before:bg-green-200 before:text-[9px] before:font-black before:text-green-700 before:content-['✓']">
+                <li className="relative pl-[19px] text-[9px] leading-[1.45] text-(--public-text)/80 before:absolute before:left-0 before:top-0 before:grid before:h-[14px] before:w-[14px] before:place-items-center before:rounded-full before:bg-[color-mix(in_srgb,var(--public-accent)_20%,transparent)] before:text-[9px] before:font-black before:text-(--public-accent) before:content-['✓']">
                   Hubungi kantor desa jika membutuhkan bantuan.
                 </li>
               </ul>

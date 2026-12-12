@@ -9,6 +9,7 @@ import {
 } from "@/features/info-desa/publik/application/konten-publik";
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { mediaUrl } from "@/lib/media-url";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
@@ -174,8 +175,11 @@ export default async function PengumumanPage({ searchParams }: Props) {
             </div>
           </div>
         </section>
-        <div className="mx-auto w-[min(1180px,calc(100%-40px))] pt-[13px] pb-[30px] max-[640px]:w-[calc(100%-24px)]">
-          <nav className="mb-[14px] flex gap-2 rounded-[14px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[9px] shadow-[0_4px_14px_rgb(0_0_0/0.05)] max-[640px]:gap-[5px] max-[640px]:p-[6px]">
+        <div
+          data-tata={resepTata(tema?.slug).pengumuman}
+          className="png mx-auto w-[min(1180px,calc(100%-40px))] pt-[13px] pb-[30px] max-[640px]:w-[calc(100%-24px)]"
+        >
+          <nav className="png-tab mb-[14px] flex gap-2 rounded-[14px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[9px] shadow-[0_4px_14px_rgb(0_0_0/0.05)] max-[640px]:gap-[5px] max-[640px]:p-[6px]">
             <Link
               className="block min-w-[210px] rounded-[10px] bg-[linear-gradient(110deg,var(--public-accent),var(--public-primary))] px-[18px] py-[11px] text-center text-[12px] font-black text-white max-[640px]:min-w-0 max-[640px]:flex-1 max-[640px]:px-[5px] max-[640px]:py-[10px]"
               href="/pengumuman"
@@ -189,9 +193,9 @@ export default async function PengumumanPage({ searchParams }: Props) {
               ▦　Agenda Kegiatan
             </Link>
           </nav>
-          <div className="grid grid-cols-[minmax(0,1.65fr)_minmax(270px,0.75fr)] items-start gap-[14px] max-[900px]:grid-cols-1">
-            <div className="grid gap-[13px]">
-              <section className="rounded-[14px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[15px] shadow-[0_4px_14px_rgb(0_0_0/0.05)] max-[640px]:p-[11px]">
+          <div className="png-tubuh grid grid-cols-[minmax(0,1.65fr)_minmax(270px,0.75fr)] items-start gap-[14px] max-[900px]:grid-cols-1">
+            <div className="png-utama grid gap-[13px]">
+              <section className="png-umum rounded-[14px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[15px] shadow-[0_4px_14px_rgb(0_0_0/0.05)] max-[640px]:p-[11px]">
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <div>
                     <h2 className="m-0 font-(--public-heading-font) text-[18px] font-[950] tracking-[-0.035em] text-(--public-text) max-[640px]:text-[15px]">
@@ -209,19 +213,19 @@ export default async function PengumumanPage({ searchParams }: Props) {
                   </Link>
                 </div>
                 {shown.length ? (
-                  <div className="grid gap-2">
+                  <div className="png-daftar grid gap-2">
                     {shown.slice(0, 3).map((item, index) => (
                       <article
-                        className="flex items-center gap-3 rounded-[11px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[11px] max-[640px]:gap-2 max-[640px]:p-2"
+                        className="png-item flex items-center gap-3 rounded-[11px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[11px] max-[640px]:gap-2 max-[640px]:p-2"
                         key={item.id}
                       >
                         <div
                           className={
                             index % 3 === 1
-                              ? "grid h-[76px] w-[76px] flex-none place-items-center rounded-[14px] bg-emerald-100 text-[31px] font-black text-emerald-600 max-[640px]:h-[54px] max-[640px]:w-12 max-[640px]:text-[22px]"
+                              ? "png-ikon grid h-[76px] w-[76px] flex-none place-items-center rounded-[14px] bg-[color-mix(in_srgb,var(--public-secondary)_14%,transparent)] text-[31px] font-black text-(--public-secondary) max-[640px]:h-[54px] max-[640px]:w-12 max-[640px]:text-[22px]"
                               : index % 3 === 2
-                                ? "grid h-[76px] w-[76px] flex-none place-items-center rounded-[14px] bg-blue-100 text-[31px] font-black text-blue-600 max-[640px]:h-[54px] max-[640px]:w-12 max-[640px]:text-[22px]"
-                                : "grid h-[76px] w-[76px] flex-none place-items-center rounded-[14px] bg-rose-100 text-[31px] font-black text-rose-600 max-[640px]:h-[54px] max-[640px]:w-12 max-[640px]:text-[22px]"
+                                ? "png-ikon grid h-[76px] w-[76px] flex-none place-items-center rounded-[14px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[31px] font-black text-(--public-primary) max-[640px]:h-[54px] max-[640px]:w-12 max-[640px]:text-[22px]"
+                                : "png-ikon grid h-[76px] w-[76px] flex-none place-items-center rounded-[14px] bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] text-[31px] font-black text-(--public-accent) max-[640px]:h-[54px] max-[640px]:w-12 max-[640px]:text-[22px]"
                           }
                         >
                           {index === 0 ? "⚑" : index === 1 ? "▤" : "ⓘ"}
@@ -234,7 +238,7 @@ export default async function PengumumanPage({ searchParams }: Props) {
                               </Link>
                             </h3>
                             {item.headline ? (
-                              <span className="rounded-[12px] bg-rose-100 px-2 py-1 text-[8px] font-black text-rose-600 max-[640px]:px-[5px] max-[640px]:py-[3px] max-[640px]:text-[7px]">
+                              <span className="rounded-[12px] bg-[color-mix(in_srgb,var(--public-accent)_16%,transparent)] px-2 py-1 text-[8px] font-black text-(--public-accent) max-[640px]:px-[5px] max-[640px]:py-[3px] max-[640px]:text-[7px]">
                                 Penting
                               </span>
                             ) : null}
@@ -271,7 +275,7 @@ export default async function PengumumanPage({ searchParams }: Props) {
                   </div>
                 )}
               </section>
-              <section className="rounded-[14px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[15px] shadow-[0_4px_14px_rgb(0_0_0/0.05)] max-[640px]:p-[11px]">
+              <section className="png-agenda rounded-[14px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[15px] shadow-[0_4px_14px_rgb(0_0_0/0.05)] max-[640px]:p-[11px]">
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <div>
                     <h2 className="m-0 font-(--public-heading-font) text-[18px] font-[950] tracking-[-0.035em] text-(--public-text) max-[640px]:text-[15px]">
@@ -289,15 +293,15 @@ export default async function PengumumanPage({ searchParams }: Props) {
                   </Link>
                 </div>
                 {agenda.length ? (
-                  <div className="grid gap-2">
+                  <div className="png-daftar grid gap-2">
                     {agenda.map((item, index) => {
                       const date = tanggalAgenda(item.mulai);
                       return (
                         <article
-                          className="flex items-center gap-3 rounded-[11px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[10px] max-[640px]:gap-2 max-[640px]:p-2"
+                          className="png-item flex items-center gap-3 rounded-[11px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[10px] max-[640px]:gap-2 max-[640px]:p-2"
                           key={item.id}
                         >
-                          <div className="grid h-[78px] w-[76px] flex-none content-center justify-items-center rounded-[12px] bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] text-(--public-accent) max-[640px]:h-[58px] max-[640px]:w-12">
+                          <div className="png-tgl grid h-[78px] w-[76px] flex-none content-center justify-items-center rounded-[12px] bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] text-(--public-accent) max-[640px]:h-[58px] max-[640px]:w-12">
                             <b className="text-[25px] leading-none max-[640px]:text-[20px]">
                               {date.day}
                             </b>
@@ -327,7 +331,7 @@ export default async function PengumumanPage({ searchParams }: Props) {
                               <span>⌖　{item.lokasi || "Lokasi belum ditentukan"}</span>
                             </div>
                           </div>
-                          <span className="grid h-[78px] w-[125px] flex-none place-items-center rounded-[9px] bg-linear-to-br from-blue-100 to-emerald-100 text-[34px] text-blue-600 max-[640px]:hidden">
+                          <span className="png-hias grid h-[78px] w-[125px] flex-none place-items-center rounded-[9px] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_12%,transparent),color-mix(in_srgb,var(--public-accent)_14%,transparent))] text-[34px] text-(--public-primary) max-[640px]:hidden">
                             {index === 0 ? "▦" : index === 1 ? "♧" : "▤"}
                           </span>
                         </article>
@@ -344,7 +348,7 @@ export default async function PengumumanPage({ searchParams }: Props) {
                 )}
               </section>
             </div>
-            <aside className="grid gap-3 max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:grid-cols-1">
+            <aside className="png-samping grid gap-3 max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:grid-cols-1">
               <section className="rounded-[14px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[15px] shadow-[0_4px_14px_rgb(0_0_0/0.05)] max-[640px]:p-[11px]">
                 <h2 className="mb-3 font-(--public-heading-font) text-[16px] font-[950] text-(--public-text)">
                   ⌕　Cari Informasi
@@ -438,12 +442,12 @@ export default async function PengumumanPage({ searchParams }: Props) {
                       <span
                         className={
                           item.tone === "blue"
-                            ? "grid h-[43px] w-[43px] flex-none place-items-center rounded-[11px] bg-blue-100 text-[21px] font-black text-blue-600"
+                            ? "grid h-[43px] w-[43px] flex-none place-items-center rounded-[11px] bg-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] text-[21px] font-black text-(--public-primary)"
                             : item.tone === "green"
-                              ? "grid h-[43px] w-[43px] flex-none place-items-center rounded-[11px] bg-emerald-100 text-[21px] font-black text-emerald-600"
+                              ? "grid h-[43px] w-[43px] flex-none place-items-center rounded-[11px] bg-[color-mix(in_srgb,var(--public-secondary)_14%,transparent)] text-[21px] font-black text-(--public-secondary)"
                               : item.tone === "pink"
-                                ? "grid h-[43px] w-[43px] flex-none place-items-center rounded-[11px] bg-pink-100 text-[21px] font-black text-pink-600"
-                                : "grid h-[43px] w-[43px] flex-none place-items-center rounded-[11px] bg-violet-100 text-[21px] font-black text-violet-700"
+                                ? "grid h-[43px] w-[43px] flex-none place-items-center rounded-[11px] bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] text-[21px] font-black text-(--public-accent)"
+                                : "grid h-[43px] w-[43px] flex-none place-items-center rounded-[11px] bg-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] text-[21px] font-black text-(--public-primary)"
                         }
                       >
                         {item.icon}
@@ -461,7 +465,7 @@ export default async function PengumumanPage({ searchParams }: Props) {
               </section>
             </aside>
           </div>
-          <section className="mt-[14px] flex items-center gap-4 rounded-[14px] border border-[color-mix(in_srgb,var(--public-accent)_25%,transparent)] bg-[linear-gradient(110deg,color-mix(in_srgb,var(--public-accent)_14%,transparent),color-mix(in_srgb,var(--public-accent)_6%,transparent)_65%,color-mix(in_srgb,var(--public-accent)_20%,transparent))] p-[18px_22px] max-[640px]:flex-col max-[640px]:items-start max-[640px]:p-[14px]">
+          <section className="png-ajak mt-[14px] flex items-center gap-4 rounded-[14px] border border-[color-mix(in_srgb,var(--public-accent)_25%,transparent)] bg-[linear-gradient(110deg,color-mix(in_srgb,var(--public-accent)_14%,transparent),color-mix(in_srgb,var(--public-accent)_6%,transparent)_65%,color-mix(in_srgb,var(--public-accent)_20%,transparent))] p-[18px_22px] max-[640px]:flex-col max-[640px]:items-start max-[640px]:p-[14px]">
             <div className="grid h-[60px] w-[72px] flex-none place-items-center rounded-[12px] bg-white/50 text-[26px] text-(--public-accent) max-[640px]:hidden">
               ▦　♬
             </div>

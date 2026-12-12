@@ -19,10 +19,10 @@ export function TugasFungsiSection() {
           </p>
         </div>
       </div>
-      <div className="grid grid-cols-[repeat(5,minmax(0,1fr))] gap-[10px] max-[900px]:grid-cols-[repeat(3,minmax(0,1fr))] max-[640px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:gap-[7px]">
+      <div className="pmr-tugas grid grid-cols-[repeat(5,minmax(0,1fr))] gap-[10px] max-[900px]:grid-cols-[repeat(3,minmax(0,1fr))] max-[640px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:gap-[7px]">
         {fungsiUtama.map((item) => (
           <article
-            className="min-h-[125px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[11px] shadow-[0_3px_7px_rgb(0_0_0/0.04)] max-[640px]:min-h-[120px] max-[640px]:p-[9px]"
+            className="pmr-fungsi min-h-[125px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[11px] shadow-[0_3px_7px_rgb(0_0_0/0.04)] max-[640px]:min-h-[120px] max-[640px]:p-[9px]"
             key={item.title}
           >
             <span className={item.iconClass}>{item.icon}</span>

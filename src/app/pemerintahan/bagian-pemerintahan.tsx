@@ -41,35 +41,35 @@ export const fungsiUtama = [
     title: "Kepala Desa",
     icon: "⚑",
     iconClass:
-      "grid h-[34px] w-[34px] place-items-center rounded-full bg-violet-100 text-[21px] font-black text-violet-700",
+      "grid h-[34px] w-[34px] place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] text-[21px] font-black text-(--public-primary)",
     text: "Memimpin penyelenggaraan pemerintahan desa dan bertanggung jawab atas pelaksanaan pembangunan serta pelayanan masyarakat.",
   },
   {
     title: "Sekretaris Desa",
     icon: "▱",
     iconClass:
-      "grid h-[34px] w-[34px] place-items-center rounded-full bg-blue-100 text-[21px] font-black text-blue-600",
+      "grid h-[34px] w-[34px] place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-secondary)_14%,transparent)] text-[21px] font-black text-(--public-secondary)",
     text: "Mengoordinasikan administrasi pemerintahan desa, tata usaha, perencanaan, dan pelaporan.",
   },
   {
     title: "Kaur",
     icon: "♧",
     iconClass:
-      "grid h-[34px] w-[34px] place-items-center rounded-full bg-emerald-100 text-[21px] font-black text-emerald-600",
+      "grid h-[34px] w-[34px] place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] text-[21px] font-black text-(--public-accent)",
     text: "Membantu urusan administrasi sesuai bidang, termasuk tata usaha, keuangan, dan perencanaan.",
   },
   {
     title: "Kasi",
     icon: "⚙",
     iconClass:
-      "grid h-[34px] w-[34px] place-items-center rounded-full bg-orange-100 text-[21px] font-black text-orange-500",
+      "grid h-[34px] w-[34px] place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] text-[21px] font-black text-(--public-primary)",
     text: "Membantu pelaksanaan urusan pemerintahan, kesejahteraan, dan pelayanan masyarakat.",
   },
   {
     title: "BPD",
     icon: "♧",
     iconClass:
-      "grid h-[34px] w-[34px] place-items-center rounded-full bg-violet-100 text-[21px] font-black text-violet-700",
+      "grid h-[34px] w-[34px] place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-secondary)_14%,transparent)] text-[21px] font-black text-(--public-secondary)",
     text: "Menampung dan menyalurkan aspirasi masyarakat serta menjalankan fungsi permusyawaratan desa.",
   },
 ];
