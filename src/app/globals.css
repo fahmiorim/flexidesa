@@ -17349,6 +17349,45 @@ a.beranda-quick-tile:hover {
   --ed-line: oklch(0.87 0.025 325);
 }
 
+[data-tema="sawah"] {
+  --ed-canvas: oklch(0.975 0.016 105);
+  --ed-surface: oklch(0.997 0.006 105);
+  --ed-ink: oklch(0.27 0.04 130);
+  --ed-muted: oklch(0.46 0.03 125);
+  --ed-primary: oklch(0.45 0.11 140);
+  --ed-accent: oklch(0.72 0.14 80);
+  --ed-inverse: oklch(0.99 0.008 105);
+  --ed-soft: oklch(0.95 0.035 120);
+  --ed-line: oklch(0.88 0.03 115);
+  --ed-font: "Manrope", system-ui, sans-serif;
+}
+
+[data-tema="keraton"] {
+  --ed-canvas: oklch(0.975 0.015 85);
+  --ed-surface: oklch(0.996 0.008 85);
+  --ed-ink: oklch(0.21 0.02 55);
+  --ed-muted: oklch(0.47 0.025 60);
+  --ed-primary: oklch(0.29 0.045 55);
+  --ed-accent: oklch(0.7 0.12 85);
+  --ed-inverse: oklch(0.98 0.015 85);
+  --ed-soft: oklch(0.95 0.025 80);
+  --ed-line: oklch(0.82 0.06 85);
+  --ed-font: "Playfair Display", Georgia, serif;
+}
+
+[data-tema="praja"] {
+  --ed-canvas: oklch(0.975 0.005 220);
+  --ed-surface: oklch(1 0 0);
+  --ed-ink: oklch(0.25 0.025 225);
+  --ed-muted: oklch(0.47 0.025 220);
+  --ed-primary: oklch(0.41 0.075 215);
+  --ed-accent: oklch(0.67 0.15 50);
+  --ed-inverse: oklch(0.99 0 0);
+  --ed-soft: oklch(0.955 0.015 215);
+  --ed-line: oklch(0.88 0.015 220);
+  --ed-font: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
 .edition-kicker {
   font-size: 10px;
   font-weight: 600;
@@ -17619,6 +17658,222 @@ a.beranda-quick-tile:hover {
     width: 80px;
   }
 }
+/* Sawah: petak berundak dengan garis pematang. */
+.sawah-petak {
+  border-radius: 1.75rem;
+  border: 1px solid var(--ed-line);
+  background: var(--ed-surface);
+  padding: 1.75rem;
+}
+.sawah-petak-hijau {
+  background: var(--ed-soft);
+  border-left: 6px solid var(--ed-primary);
+}
+.sawah-petak-gabah {
+  border-top: 6px solid var(--ed-accent);
+}
+.sawah-terrace .edition-stat {
+  border-radius: 1.25rem;
+  background: var(--ed-soft);
+  padding: 1.2rem 1.4rem;
+}
+.sawah-terrace .edition-stat:nth-child(odd) {
+  background: var(--ed-primary);
+  color: var(--ed-inverse);
+}
+.sawah-terrace .edition-stat:nth-child(odd) dt {
+  color: var(--ed-inverse);
+}
+.sawah-season .edition-agenda {
+  border-left: 0;
+  border-top: 4px solid var(--ed-accent);
+  border-radius: 1rem;
+  background: var(--ed-soft);
+  padding: 1.1rem 1.2rem;
+}
+.sawah-harvest .edition-news {
+  border-radius: 1.25rem;
+  border: 1px solid var(--ed-line);
+  background: var(--ed-surface);
+}
+.sawah-harvest .edition-news-copy {
+  padding: 1rem 1.1rem 1.2rem;
+}
+.sawah-field .edition-photo-image {
+  border-radius: 1.5rem;
+}
+.sawah-field .edition-photo:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.sawah-field .edition-photo:first-child .edition-photo-image {
+  aspect-ratio: auto;
+  height: calc(100% - 2rem);
+}
+.sawah-field .edition-photo:nth-child(2) {
+  grid-column: span 2;
+}
+.sawah-field .edition-photo:nth-child(2) .edition-photo-image {
+  aspect-ratio: 5 / 2;
+}
+
+/* Keraton: simetris, bingkai emas, saka di tengah lebih tinggi. */
+.keraton-frame {
+  border: 1px solid var(--ed-accent);
+  outline: 1px solid var(--ed-accent);
+  outline-offset: -8px;
+  background: var(--ed-surface);
+  padding: 2.25rem;
+}
+.keraton-frame .edition-heading,
+.keraton-pillar .edition-heading {
+  text-align: center;
+}
+.keraton-wing .edition-stat {
+  border-top: 2px solid var(--ed-accent);
+  border-bottom: 1px solid var(--ed-line);
+  padding: 1rem 0.5rem;
+  text-align: center;
+}
+.keraton-crest {
+  display: grid;
+  min-height: 12rem;
+  place-items: center;
+}
+.keraton-crest-mark {
+  width: 7rem;
+  height: 7rem;
+  transform: rotate(45deg);
+  border: 2px solid var(--ed-accent);
+  outline: 1px solid var(--ed-accent);
+  outline-offset: 8px;
+  background: radial-gradient(circle, var(--ed-accent) 0 6px, transparent 7px);
+}
+.keraton-pillar {
+  border-top: 3px solid var(--ed-accent);
+  border-bottom: 3px solid var(--ed-accent);
+  background: var(--ed-surface);
+  padding: 1.75rem;
+}
+.keraton-pillar-main {
+  background: var(--ed-primary);
+  color: var(--ed-inverse);
+  --ed-ink: var(--ed-inverse);
+  --ed-muted: oklch(0.85 0.04 85);
+  --ed-soft: oklch(0.36 0.045 55);
+  --ed-line: oklch(0.5 0.06 75);
+  margin-block: -1rem;
+  padding-block: 2.75rem;
+}
+.keraton-pillar-main .edition-heading {
+  color: var(--ed-accent);
+}
+.keraton-pillar-main a[href="/layanan/surat"],
+.keraton-pillar-main a[href="/layanan"] {
+  background: var(--ed-accent);
+  color: oklch(0.18 0.02 55);
+}
+.keraton-news .edition-news-feature {
+  grid-column: 1 / -1;
+  margin-inline: auto;
+  max-width: 760px;
+  text-align: center;
+}
+.keraton-news .edition-news-feature .edition-news-image {
+  aspect-ratio: 16 / 7;
+}
+.keraton-news .edition-news {
+  border-top: 2px solid var(--ed-accent);
+  padding-top: 1rem;
+}
+.keraton-gallery .edition-photo-image {
+  border: 1px solid var(--ed-accent);
+  padding: 0.4rem;
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+}
+
+/* Praja: laporan resmi bersudut tajam. */
+[data-tema="praja"] .edition-heading {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.praja-report {
+  border: 1px solid var(--ed-line);
+  border-top: 4px solid var(--ed-primary);
+  background: var(--ed-surface);
+  padding: 1.6rem;
+}
+.praja-board {
+  border-left: 4px solid var(--ed-accent);
+  padding-left: 1.5rem;
+}
+.praja-ledger .edition-stat {
+  border-bottom: 1px solid var(--ed-line);
+  padding: 1rem 0.25rem;
+}
+.praja-ledger .edition-stat:nth-child(odd) {
+  border-right: 1px solid var(--ed-line);
+}
+.praja-notices .edition-notice,
+.praja-schedule .edition-agenda {
+  border: 0;
+  padding: 1rem 0;
+}
+.praja-schedule .edition-agenda {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  column-gap: 1.5rem;
+}
+.praja-schedule .edition-agenda > :not(:first-child) {
+  grid-column: 2;
+}
+.praja-schedule .edition-agenda > h3 {
+  margin-top: 0;
+}
+.praja-press .edition-news {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  border-bottom: 1px solid var(--ed-line);
+  padding-bottom: 1rem;
+}
+.praja-press .edition-news-copy {
+  grid-column: 2;
+  padding-top: 0;
+}
+.praja-press .edition-news-image {
+  grid-row: span 2;
+}
+@media (max-width: 639px) {
+  .sawah-field .edition-photo:first-child {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .sawah-field .edition-photo:first-child .edition-photo-image,
+  .sawah-field .edition-photo:nth-child(2) .edition-photo-image {
+    aspect-ratio: 5/4;
+    height: auto;
+  }
+  .sawah-field .edition-photo:nth-child(2) {
+    grid-column: auto;
+  }
+  .keraton-news .edition-news-feature .edition-news-image {
+    aspect-ratio: 14 / 9;
+  }
+  .keraton-crest {
+    display: none;
+  }
+  .keraton-pillar-main {
+    margin-block: 0;
+  }
+  .praja-schedule .edition-agenda {
+    display: block;
+  }
+  .praja-press .edition-news {
+    grid-template-columns: 6rem 1fr;
+  }
+}
+
 [data-tema] .edition-panel :is(a, summary):focus-visible,
 [data-native] :is(a, summary):focus-visible {
   outline: 3px solid var(--ed-primary, currentColor);

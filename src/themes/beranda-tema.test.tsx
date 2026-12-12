@@ -7,9 +7,12 @@ import { BerandaBening } from "./bening/1.0.0/beranda";
 import { BerandaCakrawala } from "./cakrawala/1.0.0/beranda";
 import { BerandaGotong } from "./gotong/1.0.0/beranda";
 import { BerandaKenanga } from "./kenanga/1.0.0/beranda";
+import { BerandaKeraton } from "./keraton/1.0.0/beranda";
 import { BerandaLumbung } from "./lumbung/1.0.0/beranda";
 import { BerandaPesisir } from "./pesisir/1.0.0/beranda";
+import { BerandaPraja } from "./praja/1.0.0/beranda";
 import { BerandaRimba } from "./rimba/1.0.0/beranda";
+import { BerandaSawah } from "./sawah/1.0.0/beranda";
 import { BerandaSenja } from "./senja/1.0.0/beranda";
 import { BerandaTerang } from "./terang/1.0.0/beranda";
 import type { ThemeBerandaData } from "./types";
@@ -17,7 +20,7 @@ import { BerandaWarta } from "./warta/1.0.0/beranda";
 import { BerandaWastra } from "./wastra/1.0.0/beranda";
 
 /**
- * Kontrak bersama beranda 13 tema: tiap paket punya susunan sendiri, tetapi
+ * Kontrak bersama beranda 16 tema: tiap paket punya susunan sendiri, tetapi
  * semuanya menampilkan data tenant dengan tautan rute asli, menangani data
  * kosong, dan tidak membawa teks pratinjau/contoh.
  */
@@ -94,6 +97,9 @@ const TEMA = [
   ["terang", BerandaTerang],
   ["warta", BerandaWarta],
   ["wastra", BerandaWastra],
+  ["sawah", BerandaSawah],
+  ["keraton", BerandaKeraton],
+  ["praja", BerandaPraja],
 ] as const;
 
 /** Urutan id bagian (`id="<slug>-…"`) sebagai sidik jari susunan halaman. */
@@ -104,7 +110,7 @@ function susunan(html: string, slug: string): string {
     .join(">");
 }
 
-describe("beranda 13 tema", { timeout: 30_000 }, () => {
+describe("beranda 16 tema", { timeout: 30_000 }, () => {
   it.each(TEMA)("%s menampilkan data lengkap dengan tautan rute asli", (slug, Beranda) => {
     const html = renderToStaticMarkup(<Beranda {...penuh} />);
     expect(html).toContain(`data-native="${slug}"`);

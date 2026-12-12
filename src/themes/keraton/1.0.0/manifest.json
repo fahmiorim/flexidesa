@@ -1,0 +1,28 @@
+{
+  "slug": "keraton",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/keraton/preview.svg",
+  "katalog": {
+    "nama": "Keraton",
+    "kategori": "budaya",
+    "deskripsi": "Tema budaya bergaya pendopo keraton: coklat sogan, hitam, dan emas dengan ornamen simetris. Hero gelap berbingkai gapura emas, judul serif di tengah, beranda tersusun simetris. Cocok untuk desa adat, desa budaya, dan desa wisata sejarah.",
+    "tags": ["budaya", "keraton", "sogan", "emas", "simetris"],
+    "tokens": {
+      "primary": "#3b2516",
+      "secondary": "#150e09",
+      "accent": "#c49a2c",
+      "background": "#fbf7ee",
+      "surface": "#ffffff",
+      "text": "#1d150f",
+      "fontHeading": "serif",
+      "radius": "kecil",
+      "style": "terang",
+      "layout": "klasik",
+      "judulHero": "Selamat Datang di Desa",
+      "subHero": "Merawat warisan leluhur, menyambut setiap tamu, dan melayani warga dengan tata krama. Kenali budaya, kabar, dan layanan desa kami.",
+      "taglineFooter": "Luhur budayanya, terbuka pelayanannya, rukun warganya."
+    }
+  }
+}

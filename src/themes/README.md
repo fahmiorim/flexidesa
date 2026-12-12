@@ -97,6 +97,9 @@ backup lama diabaikan.
 - `cakrawala` — modern bergaya dasbor layanan: hero bento berisi sambutan navy berpola grid, foto desa, kepala desa, dan status layanan surat; biru langit dengan aksen mint. Untuk desa yang menonjolkan pelayanan digital.
 - `rimba` — gelap dan imersif bernuansa hutan tropis: hero hijau rimba dengan pendar limau, nama desa serif miring, foto dalam bingkai berbentuk daun; halaman dalam tetap terang. Untuk desa wisata alam dan ekowisata.
 - `kenanga` — anggun dan lembut bergaya editorial: gradasi krem ke lila, judul serif, foto dalam jendela melengkung berbingkai garis persik. Untuk desa yang ingin tampil hangat dan ramah keluarga.
+- `sawah` — pedesaan agraris bernuansa sawah berundak: hijau padi, kuning gabah, krem tanah, garis pematang, foto lanskap membentang dengan kartu sambutan membulat; beranda tersusun berpetak. Untuk desa pertanian dan lumbung pangan.
+- `keraton` — budaya bergaya pendopo keraton: coklat sogan, hitam, emas, hero gelap simetris dengan foto dalam bingkai gapura emas, judul serif; beranda simetris dengan saka layanan di tengah. Untuk desa adat, budaya, dan wisata sejarah.
+- `praja` — pemerintahan yang tegas dan transparan: biru toska, putih, aksen jingga, sudut tajam, hero dengan pita info kepala desa dan status layanan; beranda dibuka dengan laporan anggaran. Untuk desa yang menonjolkan keterbukaan informasi publik.
 
 Slug lain yang masih ada di katalog
 tenant ditolak `resolveTema` dan situsnya dirender dengan komponen bersama,

@@ -27,6 +27,9 @@ const SLUG_TERDAFTAR = [
   "cakrawala",
   "rimba",
   "kenanga",
+  "sawah",
+  "keraton",
+  "praja",
 ];
 
 describe("registry tema", () => {
@@ -38,7 +41,7 @@ describe("registry tema", () => {
     expect(resolveTema(TENANT_TEMPLATE.tema.slug)).not.toBeNull();
   });
 
-  it("mendaftarkan ketiga belas paket tema dari folder tema", () => {
+  it("mendaftarkan keenam belas paket tema dari folder tema", () => {
     expect(Object.keys(TEMA_REGISTRY)).toEqual(SLUG_TERDAFTAR);
     expect(daftarTemaTersedia().map((tema) => tema.slug)).toEqual(SLUG_TERDAFTAR);
   });
