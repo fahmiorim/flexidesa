@@ -29,6 +29,183 @@ type AksiEkspor = (
   formData: FormData,
 ) => Promise<ActionState<HasilEkspor>>;
 
+type Wilayah = { kode: string; nama: string };
+type Tingkat = "provinsi" | "kabupaten" | "kecamatan" | "desa";
+
+async function muatWilayah(
+  tingkat: Tingkat,
+  induk: string | undefined,
+  signal: AbortSignal,
+): Promise<Wilayah[]> {
+  const parameter = new URLSearchParams({ tingkat });
+  if (induk) parameter.set("induk", induk);
+  const res = await fetch(`/api/wilayah?${parameter.toString()}`, { signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const body = (await res.json()) as { data?: Wilayah[] };
+  return body.data ?? [];
+}
+
+/**
+ * Pilihan wilayah bertingkat untuk form desa.
+ *
+ * Nilai tersimpan tetap dikirim lewat input tersembunyi, jadi menyimpan tanpa
+ * memilih ulang tidak mengosongkan nama/kecamatan/kabupaten. Memilih
+ * desa/kelurahan mengisi ketiga nilai itu sekaligus.
+ */
+function PilihWilayah({ desa }: { desa: DesaKelolaRingkas }) {
+  const [provinsi, setProvinsi] = useState<Wilayah[]>([]);
+  const [kabupaten, setKabupaten] = useState<Wilayah[]>([]);
+  const [kecamatan, setKecamatan] = useState<Wilayah[]>([]);
+  const [kelurahan, setKelurahan] = useState<Wilayah[]>([]);
+  const [kode, setKode] = useState({ provinsi: "", kabupaten: "", kecamatan: "", desa: "" });
+  const [nilai, setNilai] = useState({
+    name: desa.name ?? "",
+    district: desa.district ?? "",
+    regency: desa.regency ?? "",
+  });
+  const [memuat, setMemuat] = useState<Tingkat | null>("provinsi");
+  const [galat, setGalat] = useState(false);
+  const pembatal = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    const kontrol = new AbortController();
+    pembatal.current = kontrol;
+    muatWilayah("provinsi", undefined, kontrol.signal)
+      .then(setProvinsi)
+      .catch(() => {
+        if (!kontrol.signal.aborted) setGalat(true);
+      })
+      .finally(() => {
+        if (!kontrol.signal.aborted) setMemuat(null);
+      });
+    return () => kontrol.abort();
+  }, []);
+
+  async function isi(tingkat: Tingkat, induk: string, terapkan: (daftar: Wilayah[]) => void) {
+    pembatal.current?.abort();
+    const kontrol = new AbortController();
+    pembatal.current = kontrol;
+    setMemuat(tingkat);
+    setGalat(false);
+    try {
+      terapkan(await muatWilayah(tingkat, induk, kontrol.signal));
+    } catch {
+      if (kontrol.signal.aborted) return;
+      terapkan([]);
+      setGalat(true);
+    } finally {
+      if (!kontrol.signal.aborted) setMemuat(null);
+    }
+  }
+
+  function pilihProvinsi(nilaiKode: string) {
+    setKode({ provinsi: nilaiKode, kabupaten: "", kecamatan: "", desa: "" });
+    setKabupaten([]);
+    setKecamatan([]);
+    setKelurahan([]);
+    if (nilaiKode) void isi("kabupaten", nilaiKode, setKabupaten);
+  }
+
+  function pilihKabupaten(nilaiKode: string) {
+    setKode((lama) => ({ ...lama, kabupaten: nilaiKode, kecamatan: "", desa: "" }));
+    setKecamatan([]);
+    setKelurahan([]);
+    if (nilaiKode) void isi("kecamatan", nilaiKode, setKecamatan);
+  }
+
+  function pilihKecamatan(nilaiKode: string) {
+    setKode((lama) => ({ ...lama, kecamatan: nilaiKode, desa: "" }));
+    setKelurahan([]);
+    if (nilaiKode) void isi("desa", nilaiKode, setKelurahan);
+  }
+
+  function pilihDesa(nilaiKode: string) {
+    setKode((lama) => ({ ...lama, desa: nilaiKode }));
+    const dipilih = kelurahan.find((item) => item.kode === nilaiKode);
+    if (!dipilih) return;
+    setNilai({
+      name: dipilih.nama,
+      district: kecamatan.find((item) => item.kode === kode.kecamatan)?.nama ?? "",
+      regency: kabupaten.find((item) => item.kode === kode.kabupaten)?.nama ?? "",
+    });
+  }
+
+  return (
+    <>
+      <input type="hidden" name="name" value={nilai.name} />
+      <input type="hidden" name="district" value={nilai.district} />
+      <input type="hidden" name="regency" value={nilai.regency} />
+
+      <p className="text-xs text-slate-500 sm:col-span-2">
+        Tersimpan: {nilai.name || "—"} · {nilai.district || "—"} · {nilai.regency || "—"}
+      </p>
+
+      <FormField
+        disabled={memuat === "provinsi"}
+        id="wilayah-provinsi"
+        kind="select"
+        label="Provinsi"
+        onChange={(event) => pilihProvinsi(event.target.value)}
+        options={[
+          {
+            value: "",
+            label: memuat === "provinsi" ? "Memuat…" : "Pilih provinsi",
+            disabled: true,
+          },
+          ...provinsi.map((item) => ({ value: item.kode, label: item.nama })),
+        ]}
+        value={kode.provinsi}
+      />
+      <FormField
+        disabled={!kode.provinsi || memuat === "kabupaten"}
+        id="wilayah-kabupaten"
+        kind="select"
+        label="Kabupaten/Kota"
+        onChange={(event) => pilihKabupaten(event.target.value)}
+        options={[
+          { value: "", label: "Pilih kabupaten/kota", disabled: true },
+          ...kabupaten.map((item) => ({ value: item.kode, label: item.nama })),
+        ]}
+        value={kode.kabupaten}
+      />
+      <FormField
+        disabled={!kode.kabupaten || memuat === "kecamatan"}
+        id="wilayah-kecamatan"
+        kind="select"
+        label="Kecamatan"
+        onChange={(event) => pilihKecamatan(event.target.value)}
+        options={[
+          { value: "", label: "Pilih kecamatan", disabled: true },
+          ...kecamatan.map((item) => ({ value: item.kode, label: item.nama })),
+        ]}
+        value={kode.kecamatan}
+      />
+      <FormField
+        disabled={!kode.kecamatan || memuat === "desa"}
+        id="wilayah-desa"
+        kind="select"
+        label="Desa/Kelurahan"
+        onChange={(event) => pilihDesa(event.target.value)}
+        options={[
+          { value: "", label: "Pilih desa/kelurahan", disabled: true },
+          ...kelurahan.map((item) => ({ value: item.kode, label: item.nama })),
+        ]}
+        value={kode.desa}
+      />
+
+      {galat ? (
+        <p className="text-xs font-medium text-red-600 sm:col-span-2" role="alert">
+          Data wilayah gagal dimuat. Periksa koneksi lalu pilih ulang.
+        </p>
+      ) : (
+        <p className="text-xs text-slate-500 sm:col-span-2">
+          Pilih desa/kelurahan untuk mengisi nama desa, kecamatan, dan kabupaten.
+        </p>
+      )}
+    </>
+  );
+}
+
 export interface DesaKelolaRingkas {
   id: number;
   name: string | null;
@@ -146,15 +323,7 @@ export function PanelKelolaDesa({
               <input type="hidden" name="domainLama" value={desa.domain ?? ""} />
               <input type="hidden" name="temaLama" value={desa.tema ?? ""} />
 
-              <FormField
-                containerClassName="sm:col-span-2"
-                defaultValue={desa.name ?? ""}
-                label="Nama desa"
-                name="name"
-                required
-              />
-              <FormField defaultValue={desa.district ?? ""} label="Kecamatan" name="district" />
-              <FormField defaultValue={desa.regency ?? ""} label="Kabupaten" name="regency" />
+              <PilihWilayah desa={desa} />
               <FormField
                 containerClassName="sm:col-span-2"
                 defaultValue={desa.domain ?? ""}
