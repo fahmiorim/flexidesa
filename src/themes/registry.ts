@@ -54,6 +54,16 @@ import manifestKenanga from "./kenanga/1.0.0/manifest.json";
 import { halamanKenanga } from "./kenanga/1.0.0/pages";
 import { ProfilKenanga } from "./kenanga/1.0.0/profil";
 import { StatistikKenanga } from "./kenanga/1.0.0/statistik";
+import { BerandaKeraton } from "./keraton/1.0.0/beranda";
+import { BeritaKeraton } from "./keraton/1.0.0/berita";
+import { FooterKeraton } from "./keraton/1.0.0/footer";
+import { AlbumKeraton, GaleriKeraton } from "./keraton/1.0.0/galeri";
+import { HeroKeraton } from "./keraton/1.0.0/hero";
+import LayoutKeraton from "./keraton/1.0.0/layout";
+import manifestKeraton from "./keraton/1.0.0/manifest.json";
+import { halamanKeraton } from "./keraton/1.0.0/pages";
+import { ProfilKeraton } from "./keraton/1.0.0/profil";
+import { StatistikKeraton } from "./keraton/1.0.0/statistik";
 import { BerandaLumbung } from "./lumbung/1.0.0/beranda";
 import { BeritaLumbung } from "./lumbung/1.0.0/berita";
 import { FooterLumbung } from "./lumbung/1.0.0/footer";
@@ -74,6 +84,16 @@ import manifestPesisir from "./pesisir/1.0.0/manifest.json";
 import { halamanPesisir } from "./pesisir/1.0.0/pages";
 import { ProfilPesisir } from "./pesisir/1.0.0/profil";
 import { StatistikPesisir } from "./pesisir/1.0.0/statistik";
+import { BerandaPraja } from "./praja/1.0.0/beranda";
+import { BeritaPraja } from "./praja/1.0.0/berita";
+import { FooterPraja } from "./praja/1.0.0/footer";
+import { AlbumPraja, GaleriPraja } from "./praja/1.0.0/galeri";
+import { HeroPraja } from "./praja/1.0.0/hero";
+import LayoutPraja from "./praja/1.0.0/layout";
+import manifestPraja from "./praja/1.0.0/manifest.json";
+import { halamanPraja } from "./praja/1.0.0/pages";
+import { ProfilPraja } from "./praja/1.0.0/profil";
+import { StatistikPraja } from "./praja/1.0.0/statistik";
 import { BerandaRimba } from "./rimba/1.0.0/beranda";
 import { BeritaRimba } from "./rimba/1.0.0/berita";
 import { FooterRimba } from "./rimba/1.0.0/footer";
@@ -84,6 +104,16 @@ import manifestRimba from "./rimba/1.0.0/manifest.json";
 import { halamanRimba } from "./rimba/1.0.0/pages";
 import { ProfilRimba } from "./rimba/1.0.0/profil";
 import { StatistikRimba } from "./rimba/1.0.0/statistik";
+import { BerandaSawah } from "./sawah/1.0.0/beranda";
+import { BeritaSawah } from "./sawah/1.0.0/berita";
+import { FooterSawah } from "./sawah/1.0.0/footer";
+import { AlbumSawah, GaleriSawah } from "./sawah/1.0.0/galeri";
+import { HeroSawah } from "./sawah/1.0.0/hero";
+import LayoutSawah from "./sawah/1.0.0/layout";
+import manifestSawah from "./sawah/1.0.0/manifest.json";
+import { halamanSawah } from "./sawah/1.0.0/pages";
+import { ProfilSawah } from "./sawah/1.0.0/profil";
+import { StatistikSawah } from "./sawah/1.0.0/statistik";
 import { BerandaSenja } from "./senja/1.0.0/beranda";
 import { BeritaSenja } from "./senja/1.0.0/berita";
 import { FooterSenja } from "./senja/1.0.0/footer";
@@ -341,6 +371,48 @@ const KENANGA: ThemeDefinition = definisi(
   AlbumKenanga,
 );
 
+const SAWAH: ThemeDefinition = definisi(
+  manifestSawah as ThemeManifest,
+  LayoutSawah,
+  halamanSawah,
+  HeroSawah,
+  BerandaSawah,
+  FooterSawah,
+  ProfilSawah,
+  BeritaSawah,
+  StatistikSawah,
+  GaleriSawah,
+  AlbumSawah,
+);
+
+const KERATON: ThemeDefinition = definisi(
+  manifestKeraton as ThemeManifest,
+  LayoutKeraton,
+  halamanKeraton,
+  HeroKeraton,
+  BerandaKeraton,
+  FooterKeraton,
+  ProfilKeraton,
+  BeritaKeraton,
+  StatistikKeraton,
+  GaleriKeraton,
+  AlbumKeraton,
+);
+
+const PRAJA: ThemeDefinition = definisi(
+  manifestPraja as ThemeManifest,
+  LayoutPraja,
+  halamanPraja,
+  HeroPraja,
+  BerandaPraja,
+  FooterPraja,
+  ProfilPraja,
+  BeritaPraja,
+  StatistikPraja,
+  GaleriPraja,
+  AlbumPraja,
+);
+
 /** Paket tema terdeteksi dari folder `src/themes/<slug>/`, dikunci per slug. */
 export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   arunika: ARUNIKA,
@@ -356,6 +428,9 @@ export const TEMA_REGISTRY: Record<string, ThemeDefinition> = {
   cakrawala: CAKRAWALA,
   rimba: RIMBA,
   kenanga: KENANGA,
+  sawah: SAWAH,
+  keraton: KERATON,
+  praja: PRAJA,
 };
 
 /** Paket tema yang terdaftar di build. Slug asing ditolak. */

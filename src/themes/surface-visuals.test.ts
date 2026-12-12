@@ -19,7 +19,10 @@ const paket: {
     | "gotong"
     | "cakrawala"
     | "rimba"
-    | "kenanga";
+    | "kenanga"
+    | "sawah"
+    | "keraton"
+    | "praja";
   pages: string;
   /** Utilitas latar/lebar per surface. */
   lebar: Record<string, string>;
@@ -180,6 +183,42 @@ const paket: {
       layanan: "w-[min(1040px,calc(100%-40px))]",
     },
   },
+  {
+    slug: "sawah",
+    pages: "src/themes/sawah/1.0.0/pages.tsx",
+    lebar: {
+      beranda: "w-[min(1240px,calc(100%-40px))]",
+      profil: "w-[min(1180px,calc(100%-40px))]",
+      konten: "w-[min(1180px,calc(100%-40px))]",
+      data: "w-[min(1280px,calc(100%-40px))]",
+      media: "w-[min(1320px,calc(100%-40px))]",
+      layanan: "w-[min(1040px,calc(100%-40px))]",
+    },
+  },
+  {
+    slug: "keraton",
+    pages: "src/themes/keraton/1.0.0/pages.tsx",
+    lebar: {
+      beranda: "w-[min(1240px,calc(100%-40px))]",
+      profil: "w-[min(1180px,calc(100%-40px))]",
+      konten: "w-[min(1180px,calc(100%-40px))]",
+      data: "w-[min(1280px,calc(100%-40px))]",
+      media: "w-[min(1320px,calc(100%-40px))]",
+      layanan: "w-[min(1040px,calc(100%-40px))]",
+    },
+  },
+  {
+    slug: "praja",
+    pages: "src/themes/praja/1.0.0/pages.tsx",
+    lebar: {
+      beranda: "w-[min(1240px,calc(100%-40px))]",
+      profil: "w-[min(1180px,calc(100%-40px))]",
+      konten: "w-[min(1180px,calc(100%-40px))]",
+      data: "w-[min(1280px,calc(100%-40px))]",
+      media: "w-[min(1320px,calc(100%-40px))]",
+      layanan: "w-[min(1040px,calc(100%-40px))]",
+    },
+  },
 ];
 
 function source(path: string) {
@@ -215,7 +254,7 @@ describe("visual surface paket tema", () => {
     expect(source("src/themes/terang/1.0.0/layout.tsx")).toContain('data-tema="terang"');
   });
 
-  it("Pesisir, Wastra, Warta, Senja, Gotong, Cakrawala, Rimba, dan Kenanga menandai identitas paket pada root tema", () => {
+  it("Pesisir, Wastra, Warta, Senja, Gotong, Cakrawala, Rimba, Kenanga, Sawah, Keraton, dan Praja menandai identitas paket pada root tema", () => {
     for (const slug of [
       "pesisir",
       "wastra",
@@ -225,6 +264,9 @@ describe("visual surface paket tema", () => {
       "cakrawala",
       "rimba",
       "kenanga",
+      "sawah",
+      "keraton",
+      "praja",
     ]) {
       expect(source(`src/themes/${slug}/1.0.0/layout.tsx`)).toContain(`data-tema="${slug}"`);
     }
@@ -245,6 +287,9 @@ describe("visual surface paket tema", () => {
       "cakrawala",
       "rimba",
       "kenanga",
+      "sawah",
+      "keraton",
+      "praja",
     ]) {
       const tsx = readdirSync(join(ROOT, `src/themes/${slug}/1.0.0`))
         .filter((nama) => nama.endsWith(".tsx"))

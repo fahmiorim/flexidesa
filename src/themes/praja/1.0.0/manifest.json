@@ -1,0 +1,28 @@
+{
+  "slug": "praja",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/praja/preview.svg",
+  "katalog": {
+    "nama": "Praja",
+    "kategori": "pemerintahan",
+    "deskripsi": "Tema pemerintahan yang tegas dan transparan: biru toska, putih, dan aksen jingga dengan sudut tajam. Beranda dibuka dengan laporan anggaran dan data desa, lalu layanan dan pengumuman resmi. Cocok untuk desa yang menonjolkan keterbukaan informasi publik.",
+    "tags": ["pemerintahan", "transparansi", "toska", "resmi", "tegas"],
+    "tokens": {
+      "primary": "#0f5566",
+      "secondary": "#0a2f3a",
+      "accent": "#d9752b",
+      "background": "#f5f8f9",
+      "surface": "#ffffff",
+      "text": "#13242b",
+      "fontHeading": "sans",
+      "radius": "kecil",
+      "style": "terang",
+      "layout": "modern",
+      "judulHero": "Selamat Datang di Desa",
+      "subHero": "Pemerintahan desa yang terbuka dan akuntabel. Pantau anggaran, ikuti pengumuman resmi, dan urus layanan administrasi dengan mudah.",
+      "taglineFooter": "Terbuka, akuntabel, dan melayani seluruh warga desa."
+    }
+  }
+}

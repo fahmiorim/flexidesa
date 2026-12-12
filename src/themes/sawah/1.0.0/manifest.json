@@ -1,0 +1,28 @@
+{
+  "slug": "sawah",
+  "version": "1.0.0",
+  "kompatibilitas": "token klasik",
+  "surfaces": ["beranda", "profil", "konten", "data", "media", "layanan"],
+  "preview": "/themes/sawah/preview.svg",
+  "katalog": {
+    "nama": "Sawah",
+    "kategori": "pedesaan",
+    "deskripsi": "Tema agraris bernuansa sawah berundak: hijau padi, kuning gabah, dan krem tanah dengan garis pematang. Foto desa membentang lebar, beranda tersusun berpetak seperti sawah, cocok untuk desa pertanian dan lumbung pangan.",
+    "tags": ["pedesaan", "pertanian", "hijau", "gabah", "membulat"],
+    "tokens": {
+      "primary": "#2f6b2a",
+      "secondary": "#17351a",
+      "accent": "#c8961e",
+      "background": "#f8f7ee",
+      "surface": "#ffffff",
+      "text": "#1f2a17",
+      "fontHeading": "sans",
+      "radius": "besar",
+      "style": "terang",
+      "layout": "modern",
+      "judulHero": "Selamat Datang di Desa",
+      "subHero": "Dari pematang sawah sampai kantor desa, kami melayani warga dengan sepenuh hati. Temukan layanan, kabar panen, dan agenda desa di sini.",
+      "taglineFooter": "Tumbuh dari tanah sendiri, bekerja bersama, panen bersama."
+    }
+  }
+}
