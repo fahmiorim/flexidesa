@@ -121,7 +121,7 @@ export function PanelKelolaDesa({
 
       <dialog
         aria-labelledby={`${id}-judul`}
-        className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-xl border border-slate-200 bg-white p-0 shadow-xl backdrop:bg-slate-950/40"
+        className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto rounded-xl border border-slate-200 bg-white p-0 shadow-xl backdrop:bg-slate-950/40"
         onClick={(event) => {
           if (event.target === dialogRef.current) tutup();
         }}
@@ -141,15 +141,22 @@ export function PanelKelolaDesa({
 
         {terbuka ? (
           <div className="grid gap-5 p-5">
-            <form action={action} className="grid gap-4">
+            <form action={action} className="grid gap-4 sm:grid-cols-2">
               <input type="hidden" name="villageId" value={desa.id} />
               <input type="hidden" name="domainLama" value={desa.domain ?? ""} />
               <input type="hidden" name="temaLama" value={desa.tema ?? ""} />
 
-              <FormField defaultValue={desa.name ?? ""} label="Nama desa" name="name" required />
+              <FormField
+                containerClassName="sm:col-span-2"
+                defaultValue={desa.name ?? ""}
+                label="Nama desa"
+                name="name"
+                required
+              />
               <FormField defaultValue={desa.district ?? ""} label="Kecamatan" name="district" />
               <FormField defaultValue={desa.regency ?? ""} label="Kabupaten" name="regency" />
               <FormField
+                containerClassName="sm:col-span-2"
                 defaultValue={desa.domain ?? ""}
                 helpText="Dipakai situs publik. Kosongkan bila tidak diubah."
                 label="Domain utama"
@@ -179,6 +186,7 @@ export function PanelKelolaDesa({
                 ]}
               />
               <FormField
+                containerClassName={tema.length > 0 ? "sm:col-span-2" : undefined}
                 defaultValue={desa.kuotaMediaMb ?? ""}
                 helpText="Kosongkan untuk tanpa batas."
                 label="Kuota media (MB)"
@@ -187,9 +195,11 @@ export function PanelKelolaDesa({
                 type="number"
               />
 
-              <PesanDialog state={state} />
+              <div className="sm:col-span-2">
+                <PesanDialog state={state} />
+              </div>
 
-              <div className="flex flex-col-reverse justify-end gap-2 border-t border-slate-200 pt-4 sm:flex-row">
+              <div className="flex flex-col-reverse justify-end gap-2 border-t border-slate-200 pt-4 sm:col-span-2 sm:flex-row">
                 <Button onClick={tutup} type="button" variant="secondary">
                   Batal
                 </Button>
@@ -199,20 +209,22 @@ export function PanelKelolaDesa({
               </div>
             </form>
 
-            <Bagian judul="Akses administrator">
-              <ResetAksesAdmin aksi={aksi.reset} villageId={desa.id} />
-              <form action={masukSebagaiAdmin} className="grid gap-2">
-                <input type="hidden" name="villageId" value={desa.id} />
-                <ConfirmSubmit
-                  message="Masuk sebagai administrator desa ini? Sesi super admin akan beralih ke admin desa sampai keluar dari impersonasi."
-                  variant="secondary"
-                >
-                  Masuk sebagai admin desa
-                </ConfirmSubmit>
-              </form>
-            </Bagian>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Bagian judul="Akses administrator">
+                <ResetAksesAdmin aksi={aksi.reset} villageId={desa.id} />
+                <form action={masukSebagaiAdmin} className="grid gap-2">
+                  <input type="hidden" name="villageId" value={desa.id} />
+                  <ConfirmSubmit
+                    message="Masuk sebagai administrator desa ini? Sesi super admin akan beralih ke admin desa sampai keluar dari impersonasi."
+                    variant="secondary"
+                  >
+                    Masuk sebagai admin desa
+                  </ConfirmSubmit>
+                </form>
+              </Bagian>
 
-            <EksporBagian aksi={aksi.ekspor} desa={desa} />
+              <EksporBagian aksi={aksi.ekspor} desa={desa} />
+            </div>
           </div>
         ) : null}
       </dialog>
