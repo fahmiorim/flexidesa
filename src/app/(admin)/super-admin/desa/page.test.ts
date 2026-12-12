@@ -5,7 +5,7 @@ import Page from "./page";
 
 const state = vi.hoisted(() => ({
   requireSuperAdmin: vi.fn(),
-  daftarDesaSuperAdmin: vi.fn(),
+  ambilDesaSuperAdmin: vi.fn(),
   daftarPenetapanPaketPlatform: vi.fn(),
   daftarTemaPlatform: vi.fn(),
   purgeAction: vi.fn(),
@@ -13,7 +13,7 @@ const state = vi.hoisted(() => ({
 
 vi.mock("@/features/multi-desa/application/provisioning-use-cases", () => ({
   requireSuperAdmin: state.requireSuperAdmin,
-  daftarDesaSuperAdmin: state.daftarDesaSuperAdmin,
+  ambilDesaSuperAdmin: state.ambilDesaSuperAdmin,
 }));
 
 vi.mock("@/features/multi-desa/application/paket-langganan-use-cases", () => ({
@@ -104,8 +104,14 @@ describe("SuperAdminDesaPage", () => {
   });
 
   it("menampilkan daftar desa beserta domain, status, tema, dan paket", async () => {
-    state.daftarDesaSuperAdmin.mockResolvedValue([desaAktif, desaMasaTenggang, desaSiapPurge]);
-    const html = renderToStaticMarkup(await Page());
+    state.ambilDesaSuperAdmin.mockResolvedValue({
+      rows: [desaAktif, desaMasaTenggang, desaSiapPurge],
+      total: 3,
+      page: 1,
+      pageSize: 20,
+      pageCount: 1,
+    });
+    const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({}) }));
 
     expect(state.requireSuperAdmin).toHaveBeenCalled();
     expect(html).toContain("Desa Sukamaju");
@@ -125,8 +131,14 @@ describe("SuperAdminDesaPage", () => {
   });
 
   it("menampilkan tombol Kelola dan Hapus sesuai kelayakan purge", async () => {
-    state.daftarDesaSuperAdmin.mockResolvedValue([desaAktif, desaMasaTenggang, desaSiapPurge]);
-    const html = renderToStaticMarkup(await Page());
+    state.ambilDesaSuperAdmin.mockResolvedValue({
+      rows: [desaAktif, desaMasaTenggang, desaSiapPurge],
+      total: 3,
+      page: 1,
+      pageSize: 20,
+      pageCount: 1,
+    });
+    const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({}) }));
 
     expect(html).toContain("Aksi");
     // Setiap desa punya popup Kelola, tanpa halaman detail terpisah.
@@ -146,12 +158,39 @@ describe("SuperAdminDesaPage", () => {
   });
 
   it("menampilkan keadaan kosong saat belum ada desa", async () => {
-    state.daftarDesaSuperAdmin.mockResolvedValue([]);
+    state.ambilDesaSuperAdmin.mockResolvedValue({
+      rows: [],
+      total: 0,
+      page: 1,
+      pageSize: 20,
+      pageCount: 1,
+    });
     state.daftarPenetapanPaketPlatform.mockResolvedValue([]);
-    const html = renderToStaticMarkup(await Page());
+    const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({}) }));
 
     expect(html).toContain("Belum ada desa");
     expect(html).toContain("Tambah desa pertama");
     expect(html).not.toContain("Desa Sukamaju");
+  });
+
+  it("meneruskan kata kunci dan menampilkan keadaan tanpa hasil", async () => {
+    state.ambilDesaSuperAdmin.mockResolvedValue({
+      rows: [],
+      total: 0,
+      page: 1,
+      pageSize: 20,
+      pageCount: 1,
+    });
+    state.daftarPenetapanPaketPlatform.mockResolvedValue([]);
+    const html = renderToStaticMarkup(
+      await Page({ searchParams: Promise.resolve({ q: "tidak-ada" }) }),
+    );
+
+    expect(state.ambilDesaSuperAdmin).toHaveBeenCalledWith({
+      page: undefined,
+      search: "tidak-ada",
+    });
+    expect(html).toContain("Tidak ada hasil");
+    expect(html).toContain("Bersihkan pencarian");
   });
 });

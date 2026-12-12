@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Pagination } from "@/components/ui/pagination";
+import { SearchToolbar } from "@/components/ui/search-toolbar";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { daftarPenetapanPaketPlatform } from "@/features/multi-desa/application/paket-langganan-use-cases";
-import { daftarDesaSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
+import { ambilDesaSuperAdmin } from "@/features/multi-desa/application/provisioning-use-cases";
 import { daftarTemaPlatform } from "@/features/multi-desa/application/tema-use-cases";
 import {
   hariMenujuPurge,
@@ -59,14 +61,23 @@ function alasanHapusDesa(retensi: StatusRetensi, hari: number | null): string | 
   return `Masa tenggang belum selesai: ${formatNumber(hari)} hari lagi sebelum data boleh di-purge.`;
 }
 
-export default async function SuperAdminDesaPage() {
+export default async function SuperAdminDesaPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; page?: string }>;
+}) {
   await pastikanSuperAdmin();
 
-  const [desa, penetapanPaket, tema] = await Promise.all([
-    daftarDesaSuperAdmin(),
+  const params = await searchParams;
+  const kataKunci = params.q?.trim() ?? "";
+
+  const [data, penetapanPaket, tema] = await Promise.all([
+    ambilDesaSuperAdmin({ page: params.page, search: kataKunci }),
     daftarPenetapanPaketPlatform(),
     daftarTemaPlatform().catch(() => []),
   ]);
+  const desa = data.rows;
+  const adaCari = kataKunci.length > 0;
   const paketPerDesa = new Map(
     penetapanPaket.map((item) => [item.villageId, item.planName ?? item.planSlug]),
   );
@@ -82,16 +93,45 @@ export default async function SuperAdminDesaPage() {
         path="/super-admin/desa"
       />
       <PlatformCard flush>
-        {desa.length === 0 ? (
-          <EmptyState
-            action={
-              <ButtonLink href="/super-admin/desa/tambah" variant="primary">
-                Tambah desa pertama
-              </ButtonLink>
-            }
-            description="Belum ada desa yang terdaftar di platform ini."
-            title="Belum ada desa"
+        <div className="border-b border-slate-200 p-5">
+          <SearchToolbar
+            action="/super-admin/desa"
+            resetHref={adaCari ? "/super-admin/desa" : undefined}
+            search={{
+              name: "q",
+              label: "Cari desa",
+              placeholder: "Nama, slug, kode, domain, kecamatan, atau kabupaten...",
+              defaultValue: kataKunci,
+              maxLength: 120,
+            }}
           />
+          <p className="text-xs text-slate-500">
+            {formatNumber(data.total)} desa · halaman {formatNumber(data.page)}/
+            {formatNumber(data.pageCount)}
+          </p>
+        </div>
+        {desa.length === 0 ? (
+          adaCari ? (
+            <EmptyState
+              action={
+                <ButtonLink href="/super-admin/desa" variant="secondary">
+                  Bersihkan pencarian
+                </ButtonLink>
+              }
+              description={`Tidak ada desa yang cocok dengan "${kataKunci}".`}
+              title="Tidak ada hasil"
+            />
+          ) : (
+            <EmptyState
+              action={
+                <ButtonLink href="/super-admin/desa/tambah" variant="primary">
+                  Tambah desa pertama
+                </ButtonLink>
+              }
+              description="Belum ada desa yang terdaftar di platform ini."
+              title="Belum ada desa"
+            />
+          )
         ) : (
           <TableScroll>
             <Table>
@@ -218,6 +258,22 @@ export default async function SuperAdminDesaPage() {
             </Table>
           </TableScroll>
         )}
+        {desa.length > 0 ? (
+          <div className="border-t border-slate-200 p-5">
+            <Pagination
+              hrefBase="/super-admin/desa"
+              hrefQuery={kataKunci ? `q=${encodeURIComponent(kataKunci)}` : undefined}
+              page={data.page}
+              pageCount={data.pageCount}
+              summary={
+                <span>
+                  {formatNumber(data.total)} desa · halaman {formatNumber(data.page)}/
+                  {formatNumber(data.pageCount)}
+                </span>
+              }
+            />
+          </div>
+        ) : null}
       </PlatformCard>
     </>
   );

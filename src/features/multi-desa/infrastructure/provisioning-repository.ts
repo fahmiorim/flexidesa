@@ -2,7 +2,7 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 import { hashPassword } from "better-auth/crypto";
-import { and, asc, eq, sql } from "drizzle-orm";
+import { and, asc, count, eq, like, or, sql } from "drizzle-orm";
 
 import { db } from "@/db";
 import {
@@ -51,46 +51,50 @@ export interface DesaSuperAdminRow {
   adaEksporBerlaku: boolean;
 }
 
-/** Daftar seluruh desa beserta ringkasan isinya (khusus super admin). */
-export async function listDesaSuperAdmin(): Promise<DesaSuperAdminRow[]> {
-  const rows = await db
-    .select({
-      id: villages.id,
-      name: villages.name,
-      slug: villages.slug,
-      code: villages.code,
-      domain: villages.domain,
-      district: villages.district,
-      regency: villages.regency,
-      active: villages.active,
-      kuotaMediaMb: villages.kuotaMediaMb,
-      createdAt: villages.createdAt,
-      nonaktifSejak: villages.nonaktifSejak,
-      purgedAt: villages.purgedAt,
-      tema: sql<string | null>`(
+/** Kolom ringkasan desa yang dipakai daftar desa platform. */
+const kolomDesaSuperAdmin = {
+  id: villages.id,
+  name: villages.name,
+  slug: villages.slug,
+  code: villages.code,
+  domain: villages.domain,
+  district: villages.district,
+  regency: villages.regency,
+  active: villages.active,
+  kuotaMediaMb: villages.kuotaMediaMb,
+  createdAt: villages.createdAt,
+  nonaktifSejak: villages.nonaktifSejak,
+  purgedAt: villages.purgedAt,
+  tema: sql<string | null>`(
         SELECT t.slug FROM theme t
         WHERE t.village_id = villages.id AND t.aktif = 1
         ORDER BY t.id DESC
         LIMIT 1 )`,
-      temaNama: sql<string | null>`(
+  temaNama: sql<string | null>`(
         SELECT t.nama FROM theme t
         WHERE t.village_id = villages.id AND t.aktif = 1
         ORDER BY t.id DESC
         LIMIT 1 )`,
-      // Kolom luar wajib ditulis literal: interpolasi kolom Drizzle di dalam
-      // subquery dirender sebagai `id` polos, sehingga `u.village_id = id`
-      // terbaca sebagai `u.village_id = u.id` dan hitungan selalu 0.
-      pengguna: sql<number>`(SELECT COUNT(*) FROM users u WHERE u.village_id = villages.id)`,
-      penduduk: sql<number>`(SELECT COUNT(*) FROM residents r WHERE r.village_id = villages.id)`,
-      jenisSurat: sql<number>`(
+  // Kolom luar wajib ditulis literal: interpolasi kolom Drizzle di dalam
+  // subquery dirender sebagai `id` polos, sehingga `u.village_id = id`
+  // terbaca sebagai `u.village_id = u.id` dan hitungan selalu 0.
+  pengguna: sql<number>`(SELECT COUNT(*) FROM users u WHERE u.village_id = villages.id)`,
+  penduduk: sql<number>`(SELECT COUNT(*) FROM residents r WHERE r.village_id = villages.id)`,
+  jenisSurat: sql<number>`(
         SELECT COUNT(*) FROM letter_types lt WHERE lt.village_id = villages.id )`,
-      adaEksporBerlaku: sql<number>`EXISTS(
+  adaEksporBerlaku: sql<number>`EXISTS(
         SELECT 1 FROM tenant_exports te
         WHERE te.village_id = villages.id AND te.kedaluwarsa_pada > NOW() )`,
-    })
-    .from(villages)
-    .orderBy(asc(villages.id));
+};
 
+function rapikanDesaSuperAdmin(
+  rows: (Omit<DesaSuperAdminRow, "pengguna" | "penduduk" | "jenisSurat" | "adaEksporBerlaku"> & {
+    pengguna: number;
+    penduduk: number;
+    jenisSurat: number;
+    adaEksporBerlaku: number;
+  })[],
+): DesaSuperAdminRow[] {
   return rows.map((row) => ({
     ...row,
     pengguna: Number(row.pengguna),
@@ -98,6 +102,69 @@ export async function listDesaSuperAdmin(): Promise<DesaSuperAdminRow[]> {
     jenisSurat: Number(row.jenisSurat),
     adaEksporBerlaku: Boolean(Number(row.adaEksporBerlaku)),
   }));
+}
+
+/** Daftar seluruh desa beserta ringkasan isinya (khusus super admin). */
+export async function listDesaSuperAdmin(): Promise<DesaSuperAdminRow[]> {
+  const rows = await db.select(kolomDesaSuperAdmin).from(villages).orderBy(asc(villages.id));
+
+  return rapikanDesaSuperAdmin(rows);
+}
+
+export interface HalamanDesaSuperAdmin {
+  rows: DesaSuperAdminRow[];
+  total: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+}
+
+/**
+ * Daftar desa dengan pencarian dan paginasi (khusus super admin).
+ *
+ * Pencarian mencakup nama, slug, kode wilayah, domain, kecamatan, dan
+ * kabupaten agar satu kolom cari cukup untuk daftar ini.
+ */
+export async function cariDesaSuperAdmin(
+  input: {
+    page?: number;
+    pageSize?: number;
+    search?: string;
+  } = {},
+): Promise<HalamanDesaSuperAdmin> {
+  const pageSize = Math.min(Math.max(input.pageSize ?? 20, 1), 100);
+  const page = Math.max(input.page ?? 1, 1);
+  const search = input.search?.trim();
+  const where = search
+    ? or(
+        like(villages.name, `%${search}%`),
+        like(villages.slug, `%${search}%`),
+        like(villages.code, `%${search}%`),
+        like(villages.domain, `%${search}%`),
+        like(villages.district, `%${search}%`),
+        like(villages.regency, `%${search}%`),
+      )
+    : undefined;
+
+  const [rows, totalRows] = await Promise.all([
+    db
+      .select(kolomDesaSuperAdmin)
+      .from(villages)
+      .where(where)
+      .orderBy(asc(villages.id))
+      .limit(pageSize)
+      .offset((page - 1) * pageSize),
+    db.select({ value: count() }).from(villages).where(where),
+  ]);
+
+  const total = totalRows[0]?.value ?? 0;
+  return {
+    rows: rapikanDesaSuperAdmin(rows),
+    total,
+    page,
+    pageSize,
+    pageCount: Math.max(1, Math.ceil(total / pageSize)),
+  };
 }
 
 function unwrapId(rows: { id: number }[]): number {

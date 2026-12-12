@@ -2,9 +2,11 @@ import "server-only";
 
 import { desaBaruSchema } from "@/features/multi-desa/domain/desa-baru";
 import {
+  cariDesaSuperAdmin,
   listDesaSuperAdmin,
   provisionDesa,
   type DesaSuperAdminRow,
+  type HalamanDesaSuperAdmin,
 } from "@/features/multi-desa/infrastructure/provisioning-repository";
 import { recordAuditEvent } from "@/features/pengaturan/audit/application/audit-use-cases";
 import { AUDIT_EVENTS } from "@/features/pengaturan/audit/domain/audit";
@@ -47,6 +49,29 @@ export async function requireSuperAdmin(): Promise<CurrentUser> {
 export async function daftarDesaSuperAdmin(): Promise<DesaSuperAdminRow[]> {
   await requireSuperAdmin();
   return listDesaSuperAdmin();
+}
+
+/** Batas panjang kata kunci pencarian desa. */
+const PANJANG_MAKS_CARI = 120;
+
+/**
+ * Daftar desa berhalaman untuk konsol platform.
+ *
+ * Kata kunci dan nomor halaman berasal dari query string. Keduanya
+dinormalisasi di sini, tidak dipercaya apa adanya.
+ */
+export async function ambilDesaSuperAdmin(input: {
+  page?: unknown;
+  search?: unknown;
+}): Promise<HalamanDesaSuperAdmin> {
+  await requireSuperAdmin();
+
+  const angkaHalaman = Number.parseInt(String(input.page ?? "1"), 10);
+  const page = Number.isFinite(angkaHalaman) && angkaHalaman > 0 ? angkaHalaman : 1;
+  const search =
+    typeof input.search === "string" ? input.search.trim().slice(0, PANJANG_MAKS_CARI) : "";
+
+  return cariDesaSuperAdmin({ page, pageSize: 20, search: search || undefined });
 }
 
 /**
