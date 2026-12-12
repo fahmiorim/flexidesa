@@ -1,6 +1,5 @@
-@import "tailwindcss";
-
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Nunito+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+@import "tailwindcss";
 
 :root {
   color-scheme: light;
@@ -12895,16 +12894,21 @@ a.beranda-quick-tile:hover {
   }
 }
 
-
 /* Theme Engine — token bridge untuk seluruh shell Admin Desa.
  * Warna komponen diturunkan dari token, bukan literal per halaman. Nilai
  * fallback menjaga kompatibilitas saat tenant belum mengatur branding. */
 .admin-main[data-desa="true"],
 .admin-sidebar[data-desa="true"] {
   --admin-brand: var(--tenant-brand, var(--color-action));
-  --admin-brand-strong: var(--tenant-brand-strong, color-mix(in srgb, var(--admin-brand) 82%, #000));
+  --admin-brand-strong: var(
+    --tenant-brand-strong,
+    color-mix(in srgb, var(--admin-brand) 82%, #000)
+  );
   --admin-brand-soft: var(--tenant-brand-soft, color-mix(in srgb, var(--admin-brand) 10%, #fff));
-  --admin-brand-border: var(--tenant-brand-border, color-mix(in srgb, var(--admin-brand) 26%, #fff));
+  --admin-brand-border: var(
+    --tenant-brand-border,
+    color-mix(in srgb, var(--admin-brand) 26%, #fff)
+  );
   --admin-page-bg: var(--tenant-admin-background, var(--color-background));
   --admin-panel-bg: var(--tenant-admin-surface, var(--color-surface));
   --admin-panel-muted: var(--tenant-admin-surface-muted, var(--color-surface-muted));
@@ -12920,11 +12924,13 @@ a.beranda-quick-tile:hover {
   color: var(--admin-muted);
 }
 
-.admin-main[data-desa="true"] .admin-page :is(
-  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]),
-  select,
-  textarea
-) {
+.admin-main[data-desa="true"]
+  .admin-page
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]),
+    select,
+    textarea
+  ) {
   border-color: var(--admin-line);
   background: var(--admin-panel-bg);
   color: var(--admin-ink);
@@ -12938,12 +12944,23 @@ a.beranda-quick-tile:hover {
 
 .admin-main[data-desa="true"] .admin-page :is(input, textarea)::placeholder {
   color: var(--admin-muted);
-  opacity: .78;
+  opacity: 0.78;
 }
 
-.admin-main[data-desa="true"] .admin-page :is(.modul-card, .platform-card, .website-section,
-  .beranda-card, [class*="_panel_"], [class*="_metric_"], [class*="_kpi_"],
-  [class*="_ls-card_"], [class*="_data-panel_"], .ui-card) {
+.admin-main[data-desa="true"]
+  .admin-page
+  :is(
+    .modul-card,
+    .platform-card,
+    .website-section,
+    .beranda-card,
+    [class*="_panel_"],
+    [class*="_metric_"],
+    [class*="_kpi_"],
+    [class*="_ls-card_"],
+    [class*="_data-panel_"],
+    .ui-card
+  ) {
   border-color: var(--admin-line);
   background-color: var(--admin-panel-bg);
   color: var(--admin-ink);
@@ -12959,8 +12976,16 @@ a.beranda-quick-tile:hover {
   color: var(--admin-ink);
 }
 
-.admin-main[data-desa="true"] .admin-page :is(.ui-card-desc, .ui-secondary,
-  .ui-stat-label, .ui-stat-note, .website-metric > span, .website-metric > small) {
+.admin-main[data-desa="true"]
+  .admin-page
+  :is(
+    .ui-card-desc,
+    .ui-secondary,
+    .ui-stat-label,
+    .ui-stat-note,
+    .website-metric > span,
+    .website-metric > small
+  ) {
   color: var(--admin-muted);
 }
 
@@ -12983,18 +13008,20 @@ a.beranda-quick-tile:hover {
 }
 
 .admin-main[data-desa="true"] .admin-page .button-primary,
-.admin-main[data-desa="true"] .admin-page :is(
-  button[class*="_primary_"], a[class*="_primary_"], [data-variant="primary"]
-) {
+.admin-main[data-desa="true"]
+  .admin-page
+  :is(button[class*="_primary_"], a[class*="_primary_"], [data-variant="primary"]) {
   background: var(--admin-brand);
   border-color: var(--admin-brand);
   color: #fff;
 }
 
 .admin-main[data-desa="true"] .admin-page .button-primary:hover:not(:disabled),
-.admin-main[data-desa="true"] .admin-page :is(
-  button[class*="_primary_"], a[class*="_primary_"], [data-variant="primary"]
-):hover:not(:disabled) {
+.admin-main[data-desa="true"]
+  .admin-page
+  :is(button[class*="_primary_"], a[class*="_primary_"], [data-variant="primary"]):hover:not(
+    :disabled
+  ) {
   background: var(--admin-brand-strong);
   border-color: var(--admin-brand-strong);
 }
@@ -13033,9 +13060,9 @@ a.beranda-quick-tile:hover {
   .admin-main[data-desa="true"] *,
   .admin-sidebar[data-desa="true"] * {
     scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -17078,4 +17105,522 @@ a.beranda-quick-tile:hover {
   .ui-card-grid[data-columns] {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ===========================================================================
+   Beranda edisi baru: palet tiap tema dibatasi pada [data-tema="<slug>"].
+   Utilitas Tailwind (bg-ed-…, text-bal-…, dst.) membaca variabel di bawah; tema
+   lain tidak terpengaruh karena variabelnya tidak didefinisikan di luar
+   boundary paket masing-masing.
+   =========================================================================== */
+@theme inline {
+  --font-ed-display: var(--ed-font, "Source Serif 4", Georgia, serif);
+  --color-ed-canvas: var(--ed-canvas);
+  --color-ed-surface: var(--ed-surface);
+  --color-ed-ink: var(--ed-ink);
+  --color-ed-muted: var(--ed-muted);
+  --color-ed-primary: var(--ed-primary);
+  --color-ed-accent: var(--ed-accent);
+  --color-ed-inverse: var(--ed-inverse);
+  --color-ed-soft: var(--ed-soft);
+  --color-ed-line: var(--ed-line);
+  --font-lum-display: "Source Serif 4", Georgia, serif;
+  --color-lum-canvas: var(--lum-canvas);
+  --color-lum-surface: var(--lum-surface);
+  --color-lum-ink: var(--lum-ink);
+  --color-lum-muted: var(--lum-muted);
+  --color-lum-forest: var(--lum-forest);
+  --color-lum-gold: var(--lum-gold);
+  --color-lum-inverse: var(--lum-inverse);
+  --color-lum-soft: var(--lum-soft);
+  --color-lum-line: var(--lum-line);
+  --color-bal-canvas: var(--bal-canvas);
+  --color-bal-surface: var(--bal-surface);
+  --color-bal-ink: var(--bal-ink);
+  --color-bal-muted: var(--bal-muted);
+  --color-bal-navy: var(--bal-navy);
+  --color-bal-primary: var(--bal-primary);
+  --color-bal-gold: var(--bal-gold);
+  --color-bal-inverse: var(--bal-inverse);
+  --color-bal-soft: var(--bal-soft);
+  --color-bal-border: var(--bal-border);
+  --color-got-canvas: var(--got-canvas);
+  --color-got-surface: var(--got-surface);
+  --color-got-ink: var(--got-ink);
+  --color-got-muted: var(--got-muted);
+  --color-got-inverse: var(--got-inverse);
+  --color-got-primary: var(--got-primary);
+  --color-got-yellow: var(--got-yellow);
+  --color-got-pink: var(--got-pink);
+  --color-got-mint: var(--got-mint);
+  --color-got-line: var(--got-line);
+  --shadow-got: 4px 4px 0 var(--got-ink);
+  --shadow-got-sm: 2px 2px 0 var(--got-ink);
+  --color-cak-canvas: var(--cak-canvas);
+  --color-cak-surface: var(--cak-surface);
+  --color-cak-ink: var(--cak-ink);
+  --color-cak-muted: var(--cak-muted);
+  --color-cak-navy: var(--cak-navy);
+  --color-cak-inverse: var(--cak-inverse);
+  --color-cak-primary: var(--cak-primary);
+  --color-cak-sky: var(--cak-sky);
+  --color-cak-soft: var(--cak-soft);
+  --color-cak-border: var(--cak-border);
+  --color-cak-mint: var(--cak-mint);
+  --color-cak-mint-border: var(--cak-mint-border);
+  --color-cak-success: var(--cak-success);
+}
+
+/* Cakrawala: palet dasbor layanan. */
+[data-tema="cakrawala"] {
+  --cak-canvas: oklch(0.975 0.007 250);
+  --cak-surface: oklch(1 0 0);
+  --cak-ink: oklch(0.25 0.047 256);
+  --cak-muted: oklch(0.5 0.029 254);
+  --cak-navy: oklch(0.25 0.053 255);
+  --cak-inverse: oklch(0.99 0.002 250);
+  --cak-primary: oklch(0.48 0.116 239);
+  --cak-sky: oklch(0.86 0.09 226);
+  --cak-soft: oklch(0.95 0.025 237);
+  --cak-border: oklch(0.91 0.016 250);
+  --cak-mint: oklch(0.96 0.035 164);
+  --cak-mint-border: oklch(0.88 0.063 164);
+  --cak-success: oklch(0.4 0.083 164);
+}
+[data-tema="cakrawala"] a,
+[data-tema="cakrawala"] summary {
+  scroll-margin-top: 1.5rem;
+}
+[data-tema="cakrawala"] :is(a, summary):focus-visible {
+  outline: 2px solid var(--cak-primary);
+  outline-offset: 4px;
+}
+
+/* Gotong: neo-brutalist community board, isolated from other theme palettes. */
+[data-tema="gotong"] {
+  --got-canvas: oklch(0.985 0.028 96);
+  --got-surface: oklch(1 0 0);
+  --got-ink: oklch(0.19 0 0);
+  --got-muted: oklch(0.43 0 0);
+  --got-inverse: oklch(0.99 0 0);
+  --got-primary: oklch(0.46 0.2 267);
+  --got-yellow: oklch(0.88 0.16 89);
+  --got-pink: oklch(0.86 0.1 5);
+  --got-mint: oklch(0.88 0.12 158);
+  --got-line: oklch(0.88 0 0);
+}
+[data-tema="gotong"] :is(a, summary):focus-visible {
+  outline: 3px solid var(--got-primary);
+  outline-offset: 4px;
+}
+
+/* Balai formal civic portal; other themes keep their own palettes. */
+[data-tema="balai"] {
+  --bal-canvas: oklch(0.975 0.005 255);
+  --bal-surface: oklch(1 0 0);
+  --bal-ink: oklch(0.28 0.04 261);
+  --bal-muted: oklch(0.47 0.025 259);
+  --bal-navy: oklch(0.27 0.067 258);
+  --bal-primary: oklch(0.38 0.108 257);
+  --bal-gold: oklch(0.76 0.13 86);
+  --bal-inverse: oklch(0.99 0 0);
+  --bal-soft: oklch(0.95 0.012 256);
+  --bal-border: oklch(0.87 0.02 257);
+}
+[data-tema="balai"] :is(a, summary):focus-visible {
+  outline: 2px solid var(--bal-gold);
+  outline-offset: 4px;
+}
+
+/* Lumbung's warm village journal is isolated from other themes. */
+[data-tema="lumbung"] {
+  --lum-canvas: oklch(0.976 0.016 85);
+  --lum-surface: oklch(0.997 0.007 85);
+  --lum-ink: oklch(0.3 0.028 75);
+  --lum-muted: oklch(0.46 0.026 83);
+  --lum-forest: oklch(0.32 0.055 153);
+  --lum-gold: oklch(0.82 0.12 82);
+  --lum-inverse: oklch(0.98 0.018 85);
+  --lum-soft: oklch(0.925 0.028 100);
+  --lum-line: oklch(0.85 0.03 90);
+}
+[data-tema="lumbung"] :is(a, summary):focus-visible {
+  outline: 2px solid var(--lum-forest);
+  outline-offset: 4px;
+}
+
+[data-tema="arunika"] {
+  --ed-canvas: oklch(0.98 0.01 290);
+  --ed-surface: oklch(1 0 0);
+  --ed-ink: oklch(0.26 0.06 295);
+  --ed-muted: oklch(0.47 0.035 290);
+  --ed-primary: oklch(0.43 0.19 295);
+  --ed-accent: oklch(0.85 0.15 85);
+  --ed-inverse: oklch(0.99 0 0);
+  --ed-soft: oklch(0.94 0.035 295);
+  --ed-line: oklch(0.87 0.035 295);
+  --ed-font: Arial, sans-serif;
+}
+
+[data-tema="bening"] {
+  --ed-canvas: oklch(1 0 0);
+  --ed-surface: oklch(1 0 0);
+  --ed-ink: oklch(0.23 0.02 190);
+  --ed-muted: oklch(0.45 0.025 190);
+  --ed-primary: oklch(0.42 0.08 190);
+  --ed-accent: oklch(0.88 0.07 185);
+  --ed-inverse: oklch(0.99 0 0);
+  --ed-soft: oklch(0.97 0.01 185);
+  --ed-line: oklch(0.88 0.012 185);
+  --ed-font: Arial, sans-serif;
+}
+
+[data-tema="terang"] {
+  --ed-canvas: oklch(1 0 0);
+  --ed-surface: oklch(1 0 0);
+  --ed-ink: oklch(0.15 0 0);
+  --ed-muted: oklch(0.33 0 0);
+  --ed-primary: oklch(0.15 0 0);
+  --ed-accent: oklch(0.9 0.18 96);
+  --ed-inverse: oklch(1 0 0);
+  --ed-soft: oklch(0.93 0.17 98);
+  --ed-line: oklch(0.15 0 0);
+  --ed-font: Arial, sans-serif;
+}
+
+[data-tema="pesisir"] {
+  --ed-canvas: oklch(0.98 0.016 85);
+  --ed-surface: oklch(1 0 0);
+  --ed-ink: oklch(0.26 0.045 236);
+  --ed-muted: oklch(0.45 0.033 235);
+  --ed-primary: oklch(0.38 0.09 235);
+  --ed-accent: oklch(0.85 0.105 55);
+  --ed-inverse: oklch(0.99 0.006 85);
+  --ed-soft: oklch(0.93 0.035 225);
+  --ed-line: oklch(0.85 0.026 230);
+}
+
+[data-tema="wastra"] {
+  --ed-canvas: oklch(0.98 0.018 85);
+  --ed-surface: oklch(0.996 0.009 85);
+  --ed-ink: oklch(0.29 0.055 20);
+  --ed-muted: oklch(0.46 0.03 30);
+  --ed-primary: oklch(0.36 0.095 18);
+  --ed-accent: oklch(0.74 0.09 75);
+  --ed-inverse: oklch(0.99 0.01 85);
+  --ed-soft: oklch(0.94 0.025 45);
+  --ed-line: oklch(0.85 0.035 65);
+}
+
+[data-tema="senja"] {
+  --ed-canvas: oklch(0.98 0.012 300);
+  --ed-surface: oklch(1 0 0);
+  --ed-ink: oklch(0.25 0.05 292);
+  --ed-muted: oklch(0.45 0.035 295);
+  --ed-primary: oklch(0.33 0.1 288);
+  --ed-accent: oklch(0.84 0.12 45);
+  --ed-inverse: oklch(0.99 0 0);
+  --ed-soft: oklch(0.93 0.038 310);
+  --ed-line: oklch(0.86 0.035 300);
+  --ed-font: Arial, sans-serif;
+}
+
+[data-tema="rimba"] {
+  --ed-canvas: oklch(0.975 0.015 130);
+  --ed-surface: oklch(0.997 0.006 130);
+  --ed-ink: oklch(0.24 0.045 151);
+  --ed-muted: oklch(0.44 0.03 150);
+  --ed-primary: oklch(0.36 0.08 149);
+  --ed-accent: oklch(0.88 0.14 123);
+  --ed-inverse: oklch(0.99 0.01 130);
+  --ed-soft: oklch(0.92 0.035 130);
+  --ed-line: oklch(0.83 0.03 140);
+}
+
+[data-tema="kenanga"] {
+  --ed-canvas: oklch(0.985 0.012 65);
+  --ed-surface: oklch(0.999 0.004 65);
+  --ed-ink: oklch(0.32 0.065 330);
+  --ed-muted: oklch(0.48 0.035 330);
+  --ed-primary: oklch(0.43 0.11 330);
+  --ed-accent: oklch(0.88 0.06 50);
+  --ed-inverse: oklch(0.99 0 0);
+  --ed-soft: oklch(0.94 0.035 325);
+  --ed-line: oklch(0.87 0.025 325);
+}
+
+.edition-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ed-muted);
+}
+.edition-heading {
+  margin-bottom: 1.4rem;
+  margin-top: 0.65rem;
+  font-family: var(--ed-font, "Source Serif 4", Georgia, serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  font-weight: 600;
+}
+.edition-panel {
+  border: 1px solid var(--ed-line);
+  border-radius: 1.5rem;
+  background: var(--ed-surface);
+  padding: 1.75rem;
+}
+.edition-news {
+  min-width: 0;
+  overflow: hidden;
+}
+.edition-news-copy {
+  padding-top: 0.8rem;
+}
+.edition-notice {
+  border-bottom: 1px solid var(--ed-line);
+  padding-bottom: 1rem;
+}
+.edition-agenda {
+  border-left: 2px solid var(--ed-primary);
+  padding-left: 1rem;
+}
+[data-tema="arunika"] .edition-panel,
+.arunika-facts .edition-stat,
+.arunika-agenda .edition-agenda {
+  box-shadow: 0 12px 35px -26px var(--ed-primary);
+}
+.arunika-facts .edition-stat {
+  padding: 1.4rem;
+  border-radius: 1.5rem;
+  background: var(--ed-soft);
+}
+.arunika-facts .edition-stat:first-child {
+  background: var(--ed-primary);
+  color: var(--ed-inverse);
+}
+.arunika-facts .edition-stat:first-child dt {
+  color: var(--ed-inverse);
+}
+.arunika-agenda .edition-agenda {
+  border: 1px solid var(--ed-line);
+  padding: 1.3rem;
+  border-radius: 1.2rem;
+}
+.arunika-news .edition-news {
+  border: 1px solid var(--ed-line);
+  border-radius: 1.4rem;
+  padding: 1.2rem;
+}
+.arunika-news .edition-news-feature {
+  background: var(--ed-soft);
+}
+[data-tema="bening"] .edition-heading {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.bening-directory {
+  border-bottom: 1px solid var(--ed-line);
+  padding-bottom: 2rem;
+}
+.bening-news .edition-news {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  padding: 1.25rem 0;
+}
+.bening-news .edition-news-image {
+  width: 120px;
+  grid-column: 2;
+  grid-row: 1;
+}
+.bening-news .edition-news-copy {
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: 0;
+}
+[data-tema="terang"] {
+  font-size: 18px;
+}
+[data-tema="terang"] .edition-heading {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+[data-tema="terang"] .edition-panel {
+  border-width: 2px;
+  border-radius: 0;
+}
+[data-tema="terang"] main :is(p, li, summary, dt, figcaption) {
+  font-size: max(1rem, 1em);
+  line-height: 1.65;
+}
+[data-tema="terang"] main a {
+  min-height: 44px;
+}
+[data-tema="terang"] .edition-news {
+  border: 2px solid var(--ed-ink);
+  padding: 1.5rem;
+}
+[data-tema="terang"] .edition-news h3 {
+  font-size: 1.35rem;
+}
+[data-tema="terang"] .edition-news-image {
+  max-height: 260px;
+}
+.pesisir-destination .edition-photo:first-child {
+  grid-column: 1 / -1;
+}
+.pesisir-destination .edition-photo-image {
+  border-radius: 2rem 0 2rem 0;
+  max-height: 220px;
+}
+.pesisir-destination .edition-photo:last-child {
+  display: none;
+}
+.pesisir-news .edition-news {
+  border-bottom: 2px solid var(--ed-accent);
+  padding-bottom: 1rem;
+}
+.pesisir-news .edition-news-feature {
+  grid-column: span 2;
+}
+.pesisir-news .edition-news-image {
+  border-radius: 2rem;
+  max-height: 280px;
+}
+.pesisir-help {
+  border-top: 5px solid var(--ed-accent);
+}
+.wastra-exhibition .edition-photo-image {
+  border: 1px solid var(--ed-accent);
+  padding: 0.5rem;
+  background: var(--ed-surface);
+}
+.wastra-exhibition .edition-photo:nth-child(even) {
+  padding-top: 1rem;
+}
+.wastra-stories .edition-news-feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  border-bottom: 3px double var(--ed-line);
+  padding-bottom: 1.5rem;
+}
+.wastra-letter {
+  outline: 1px solid var(--ed-accent);
+  outline-offset: -7px;
+}
+.wastra-budget {
+  border-style: double;
+  border-width: 3px;
+}
+.senja-ribbon .edition-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+.senja-ribbon .edition-photo-image {
+  aspect-ratio: 3/4;
+}
+.senja-ribbon figcaption {
+  background: var(--ed-primary);
+  color: var(--ed-inverse);
+  padding: 0.8rem 0.8rem 2rem;
+  margin-top: 0;
+  min-height: 4rem;
+}
+.senja-date {
+  box-shadow: 0 15px 40px -25px var(--ed-primary);
+  border: 1px solid var(--ed-line);
+}
+.senja-stories .edition-news {
+  border-bottom: 1px solid var(--ed-line);
+  padding-bottom: 1.2rem;
+}
+.senja-stories .edition-news-image {
+  border-radius: 2rem;
+  max-height: 340px;
+}
+.senja-stories .edition-news-feature h3 {
+  font-size: 1.6rem;
+  line-height: 1.4;
+}
+.senja-service > div {
+  max-width: 800px;
+}
+.rimba-fieldnotes .edition-news {
+  border-bottom: 1px solid var(--ed-line);
+  padding-bottom: 1.2rem;
+}
+.rimba-fieldnotes .edition-news-image {
+  max-height: 250px;
+  border-radius: 2rem 0;
+}
+.rimba-impact {
+  border-top: 4px solid var(--ed-primary);
+}
+.rimba-photos .edition-photo-image {
+  aspect-ratio: 2/1;
+  border-radius: 0.6rem;
+}
+.rimba-service > div {
+  max-width: 740px;
+}
+[data-tema="rimba"] .edition-heading {
+  font-style: italic;
+}
+.kenanga-welcome::before {
+  content: "✳";
+  position: absolute;
+  right: 1.5rem;
+  top: 1rem;
+  font-size: 2rem;
+  color: var(--ed-primary);
+  opacity: 0.45;
+}
+.kenanga-stories .edition-news {
+  padding: 1.25rem;
+  border: 1px solid var(--ed-line);
+  border-radius: 1.5rem;
+  background: var(--ed-surface);
+}
+.kenanga-stories .edition-news-feature {
+  grid-column: 1 / -1;
+}
+.kenanga-stories .edition-news-image {
+  border-radius: 1rem;
+  max-height: 280px;
+}
+.kenanga-collage .edition-photo:nth-child(odd) {
+  padding-bottom: 2rem;
+}
+.kenanga-collage .edition-photo:nth-child(even) {
+  padding-top: 2rem;
+}
+.kenanga-collage .edition-photo-image {
+  border-radius: 50% 50% 1rem 1rem;
+  aspect-ratio: 4/5;
+}
+@media (max-width: 639px) {
+  .pesisir-news .edition-news-feature {
+    grid-column: auto;
+  }
+  .wastra-stories .edition-news-feature {
+    display: block;
+  }
+  .senja-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kenanga-collage .edition-photo:nth-child(n) {
+    padding: 0;
+  }
+  .bening-news .edition-news-image {
+    width: 80px;
+  }
+}
+[data-tema] .edition-panel :is(a, summary):focus-visible,
+[data-native] :is(a, summary):focus-visible {
+  outline: 3px solid var(--ed-primary, currentColor);
+  outline-offset: 4px;
 }
