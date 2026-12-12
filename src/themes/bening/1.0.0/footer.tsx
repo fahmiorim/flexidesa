@@ -1,112 +1,72 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import type { ThemeFooterProps } from "../../types";
 
 /**
- * Footer `bening@1.0.0`: terang dan polos dengan garis tipis di atas, identitas
- * desa, dua kolom menu, dan kontak tenant. Tidak memuat tautan kabupaten atau
- * media sosial yang di-hardcode.
+ * Footer `bening@1.0.0`: indeks teks polos tanpa lambang. Tiga baris yang
+ * dipisah garis rambut — nama dan tagline, kontak kantor desa, lalu menu
+ * sebagai tautan teks — mengikuti kolom sempit halaman Bening. Tidak memuat
+ * tautan kabupaten atau media sosial yang di-hardcode.
  */
 const MENU = [
-  { href: "/profil", label: "Profil Desa" },
+  { href: "/profil", label: "Profil" },
   { href: "/pemerintahan", label: "Pemerintahan" },
   { href: "/berita", label: "Berita" },
   { href: "/agenda", label: "Agenda" },
   { href: "/galeri", label: "Galeri" },
-];
-
-const INFORMASI = [
   { href: "/layanan", label: "Layanan" },
   { href: "/pengaduan", label: "Pengaduan" },
-  { href: "/statistik", label: "Data Desa" },
+  { href: "/statistik", label: "Data" },
   { href: "/transparansi/apbdes", label: "APBDes" },
   { href: "/kontak", label: "Kontak" },
 ];
 
-const KOLOM =
-  "flex flex-col items-start gap-2.5 text-[14px] text-[#52525b] [&_a]:text-inherit [&_a]:no-underline [&_a]:hover:text-[#0f766e]";
-const JUDUL_KOLOM = "mb-1 text-[13px] font-semibold text-[#18181b]";
-
 export function FooterBening({
   villageName,
   location,
-  logoUrl,
   judul,
   tagline,
   alamat,
   telepon,
   email,
 }: ThemeFooterProps) {
+  const nama = villageName ?? "Desa";
   return (
-    <footer
-      data-tema="bening"
-      data-native="bening"
-      className="mt-8 border-t border-[#e4e4e7] bg-(--public-background,#ffffff)"
-    >
-      <div className="text-(--public-text,#18181b)">
-        <div className="mx-auto grid w-[min(1080px,calc(100%-40px))] grid-cols-[1.5fr_0.8fr_0.8fr_1.1fr] gap-10 pt-14 pb-10 max-[980px]:grid-cols-2 max-[620px]:grid-cols-1">
-          <div>
-            <div className="flex items-center gap-3">
-              {logoUrl ? (
-                <Image
-                  src={logoUrl}
-                  alt=""
-                  width={44}
-                  height={44}
-                  unoptimized
-                  className="object-contain"
-                />
-              ) : (
-                <span
-                  className="grid size-11 place-items-center rounded-full bg-[#0f766e] font-['Inter',system-ui,'Segoe_UI',Arial,sans-serif] text-lg font-semibold text-white [--public-accent:#ffffff]"
-                  aria-hidden="true"
-                >
-                  {(villageName ?? "D").slice(0, 1)}
-                </span>
-              )}
-              <span className="grid leading-tight">
-                <small className="text-[12px] text-[#52525b]">Pemerintah Desa</small>
-                <strong className="font-['Inter',system-ui,'Segoe_UI',Arial,sans-serif] text-lg font-semibold">
-                  {villageName ?? "Desa"}
-                </strong>
-              </span>
-            </div>
-            <p className="mt-4 mb-0 max-w-[340px] text-[14px] leading-relaxed text-[#52525b]">
-              {tagline}
-            </p>
-            {location ? <p className="mt-2 mb-0 text-[13px] text-[#52525b]">{location}</p> : null}
-          </div>
-          <nav className={KOLOM} aria-label="Menu desa">
-            <strong className={JUDUL_KOLOM}>Jelajahi</strong>
-            {MENU.map((m) => (
-              <Link key={m.href} href={m.href}>
-                {m.label}
-              </Link>
-            ))}
-          </nav>
-          <nav className={KOLOM} aria-label="Informasi desa">
-            <strong className={JUDUL_KOLOM}>Informasi</strong>
-            {INFORMASI.map((m) => (
-              <Link key={m.href} href={m.href}>
-                {m.label}
-              </Link>
-            ))}
-          </nav>
-          <div className={`${KOLOM} leading-relaxed [&_a]:text-[#0f766e]`}>
-            <strong className={JUDUL_KOLOM}>Kantor Desa</strong>
-            <span>{alamat || location || "Alamat kantor desa belum tersedia"}</span>
-            {telepon ? <a href={`tel:${telepon}`}>{telepon}</a> : null}
-            {email ? <a href={`mailto:${email}`}>{email}</a> : null}
-          </div>
+    <footer data-tema="bening" data-native="bening" className="ft ft-bening">
+      <dl className="ft-bening-baris">
+        <div>
+          <dt>{nama}</dt>
+          <dd>{tagline}</dd>
         </div>
-        <div className="mx-auto flex w-[min(1080px,calc(100%-40px))] flex-wrap items-center justify-between gap-2 border-t border-[#e4e4e7] py-5 text-[13px] text-[#52525b]">
-          <span>
-            © {new Date().getFullYear()} {villageName ?? "Pemerintah Desa"}
-          </span>
-          <span>{judul}</span>
+        <div>
+          <dt>Kantor desa</dt>
+          <dd>
+            {alamat || location || "Alamat kantor desa belum tersedia"}
+            {telepon ? (
+              <>
+                {" · "}
+                <a href={`tel:${telepon}`}>{telepon}</a>
+              </>
+            ) : null}
+            {email ? (
+              <>
+                {" · "}
+                <a href={`mailto:${email}`}>{email}</a>
+              </>
+            ) : null}
+          </dd>
         </div>
-      </div>
+      </dl>
+      <nav aria-label="Menu desa" className="ft-bening-menu">
+        {MENU.map((m) => (
+          <Link key={m.href} href={m.href}>
+            {m.label}
+          </Link>
+        ))}
+      </nav>
+      <small className="ft-bening-hak">
+        © {new Date().getFullYear()} {nama} — {judul}
+      </small>
     </footer>
   );
 }

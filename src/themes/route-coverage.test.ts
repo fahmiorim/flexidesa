@@ -49,7 +49,6 @@ const ROUTE_PUBLIK = [
   "src/app/kontak/page.tsx",
 ];
 
-
 const ROUTE_SURFACE: readonly [string, (typeof SURFACE_WAJIB)[number]][] = [
   ["src/app/profil/page.tsx", "profil"],
   ["src/app/sejarah/page.tsx", "profil"],

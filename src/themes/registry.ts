@@ -1,161 +1,213 @@
 import { BerandaArunika } from "./arunika/1.0.0/beranda";
 import { FooterArunika } from "./arunika/1.0.0/footer";
+import {
+  AlbumArunika,
+  BeritaArunika,
+  GaleriArunika,
+  ProfilArunika,
+  StatistikArunika,
+} from "./arunika/1.0.0/halaman";
 import { HeroArunika } from "./arunika/1.0.0/hero";
 import LayoutArunika from "./arunika/1.0.0/layout";
 import manifestArunika from "./arunika/1.0.0/manifest.json";
 import { halamanArunika } from "./arunika/1.0.0/pages";
 import { BerandaBalai } from "./balai/1.0.0/beranda";
-import { BeritaBalai } from "./balai/1.0.0/berita";
 import { FooterBalai } from "./balai/1.0.0/footer";
-import { AlbumBalai, GaleriBalai } from "./balai/1.0.0/galeri";
+import {
+  AlbumBalai,
+  BeritaBalai,
+  GaleriBalai,
+  ProfilBalai,
+  StatistikBalai,
+} from "./balai/1.0.0/halaman";
 import { HeroBalai } from "./balai/1.0.0/hero";
 import LayoutBalai from "./balai/1.0.0/layout";
 import manifestBalai from "./balai/1.0.0/manifest.json";
 import { halamanBalai } from "./balai/1.0.0/pages";
-import { ProfilBalai } from "./balai/1.0.0/profil";
-import { StatistikBalai } from "./balai/1.0.0/statistik";
 import { BerandaBening } from "./bening/1.0.0/beranda";
-import { BeritaBening } from "./bening/1.0.0/berita";
 import { FooterBening } from "./bening/1.0.0/footer";
-import { AlbumBening, GaleriBening } from "./bening/1.0.0/galeri";
+import {
+  AlbumBening,
+  BeritaBening,
+  GaleriBening,
+  ProfilBening,
+  StatistikBening,
+} from "./bening/1.0.0/halaman";
 import { HeroBening } from "./bening/1.0.0/hero";
 import LayoutBening from "./bening/1.0.0/layout";
 import manifestBening from "./bening/1.0.0/manifest.json";
 import { halamanBening } from "./bening/1.0.0/pages";
-import { ProfilBening } from "./bening/1.0.0/profil";
-import { StatistikBening } from "./bening/1.0.0/statistik";
 import { BerandaCakrawala } from "./cakrawala/1.0.0/beranda";
-import { BeritaCakrawala } from "./cakrawala/1.0.0/berita";
 import { FooterCakrawala } from "./cakrawala/1.0.0/footer";
-import { AlbumCakrawala, GaleriCakrawala } from "./cakrawala/1.0.0/galeri";
+import {
+  AlbumCakrawala,
+  BeritaCakrawala,
+  GaleriCakrawala,
+  ProfilCakrawala,
+  StatistikCakrawala,
+} from "./cakrawala/1.0.0/halaman";
 import { HeroCakrawala } from "./cakrawala/1.0.0/hero";
 import LayoutCakrawala from "./cakrawala/1.0.0/layout";
 import manifestCakrawala from "./cakrawala/1.0.0/manifest.json";
 import { halamanCakrawala } from "./cakrawala/1.0.0/pages";
-import { ProfilCakrawala } from "./cakrawala/1.0.0/profil";
-import { StatistikCakrawala } from "./cakrawala/1.0.0/statistik";
 import { BerandaGotong } from "./gotong/1.0.0/beranda";
-import { BeritaGotong } from "./gotong/1.0.0/berita";
 import { FooterGotong } from "./gotong/1.0.0/footer";
-import { AlbumGotong, GaleriGotong } from "./gotong/1.0.0/galeri";
+import {
+  AlbumGotong,
+  BeritaGotong,
+  GaleriGotong,
+  ProfilGotong,
+  StatistikGotong,
+} from "./gotong/1.0.0/halaman";
 import { HeroGotong } from "./gotong/1.0.0/hero";
 import LayoutGotong from "./gotong/1.0.0/layout";
 import manifestGotong from "./gotong/1.0.0/manifest.json";
 import { halamanGotong } from "./gotong/1.0.0/pages";
-import { ProfilGotong } from "./gotong/1.0.0/profil";
-import { StatistikGotong } from "./gotong/1.0.0/statistik";
 import { BerandaKenanga } from "./kenanga/1.0.0/beranda";
-import { BeritaKenanga } from "./kenanga/1.0.0/berita";
 import { FooterKenanga } from "./kenanga/1.0.0/footer";
-import { AlbumKenanga, GaleriKenanga } from "./kenanga/1.0.0/galeri";
+import {
+  AlbumKenanga,
+  BeritaKenanga,
+  GaleriKenanga,
+  ProfilKenanga,
+  StatistikKenanga,
+} from "./kenanga/1.0.0/halaman";
 import { HeroKenanga } from "./kenanga/1.0.0/hero";
 import LayoutKenanga from "./kenanga/1.0.0/layout";
 import manifestKenanga from "./kenanga/1.0.0/manifest.json";
 import { halamanKenanga } from "./kenanga/1.0.0/pages";
-import { ProfilKenanga } from "./kenanga/1.0.0/profil";
-import { StatistikKenanga } from "./kenanga/1.0.0/statistik";
 import { BerandaKeraton } from "./keraton/1.0.0/beranda";
-import { BeritaKeraton } from "./keraton/1.0.0/berita";
 import { FooterKeraton } from "./keraton/1.0.0/footer";
-import { AlbumKeraton, GaleriKeraton } from "./keraton/1.0.0/galeri";
+import {
+  AlbumKeraton,
+  BeritaKeraton,
+  GaleriKeraton,
+  ProfilKeraton,
+  StatistikKeraton,
+} from "./keraton/1.0.0/halaman";
 import { HeroKeraton } from "./keraton/1.0.0/hero";
 import LayoutKeraton from "./keraton/1.0.0/layout";
 import manifestKeraton from "./keraton/1.0.0/manifest.json";
 import { halamanKeraton } from "./keraton/1.0.0/pages";
-import { ProfilKeraton } from "./keraton/1.0.0/profil";
-import { StatistikKeraton } from "./keraton/1.0.0/statistik";
 import { BerandaLumbung } from "./lumbung/1.0.0/beranda";
-import { BeritaLumbung } from "./lumbung/1.0.0/berita";
 import { FooterLumbung } from "./lumbung/1.0.0/footer";
-import { AlbumLumbung, GaleriLumbung } from "./lumbung/1.0.0/galeri";
+import {
+  AlbumLumbung,
+  BeritaLumbung,
+  GaleriLumbung,
+  ProfilLumbung,
+  StatistikLumbung,
+} from "./lumbung/1.0.0/halaman";
 import { HeroLumbung } from "./lumbung/1.0.0/hero";
 import LayoutLumbung from "./lumbung/1.0.0/layout";
 import manifestLumbung from "./lumbung/1.0.0/manifest.json";
 import { halamanLumbung } from "./lumbung/1.0.0/pages";
-import { ProfilLumbung } from "./lumbung/1.0.0/profil";
-import { StatistikLumbung } from "./lumbung/1.0.0/statistik";
 import { BerandaPesisir } from "./pesisir/1.0.0/beranda";
-import { BeritaPesisir } from "./pesisir/1.0.0/berita";
 import { FooterPesisir } from "./pesisir/1.0.0/footer";
-import { AlbumPesisir, GaleriPesisir } from "./pesisir/1.0.0/galeri";
+import {
+  AlbumPesisir,
+  BeritaPesisir,
+  GaleriPesisir,
+  ProfilPesisir,
+  StatistikPesisir,
+} from "./pesisir/1.0.0/halaman";
 import { HeroPesisir } from "./pesisir/1.0.0/hero";
 import LayoutPesisir from "./pesisir/1.0.0/layout";
 import manifestPesisir from "./pesisir/1.0.0/manifest.json";
 import { halamanPesisir } from "./pesisir/1.0.0/pages";
-import { ProfilPesisir } from "./pesisir/1.0.0/profil";
-import { StatistikPesisir } from "./pesisir/1.0.0/statistik";
 import { BerandaPraja } from "./praja/1.0.0/beranda";
-import { BeritaPraja } from "./praja/1.0.0/berita";
 import { FooterPraja } from "./praja/1.0.0/footer";
-import { AlbumPraja, GaleriPraja } from "./praja/1.0.0/galeri";
+import {
+  AlbumPraja,
+  BeritaPraja,
+  GaleriPraja,
+  ProfilPraja,
+  StatistikPraja,
+} from "./praja/1.0.0/halaman";
 import { HeroPraja } from "./praja/1.0.0/hero";
 import LayoutPraja from "./praja/1.0.0/layout";
 import manifestPraja from "./praja/1.0.0/manifest.json";
 import { halamanPraja } from "./praja/1.0.0/pages";
-import { ProfilPraja } from "./praja/1.0.0/profil";
-import { StatistikPraja } from "./praja/1.0.0/statistik";
 import { BerandaRimba } from "./rimba/1.0.0/beranda";
-import { BeritaRimba } from "./rimba/1.0.0/berita";
 import { FooterRimba } from "./rimba/1.0.0/footer";
-import { AlbumRimba, GaleriRimba } from "./rimba/1.0.0/galeri";
+import {
+  AlbumRimba,
+  BeritaRimba,
+  GaleriRimba,
+  ProfilRimba,
+  StatistikRimba,
+} from "./rimba/1.0.0/halaman";
 import { HeroRimba } from "./rimba/1.0.0/hero";
 import LayoutRimba from "./rimba/1.0.0/layout";
 import manifestRimba from "./rimba/1.0.0/manifest.json";
 import { halamanRimba } from "./rimba/1.0.0/pages";
-import { ProfilRimba } from "./rimba/1.0.0/profil";
-import { StatistikRimba } from "./rimba/1.0.0/statistik";
 import { BerandaSawah } from "./sawah/1.0.0/beranda";
-import { BeritaSawah } from "./sawah/1.0.0/berita";
 import { FooterSawah } from "./sawah/1.0.0/footer";
-import { AlbumSawah, GaleriSawah } from "./sawah/1.0.0/galeri";
+import {
+  AlbumSawah,
+  BeritaSawah,
+  GaleriSawah,
+  ProfilSawah,
+  StatistikSawah,
+} from "./sawah/1.0.0/halaman";
 import { HeroSawah } from "./sawah/1.0.0/hero";
 import LayoutSawah from "./sawah/1.0.0/layout";
 import manifestSawah from "./sawah/1.0.0/manifest.json";
 import { halamanSawah } from "./sawah/1.0.0/pages";
-import { ProfilSawah } from "./sawah/1.0.0/profil";
-import { StatistikSawah } from "./sawah/1.0.0/statistik";
 import { BerandaSenja } from "./senja/1.0.0/beranda";
-import { BeritaSenja } from "./senja/1.0.0/berita";
 import { FooterSenja } from "./senja/1.0.0/footer";
-import { AlbumSenja, GaleriSenja } from "./senja/1.0.0/galeri";
+import {
+  AlbumSenja,
+  BeritaSenja,
+  GaleriSenja,
+  ProfilSenja,
+  StatistikSenja,
+} from "./senja/1.0.0/halaman";
 import { HeroSenja } from "./senja/1.0.0/hero";
 import LayoutSenja from "./senja/1.0.0/layout";
 import manifestSenja from "./senja/1.0.0/manifest.json";
 import { halamanSenja } from "./senja/1.0.0/pages";
-import { ProfilSenja } from "./senja/1.0.0/profil";
-import { StatistikSenja } from "./senja/1.0.0/statistik";
 import { BerandaTerang } from "./terang/1.0.0/beranda";
-import { BeritaTerang } from "./terang/1.0.0/berita";
 import { FooterTerang } from "./terang/1.0.0/footer";
-import { AlbumTerang, GaleriTerang } from "./terang/1.0.0/galeri";
+import {
+  AlbumTerang,
+  BeritaTerang,
+  GaleriTerang,
+  ProfilTerang,
+  StatistikTerang,
+} from "./terang/1.0.0/halaman";
 import { HeroTerang } from "./terang/1.0.0/hero";
 import LayoutTerang from "./terang/1.0.0/layout";
 import manifestTerang from "./terang/1.0.0/manifest.json";
 import { halamanTerang } from "./terang/1.0.0/pages";
-import { ProfilTerang } from "./terang/1.0.0/profil";
-import { StatistikTerang } from "./terang/1.0.0/statistik";
 import { bacaTokenTema, type TokenTema } from "./tokens";
 import { SURFACE_WAJIB, type SurfaceKey, type ThemeDefinition, type ThemeManifest } from "./types";
 import { BerandaWarta } from "./warta/1.0.0/beranda";
-import { BeritaWarta } from "./warta/1.0.0/berita";
 import { FooterWarta } from "./warta/1.0.0/footer";
-import { AlbumWarta, GaleriWarta } from "./warta/1.0.0/galeri";
+import {
+  AlbumWarta,
+  BeritaWarta,
+  GaleriWarta,
+  ProfilWarta,
+  StatistikWarta,
+} from "./warta/1.0.0/halaman";
 import { HeroWarta } from "./warta/1.0.0/hero";
 import LayoutWarta from "./warta/1.0.0/layout";
 import manifestWarta from "./warta/1.0.0/manifest.json";
 import { halamanWarta } from "./warta/1.0.0/pages";
-import { ProfilWarta } from "./warta/1.0.0/profil";
-import { StatistikWarta } from "./warta/1.0.0/statistik";
 import { BerandaWastra } from "./wastra/1.0.0/beranda";
-import { BeritaWastra } from "./wastra/1.0.0/berita";
 import { FooterWastra } from "./wastra/1.0.0/footer";
-import { AlbumWastra, GaleriWastra } from "./wastra/1.0.0/galeri";
+import {
+  AlbumWastra,
+  BeritaWastra,
+  GaleriWastra,
+  ProfilWastra,
+  StatistikWastra,
+} from "./wastra/1.0.0/halaman";
 import { HeroWastra } from "./wastra/1.0.0/hero";
 import LayoutWastra from "./wastra/1.0.0/layout";
 import manifestWastra from "./wastra/1.0.0/manifest.json";
 import { halamanWastra } from "./wastra/1.0.0/pages";
-import { ProfilWastra } from "./wastra/1.0.0/profil";
-import { StatistikWastra } from "./wastra/1.0.0/statistik";
 
 /**
  * Registry statis tema situs publik.
@@ -201,6 +253,11 @@ const ARUNIKA: ThemeDefinition = definisi(
   HeroArunika,
   BerandaArunika,
   FooterArunika,
+  ProfilArunika,
+  BeritaArunika,
+  StatistikArunika,
+  GaleriArunika,
+  AlbumArunika,
 );
 
 const LUMBUNG: ThemeDefinition = definisi(

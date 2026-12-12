@@ -4,9 +4,10 @@ import Link from "next/link";
 import type { ThemeFooterProps } from "../../types";
 
 /**
- * Footer `praja@1.0.0`: toska tua dengan garis jingga di tepi atas,
- * identitas desa, dua kolom menu, dan kontak tenant. Tidak
- * memuat tautan kabupaten atau media sosial yang di-hardcode.
+ * Footer `praja@1.0.0`: portal resmi transparansi. Baris atas berisi lambang
+ * dan nama pemerintah desa dengan tombol layanan cepat, lalu kontak dalam
+ * bentuk tabel definisi dan menu berkolom, ditutup bilah aksen. Tidak memuat
+ * tautan kabupaten atau media sosial yang di-hardcode.
  */
 const MENU = [
   { href: "/profil", label: "Profil Desa" },
@@ -14,9 +15,6 @@ const MENU = [
   { href: "/berita", label: "Berita" },
   { href: "/agenda", label: "Agenda" },
   { href: "/galeri", label: "Galeri" },
-];
-
-const INFORMASI = [
   { href: "/layanan", label: "Layanan" },
   { href: "/pengaduan", label: "Pengaduan" },
   { href: "/statistik", label: "Data Desa" },
@@ -24,10 +22,21 @@ const INFORMASI = [
   { href: "/kontak", label: "Kontak" },
 ];
 
-const HURUF_JUDUL = "font-['Plus_Jakarta_Sans',system-ui,sans-serif]";
-const KOLOM =
-  "flex flex-col items-start gap-2.5 text-[14px] text-[#cfe0e5] [&_a]:text-inherit [&_a]:no-underline [&_a]:hover:text-[#f2a65e]";
-const JUDUL_KOLOM = `mb-1 ${HURUF_JUDUL} text-[16px] font-bold text-[#f2a65e]`;
+const CEPAT = [
+  { href: "/layanan", label: "Ajukan layanan" },
+  { href: "/pengaduan", label: "Sampaikan aduan" },
+  { href: "/transparansi/apbdes", label: "Lihat APBDes" },
+];
+
+function Lambang({ logoUrl, villageName }: Pick<ThemeFooterProps, "logoUrl" | "villageName">) {
+  return logoUrl ? (
+    <Image src={logoUrl} alt="" width={56} height={56} unoptimized className="ft-logo" />
+  ) : (
+    <span aria-hidden="true" className="ft-logo ft-logo-huruf">
+      {(villageName ?? "D").slice(0, 1)}
+    </span>
+  );
+}
 
 export function FooterPraja({
   villageName,
@@ -39,74 +48,62 @@ export function FooterPraja({
   telepon,
   email,
 }: ThemeFooterProps) {
+  const nama = villageName ?? "Desa";
   return (
-    <footer data-tema="praja" data-native="praja" className="mt-16 bg-[#0a2f3a]">
-      <div aria-hidden="true" className="h-1.5 bg-[#d9752b]" />
-      <div className="text-white [--public-accent:#f2a65e]">
-        <div className="mx-auto grid w-[min(1180px,calc(100%-40px))] grid-cols-[1.5fr_0.8fr_0.8fr_1.1fr] gap-10 pt-14 pb-10 max-[980px]:grid-cols-2 max-[700px]:w-[calc(100%-32px)] max-[620px]:grid-cols-1">
+    <footer data-tema="praja" data-native="praja" className="ft ft-praja">
+      <div className="ft-praja-atas">
+        <div className="ft-praja-identitas">
+          <Lambang logoUrl={logoUrl} villageName={villageName} />
           <div>
-            <div className="flex items-center gap-3">
-              {logoUrl ? (
-                <Image
-                  src={logoUrl}
-                  alt=""
-                  width={48}
-                  height={48}
-                  unoptimized
-                  className="object-contain"
-                />
-              ) : (
-                <span
-                  className={`grid size-12 place-items-center rounded-full border-2 border-[#f2a65e] ${HURUF_JUDUL} text-xl font-bold text-[#f2a65e]`}
-                  aria-hidden="true"
-                >
-                  {(villageName ?? "D").slice(0, 1)}
-                </span>
-              )}
-              <span className="grid leading-tight">
-                <small className="text-[12px] tracking-[0.12em] text-[#cfe0e5] uppercase">
-                  Pemerintah Desa
-                </small>
-                <strong className={`${HURUF_JUDUL} text-xl font-bold`}>
-                  {villageName ?? "Desa"}
-                </strong>
-              </span>
-            </div>
-            <p className="mt-4 mb-0 max-w-[340px] text-[14px] leading-relaxed text-[#cfe0e5]">
-              {tagline}
-            </p>
-            {location ? <p className="mt-2 mb-0 text-[13px] text-[#97b1b9]">{location}</p> : null}
-          </div>
-          <nav className={KOLOM} aria-label="Menu desa">
-            <strong className={JUDUL_KOLOM}>Jelajahi</strong>
-            {MENU.map((m) => (
-              <Link key={m.href} href={m.href}>
-                {m.label}
-              </Link>
-            ))}
-          </nav>
-          <nav className={KOLOM} aria-label="Informasi desa">
-            <strong className={JUDUL_KOLOM}>Informasi</strong>
-            {INFORMASI.map((m) => (
-              <Link key={m.href} href={m.href}>
-                {m.label}
-              </Link>
-            ))}
-          </nav>
-          <div className={`${KOLOM} leading-relaxed [&_a]:text-[#f2a65e]`}>
-            <strong className={JUDUL_KOLOM}>Kantor Desa</strong>
-            <span>{alamat || location || "Alamat kantor desa belum tersedia"}</span>
-            {telepon ? <a href={`tel:${telepon}`}>{telepon}</a> : null}
-            {email ? <a href={`mailto:${email}`}>{email}</a> : null}
+            <small>Pemerintah Desa</small>
+            <strong>{nama}</strong>
           </div>
         </div>
-        <div className="mx-auto flex w-[min(1180px,calc(100%-40px))] flex-wrap items-center justify-between gap-2 border-t border-[#f2a65e]/25 py-5 text-[13px] text-[#97b1b9] max-[700px]:w-[calc(100%-32px)]">
-          <span>
-            © {new Date().getFullYear()} {villageName ?? "Pemerintah Desa"}
-          </span>
-          <span>{judul}</span>
+        <div className="ft-praja-cepat">
+          {CEPAT.map((c) => (
+            <Link key={c.href} href={c.href}>
+              {c.label}
+            </Link>
+          ))}
         </div>
       </div>
+      <div className="ft-praja-isi">
+        <p className="ft-praja-tagline">{tagline}</p>
+        <dl className="ft-praja-kontak">
+          <div>
+            <dt>Alamat</dt>
+            <dd>{alamat || location || "Alamat kantor desa belum tersedia"}</dd>
+          </div>
+          {telepon ? (
+            <div>
+              <dt>Telepon</dt>
+              <dd>
+                <a href={`tel:${telepon}`}>{telepon}</a>
+              </dd>
+            </div>
+          ) : null}
+          {email ? (
+            <div>
+              <dt>Surel</dt>
+              <dd>
+                <a href={`mailto:${email}`}>{email}</a>
+              </dd>
+            </div>
+          ) : null}
+        </dl>
+        <nav aria-label="Menu desa">
+          <ul className="ft-praja-menu">
+            {MENU.map((m) => (
+              <li key={m.href}>
+                <Link href={m.href}>{m.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <p className="ft-praja-hak">
+        © {new Date().getFullYear()} {nama} — {judul}
+      </p>
     </footer>
   );
 }
