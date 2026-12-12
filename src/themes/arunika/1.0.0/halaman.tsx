@@ -47,7 +47,7 @@ import type {
 
 /**
  * Halaman dalam paket `arunika@1.0.0`: Profil, Berita, Statistik, Galeri, dan
- * detail album. Kartu berlapis ungu lembut: kepala halaman berpanel dengan ringkasan di sisi kanan, isi dua kolom dengan kolom samping di kanan.
+ * detail album. Kartu berlapis terakota lembut: kepala halaman berpanel dengan ringkasan di sisi kanan, isi dua kolom dengan kolom samping di kanan.
  *
  * Isi dan perilaku (filter URL, anchor bab, pesan kosong) datang dari blok
  * bersama `halaman-edisi`; susunan, varian blok, dan letak kolom samping di

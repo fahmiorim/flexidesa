@@ -40,10 +40,48 @@ export function BerandaLumbung({
       data-native="lumbung"
       className="mx-auto w-[min(1180px,calc(100%-40px))] max-[700px]:w-[calc(100%-32px)] space-y-20 pb-16"
     >
+      <nav
+        aria-label="Keperluan warga"
+        className="relative z-10 -mt-8 grid gap-px overflow-hidden rounded-2xl border border-lum-line bg-lum-line shadow-[0_24px_50px_-34px_rgb(0_0_0/0.5)] sm:grid-cols-2 lg:grid-cols-4"
+      >
+        {[
+          {
+            href: online ? "/layanan/surat" : "/layanan",
+            judul: online ? "Ajukan surat" : "Info layanan surat",
+            ket: layananSurat?.jamLayanan
+              ? `Jam layanan ${layananSurat.jamLayanan}`
+              : "Syarat dan jenis surat",
+          },
+          { href: "/pengaduan", judul: "Sampaikan aspirasi", ket: "Pengaduan dan usulan warga" },
+          { href: "/agenda", judul: "Agenda desa", ket: "Jadwal kegiatan terdekat" },
+          { href: "/transparansi/apbdes", judul: "Anggaran desa", ket: "APBDes yang terbuka" },
+        ].map((l, i) => (
+          <a
+            key={l.href}
+            href={l.href}
+            className={`group flex items-center gap-4 p-5 no-underline ${i === 0 ? "bg-lum-forest text-lum-inverse" : "bg-lum-surface text-lum-ink"}`}
+          >
+            <span className="min-w-0">
+              <strong className="block font-lum-display text-lg">{l.judul}</strong>
+              <small
+                className={`mt-1 block text-xs ${i === 0 ? "text-lum-inverse/80" : "text-lum-muted"}`}
+              >
+                {l.ket}
+              </small>
+            </span>
+            <span
+              aria-hidden="true"
+              className="ml-auto transition-transform group-hover:translate-x-1"
+            >
+              →
+            </span>
+          </a>
+        ))}
+      </nav>
       <section
         id="lumbung-cerita"
         aria-labelledby="lumbung-cerita-judul"
-        className="grid scroll-mt-6 items-start gap-8 pt-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
+        className="grid scroll-mt-6 items-start gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
       >
         <div>
           <p className={eyebrow}>Berakar di tanah sendiri</p>
@@ -100,16 +138,19 @@ export function BerandaLumbung({
           </p>
         </div>
         {galeri.foto.length ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {galeri.foto.slice(0, 4).map((f, i) => (
-              <figure key={f.id} className={i % 2 ? "sm:pt-10" : ""}>
+              <figure
+                key={f.id}
+                className={`rounded-2xl bg-lum-surface p-2.5 shadow-[0_18px_40px_-28px_rgb(0_0_0/0.45)] ${i % 2 ? "sm:mt-10" : ""}`}
+              >
                 <img
                   src={f.url}
                   alt={f.judul}
                   width={400}
                   height={500}
                   loading="lazy"
-                  className="aspect-[4/5] w-full rounded-t-[7rem] rounded-b-2xl object-cover"
+                  className="aspect-[4/5] w-full rounded-xl object-cover"
                 />
                 <figcaption className="mt-4 flex gap-3 text-xs">
                   <span className="text-lum-muted">0{i + 1}</span>

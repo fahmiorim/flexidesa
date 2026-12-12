@@ -30,9 +30,9 @@ export function BerandaRimba(data: ThemeBerandaData) {
           <Profile data={data} />
           <div className="mt-7 space-y-4">
             {[
-              { id: "galeri", label: "01 / Lihat keseharian" },
+              { id: "kabar", label: "01 / Baca kabar warga" },
               { id: "agenda", label: "02 / Ikuti pertemuan" },
-              { id: "layanan", label: "03 / Temukan bantuan" },
+              { id: "layanan", label: "03 / Urus layanan" },
             ].map((n) => (
               <a
                 key={n.id}
@@ -45,9 +45,17 @@ export function BerandaRimba(data: ThemeBerandaData) {
           </div>
         </Section>
         <Section id="rimba-kabar" title="Catatan lapangan" kicker="Berita dari warga">
-          <News data={data} className="rimba-fieldnotes space-y-5" />
+          <News data={data} className="rimba-fieldnotes space-y-5" feature />
         </Section>
       </div>
+      <Section
+        id="rimba-layanan"
+        title="Pos bantuan warga"
+        kicker="Layanan desa"
+        className="rimba-service rounded-[2rem_0.6rem] border-2 border-dashed border-ed-primary bg-ed-surface p-7 sm:p-9"
+      >
+        <Service data={data} />
+      </Section>
       <Section
         id="rimba-data"
         title="Tumbuh bersama warga"
@@ -69,14 +77,7 @@ export function BerandaRimba(data: ThemeBerandaData) {
         </Section>
       </div>
       <Section id="rimba-galeri" title="Jejak keseharian">
-        <Gallery data={data} className="rimba-photos grid gap-3 sm:grid-cols-4" />
-      </Section>
-      <Section
-        id="rimba-layanan"
-        title="Bantuan di ujung perjalanan"
-        className="rimba-service border-t border-ed-line pt-8"
-      >
-        <Service data={data} />
+        <Gallery data={data} className="rimba-photos grid grid-cols-2 gap-3 sm:grid-cols-4" />
       </Section>
     </div>
   );

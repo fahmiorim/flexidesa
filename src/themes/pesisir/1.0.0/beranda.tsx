@@ -20,11 +20,23 @@ import type { ThemeBerandaData } from "../../types";
 export function BerandaPesisir(data: ThemeBerandaData) {
   return (
     <div data-native="pesisir" className={`${WADAH} space-y-14 pb-12`}>
+      <div className="pesisir-dock relative z-10 -mt-12 grid gap-6 rounded-[2.5rem] border border-ed-line bg-ed-surface p-7 sm:p-9 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] max-[700px]:-mt-6">
+        <Section id="pesisir-layanan" title="Pintu bantuan warga" kicker="Dermaga layanan">
+          <Service data={data} />
+        </Section>
+        <Section
+          id="pesisir-pengumuman"
+          title="Kabar untuk dicatat"
+          className="rounded-[2rem] bg-ed-soft p-6"
+        >
+          <Notices data={data} />
+        </Section>
+      </div>
       <Section
         id="pesisir-profil"
         title="Mengenal bentang desa"
         kicker="Tempat, warga, dan cerita"
-        className="pesisir-place pt-10"
+        className="pesisir-place"
       >
         <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
           <Profile data={data} />
@@ -41,25 +53,15 @@ export function BerandaPesisir(data: ThemeBerandaData) {
       <Section id="pesisir-kabar" title="Cerita dari tepian hari" kicker="Kabar warga">
         <News data={data} className="pesisir-news grid gap-5 md:grid-cols-4" feature />
       </Section>
-      <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <Section id="pesisir-agenda" title="Temui warga">
           <Agenda data={data} />
-        </Section>
-        <Section id="pesisir-pengumuman" title="Kabar untuk dicatat">
-          <Notices data={data} />
         </Section>
         <Section id="pesisir-anggaran" title="Arah pembangunan" className="edition-panel">
           <Budget data={data} name="Pesisir" />
           <IDM data={data} />
         </Section>
       </div>
-      <Section
-        id="pesisir-layanan"
-        title="Pintu bantuan warga"
-        className="pesisir-help rounded-[3rem] bg-ed-soft p-8"
-      >
-        <Service data={data} />
-      </Section>
     </div>
   );
 }

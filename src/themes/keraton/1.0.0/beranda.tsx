@@ -31,7 +31,7 @@ export function BerandaKeraton(data: ThemeBerandaData) {
           id="keraton-pendapa"
           title="Sugeng rawuh"
           kicker="Sambutan desa"
-          className="keraton-frame text-center"
+          className="keraton-frame"
         >
           <Profile data={data} />
         </Section>
@@ -54,24 +54,10 @@ export function BerandaKeraton(data: ThemeBerandaData) {
           <Agenda data={data} />
         </Section>
       </div>
-      <Section
-        id="keraton-kabar"
-        title="Kabar dari pendopo"
-        kicker="Berita desa"
-        className="text-center"
-      >
-        <News
-          data={data}
-          className="keraton-news mt-2 grid gap-5 text-left md:grid-cols-3"
-          feature
-        />
+      <Section id="keraton-kabar" title="Kabar dari pendopo" kicker="Berita desa">
+        <News data={data} className="keraton-news mt-2 grid gap-5 md:grid-cols-3" feature />
       </Section>
-      <Section
-        id="keraton-pringgitan"
-        title="Pringgitan"
-        kicker="Galeri desa"
-        className="text-center"
-      >
+      <Section id="keraton-pringgitan" title="Pringgitan" kicker="Galeri desa">
         <Gallery data={data} className="keraton-gallery grid grid-cols-2 gap-4 md:grid-cols-4" />
       </Section>
       <Section

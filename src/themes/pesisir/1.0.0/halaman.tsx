@@ -53,7 +53,7 @@ import type {
  * sini adalah milik paket ini. Gaya khasnya ada di `globals.css` (`.hal-pesisir`).
  */
 
-const FOTO = "/themes/pesisir/sampul.svg";
+const FOTO = "/themes/pesisir/pemandangan-desa.webp";
 const KADES = "/themes/pesisir/kepala-desa.svg";
 
 export function ProfilPesisir(p: ThemeProfilData) {
@@ -66,7 +66,7 @@ export function ProfilPesisir(p: ThemeProfilData) {
         eyebrow="Bentang Desa"
         judul={nama}
         deskripsi="Mengenal sejarah, arah pembangunan, wilayah, dan potensi desa."
-        gambarUrl={FOTO}
+        gambarUrl={p.heroImageUrl ?? FOTO}
       />
       <ProfilBab varian="pita" />
       <ProfilDataUmum p={p} varian="besar" />
@@ -117,12 +117,12 @@ export function StatistikPesisir(p: ThemeStatistikData) {
         aksi={<StatCetak p={p} />}
         gambarUrl={FOTO}
       />
-      <StatPeta p={p} varian="lebar" />
       <StatRingkas p={p} varian="pita" />
       <StatRincian p={p} varian="batang" />
       <div className="hal-tata" data-tata="kanan">
         <div className="hal-utama">
           <StatDusun p={p} varian="tabel" />
+          <StatPeta p={p} varian="lebar" />
         </div>
         <aside className="hal-samping">
           <StatAnggaran p={p} varian="kartu" />

@@ -12,7 +12,13 @@ import type { ThemeHeroProps } from "../../types";
  * menempel di sudut foto, dan pita hitam berjalan menutup hero. CTA utama
  * adaptif: pengajuan surat online hanya bila desa melayani surat mandiri.
  */
-const PITA = ["Layanan Surat", "Kabar Desa", "Data Desa", "Agenda Warga", "Gotong Royong"];
+const PITA = [
+  { label: "Layanan Surat", href: "/layanan" },
+  { label: "Kabar Desa", href: "/berita" },
+  { label: "Data Desa", href: "/statistik" },
+  { label: "Agenda Warga", href: "/agenda" },
+  { label: "Aspirasi", href: "/pengaduan" },
+];
 
 export function HeroGotong({
   villageName,
@@ -115,17 +121,28 @@ export function HeroGotong({
           </figure>
         </div>
       </div>
-      <div
-        aria-hidden="true"
-        className="flex gap-8 overflow-hidden border-t-[3px] border-[#111111] bg-[#111111] py-3 text-[15px] font-extrabold tracking-[0.06em] whitespace-nowrap text-[#ffd23f] uppercase"
+      <nav
+        aria-label="Pintasan warga"
+        className="border-t-[3px] border-[#111111] bg-[#111111] text-[#ffd23f]"
       >
-        {[...PITA, ...PITA, ...PITA].map((teks, i) => (
-          <span key={`${teks}-${i}`} className="flex shrink-0 items-center gap-8">
-            {teks}
-            <span className="text-[#ff5d8f]">✦</span>
-          </span>
-        ))}
-      </div>
+        <ul className="mx-auto m-0 flex w-[min(1180px,calc(100%-40px))] list-none justify-between gap-6 overflow-x-auto p-0 py-3 text-[14px] font-extrabold tracking-[0.06em] whitespace-nowrap uppercase max-[700px]:w-[calc(100%-32px)]">
+          {PITA.map((p, i) => (
+            <li key={p.href} className="flex shrink-0 items-center gap-6">
+              {i > 0 ? (
+                <span aria-hidden="true" className="text-[#ff5d8f]">
+                  ✦
+                </span>
+              ) : null}
+              <Link
+                href={p.href}
+                className="text-[#ffd23f] no-underline underline-offset-4 hover:underline focus-visible:underline"
+              >
+                {p.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   );
 }

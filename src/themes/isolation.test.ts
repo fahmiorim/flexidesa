@@ -188,7 +188,7 @@ describe("isolasi aset tema", () => {
     expect(arunika).toContain("[&_input]:bg-(--public-surface,#ffffff)");
     expect(arunika).toContain("[&_button]:focus-visible:outline-2");
     expect(arunika).toContain("[&_button]:focus-visible:outline-solid");
-    expect(arunika).toContain("[&_button]:focus-visible:outline-[var(--public-accent,#7c3aed)]");
+    expect(arunika).toContain("[&_button]:focus-visible:outline-[var(--public-accent,#b4532a)]");
   });
 
   it("Arunika menerapkan token tenant pada kanvas dan komponen halaman publik", () => {

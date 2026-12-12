@@ -6,7 +6,7 @@ import type { ThemeFooterProps } from "../../types";
 /**
  * Footer `arunika@1.0.0` — mengikuti mockup portal desa.
  *
- * Siluet pohon di atas pita ungu gelap bertoken dengan pola dekoratif
+ * Siluet pohon di atas pita terakota gelap bertoken dengan pola dekoratif
  * halus: identitas desa dengan lambang dan tagline, kolom Menu Utama,
  * kolom Informasi, dan blok kontak yang memakai alamat/telepon/email
  * tenant. Baris bawah memuat hak cipta dan lencana layanan. Ikon sosial tidak dirender

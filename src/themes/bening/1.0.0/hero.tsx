@@ -38,7 +38,7 @@ export function HeroBening({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgb(15_118_110/0.14)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,#000_20%,transparent_95%)]"
       />
-      <div className="mx-auto w-[min(1080px,calc(100%-40px))] pt-20 pb-16 max-[700px]:w-[calc(100%-32px)] max-[700px]:pt-12 max-[700px]:pb-12">
+      <div className="mx-auto w-[min(1080px,calc(100%-40px))] pt-16 pb-14 max-[700px]:w-[calc(100%-32px)] max-[700px]:pt-12 max-[700px]:pb-12">
         <p className="m-0 inline-flex items-center gap-2 rounded-full border border-[#e4e4e7] bg-(--public-surface,#ffffff) py-1 pr-3 pl-1.5 text-[13px] font-medium text-[#52525b]">
           <span
             className="size-2 rounded-full bg-(--public-primary,#0f766e) [--public-accent:#ffffff]"
@@ -69,7 +69,40 @@ export function HeroBening({
             {ctaSekunder.label} <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[#e4e4e7] pt-6 max-[700px]:mt-10">
+        <ul className="mt-10 mb-0 grid list-none grid-cols-3 gap-3 p-0 max-[700px]:grid-cols-1">
+          {[
+            { href: aksiUtama.href, n: "01", judul: "Urus surat", ket: "Syarat dan pengajuan" },
+            { href: "/pengaduan", n: "02", judul: "Sampaikan aspirasi", ket: "Pengaduan warga" },
+            {
+              href: "/transparansi/apbdes",
+              n: "03",
+              judul: "Pantau anggaran",
+              ket: "APBDes terbuka",
+            },
+          ].map((p) => (
+            <li key={p.n}>
+              <Link
+                href={p.href}
+                className="group flex h-full items-center gap-4 rounded-[14px] border border-[#e4e4e7] bg-(--public-surface,#ffffff) p-4 text-(--public-text,#18181b) no-underline transition-colors hover:border-[#0f766e]"
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-[#f0fdfa] text-[13px] font-semibold text-[#0f766e]">
+                  {p.n}
+                </span>
+                <span className="min-w-0 leading-tight">
+                  <strong className="block text-[15px] font-semibold">{p.judul}</strong>
+                  <small className="block text-[13px] text-[#52525b]">{p.ket}</small>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="ml-auto text-[#0f766e] transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                >
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[#e4e4e7] pt-6 max-[700px]:mt-10">
           <figure className="m-0 flex min-w-0 items-center gap-3">
             <span className="relative block size-11 shrink-0 overflow-hidden rounded-full bg-[#f0fdfa]">
               <Image

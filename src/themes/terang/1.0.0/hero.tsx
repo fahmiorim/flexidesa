@@ -33,8 +33,12 @@ export function HeroTerang({
       data-hero="terang"
       data-native="terang"
       aria-label="Sambutan beranda"
-      className="border-b-4 border-[#0a0a0a] bg-[#ffd400] text-[#0a0a0a]"
+      className="relative isolate overflow-hidden border-b-4 border-[#0a0a0a] bg-[#ffd400] text-[#0a0a0a]"
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-[30%] -right-[10%] -z-10 aspect-square w-[80%] rounded-full bg-[repeating-conic-gradient(from_0deg,rgb(255_255_255/0.32)_0deg_6deg,transparent_6deg_18deg)] [mask-image:radial-gradient(circle,#000_25%,transparent_68%)] max-[700px]:w-[150%]"
+      />
       <div className="mx-auto grid w-[min(1180px,calc(100%-40px))] items-center gap-12 py-16 max-[700px]:w-[calc(100%-32px)] max-[700px]:gap-8 max-[700px]:py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div className="min-w-0">
           <p className="m-0 inline-block rounded-md bg-[#0a0a0a] px-3 py-1.5 text-[17px] font-bold text-[#ffffff] [--public-accent:#ffd400]">

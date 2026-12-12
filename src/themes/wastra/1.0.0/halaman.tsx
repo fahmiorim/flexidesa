@@ -46,7 +46,7 @@ import type {
 
 /**
  * Halaman dalam paket `wastra@1.0.0`: Profil, Berita, Statistik, Galeri, dan
- * detail album. Ruang pamer kain: kepala berbingkai motif, foto bersudut lengkung, dan kolom samping seperti katalog koleksi.
+ * detail album. Ruang pamer kain: kepala berbingkai motif, foto berbingkai ganda emas, dan kolom samping seperti katalog koleksi.
  *
  * Isi dan perilaku (filter URL, anchor bab, pesan kosong) datang dari blok
  * bersama `halaman-edisi`; susunan, varian blok, dan letak kolom samping di

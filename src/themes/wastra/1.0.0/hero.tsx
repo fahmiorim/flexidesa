@@ -7,7 +7,7 @@ import type { ThemeHeroProps } from "../../types";
  * Hero beranda `wastra@1.0.0` — dua kolom di atas pola kawung.
  *
  * Kiri: ornamen garis emas, judul serif marun, dan dua tombol. Kanan: foto
- * desa (atau foto balai adat bawaan paket) dalam bingkai lengkung berlapis
+ * desa (atau foto balai adat bawaan paket) dalam bingkai tumpal berlapis
  * emas dengan kartu kepala desa yang menumpang di bawahnya. Pola kawung
  * digambar dari CSS sehingga tidak menambah unduhan. CTA utama adaptif:
  * pengajuan surat online hanya bila desa melayani surat mandiri.
@@ -81,8 +81,8 @@ export function HeroWastra({
           ) : null}
         </div>
         <div className="relative mx-auto w-full max-w-[460px] pb-10">
-          <div className="rounded-t-full border-2 border-[#b8892b] p-2.5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-[#f5e6d3]">
+          <div className="rounded-[6px] border-2 border-[#b8892b] bg-[#5a1a22] bg-[linear-gradient(135deg,#b8892b_25%,transparent_25%),linear-gradient(225deg,#b8892b_25%,transparent_25%),linear-gradient(315deg,#b8892b_25%,transparent_25%),linear-gradient(45deg,#b8892b_25%,transparent_25%)] [background-size:22px_22px] p-3.5 shadow-[0_24px_50px_-24px_rgb(61_16_22/0.55)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] border-2 border-[#f3e3c3] bg-[#f5e6d3]">
               <Image
                 src={heroImageUrl ?? "/themes/wastra/pemandangan-desa.webp"}
                 alt=""

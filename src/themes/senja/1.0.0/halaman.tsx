@@ -65,7 +65,7 @@ export function ProfilSenja(p: ThemeProfilData) {
         eyebrow="Kisah Desa"
         judul={nama}
         deskripsi="Mengenal sejarah, arah pembangunan, wilayah, dan potensi desa."
-        gambarUrl={FOTO}
+        gambarUrl={p.heroImageUrl ?? FOTO}
       />
       <ProfilTentang p={p} fotoKades={KADES} varian="tengah" fakta={"pita"} />
       <ProfilVisiMisi p={p} varian="kutipan" />

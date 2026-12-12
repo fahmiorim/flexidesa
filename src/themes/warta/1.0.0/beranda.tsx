@@ -545,39 +545,47 @@ export function BerandaWarta({
           }
         />
         {fotoBesar ? (
-          <ul className="m-0 grid list-none grid-cols-4 grid-rows-2 gap-3 p-0 max-[700px]:grid-cols-2 max-[700px]:grid-rows-none">
-            {[fotoBesar, ...fotoKecil].map((foto, i) => (
-              <li
-                key={foto.id}
-                className={
-                  i === 0
+          <ul className="m-0 grid list-none auto-rows-[168px] grid-cols-4 gap-3 p-0 max-[700px]:auto-rows-[132px] max-[700px]:grid-cols-2">
+            {[fotoBesar, ...fotoKecil].map((foto, i) => {
+              const n = fotoKecil.length;
+              const ganjilMobile = i > 0 && n % 2 === 1 && i === n ? "max-[700px]:col-span-2" : "";
+              const kelas =
+                i === 0
+                  ? n === 0
+                    ? "col-span-4 row-span-2 max-[700px]:col-span-2"
+                    : "col-span-2 row-span-2"
+                  : n === 1
                     ? "col-span-2 row-span-2"
-                    : i === 3 && fotoKecil.length === 3
+                    : n === 3 && i === 3
                       ? "col-span-2"
-                      : ""
-                }
-              >
-                <figure className="m-0 flex h-full flex-col">
-                  <span
-                    className={`relative block flex-1 overflow-hidden bg-[#ebe4d6] ${
-                      i === 3 && fotoKecil.length === 3 ? "aspect-[8/3]" : "aspect-[4/3]"
-                    }`}
-                  >
-                    <Image
-                      src={foto.url}
-                      alt={foto.judul}
-                      fill
-                      unoptimized
-                      loading="lazy"
-                      className="object-cover grayscale-[25%]"
-                    />
-                  </span>
-                  <figcaption className={`mt-1.5 truncate text-[12px] italic ${REDUP}`}>
-                    {foto.judul}
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
+                      : n === 2
+                        ? "col-span-2 max-[700px]:col-span-1"
+                        : ganjilMobile;
+              return (
+                <li key={foto.id} className={`min-w-0 ${kelas}`}>
+                  <figure className="m-0 grid h-full grid-rows-[minmax(0,1fr)_auto] border-b border-[#1a1a1a] pb-1.5">
+                    <span className="relative block overflow-hidden bg-[#ebe4d6]">
+                      <Image
+                        src={foto.url}
+                        alt={foto.judul}
+                        fill
+                        unoptimized
+                        loading="lazy"
+                        sizes={
+                          i === 0
+                            ? "(max-width: 700px) 100vw, 50vw"
+                            : "(max-width: 700px) 50vw, 25vw"
+                        }
+                        className="object-cover grayscale-[25%]"
+                      />
+                    </span>
+                    <figcaption className={`mt-1.5 truncate text-[12px] italic ${REDUP}`}>
+                      {foto.judul}
+                    </figcaption>
+                  </figure>
+                </li>
+              );
+            })}
           </ul>
         ) : (
           <p

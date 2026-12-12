@@ -365,15 +365,18 @@ export function BerandaBalai({
         <Judul nomor="04" judul="Dokumentasi desa" id="balai-dokumentasi" />
         {galeri.foto.length ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {galeri.foto.slice(0, 5).map((f) => (
-              <figure key={f.id} className={panel}>
+            {galeri.foto.slice(0, 5).map((f, i) => (
+              <figure
+                key={f.id}
+                className={`${panel} flex flex-col ${i === 0 ? "col-span-2 sm:row-span-2" : ""}`}
+              >
                 <img
                   src={f.url}
                   alt={f.judul}
                   width={400}
                   height={260}
                   loading="lazy"
-                  className="aspect-[20/13] w-full object-cover"
+                  className={`w-full object-cover ${i === 0 ? "aspect-[20/13] sm:aspect-auto sm:min-h-0 sm:flex-1" : "aspect-[20/13]"}`}
                 />
                 <figcaption className="p-3 text-xs leading-5 text-bal-muted">{f.judul}</figcaption>
               </figure>

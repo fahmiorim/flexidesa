@@ -53,7 +53,7 @@ import type {
  * sini adalah milik paket ini. Gaya khasnya ada di `globals.css` (`.hal-sawah`).
  */
 
-const FOTO = "/themes/sawah/sampul.svg";
+const FOTO = "/themes/sawah/pemandangan-desa.webp";
 const KADES = "/themes/sawah/kepala-desa.svg";
 
 export function ProfilSawah(p: ThemeProfilData) {
@@ -66,7 +66,7 @@ export function ProfilSawah(p: ThemeProfilData) {
         eyebrow="Profil Desa"
         judul={nama}
         deskripsi="Mengenal sejarah, arah pembangunan, wilayah, dan potensi desa."
-        gambarUrl={FOTO}
+        gambarUrl={p.heroImageUrl ?? FOTO}
       />
       <ProfilBab varian="pita" />
       <ProfilTentang p={p} fotoKades={KADES} varian="foto-kanan" fakta={"pita"} />

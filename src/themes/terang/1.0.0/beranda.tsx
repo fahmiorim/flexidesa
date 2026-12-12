@@ -26,30 +26,64 @@ export function BerandaTerang(data: ThemeBerandaData) {
         kicker="Pilih kebutuhan Anda"
         className="pt-9"
       >
-        <ol className="terang-tasklist divide-y-2 divide-ed-ink border-y-2 border-ed-ink">
+        <ul className="terang-tasklist m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { id: "layanan", label: "Mengurus surat", desc: "Lihat jam dan persyaratan" },
-            { id: "pengumuman", label: "Membaca pengumuman", desc: "Informasi untuk warga" },
-            { id: "anggaran", label: "Melihat anggaran desa", desc: "Data pembangunan terbuka" },
-            { id: "agenda", label: "Mencatat jadwal kegiatan", desc: "Waktu dan tempat pertemuan" },
-          ].map((n, i) => (
+            {
+              id: "layanan",
+              label: "Mengurus surat",
+              desc: "Lihat jam dan persyaratan",
+              ikon: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
+            },
+            {
+              id: "pengumuman",
+              label: "Membaca pengumuman",
+              desc: "Informasi untuk warga",
+              ikon: "M4 10v4h3l6 5V5L7 10zM17 9a4 4 0 010 6",
+            },
+            {
+              id: "anggaran",
+              label: "Melihat anggaran desa",
+              desc: "Data pembangunan terbuka",
+              ikon: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+            },
+            {
+              id: "agenda",
+              label: "Mencatat jadwal kegiatan",
+              desc: "Waktu dan tempat pertemuan",
+              ikon: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
+            },
+          ].map((n) => (
             <li key={n.id}>
               <a
                 href={`#terang-${n.id}`}
-                className="grid grid-cols-[36px_minmax(0,1fr)_auto] items-center gap-4 py-5"
+                className="flex h-full flex-col gap-4 rounded-[10px] border-[3px] border-ed-ink bg-ed-surface p-5 shadow-[6px_6px_0_var(--ed-ink)] transition-[transform,box-shadow] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_var(--ed-ink)] focus-visible:bg-ed-soft motion-reduce:transition-none"
               >
-                <span className="text-xl font-bold">{i + 1}.</span>
-                <span>
-                  <strong className="text-xl underline underline-offset-4">{n.label}</strong>
-                  <small className="mt-2 block text-sm text-ed-muted">{n.desc}</small>
+                <span
+                  aria-hidden="true"
+                  className="grid size-14 place-items-center rounded-[8px] bg-ed-accent"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="size-8"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d={n.ikon} />
+                  </svg>
                 </span>
-                <span aria-hidden="true" className="text-2xl">
-                  →
+                <span>
+                  <strong className="block text-xl leading-snug underline underline-offset-4">
+                    {n.label}
+                  </strong>
+                  <small className="mt-2 block text-base text-ed-muted">{n.desc}</small>
                 </span>
               </a>
             </li>
           ))}
-        </ol>
+        </ul>
       </Section>
       <div className="grid gap-6 lg:grid-cols-2">
         <Section id="terang-layanan" title="Informasi layanan surat" className="edition-panel">
@@ -76,7 +110,7 @@ export function BerandaTerang(data: ThemeBerandaData) {
         </div>
       </Section>
       <Section id="terang-kabar" title="Berita terbaru">
-        <News data={data} className="terang-news space-y-6" />
+        <News data={data} className="terang-news grid gap-6 md:grid-cols-2" />
       </Section>
       <div className="grid gap-8 lg:grid-cols-2">
         <Section id="terang-profil" title="Kenali desa">

@@ -8,7 +8,7 @@ import type { ThemeHeroProps } from "../../types";
 /**
  * Hero beranda `arunika@1.0.0` — mengikuti mockup portal desa.
  *
- * Gradasi ungu bertoken dengan foto udara desa di sisi kanan (foto asli
+ * Gradasi terakota fajar bertoken dengan foto udara desa di sisi kanan (foto asli
  * bila ada, bila tidak foto pemandangan desa), badge portal
  * resmi, judul dua baris (nama desa memakai warna aksen), dua aksi
  * ("Layanan Warga" dan "Profil Desa"), empat butir kepercayaan, dan kartu
@@ -113,6 +113,10 @@ export function HeroArunika({
         aria-hidden="true"
       />
 
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-[38%] z-[1] size-[420px] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--public-accent)_55%,transparent)_0%,color-mix(in_srgb,var(--public-accent)_18%,transparent)_45%,transparent_70%)] max-[900px]:left-[55%]"
+      />
       <div className="relative z-[2] mx-auto grid w-[min(1240px,calc(100%-40px))] grid-cols-[minmax(0,1.05fr)_minmax(300px,0.95fr)] items-stretch gap-10 pt-[clamp(44px,5vw,64px)] pb-[clamp(72px,6vw,96px)] max-[900px]:grid-cols-1 max-[900px]:gap-8">
         <div className="flex flex-col items-start gap-[18px]">
           <p className="m-0 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/[0.12] px-[14px] py-2 text-[13px] font-bold shadow-[0_4px_16px_rgba(0,0,0,0.18)]">
