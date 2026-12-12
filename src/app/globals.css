@@ -74,9 +74,14 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Reset tautan berada di layer `base` agar utilitas Tailwind (mis. `text-white`
+   pada tombol `<a>` di tema publik) tetap menang. Aturan tanpa layer selalu
+   mengalahkan `@layer utilities`, berapa pun spesifisitasnya. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 button:focus-visible,
