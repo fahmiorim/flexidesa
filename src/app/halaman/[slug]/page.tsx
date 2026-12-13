@@ -8,6 +8,7 @@ import {
   muatTemaPublik,
 } from "@/features/info-desa/publik/application/website-admin";
 import { sanitasiHtml } from "@/lib/sanitize";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
 import { PublicThemeSurface } from "../../public-theme-surface";
@@ -57,7 +58,10 @@ export default async function HalamanStatisPage({ params }: Props) {
         activePath="/halaman"
         surface="konten"
       >
-        <div className="mx-auto w-[min(1120px,calc(100%-40px))] py-[30px] pb-[72px] max-[600px]:w-[min(100%-28px,1120px)] max-[600px]:py-5 max-[600px]:pb-[44px]">
+        <div
+          data-tata={resepTata(tema?.slug).detail}
+          className="dtl dtl-tunggal dtl-halaman mx-auto w-[min(1120px,calc(100%-40px))] py-[30px] pb-[72px] max-[600px]:w-[min(100%-28px,1120px)] max-[600px]:py-5 max-[600px]:pb-[44px]"
+        >
           <nav
             className="mb-[22px] flex items-center gap-[10px] text-[13px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]"
             aria-label="Breadcrumb"
@@ -68,7 +72,7 @@ export default async function HalamanStatisPage({ params }: Props) {
             <span>›</span>
             <span>{halaman.judul}</span>
           </nav>
-          <article className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[clamp(22px,4vw,48px)] shadow-[0_12px_32px_color-mix(in_srgb,var(--public-text)_5%,transparent)] max-[600px]:rounded-[13px] max-[600px]:px-[18px] max-[600px]:py-[22px]">
+          <article className="dtl-utama rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[clamp(22px,4vw,48px)] shadow-[0_12px_32px_color-mix(in_srgb,var(--public-text)_5%,transparent)] max-[600px]:rounded-[13px] max-[600px]:px-[18px] max-[600px]:py-[22px]">
             <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-(--public-accent)">
               Informasi Desa
             </span>

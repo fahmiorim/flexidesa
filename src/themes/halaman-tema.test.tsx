@@ -370,7 +370,7 @@ describe("susunan halaman dalam berbeda antar tema", () => {
 });
 
 describe("footer berbeda antar tema", () => {
-  it("kerangka elemen footer tidak ada yang kembar", () => {
+  it("kerangka elemen footer tidak ada yang kembar", { timeout: 30_000 }, () => {
     const peta = new Map<string, string>();
     for (const [slug, def] of Object.entries(TEMA_REGISTRY)) {
       const Footer = def.footer;

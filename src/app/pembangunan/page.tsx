@@ -9,6 +9,7 @@ import {
   statusPembangunanLabel,
 } from "@/features/pembangunan-aset/pembangunan/domain/pembangunan";
 import { mediaUrl } from "@/lib/media-url";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
@@ -89,8 +90,11 @@ export default async function PembangunanPage({ searchParams }: Props) {
             </p>
           </div>
         </section>
-        <div className="mx-auto w-[min(1160px,calc(100%-40px))] max-[600px]:w-[min(100%-28px,1160px)]">
-          <section className="relative -mt-6 grid grid-cols-[repeat(4,1fr)] gap-3 max-[850px]:grid-cols-2">
+        <div
+          data-tata={resepTata(tema?.slug).pembangunan}
+          className="pbg mx-auto w-[min(1160px,calc(100%-40px))] max-[600px]:w-[min(100%-28px,1160px)]"
+        >
+          <section className="pbg-angka relative -mt-6 grid grid-cols-[repeat(4,1fr)] gap-3 max-[850px]:grid-cols-2">
             <article className="grid gap-[7px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[18px] shadow-[0_8px_25px_color-mix(in_srgb,var(--public-text)_8%,transparent)]">
               <span className="text-[12px] text-[color-mix(in_srgb,var(--public-text)_65%,transparent)]">
                 Total Kegiatan
@@ -163,13 +167,13 @@ export default async function PembangunanPage({ searchParams }: Props) {
             </form>
           </section>
           {rows.length ? (
-            <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[18px] max-[850px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[600px]:grid-cols-1">
+            <div className="pbg-daftar grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[18px] max-[850px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[600px]:grid-cols-1">
               {rows.map((row) => (
                 <article
-                  className="overflow-hidden rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) shadow-[0_5px_18px_color-mix(in_srgb,var(--public-text)_6%,transparent)]"
+                  className="pbg-kartu overflow-hidden rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) shadow-[0_5px_18px_color-mix(in_srgb,var(--public-text)_6%,transparent)]"
                   key={row.id}
                 >
-                  <div className="relative grid h-[165px] place-items-center bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_14%,var(--public-surface)),color-mix(in_srgb,var(--public-secondary)_12%,var(--public-surface))_55%,color-mix(in_srgb,var(--public-accent)_14%,var(--public-surface)))]">
+                  <div className="pbg-sampul relative grid h-[165px] place-items-center bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_14%,var(--public-surface)),color-mix(in_srgb,var(--public-secondary)_12%,var(--public-surface))_55%,color-mix(in_srgb,var(--public-accent)_14%,var(--public-surface)))]">
                     <div className="text-[12px] font-black tracking-[0.15em] text-[color-mix(in_srgb,var(--public-text)_55%,transparent)]">
                       PEMBANGUNAN DESA
                     </div>
@@ -177,7 +181,7 @@ export default async function PembangunanPage({ searchParams }: Props) {
                       {statusPembangunanLabel(row.status)}
                     </span>
                   </div>
-                  <div className="p-4">
+                  <div className="pbg-isi p-4">
                     <div className="flex justify-between gap-2 text-[11px] text-[color-mix(in_srgb,var(--public-text)_60%,transparent)]">
                       <span>{row.tahunAnggaran}</span>
                       <span>

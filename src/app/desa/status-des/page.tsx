@@ -13,6 +13,7 @@ import {
   IDM_DIMENSI,
   SDGS_GOALS,
 } from "@/features/program-data-desa/idm/domain/idm";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
 import { PublicThemeSurface } from "../../public-theme-surface";
@@ -145,10 +146,13 @@ export default async function StatusDesaPublikPage({
           </div>
         </section>
 
-        <div className="mx-auto grid w-[min(1180px,calc(100%-40px))] gap-4 py-6 pb-[54px] max-[700px]:w-[min(100%-28px,1180px)]">
+        <div
+          data-tata={resepTata(tema?.slug).statusIdm}
+          className="sid mx-auto grid w-[min(1180px,calc(100%-40px))] gap-4 py-6 pb-[54px] max-[700px]:w-[min(100%-28px,1180px)]"
+        >
           <section
             aria-label="Ringkasan status"
-            className="grid grid-cols-[1.2fr_repeat(4,minmax(0,1fr))] gap-[10px] max-[1000px]:grid-cols-[repeat(3,minmax(0,1fr))] max-[700px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[480px]:grid-cols-[minmax(0,1fr)]"
+            className="sid-angka grid grid-cols-[1.2fr_repeat(4,minmax(0,1fr))] gap-[10px] max-[1000px]:grid-cols-[repeat(3,minmax(0,1fr))] max-[700px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[480px]:grid-cols-[minmax(0,1fr)]"
           >
             <article className="flex flex-col gap-[2px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_35%,transparent)] bg-[linear-gradient(140deg,color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface))_0%,var(--public-surface)_72%)] bg-(--public-surface) px-[18px] py-4 shadow-[0_14px_34px_-32px_color-mix(in_srgb,var(--public-primary)_35%,transparent)]">
               <span className="text-[10.5px] font-extrabold uppercase tracking-[0.05em] text-[color-mix(in_srgb,var(--public-text)_60%,transparent)]">
@@ -216,7 +220,7 @@ export default async function StatusDesaPublikPage({
             </article>
           </section>
 
-          <section className="grid grid-cols-[repeat(5,minmax(0,1fr))] gap-2 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-3 max-[1000px]:grid-cols-[repeat(3,minmax(0,1fr))] max-[700px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[480px]:grid-cols-[minmax(0,1fr)]">
+          <section className="sid-lokasi grid grid-cols-[repeat(5,minmax(0,1fr))] gap-2 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-3 max-[1000px]:grid-cols-[repeat(3,minmax(0,1fr))] max-[700px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[480px]:grid-cols-[minmax(0,1fr)]">
             <div className="grid min-w-0 gap-[2px] rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_4%,var(--public-surface))] px-[10px] py-2">
               <small className="text-[9.5px] font-extrabold uppercase tracking-[0.05em] text-[color-mix(in_srgb,var(--public-text)_60%,transparent)]">
                 Provinsi
@@ -260,7 +264,7 @@ export default async function StatusDesaPublikPage({
           </section>
 
           {adaData ? null : (
-            <section className="rounded-(--public-radius) border border-dashed border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-(--public-surface) p-7 text-center">
+            <section className="sid-kosong rounded-(--public-radius) border border-dashed border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-(--public-surface) p-7 text-center">
               <h2 className="m-0 text-[18px]">Data status desa belum tersedia</h2>
               <p className="mx-auto mt-2 max-w-[620px] text-[13px] leading-[1.6] text-[color-mix(in_srgb,var(--public-text)_70%,transparent)]">
                 Pemerintah desa belum mengisi indikator IDM atau capaian SDGs untuk tahun ini. Data
@@ -269,7 +273,7 @@ export default async function StatusDesaPublikPage({
             </section>
           )}
 
-          <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-5 shadow-[0_18px_40px_-40px_color-mix(in_srgb,var(--public-primary)_35%,transparent)]">
+          <section className="sid-idm rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-5 shadow-[0_18px_40px_-40px_color-mix(in_srgb,var(--public-primary)_35%,transparent)]">
             <div className="mb-4 flex flex-wrap items-start justify-between gap-[10px]">
               <div>
                 <h2 className="m-0 text-[18px] text-(--public-text)">Tiga Dimensi IDM</h2>
@@ -316,7 +320,7 @@ export default async function StatusDesaPublikPage({
             </div>
           </section>
 
-          <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-5 shadow-[0_18px_40px_-40px_color-mix(in_srgb,var(--public-primary)_35%,transparent)]">
+          <section className="sid-sdgs rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-5 shadow-[0_18px_40px_-40px_color-mix(in_srgb,var(--public-primary)_35%,transparent)]">
             <div className="mb-4 flex flex-wrap items-start justify-between gap-[10px]">
               <div>
                 <h2 className="m-0 text-[18px] text-(--public-text)">Capaian 18 Tujuan SDGs</h2>
@@ -369,7 +373,7 @@ export default async function StatusDesaPublikPage({
             </div>
           </section>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-(--public-radius) bg-[linear-gradient(120deg,var(--public-primary),var(--public-secondary))] px-6 py-[22px] text-white max-[700px]:items-start">
+          <div className="sid-ajak flex flex-wrap items-center justify-between gap-4 rounded-(--public-radius) bg-[linear-gradient(120deg,var(--public-primary),var(--public-secondary))] px-6 py-[22px] text-white max-[700px]:items-start">
             <div>
               <h2 className="m-0 text-[18px]">Data terbuka untuk warga</h2>
               <p className="mt-[6px] max-w-[680px] text-[12.5px] leading-[1.6] text-white/75">

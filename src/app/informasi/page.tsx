@@ -14,6 +14,7 @@ import { muatTemaPublik } from "@/features/info-desa/publik/application/website-
 import { isSafeDocumentLink } from "@/features/info-desa/publik/domain/dokumen";
 import { mediaUrl } from "@/lib/media-url";
 import { plainText } from "@/lib/plain-text";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
@@ -151,8 +152,11 @@ export default async function InformasiDesaPage() {
             </div>
           </div>
         </section>
-        <div className="mx-auto w-[min(1180px,calc(100%-40px))] pt-4 pb-[30px] max-[560px]:w-[calc(100%-24px)]">
-          <section className="flex items-center justify-between gap-[25px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) px-[27px] py-[23px] shadow-[0_5px_18px_color-mix(in_srgb,var(--public-text)_6%,transparent)] max-[560px]:p-4">
+        <div
+          data-tata={resepTata(tema?.slug).informasi}
+          className="inf mx-auto w-[min(1180px,calc(100%-40px))] pt-4 pb-[30px] max-[560px]:w-[calc(100%-24px)]"
+        >
+          <section className="inf-sambut flex items-center justify-between gap-[25px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) px-[27px] py-[23px] shadow-[0_5px_18px_color-mix(in_srgb,var(--public-text)_6%,transparent)] max-[560px]:p-4">
             <div>
               <span className="block text-[9px] font-[950] tracking-[1.4px] text-(--public-accent)">
                 SELAMAT DATANG
@@ -177,7 +181,7 @@ export default async function InformasiDesaPage() {
               ⌂
             </div>
           </section>
-          <section className="mt-3 grid grid-cols-4 gap-[11px] max-[800px]:grid-cols-2 max-[560px]:gap-[7px]">
+          <section className="inf-angka mt-3 grid grid-cols-4 gap-[11px] max-[800px]:grid-cols-2 max-[560px]:gap-[7px]">
             <article className="flex items-center gap-3 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[15px] max-[560px]:gap-2 max-[560px]:p-[10px]">
               <span className="grid h-[43px] w-[43px] shrink-0 place-items-center rounded-[12px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[22px] text-(--public-primary) max-[560px]:h-[34px] max-[560px]:w-[34px] max-[560px]:text-[18px]">
                 ♙
@@ -243,7 +247,7 @@ export default async function InformasiDesaPage() {
               </div>
             </article>
           </section>
-          <section className="mt-[23px]">
+          <section className="inf-jelajah mt-[23px]">
             <div className="mb-[11px] flex items-end justify-between gap-3 max-[560px]:flex-col max-[560px]:items-start">
               <div>
                 <span className="block text-[9px] font-[950] tracking-[1.4px] text-(--public-accent)">
@@ -302,8 +306,8 @@ export default async function InformasiDesaPage() {
               ))}
             </div>
           </section>
-          <div className="mt-[18px] grid grid-cols-2 gap-3 max-[800px]:grid-cols-1">
-            <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_5%,transparent)] max-[560px]:p-3">
+          <div className="inf-pasang mt-[18px] grid grid-cols-2 gap-3 max-[800px]:grid-cols-1">
+            <section className="inf-berita rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_5%,transparent)] max-[560px]:p-3">
               <div className="mb-[11px] flex items-center justify-between gap-3">
                 <div>
                   <span className="block text-[9px] font-[950] tracking-[1.4px] text-(--public-accent)">
@@ -371,7 +375,7 @@ export default async function InformasiDesaPage() {
                 </div>
               )}
             </section>
-            <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_5%,transparent)] max-[560px]:p-3">
+            <section className="inf-agenda rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_5%,transparent)] max-[560px]:p-3">
               <div className="mb-[11px] flex items-center justify-between gap-3">
                 <div>
                   <span className="block text-[9px] font-[950] tracking-[1.4px] text-(--public-accent)">
@@ -417,7 +421,7 @@ export default async function InformasiDesaPage() {
               )}
             </section>
           </div>
-          <section className="mt-[13px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_5%,transparent)] max-[560px]:p-3">
+          <section className="inf-dok mt-[13px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_5%,transparent)] max-[560px]:p-3">
             <div className="mb-[11px] flex items-center justify-between gap-3">
               <div>
                 <span className="block text-[9px] font-[950] tracking-[1.4px] text-(--public-accent)">
@@ -489,7 +493,7 @@ export default async function InformasiDesaPage() {
               </div>
             )}
           </section>
-          <section className="mt-[13px] flex items-center justify-between gap-[15px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-accent)_25%,transparent)] bg-[color-mix(in_srgb,var(--public-accent)_10%,var(--public-surface))] px-[22px] py-[18px] max-[560px]:flex-col max-[560px]:items-start">
+          <section className="inf-ajak mt-[13px] flex items-center justify-between gap-[15px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-accent)_25%,transparent)] bg-[color-mix(in_srgb,var(--public-accent)_10%,var(--public-surface))] px-[22px] py-[18px] max-[560px]:flex-col max-[560px]:items-start">
             <div>
               <h2 className="m-0 mb-[5px] font-(--public-heading-font) text-[17px] font-[950] text-(--public-text)">
                 Butuh Informasi Lebih Lanjut?

@@ -10,6 +10,7 @@ import {
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { mediaUrl } from "@/lib/media-url";
 import { resolveTema } from "@/themes/registry";
+import { resepTata } from "@/themes/tata-halaman";
 import type { ThemeAlbumDetailData } from "@/themes/types";
 
 import { GalleryShell } from "../gallery-shell";
@@ -126,7 +127,10 @@ export default async function DetailGaleriPage({ params }: Props) {
                 </Link>
               </div>
               {photos.length ? (
-                <div className="grid grid-cols-3 gap-[10px] max-md:grid-cols-2">
+                <div
+                  data-tata={resepTata(tema?.slug).detail}
+                  className="dtl-galeri grid grid-cols-3 gap-[10px] max-md:grid-cols-2"
+                >
                   {photos.map((photo) => {
                     const src = mediaUrl(photo.gambar, desa.id);
                     return (

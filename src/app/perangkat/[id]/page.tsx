@@ -7,6 +7,7 @@ import { detailPerangkatPemerintahanPublik } from "@/features/info-desa/pemerint
 import { daftarPerangkatPublik } from "@/features/info-desa/publik/application/konten-publik";
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { mediaUrl } from "@/lib/media-url";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
 import { PublicThemeSurface } from "../../public-theme-surface";
@@ -165,8 +166,11 @@ export default async function DetailPerangkatPage({ params }: Props) {
             </Link>
           </nav>
 
-          <div className="grid grid-cols-[290px_minmax(0,1fr)] gap-3 max-[1000px]:grid-cols-[245px_minmax(0,1fr)] max-[700px]:grid-cols-1">
-            <aside className="self-start rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[13px] shadow-[0_4px_14px_#2445790c] max-[700px]:p-[10px]">
+          <div
+            data-tata={resepTata(tema?.slug).detail}
+            className="dtl dtl-perangkat grid grid-cols-[290px_minmax(0,1fr)] gap-3 max-[1000px]:grid-cols-[245px_minmax(0,1fr)] max-[700px]:grid-cols-1"
+          >
+            <aside className="dtl-samping self-start rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[13px] shadow-[0_4px_14px_#2445790c] max-[700px]:p-[10px]">
               <h2 className="mb-[10px] flex items-center gap-[9px] text-[16px] font-black max-[700px]:text-[14px]">
                 <span className="text-[23px] text-(--public-accent)">♧</span> Daftar Perangkat Desa
               </h2>
@@ -218,7 +222,7 @@ export default async function DetailPerangkatPage({ params }: Props) {
               </div>
             </aside>
 
-            <div className="grid min-w-0 gap-[10px]">
+            <div className="dtl-utama grid min-w-0 gap-[10px]">
               <section className="grid grid-cols-[210px_minmax(0,1fr)] gap-[15px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[13px] shadow-[0_4px_14px_#2445790c] max-[1000px]:grid-cols-[170px_minmax(0,1fr)] max-[700px]:grid-cols-[120px_minmax(0,1fr)] max-[700px]:gap-[10px] max-[700px]:p-[9px]">
                 <div className="relative grid min-h-[210px] place-items-center overflow-hidden rounded-[12px] bg-[linear-gradient(145deg,color-mix(in_srgb,var(--public-primary)_14%,transparent),color-mix(in_srgb,var(--public-accent)_14%,transparent))] text-[54px] font-black text-(--public-accent) max-[1000px]:min-h-[190px] max-[700px]:min-h-[160px]">
                   {photo ? (

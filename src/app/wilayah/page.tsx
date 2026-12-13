@@ -12,6 +12,7 @@ import { daftarWilayahPublik } from "@/features/info-desa/wilayah/application/wi
 import { getPetaPublik } from "@/features/pertanahan-gis/gis/application/use-cases";
 import { proyeksikanKelompokRings } from "@/features/pertanahan-gis/gis/domain/peta-cetak";
 import { mediaUrl } from "@/lib/media-url";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
@@ -123,9 +124,12 @@ export default async function WilayahPage() {
             </div>
           </div>
         </section>
-        <div className="mx-auto w-[min(1180px,calc(100%_-_36px))] max-[640px]:w-[calc(100%_-_22px)]">
+        <div
+          data-tata={resepTata(tema?.slug).wilayah}
+          className="wly mx-auto w-[min(1180px,calc(100%_-_36px))] max-[640px]:w-[calc(100%_-_22px)]"
+        >
           <nav
-            className="relative z-[2] -mt-[1px] mb-[11px] grid grid-cols-4 gap-[5px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface)/95 px-3 py-[9px] shadow-[0_5px_16px_#183e7914] max-[640px]:mb-[9px] max-[640px]:grid-cols-2 max-[640px]:gap-[5px] max-[640px]:p-[7px]"
+            className="wly-nav relative z-[2] -mt-[1px] mb-[11px] grid grid-cols-4 gap-[5px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface)/95 px-3 py-[9px] shadow-[0_5px_16px_#183e7914] max-[640px]:mb-[9px] max-[640px]:grid-cols-2 max-[640px]:gap-[5px] max-[640px]:p-[7px]"
             aria-label="Navigasi profil desa"
           >
             <Link
@@ -158,46 +162,58 @@ export default async function WilayahPage() {
             </Link>
           </nav>
 
-          <div className="grid grid-cols-[minmax(0,1.55fr)_minmax(300px,0.95fr)] items-stretch gap-[10px] max-[900px]:grid-cols-1 max-[640px]:gap-2">
-            <PetaWilayah
-              namaDesa={desa.namaDesa}
-              shapes={shapes}
-              projected={projected}
-              mapPhoto={mapPhoto}
-            />
-
-            <aside className="grid min-w-0 grid-rows-[1.15fr_0.85fr] gap-[10px] max-[900px]:grid-cols-2 max-[900px]:grid-rows-[auto] max-[640px]:grid-cols-1 max-[640px]:gap-2">
-              <InformasiWilayah
-                profil={profil}
-                jumlahDusun={dusun.length}
-                jumlahRw={rw.length}
-                jumlahRt={rt.length}
-                totalPenduduk={totalResidents}
-                totalKk={totalFamilies}
+          <div className="wly-atas grid grid-cols-[minmax(0,1.55fr)_minmax(300px,0.95fr)] items-stretch gap-[10px] max-[900px]:grid-cols-1 max-[640px]:gap-2">
+            <div className="wly-peta contents">
+              <PetaWilayah
+                namaDesa={desa.namaDesa}
+                shapes={shapes}
+                projected={projected}
+                mapPhoto={mapPhoto}
               />
-              <BatasWilayah rows={boundaryRows} />
+            </div>
+
+            <aside className="wly-samping grid min-w-0 grid-rows-[1.15fr_0.85fr] gap-[10px] max-[900px]:grid-cols-2 max-[900px]:grid-rows-[auto] max-[640px]:grid-cols-1 max-[640px]:gap-2">
+              <div className="wly-info contents">
+                <InformasiWilayah
+                  profil={profil}
+                  jumlahDusun={dusun.length}
+                  jumlahRw={rw.length}
+                  jumlahRt={rt.length}
+                  totalPenduduk={totalResidents}
+                  totalKk={totalFamilies}
+                />
+              </div>
+              <div className="wly-batas contents">
+                <BatasWilayah rows={boundaryRows} />
+              </div>
             </aside>
           </div>
 
-          <div className="mt-[10px] grid grid-cols-[minmax(0,1.55fr)_minmax(300px,0.95fr)] items-stretch gap-[10px] max-[900px]:grid-cols-1 max-[640px]:gap-2">
-            <TabelDusun
-              namaDesa={desa.namaDesa}
-              groups={grouped}
-              totalLuas={totalLuas}
-              jumlahRt={rt.length}
-              totalKk={totalFamilies}
-              totalPenduduk={totalResidents}
-              pendudukPerDusun={residentsByDusun}
-              kkPerDusun={familiesByDusun}
-            />
-            <KondisiGeografis
-              namaDesa={desa.namaDesa}
-              details={geographyDetails}
-              mapPhoto={mapPhoto}
-            />
+          <div className="wly-bawah mt-[10px] grid grid-cols-[minmax(0,1.55fr)_minmax(300px,0.95fr)] items-stretch gap-[10px] max-[900px]:grid-cols-1 max-[640px]:gap-2">
+            <div className="wly-dusun contents">
+              <TabelDusun
+                namaDesa={desa.namaDesa}
+                groups={grouped}
+                totalLuas={totalLuas}
+                jumlahRt={rt.length}
+                totalKk={totalFamilies}
+                totalPenduduk={totalResidents}
+                pendudukPerDusun={residentsByDusun}
+                kkPerDusun={familiesByDusun}
+              />
+            </div>
+            <div className="wly-geo contents">
+              <KondisiGeografis
+                namaDesa={desa.namaDesa}
+                details={geographyDetails}
+                mapPhoto={mapPhoto}
+              />
+            </div>
           </div>
 
-          <UnduhDokumenWilayah dokumen={dokumenWilayah} desaId={desa.id} />
+          <div className="wly-dok">
+            <UnduhDokumenWilayah dokumen={dokumenWilayah} desaId={desa.id} />
+          </div>
         </div>
       </PublicThemeSurface>
       <PublicSiteFooter desa={desa} location={location} logoUrl={logoUrl} />

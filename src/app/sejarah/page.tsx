@@ -51,7 +51,7 @@ export default async function SejarahPage() {
   const location = locationLabel(desa);
   const historyParagraphs = (profil?.sejarah ?? "")
     .split(/\r?\n|<br\s*\/?\s*>|<\/p>/i)
-    .map(plainText)
+    .map((item) => plainText(item))
     .filter(Boolean);
   const historyMilestones = historyParagraphs
     .flatMap((paragraph) => {

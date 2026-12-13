@@ -6,13 +6,19 @@ import {
   SLUG_BERESEP,
   TATA_AGENDA,
   TATA_APBDES,
+  TATA_DETAIL,
+  TATA_INFORMASI,
   TATA_KONTAK,
   TATA_LAPORAN,
   TATA_LAYANAN,
+  TATA_PEMBANGUNAN,
   TATA_PEMERINTAHAN,
   TATA_PENGUMUMAN,
   TATA_POTENSI,
   TATA_SEJARAH,
+  TATA_STATUS_IDM,
+  TATA_VISI_MISI,
+  TATA_WILAYAH,
 } from "./tata-halaman";
 
 const HALAMAN = {
@@ -25,6 +31,12 @@ const HALAMAN = {
   laporan: TATA_LAPORAN,
   potensi: TATA_POTENSI,
   sejarah: TATA_SEJARAH,
+  visiMisi: TATA_VISI_MISI,
+  wilayah: TATA_WILAYAH,
+  informasi: TATA_INFORMASI,
+  pembangunan: TATA_PEMBANGUNAN,
+  statusIdm: TATA_STATUS_IDM,
+  detail: TATA_DETAIL,
 } as const;
 type Halaman = keyof typeof HALAMAN;
 
@@ -43,8 +55,18 @@ describe("resep tata letak halaman bawaan", () => {
     expect(new Set(kombinasi).size).toBe(slugs.length);
   });
 
-  it("Agenda, Kontak, dan APBDes juga tidak seragam antar tema", () => {
-    for (const k of ["agenda", "kontak", "apbdes"] as const) {
+  it("halaman bawaan dan detail tidak seragam antar tema", () => {
+    for (const k of [
+      "agenda",
+      "kontak",
+      "apbdes",
+      "visiMisi",
+      "wilayah",
+      "informasi",
+      "pembangunan",
+      "statusIdm",
+      "detail",
+    ] as const) {
       const pakai = slugs.map((slug) => resepTata(slug)[k]);
       const terbanyak = Math.max(
         ...[...new Set(pakai)].map((v) => pakai.filter((p) => p === v).length),
@@ -71,6 +93,12 @@ describe("resep tata letak halaman bawaan", () => {
       laporan: "laporan",
       potensi: "katalog",
       sejarah: "naskah",
+      visiMisi: "panggung",
+      wilayah: "atlas",
+      informasi: "portal",
+      pembangunan: "kartu",
+      statusIdm: "dasbor",
+      detail: "artikel",
     });
     expect(resepTata(null).layanan).toBe("kisi");
   });

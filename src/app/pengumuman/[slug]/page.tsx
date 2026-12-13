@@ -15,6 +15,7 @@ import {
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { mediaUrl } from "@/lib/media-url";
 import { sanitasiHtml } from "@/lib/sanitize";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
 import { PublicThemeSurface } from "../../public-theme-surface";
@@ -126,8 +127,11 @@ export default async function DetailPengumumanPage({ params }: Props) {
         </section>
 
         <div className="mx-auto w-[min(1180px,calc(100%-36px))] max-[620px]:w-[calc(100%-24px)]">
-          <div className="mt-3 mb-[30px] grid grid-cols-[minmax(0,1.8fr)_minmax(285px,0.95fr)] items-start gap-[11px] max-[900px]:grid-cols-1 max-[620px]:gap-2 max-[620px]:mt-[9px]">
-            <div className="grid min-w-0 gap-[10px]">
+          <div
+            data-tata={resepTata(tema?.slug).detail}
+            className="dtl dtl-pengumuman mt-3 mb-[30px] grid grid-cols-[minmax(0,1.8fr)_minmax(285px,0.95fr)] items-start gap-[11px] max-[900px]:grid-cols-1 max-[620px]:gap-2 max-[620px]:mt-[9px]"
+          >
+            <div className="dtl-utama grid min-w-0 gap-[10px]">
               <article className="min-w-0 rounded-[15px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_15px_rgb(0_0_0/0.05)] max-[620px]:rounded-[12px] max-[620px]:p-[11px]">
                 <Link
                   className="mb-[15px] mt-[1px] inline-flex text-[12px] font-[850] text-(--public-primary)"
@@ -239,7 +243,7 @@ export default async function DetailPengumumanPage({ params }: Props) {
               </article>
             </div>
 
-            <aside className="grid min-w-0 gap-[9px] max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[900px]:items-start max-[620px]:grid-cols-1 max-[620px]:gap-2">
+            <aside className="dtl-samping grid min-w-0 gap-[9px] max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[900px]:items-start max-[620px]:grid-cols-1 max-[620px]:gap-2">
               <section className="min-w-0 rounded-[15px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-(--public-surface) p-[13px] shadow-[0_4px_15px_rgb(0_0_0/0.05)] max-[620px]:rounded-[12px] max-[620px]:p-[11px]">
                 <h2 className="mb-[9px] flex items-center gap-[9px] font-(--public-heading-font) text-[15px] font-[950] tracking-[-0.03em] text-(--public-text)">
                   <span className="grid h-[26px] w-[26px] place-items-center text-[23px] text-(--public-accent)">

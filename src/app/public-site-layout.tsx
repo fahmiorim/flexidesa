@@ -264,14 +264,22 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
                   {item.label}
                 </Link>
               ) : (
-                <details className="relative h-full" key={item.label}>
-                  <summary
-                    className={`${kelasTautanNav(varian, false, gelap)} list-none [&::-webkit-details-marker]:hidden`}
+                <div className="nav-grup relative h-full" key={item.label}>
+                  <button
+                    type="button"
+                    aria-haspopup="true"
+                    className={`nav-pemicu ${kelasTautanNav(
+                      varian,
+                      item.children.some((child) => child.href === activePath),
+                      gelap,
+                    )} cursor-pointer border-0 bg-transparent font-[inherit]`}
                   >
                     {item.label}
                     <span aria-hidden="true">⌄</span>
-                  </summary>
-                  <div className={kelasMenuPanel(varian, "left-[-14px] top-[calc(100%-4px)]")}>
+                  </button>
+                  <div
+                    className={`nav-panel ${kelasMenuPanel(varian, "left-[-14px] top-[calc(100%-4px)]")}`}
+                  >
                     {item.children.map((child) => {
                       const aktifAnak = activePath === child.href;
                       return (
@@ -290,7 +298,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
                       );
                     })}
                   </div>
-                </details>
+                </div>
               ),
             )}
           </nav>

@@ -9,6 +9,7 @@ import { agendaJamLabel, agendaTanggalPanjang } from "@/features/info-desa/agend
 import { getIdentitasFromRequest } from "@/features/info-desa/desa/application/resolve-village";
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { plainText } from "@/lib/plain-text";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
 import { PublicThemeSurface } from "../../public-theme-surface";
@@ -98,8 +99,11 @@ export default async function DetailAgendaPage({ params }: Props) {
           </div>
         </section>
         <div className="mx-auto my-[18px] mb-8 w-[min(1120px,calc(100%-36px))] max-[600px]:w-[calc(100%-22px)]">
-          <div className="grid grid-cols-[minmax(0,1.7fr)_minmax(260px,0.8fr)] items-start gap-3 max-[850px]:grid-cols-1">
-            <article className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_14px_#2445790d] max-[600px]:p-3">
+          <div
+            data-tata={resepTata(tema?.slug).detail}
+            className="dtl dtl-agenda grid grid-cols-[minmax(0,1.7fr)_minmax(260px,0.8fr)] items-start gap-3 max-[850px]:grid-cols-1"
+          >
+            <article className="dtl-utama rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_14px_#2445790d] max-[600px]:p-3">
               <Link
                 className="mb-[15px] inline-block text-[11px] font-extrabold text-(--public-primary) no-underline"
                 href="/agenda"
@@ -182,7 +186,7 @@ export default async function DetailAgendaPage({ params }: Props) {
                 </Link>
               </div>
             </article>
-            <aside className="grid gap-2.5 max-[850px]:grid-cols-2 max-[600px]:grid-cols-1">
+            <aside className="dtl-samping grid gap-2.5 max-[850px]:grid-cols-2 max-[600px]:grid-cols-1">
               <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_14px_#2445790d] max-[600px]:p-3">
                 <h2 className="m-0 mb-2.5 font-(--public-heading-font) text-[15px] font-black text-(--public-text)">
                   Informasi Agenda

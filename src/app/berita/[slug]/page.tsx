@@ -15,6 +15,7 @@ import { muatTemaPublik } from "@/features/info-desa/publik/application/website-
 import { bacaPengaturan } from "@/features/pengaturan/pengaturan/application/pengaturan-use-cases";
 import { mediaUrl } from "@/lib/media-url";
 import { sanitasiHtml, teksPolos } from "@/lib/sanitize";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
 import { PublicThemeSurface } from "../../public-theme-surface";
@@ -140,8 +141,11 @@ export default async function DetailBeritaPage({ params }: Props) {
         </section>
 
         <div className="mx-auto w-[min(1180px,calc(100%_-_40px))] max-[620px]:w-[calc(100%_-_24px)]">
-          <div className="my-3 mb-[25px] grid grid-cols-[minmax(0,1.85fr)_minmax(275px,0.9fr)] items-start gap-3 max-[900px]:grid-cols-1 max-[620px]:mt-[9px] max-[620px]:gap-2">
-            <div className="grid min-w-0 gap-2.5">
+          <div
+            data-tata={resepTata(tema?.slug).detail}
+            className="dtl dtl-berita my-3 mb-[25px] grid grid-cols-[minmax(0,1.85fr)_minmax(275px,0.9fr)] items-start gap-3 max-[900px]:grid-cols-1 max-[620px]:mt-[9px] max-[620px]:gap-2"
+          >
+            <div className="dtl-utama grid min-w-0 gap-2.5">
               <article className="min-w-0 rounded-[15px] border border-[color-mix(in_srgb,var(--public-text)_15%,transparent)] bg-(--public-surface) px-[18px] py-4 shadow-[0_4px_15px_color-mix(in_srgb,var(--public-text)_5%,transparent)] max-[620px]:rounded-xl max-[620px]:p-3">
                 <span className="inline-flex rounded-lg bg-(--public-primary) px-3 py-[5px] text-[11px] font-extrabold text-white">
                   {berita.kategori ?? "Informasi"}
@@ -283,7 +287,7 @@ export default async function DetailBeritaPage({ params }: Props) {
               />
             </div>
 
-            <aside className="grid min-w-0 gap-2.5 max-[900px]:grid-cols-2 max-[900px]:items-start max-[620px]:grid-cols-1 max-[620px]:gap-2">
+            <aside className="dtl-samping grid min-w-0 gap-2.5 max-[900px]:grid-cols-2 max-[900px]:items-start max-[620px]:grid-cols-1 max-[620px]:gap-2">
               <section className="min-w-0 rounded-[15px] border border-[color-mix(in_srgb,var(--public-text)_15%,transparent)] bg-(--public-surface) p-[13px] shadow-[0_4px_15px_color-mix(in_srgb,var(--public-text)_5%,transparent)] max-[620px]:rounded-xl max-[620px]:p-2.5">
                 <h2 className="m-0 mb-[9px] flex items-center gap-[9px] text-[15px] font-black tracking-[-0.035em] max-[620px]:text-sm">
                   <span className="inline-grid h-[25px] w-[25px] place-items-center rounded-[7px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-xl text-(--public-primary)">

@@ -11,6 +11,7 @@ import {
   statusPembangunanLabel,
 } from "@/features/pembangunan-aset/pembangunan/domain/pembangunan";
 import { mediaUrl } from "@/lib/media-url";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
 import { PublicThemeSurface } from "../../public-theme-surface";
@@ -95,8 +96,11 @@ export default async function DetailPembangunanPage({
             </p>
           </div>
         </section>
-        <div className="mx-auto w-[min(1160px,calc(100%-40px))] max-[600px]:w-[min(100%-28px,1160px)]">
-          <article className="my-7 overflow-hidden rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-6 shadow-[0_5px_18px_color-mix(in_srgb,var(--public-text)_6%,transparent)] max-[600px]:p-4">
+        <div
+          data-tata={resepTata(tema?.slug).detail}
+          className="dtl dtl-tunggal mx-auto w-[min(1160px,calc(100%-40px))] max-[600px]:w-[min(100%-28px,1160px)]"
+        >
+          <article className="dtl-utama my-7 overflow-hidden rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-6 shadow-[0_5px_18px_color-mix(in_srgb,var(--public-text)_6%,transparent)] max-[600px]:p-4">
             <div className="flex items-center justify-between gap-3">
               <span className="inline-block rounded-[30px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] px-[10px] py-[5px] text-[11px] font-extrabold text-(--public-primary)">
                 {statusPembangunanLabel(p.status)}

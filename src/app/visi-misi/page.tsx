@@ -11,6 +11,7 @@ import {
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { mediaUrl } from "@/lib/media-url";
 import { plainText } from "@/lib/plain-text";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
@@ -24,7 +25,7 @@ export const dynamic = "force-dynamic";
 function splitMisi(value: string | null | undefined): string[] {
   return (value ?? "")
     .split(/\r?\n|<br\s*\/?\s*>|<\/p>/i)
-    .map(plainText)
+    .map((item) => plainText(item))
     .filter(Boolean);
 }
 
@@ -122,9 +123,12 @@ export default async function VisiMisiPage() {
           </div>
         </section>
 
-        <div className="mx-auto w-[min(1180px,calc(100%_-_40px))] max-[640px]:w-[calc(100%_-_22px)]">
+        <div
+          data-tata={resepTata(tema?.slug).visiMisi}
+          className="vm mx-auto w-[min(1180px,calc(100%_-_40px))] pb-[26px] max-[640px]:w-[calc(100%_-_22px)]"
+        >
           <nav
-            className="relative z-[2] -mt-[1px] mb-3 grid grid-cols-4 gap-[5px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface)/95 px-[14px] py-[10px] shadow-[0_5px_16px_#183e7914] max-[640px]:mb-[9px] max-[640px]:grid-cols-2 max-[640px]:gap-[5px] max-[640px]:p-[7px]"
+            className="vm-nav relative z-[2] -mt-[1px] mb-3 grid grid-cols-4 gap-[5px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface)/95 px-[14px] py-[10px] shadow-[0_5px_16px_#183e7914] max-[640px]:mb-[9px] max-[640px]:grid-cols-2 max-[640px]:gap-[5px] max-[640px]:p-[7px]"
             aria-label="Navigasi profil desa"
           >
             <Link
@@ -157,220 +161,200 @@ export default async function VisiMisiPage() {
             </Link>
           </nav>
 
-          <div className="grid grid-cols-[minmax(0,1.62fr)_minmax(300px,1fr)] items-stretch gap-[10px] max-[900px]:grid-cols-[minmax(0,1.3fr)_minmax(250px,1fr)] max-[640px]:grid-cols-1 max-[640px]:gap-[9px]">
-            <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[14px] px-[15px] shadow-[0_5px_16px_#1c40760e] max-[640px]:p-[10px]">
-              <h2 className="mb-[10px] flex items-center gap-[11px] text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
-                <span className="text-[29px] leading-none text-(--public-accent)">◎</span> Visi Desa{" "}
-                {desa.namaDesa ?? ""}
-              </h2>
-              <div
-                className="relative flex min-h-[187px] items-center justify-end overflow-hidden rounded-[12px] bg-[#8fc8f0] bg-[linear-gradient(90deg,#ffffff08,#ffffff20),linear-gradient(135deg,#7bc4f5,#e6f4ff_55%,#65a84e)] bg-cover bg-[center_54%] bg-no-repeat max-[640px]:min-h-[140px]"
-                style={
-                  villagePhoto
-                    ? {
-                        backgroundImage: `linear-gradient(90deg,#ffffff12,#ffffff20),url("${villagePhoto}")`,
-                      }
-                    : undefined
-                }
-              >
-                <div className="relative z-[1] w-[72%] p-4 px-5 text-center text-[22px] leading-[1.27] font-black italic text-(--public-text) [text-shadow:0_1px_0_#fff] max-[640px]:w-[75%] max-[640px]:p-[10px] max-[640px]:text-[16px]">
-                  <b className="font-[Georgia,serif] text-[50px] leading-[0.4] text-(--public-accent) align-[-12px] max-[640px]:text-[36px]">
-                    “
-                  </b>
-                  {visi || (
-                    <span className="text-[12px] font-medium not-italic text-(--public-text)/70">
-                      Visi desa belum dipublikasikan.
-                    </span>
-                  )}
-                  <i className="mx-auto mt-3 block h-1 w-[65px] -rotate-8 rounded-full bg-(--public-primary)" />
-                </div>
-              </div>
-              <div className="mx-1 mt-[15px] mb-[10px] max-[640px]:mt-3">
-                <h2 className="mb-[2px] flex items-center gap-[11px] text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
-                  <span className="text-[29px] leading-none text-(--public-accent)">⚑</span> Misi
-                  Desa {desa.namaDesa ?? ""}
-                </h2>
-                <p className="ml-[42px] text-[11px] font-semibold max-[640px]:ml-9 max-[640px]:text-[12px]">
-                  Langkah strategis yang ditempuh untuk mewujudkan visi desa.
-                </p>
-              </div>
-              {misi.length ? (
-                <ol className="m-0 grid list-none gap-[7px] p-0 max-[640px]:gap-[6px]">
-                  {misi.map((item, index) => (
-                    <li
-                      key={index}
-                      className="grid min-h-[57px] grid-cols-[45px_66px_minmax(0,1fr)] items-center gap-[9px] rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] bg-[linear-gradient(100deg,color-mix(in_srgb,var(--public-primary)_10%,transparent),color-mix(in_srgb,var(--public-primary)_4%,transparent)_58%,color-mix(in_srgb,var(--public-accent)_8%,transparent))] p-[6px] px-[9px] shadow-[0_2px_5px_#253c7710] max-[900px]:grid-cols-[35px_50px_1fr] max-[900px]:gap-[7px] max-[640px]:min-h-[54px] max-[640px]:grid-cols-[32px_43px_1fr] max-[640px]:gap-[7px] max-[640px]:p-[5px]"
-                    >
-                      <b className="grid h-[30px] w-[30px] place-items-center rounded-lg bg-[linear-gradient(135deg,var(--public-primary),var(--public-secondary))] text-[14px] font-black text-white shadow-[0_3px_7px_#7523e933] max-[640px]:h-[27px] max-[640px]:w-[27px] max-[640px]:text-[12px]">
-                        {String(index + 1).padStart(2, "0")}
-                      </b>
-                      <span
-                        className={
-                          (index + 1) % 4 === 0
-                            ? "grid h-[44px] w-[62px] place-items-center rounded-[12px] bg-[#ffe3f1] text-[35px] leading-none font-black text-[#ed2581] max-[900px]:w-12 max-[640px]:h-[39px] max-[640px]:w-[41px] max-[640px]:text-[27px]"
-                            : (index + 1) % 3 === 0
-                              ? "grid h-[44px] w-[62px] place-items-center rounded-[12px] bg-[#fff3d9] text-[35px] leading-none font-black text-[#e99a08] max-[900px]:w-12 max-[640px]:h-[39px] max-[640px]:w-[41px] max-[640px]:text-[27px]"
-                              : (index + 1) % 2 === 0
-                                ? "grid h-[44px] w-[62px] place-items-center rounded-[12px] bg-[#ddf9e7] text-[35px] leading-none font-black text-[#0aa83d] max-[900px]:w-12 max-[640px]:h-[39px] max-[640px]:w-[41px] max-[640px]:text-[27px]"
-                                : "grid h-[44px] w-[62px] place-items-center rounded-[12px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[35px] leading-none font-black text-(--public-accent) max-[900px]:w-12 max-[640px]:h-[39px] max-[640px]:w-[41px] max-[640px]:text-[27px]"
-                        }
-                        aria-hidden="true"
-                      >
-                        {["♧", "♢", "⌁", "♙", "❀"][index % 5]}
-                      </span>
-                      <p className="m-0 text-[12px] leading-[1.4] text-(--public-text)">{item}</p>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <div className="rounded-[10px] border border-dashed border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_4%,transparent)] p-[15px] text-[11px] leading-[1.5] text-(--public-text)/70">
-                  Misi desa belum dipublikasikan oleh pemerintah desa.
-                </div>
-              )}
-            </section>
-
-            <aside className="grid min-w-0 grid-rows-[1.08fr_1fr_0.92fr] gap-[10px] max-[640px]:grid-rows-[auto] max-[640px]:gap-2">
-              <section className="relative min-h-[190px] overflow-hidden rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) bg-[linear-gradient(150deg,var(--public-surface)_65%,color-mix(in_srgb,var(--public-primary)_10%,transparent))] p-[14px] shadow-[0_5px_16px_#1c40760e] after:absolute after:-right-5 after:-bottom-[55px] after:left-[30%] after:h-20 after:rotate-[-10deg] after:rounded-[50%] after:bg-[color-mix(in_srgb,var(--public-primary)_33%,transparent)] after:content-[''] max-[640px]:min-h-0 max-[640px]:p-[11px]">
-                <h2 className="mb-2 flex items-center gap-[11px] text-[18px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
-                  <span className="text-[29px] leading-none text-(--public-accent)">ⓘ</span> Makna
-                  Visi
-                </h2>
-                <p className="m-0 max-w-full text-[14px] leading-[1.48] text-(--public-text) max-[640px]:text-[12px]">
-                  Visi menjadi gambaran kondisi desa yang ingin diwujudkan bersama. Pernyataan visi
-                  di atas merupakan arah dan cita-cita pembangunan yang menjadi pedoman dalam
-                  pelaksanaan misi desa.
-                </p>
-              </section>
-              <section className="overflow-hidden rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_5px_16px_#1c40760e] max-[640px]:p-[11px]">
-                <h2 className="mb-2 flex items-center gap-[11px] text-[18px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
-                  <span className="text-[29px] leading-none text-(--public-accent)">◎</span> Tujuan
-                  Pembangunan
-                </h2>
-                <p className="m-0 mb-2 text-[10px] leading-[1.35] text-(--public-text) max-[640px]:text-[12px]">
-                  Tujuan pembangunan yang ditetapkan pemerintah desa.
-                </p>
-                {tujuan.length ? (
-                  <ul className="m-0 grid list-none gap-[7px] p-0 max-[640px]:gap-[6px]">
-                    {tujuan.map((item, index) => (
-                      <li
-                        key={index}
-                        className="grid min-h-[57px] grid-cols-[45px_66px_minmax(0,1fr)] items-center gap-[9px] rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] bg-[linear-gradient(100deg,color-mix(in_srgb,var(--public-primary)_10%,transparent),color-mix(in_srgb,var(--public-primary)_4%,transparent)_58%,color-mix(in_srgb,var(--public-accent)_8%,transparent))] p-[6px] px-[9px] shadow-[0_2px_5px_#253c7710] max-[900px]:grid-cols-[35px_50px_1fr] max-[900px]:gap-[7px] max-[640px]:min-h-[54px] max-[640px]:grid-cols-[32px_43px_1fr] max-[640px]:gap-[7px] max-[640px]:p-[5px]"
-                      >
-                        <span>✓</span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <div className="mt-[10px] rounded-[10px] border border-dashed border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_4%,transparent)] p-[15px] text-[11px] leading-[1.5] text-(--public-text)/70">
-                    Tujuan pembangunan khusus belum ditampilkan. Lihat butir misi di sebelah kiri
-                    sebagai langkah strategis yang telah dipublikasikan desa.
-                  </div>
+          <section className="vm-visi rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) shadow-[0_5px_16px_#1c40760e] p-[14px] px-[15px] max-[640px]:p-[10px]">
+            <h2 className="mb-[10px] flex items-center gap-[11px] text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
+              <span className="text-[29px] leading-none text-(--public-accent)">◎</span> Visi Desa{" "}
+              {desa.namaDesa ?? ""}
+            </h2>
+            <div
+              className="vm-visi-panel relative flex min-h-[187px] items-center justify-center overflow-hidden rounded-[12px] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_22%,var(--public-surface)),color-mix(in_srgb,var(--public-secondary)_30%,var(--public-surface)))] bg-cover bg-center p-4 max-[640px]:min-h-[150px]"
+              style={
+                villagePhoto
+                  ? {
+                      backgroundImage: `linear-gradient(90deg,color-mix(in srgb, var(--public-surface) 82%, transparent),color-mix(in srgb, var(--public-surface) 62%, transparent)),url("${villagePhoto}")`,
+                    }
+                  : undefined
+              }
+            >
+              <blockquote className="vm-visi-teks relative z-[1] m-0 max-w-[620px] text-center text-[22px] leading-[1.3] font-black text-(--public-text) max-[640px]:text-[17px]">
+                <b
+                  aria-hidden="true"
+                  className="font-[Georgia,serif] text-[50px] leading-[0.4] text-(--public-accent) align-[-12px] max-[640px]:text-[36px]"
+                >
+                  “
+                </b>
+                {visi || (
+                  <span className="text-[12px] font-medium text-(--public-text)/70">
+                    Visi desa belum dipublikasikan.
+                  </span>
                 )}
-              </section>
-              <section className="overflow-hidden rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_5px_16px_#1c40760e] max-[640px]:p-[11px]">
-                <h2 className="mb-2 flex items-center gap-[11px] text-[18px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
-                  <span className="text-[29px] leading-none text-(--public-accent)">◇</span>{" "}
-                  Nilai-Nilai Dasar
-                </h2>
-                <p className="m-0 mb-2 text-[10px] leading-[1.35] text-(--public-text) max-[640px]:text-[12px]">
-                  Prinsip dasar penyelenggaraan pemerintahan dan pembangunan desa.
-                </p>
-                {nilai.length ? (
-                  <ul className="m-0 grid list-none gap-[7px] p-0 max-[640px]:gap-[6px]">
-                    {nilai.map((item, index) => (
-                      <li
-                        key={index}
-                        className="grid min-h-[57px] grid-cols-[45px_66px_minmax(0,1fr)] items-center gap-[9px] rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] bg-[linear-gradient(100deg,color-mix(in_srgb,var(--public-primary)_10%,transparent),color-mix(in_srgb,var(--public-primary)_4%,transparent)_58%,color-mix(in_srgb,var(--public-accent)_8%,transparent))] p-[6px] px-[9px] shadow-[0_2px_5px_#253c7710] max-[900px]:grid-cols-[35px_50px_1fr] max-[900px]:gap-[7px] max-[640px]:min-h-[54px] max-[640px]:grid-cols-[32px_43px_1fr] max-[640px]:gap-[7px] max-[640px]:p-[5px]"
-                      >
-                        <span>✓</span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <div className="flex min-h-[76px] items-center justify-center gap-3 rounded-[10px] border border-dashed border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[linear-gradient(110deg,color-mix(in_srgb,var(--public-primary)_8%,transparent),color-mix(in_srgb,var(--public-accent)_8%,transparent))] text-left max-[640px]:min-h-[60px]">
+                <i
+                  aria-hidden="true"
+                  className="mx-auto mt-3 block h-1 w-[65px] rounded-full bg-(--public-primary)"
+                />
+              </blockquote>
+            </div>
+          </section>
+
+          <section className="vm-misi rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) shadow-[0_5px_16px_#1c40760e] p-[14px] px-[15px] max-[640px]:p-[10px]">
+            <h2 className="mb-[2px] flex items-center gap-[11px] text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
+              <span className="text-[29px] leading-none text-(--public-accent)">⚑</span> Misi Desa{" "}
+              {desa.namaDesa ?? ""}
+            </h2>
+            <p className="mb-[10px] ml-[40px] text-[11.5px] font-semibold text-(--public-text)/75">
+              Langkah strategis yang ditempuh untuk mewujudkan visi desa.
+            </p>
+            {misi.length ? (
+              <ol className="vm-misi-ol m-0 grid list-none gap-[7px] p-0">
+                {misi.map((item, index) => (
+                  <li
+                    key={index}
+                    className="vm-misi-li grid min-h-[54px] grid-cols-[38px_minmax(0,1fr)] items-center gap-[11px] rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] bg-[linear-gradient(100deg,color-mix(in_srgb,var(--public-primary)_6%,var(--public-surface)),var(--public-surface))] px-[11px] py-[8px]"
+                  >
+                    <b className="vm-no grid h-[34px] w-[34px] place-items-center rounded-[9px] bg-[linear-gradient(135deg,var(--public-primary),var(--public-secondary))] text-[14px] font-black text-white">
+                      {String(index + 1).padStart(2, "0")}
+                    </b>
+                    <p className="m-0 text-[13px] leading-[1.45] text-(--public-text)">{item}</p>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="rounded-[10px] border border-dashed border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_4%,transparent)] p-[14px] text-[11.5px] leading-[1.5] text-(--public-text)/70">
+                Misi desa belum dipublikasikan oleh pemerintah desa.
+              </p>
+            )}
+          </section>
+
+          <section className="vm-makna relative overflow-hidden rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) shadow-[0_5px_16px_#1c40760e] p-[14px] max-[640px]:p-[11px]">
+            <h2 className="mb-2 flex items-center gap-[11px] text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
+              <span className="text-[29px] leading-none text-(--public-accent)">ⓘ</span> Makna Visi
+            </h2>
+            <p className="m-0 text-[13.5px] leading-[1.55] text-(--public-text) max-[640px]:text-[12.5px]">
+              Visi menjadi gambaran kondisi desa yang ingin diwujudkan bersama. Pernyataan visi di
+              atas merupakan arah dan cita-cita pembangunan yang menjadi pedoman dalam pelaksanaan
+              misi desa.
+            </p>
+          </section>
+
+          <section className="vm-tujuan rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) shadow-[0_5px_16px_#1c40760e] p-[14px] max-[640px]:p-[11px]">
+            <h2 className="mb-1 flex items-center gap-[11px] text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
+              <span className="text-[29px] leading-none text-(--public-accent)">◎</span> Tujuan
+              Pembangunan
+            </h2>
+            <p className="mb-[9px] text-[11px] leading-[1.35] text-(--public-text)/75">
+              Tujuan pembangunan yang ditetapkan pemerintah desa.
+            </p>
+            {tujuan.length ? (
+              <ul className="vm-butir m-0 grid list-none gap-[7px] p-0">
+                {tujuan.map((item, index) => (
+                  <li
+                    key={index}
+                    className="grid grid-cols-[26px_minmax(0,1fr)] items-start gap-[10px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_4%,var(--public-surface))] px-[11px] py-[9px] text-[12.5px] leading-[1.45]"
+                  >
                     <span
                       aria-hidden="true"
-                      className="grid h-[42px] w-[42px] flex-none place-items-center rounded-[12px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[29px] text-(--public-accent)"
+                      className="grid h-[26px] w-[26px] place-items-center rounded-[8px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[13px] font-black text-(--public-primary)"
+                    >
+                      ✓
+                    </span>
+                    <span className="self-center">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="rounded-[10px] border border-dashed border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_4%,transparent)] p-[14px] text-[11.5px] leading-[1.5] text-(--public-text)/70">
+                Tujuan pembangunan khusus belum dipublikasikan oleh pemerintah desa.
+              </p>
+            )}
+          </section>
+
+          <section className="vm-nilai rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) shadow-[0_5px_16px_#1c40760e] p-[14px] max-[640px]:p-[11px]">
+            <h2 className="mb-1 flex items-center gap-[11px] text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
+              <span className="text-[29px] leading-none text-(--public-accent)">◇</span> Nilai-Nilai
+              Dasar
+            </h2>
+            <p className="mb-[9px] text-[11px] leading-[1.35] text-(--public-text)/75">
+              Prinsip dasar penyelenggaraan pemerintahan dan pembangunan desa.
+            </p>
+            {nilai.length ? (
+              <ul className="vm-butir m-0 grid list-none gap-[7px] p-0">
+                {nilai.map((item, index) => (
+                  <li
+                    key={index}
+                    className="grid grid-cols-[26px_minmax(0,1fr)] items-start gap-[10px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_4%,var(--public-surface))] px-[11px] py-[9px] text-[12.5px] leading-[1.45]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="grid h-[26px] w-[26px] place-items-center rounded-[8px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[13px] font-black text-(--public-primary)"
                     >
                       ◇
                     </span>
-                    <p className="m-0 text-[11px] leading-[1.45] text-(--public-text)/70">
-                      Nilai-nilai dasar resmi belum dipublikasikan oleh pemerintah desa.
-                    </p>
-                  </div>
-                )}
-              </section>
-            </aside>
-          </div>
+                    <span className="self-center">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="rounded-[10px] border border-dashed border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_4%,transparent)] p-[14px] text-[11.5px] leading-[1.5] text-(--public-text)/70">
+                Nilai-nilai dasar resmi belum dipublikasikan oleh pemerintah desa.
+              </p>
+            )}
+          </section>
 
-          <section className="mt-[11px] grid min-h-[218px] grid-cols-[44%_minmax(0,1fr)] overflow-hidden rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) shadow-[0_5px_16px_#1c40760e] max-[640px]:mt-[9px] max-[640px]:min-h-0 max-[640px]:grid-cols-1">
+          <section className="vm-arah grid grid-cols-[40%_minmax(0,1fr)] overflow-hidden rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) shadow-[0_5px_16px_#1c40760e] max-[640px]:grid-cols-1">
             <div
-              className="min-h-[218px] bg-[#8bc7e7] bg-[linear-gradient(0deg,#073b5422,#073b5400),linear-gradient(135deg,#8fc8ef,#3f9d55)] bg-cover bg-center bg-no-repeat [clip-path:polygon(0_0,100%_0,89%_100%,0_100%)] max-[640px]:min-h-[135px] max-[640px]:[clip-path:none]"
+              className="vm-arah-foto min-h-[200px] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_40%,var(--public-surface)),color-mix(in_srgb,var(--public-secondary)_50%,var(--public-surface)))] bg-cover bg-center max-[640px]:min-h-[130px]"
               style={panorama ? { backgroundImage: `url("${panorama}")` } : undefined}
+              aria-hidden="true"
             />
-            <div className="self-center py-[18px] pr-[22px] pl-[5px] max-[640px]:p-3">
-              <h2 className="mb-[5px] flex items-center gap-[11px] text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
+            <div className="self-center p-[16px] px-[20px] max-[640px]:p-3">
+              <h2 className="mb-1 flex items-center gap-[11px] text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
                 <span className="text-[29px] leading-none text-(--public-accent)">▱</span> Arah
                 Kebijakan Pembangunan
               </h2>
-              <p className="mb-[10px] text-[12px] leading-[1.45]">
+              <p className="mb-[10px] text-[12px] leading-[1.45] text-(--public-text)/80">
                 Fokus kebijakan pembangunan jangka menengah yang ditetapkan pemerintah desa.
               </p>
               {arah.length ? (
-                <ul className="m-0 grid list-none gap-[7px] p-0 max-[640px]:gap-[6px]">
+                <ul className="vm-butir m-0 grid list-none gap-[7px] p-0">
                   {arah.map((item, index) => (
                     <li
                       key={index}
-                      className="grid min-h-[57px] grid-cols-[45px_66px_minmax(0,1fr)] items-center gap-[9px] rounded-[12px] border border-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] bg-[linear-gradient(100deg,color-mix(in_srgb,var(--public-primary)_10%,transparent),color-mix(in_srgb,var(--public-primary)_4%,transparent)_58%,color-mix(in_srgb,var(--public-accent)_8%,transparent))] p-[6px] px-[9px] shadow-[0_2px_5px_#253c7710] max-[900px]:grid-cols-[35px_50px_1fr] max-[900px]:gap-[7px] max-[640px]:min-h-[54px] max-[640px]:grid-cols-[32px_43px_1fr] max-[640px]:gap-[7px] max-[640px]:p-[5px]"
+                      className="grid grid-cols-[26px_minmax(0,1fr)] items-start gap-[10px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_4%,var(--public-surface))] px-[11px] py-[9px] text-[12.5px] leading-[1.45]"
                     >
-                      <span>✓</span>
-                      {item}
+                      <span
+                        aria-hidden="true"
+                        className="grid h-[26px] w-[26px] place-items-center rounded-[8px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[13px] font-black text-(--public-primary)"
+                      >
+                        →
+                      </span>
+                      <span className="self-center">{item}</span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <div className="flex min-h-[48px] items-center gap-3 rounded-[11px] border border-dashed border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_4%,transparent)] px-3 py-[9px]">
-                  <span
-                    aria-hidden="true"
-                    className="grid h-[34px] w-[34px] flex-none place-items-center rounded-[9px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[22px] text-(--public-accent)"
-                  >
-                    ▱
-                  </span>
-                  <p className="m-0 text-[11px] leading-[1.4] text-(--public-text)/70 max-[640px]:text-[12px]">
-                    Arah kebijakan pembangunan jangka menengah belum dipublikasikan oleh pemerintah
-                    desa.
-                  </p>
-                </div>
+                <p className="rounded-[10px] border border-dashed border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_4%,transparent)] p-[14px] text-[11.5px] leading-[1.5] text-(--public-text)/70">
+                  Arah kebijakan pembangunan jangka menengah belum dipublikasikan oleh pemerintah
+                  desa.
+                </p>
               )}
             </div>
           </section>
 
-          <section className="my-3 mb-[26px] grid min-h-[96px] grid-cols-[125px_minmax(0,1fr)_auto] items-center gap-[15px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[linear-gradient(105deg,color-mix(in_srgb,var(--public-primary)_16%,transparent),color-mix(in_srgb,var(--public-primary)_5%,transparent)_54%,color-mix(in_srgb,var(--public-accent)_14%,transparent))] px-[18px] py-[13px] shadow-[0_5px_14px_#3e2a8510] max-[900px]:grid-cols-[80px_1fr] max-[640px]:my-[9px] max-[640px]:mb-[18px] max-[640px]:min-h-0 max-[640px]:grid-cols-[52px_1fr] max-[640px]:gap-[9px] max-[640px]:p-[10px]">
-            <div
-              className="relative grid h-[78px] w-[95px] place-items-center rounded-full border-[10px] border-(--public-accent) bg-(--public-primary) text-[66px] leading-none font-black text-white shadow-[inset_0_0_0_8px_var(--public-surface)] [text-shadow:2px_2px_var(--public-secondary)] max-[640px]:h-[47px] max-[640px]:w-[47px] max-[640px]:border-[6px] max-[640px]:text-[37px]"
-              aria-hidden="true"
-            >
-              ◎
-              <b className="absolute -top-[13px] -right-[10px] -rotate-[30deg] text-[32px] text-[#f52c53] max-[640px]:text-[20px]">
-                ➤
-              </b>
-            </div>
+          <section className="vm-ajak grid min-h-[90px] grid-cols-[minmax(0,1fr)_auto] items-center gap-[15px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[linear-gradient(105deg,color-mix(in_srgb,var(--public-primary)_10%,var(--public-surface)),var(--public-surface))] px-[22px] py-4 max-[640px]:grid-cols-1 max-[640px]:px-4">
             <div>
-              <h2 className="mb-1 text-[20px] font-black tracking-[-0.035em] max-[640px]:text-[14px]">
+              <h2 className="mb-1 text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[15px]">
                 Bersama Wujudkan Desa {desa.namaDesa ?? ""}
               </h2>
-              <p className="m-0 text-[12px] leading-[1.5] text-(--public-text)/90">
+              <p className="m-0 text-[12.5px] leading-[1.5] text-(--public-text)/90">
                 Dukungan dan partisipasi seluruh warga menjadi kunci tercapainya visi dan misi
                 pembangunan desa.
               </p>
             </div>
             <Link
               href="/informasi"
-              className="rounded-[30px] bg-[linear-gradient(100deg,var(--public-primary),var(--public-secondary))] px-[18px] py-3 text-[11px] font-black whitespace-nowrap text-white no-underline max-[900px]:col-start-2 max-[900px]:justify-self-start max-[640px]:px-3 max-[640px]:py-[9px] max-[640px]:text-[12px]"
+              className="justify-self-start rounded-[30px] bg-[linear-gradient(100deg,var(--public-primary),var(--public-secondary))] px-[18px] py-3 text-[12px] font-black whitespace-nowrap text-white no-underline"
             >
-              Lihat Informasi Desa　→
+              Lihat Informasi Desa →
             </Link>
           </section>
         </div>

@@ -42,6 +42,25 @@ export type TataPotensi = (typeof TATA_POTENSI)[number];
 export const TATA_SEJARAH = ["naskah", "linimasa", "album", "kronik", "prasasti"] as const;
 export type TataSejarah = (typeof TATA_SEJARAH)[number];
 
+export const TATA_VISI_MISI = ["panggung", "piagam", "kolom", "tangga", "papan"] as const;
+export type TataVisiMisi = (typeof TATA_VISI_MISI)[number];
+
+export const TATA_WILAYAH = ["atlas", "lembar", "panel", "ringkas"] as const;
+export type TataWilayah = (typeof TATA_WILAYAH)[number];
+
+export const TATA_INFORMASI = ["portal", "papan", "koran", "indeks"] as const;
+export type TataInformasi = (typeof TATA_INFORMASI)[number];
+
+export const TATA_PEMBANGUNAN = ["kartu", "daftar", "laporan", "galeri"] as const;
+export type TataPembangunan = (typeof TATA_PEMBANGUNAN)[number];
+
+export const TATA_STATUS_IDM = ["dasbor", "rapor", "papan", "pita"] as const;
+export type TataStatusIdm = (typeof TATA_STATUS_IDM)[number];
+
+/** Halaman detail: berita, pengumuman, agenda, pembangunan, perangkat, halaman statis, album galeri. */
+export const TATA_DETAIL = ["artikel", "koran", "fokus", "kartu"] as const;
+export type TataDetail = (typeof TATA_DETAIL)[number];
+
 type ResepTema = {
   pemerintahan: TataPemerintahan;
   layanan: TataLayanan;
@@ -52,6 +71,12 @@ type ResepTema = {
   laporan: TataLaporan;
   potensi: TataPotensi;
   sejarah: TataSejarah;
+  visiMisi: TataVisiMisi;
+  wilayah: TataWilayah;
+  informasi: TataInformasi;
+  pembangunan: TataPembangunan;
+  statusIdm: TataStatusIdm;
+  detail: TataDetail;
 };
 
 const RESEP: Record<string, ResepTema> = {
@@ -65,6 +90,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "laporan",
     potensi: "katalog",
     sejarah: "naskah",
+    visiMisi: "panggung",
+    wilayah: "atlas",
+    informasi: "portal",
+    pembangunan: "kartu",
+    statusIdm: "dasbor",
+    detail: "artikel",
   },
   balai: {
     pemerintahan: "direktori",
@@ -76,6 +107,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "neraca",
     potensi: "daftar",
     sejarah: "kronik",
+    visiMisi: "kolom",
+    wilayah: "panel",
+    informasi: "indeks",
+    pembangunan: "laporan",
+    statusIdm: "rapor",
+    detail: "fokus",
   },
   bening: {
     pemerintahan: "potret",
@@ -87,6 +124,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "grafik",
     potensi: "katalog",
     sejarah: "linimasa",
+    visiMisi: "tangga",
+    wilayah: "lembar",
+    informasi: "papan",
+    pembangunan: "galeri",
+    statusIdm: "pita",
+    detail: "fokus",
   },
   cakrawala: {
     pemerintahan: "direktori",
@@ -98,6 +141,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "grafik",
     potensi: "daftar",
     sejarah: "linimasa",
+    visiMisi: "papan",
+    wilayah: "ringkas",
+    informasi: "papan",
+    pembangunan: "laporan",
+    statusIdm: "papan",
+    detail: "kartu",
   },
   gotong: {
     pemerintahan: "papan",
@@ -109,6 +158,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "lembar",
     potensi: "mozaik",
     sejarah: "album",
+    visiMisi: "papan",
+    wilayah: "ringkas",
+    informasi: "papan",
+    pembangunan: "kartu",
+    statusIdm: "papan",
+    detail: "kartu",
   },
   kenanga: {
     pemerintahan: "samping",
@@ -120,6 +175,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "lembar",
     potensi: "etalase",
     sejarah: "prasasti",
+    visiMisi: "piagam",
+    wilayah: "lembar",
+    informasi: "koran",
+    pembangunan: "galeri",
+    statusIdm: "pita",
+    detail: "koran",
   },
   keraton: {
     pemerintahan: "koran",
@@ -131,6 +192,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "neraca",
     potensi: "etalase",
     sejarah: "prasasti",
+    visiMisi: "piagam",
+    wilayah: "panel",
+    informasi: "indeks",
+    pembangunan: "daftar",
+    statusIdm: "rapor",
+    detail: "koran",
   },
   lumbung: {
     pemerintahan: "bagan",
@@ -142,6 +209,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "laporan",
     potensi: "mozaik",
     sejarah: "album",
+    visiMisi: "tangga",
+    wilayah: "atlas",
+    informasi: "portal",
+    pembangunan: "galeri",
+    statusIdm: "pita",
+    detail: "artikel",
   },
   pesisir: {
     pemerintahan: "bagan",
@@ -153,6 +226,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "grafik",
     potensi: "mozaik",
     sejarah: "album",
+    visiMisi: "kolom",
+    wilayah: "lembar",
+    informasi: "papan",
+    pembangunan: "galeri",
+    statusIdm: "pita",
+    detail: "kartu",
   },
   praja: {
     pemerintahan: "direktori",
@@ -164,6 +243,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "neraca",
     potensi: "daftar",
     sejarah: "kronik",
+    visiMisi: "kolom",
+    wilayah: "panel",
+    informasi: "indeks",
+    pembangunan: "laporan",
+    statusIdm: "rapor",
+    detail: "fokus",
   },
   rimba: {
     pemerintahan: "potret",
@@ -175,6 +260,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "grafik",
     potensi: "etalase",
     sejarah: "album",
+    visiMisi: "tangga",
+    wilayah: "atlas",
+    informasi: "portal",
+    pembangunan: "kartu",
+    statusIdm: "papan",
+    detail: "kartu",
   },
   sawah: {
     pemerintahan: "bagan",
@@ -186,6 +277,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "laporan",
     potensi: "mozaik",
     sejarah: "linimasa",
+    visiMisi: "tangga",
+    wilayah: "ringkas",
+    informasi: "portal",
+    pembangunan: "daftar",
+    statusIdm: "pita",
+    detail: "artikel",
   },
   senja: {
     pemerintahan: "potret",
@@ -197,6 +294,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "lembar",
     potensi: "etalase",
     sejarah: "prasasti",
+    visiMisi: "piagam",
+    wilayah: "lembar",
+    informasi: "koran",
+    pembangunan: "galeri",
+    statusIdm: "papan",
+    detail: "kartu",
   },
   terang: {
     pemerintahan: "papan",
@@ -208,6 +311,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "lembar",
     potensi: "daftar",
     sejarah: "linimasa",
+    visiMisi: "kolom",
+    wilayah: "ringkas",
+    informasi: "indeks",
+    pembangunan: "daftar",
+    statusIdm: "dasbor",
+    detail: "fokus",
   },
   warta: {
     pemerintahan: "koran",
@@ -219,6 +328,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "neraca",
     potensi: "daftar",
     sejarah: "kronik",
+    visiMisi: "kolom",
+    wilayah: "panel",
+    informasi: "koran",
+    pembangunan: "daftar",
+    statusIdm: "rapor",
+    detail: "koran",
   },
   wastra: {
     pemerintahan: "potret",
@@ -230,6 +345,12 @@ const RESEP: Record<string, ResepTema> = {
     laporan: "laporan",
     potensi: "katalog",
     sejarah: "prasasti",
+    visiMisi: "piagam",
+    wilayah: "atlas",
+    informasi: "portal",
+    pembangunan: "galeri",
+    statusIdm: "papan",
+    detail: "artikel",
   },
 };
 
@@ -243,6 +364,12 @@ const BAWAAN: ResepTema = {
   laporan: "laporan",
   potensi: "katalog",
   sejarah: "naskah",
+  visiMisi: "panggung",
+  wilayah: "atlas",
+  informasi: "portal",
+  pembangunan: "kartu",
+  statusIdm: "dasbor",
+  detail: "artikel",
 };
 
 /** Resep tata letak halaman bawaan untuk tema; tema tak dikenal memakai resep bawaan. */
