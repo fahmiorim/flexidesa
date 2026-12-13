@@ -18,12 +18,12 @@ export function SampingAgenda({
   upcoming: AgendaMendatang[];
 }) {
   return (
-    <aside className="grid min-w-0 gap-[9px] max-[950px]:grid-cols-2 max-[680px]:grid-cols-1">
-      <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[13px] shadow-[0_4px_14px_#2445790d] max-[680px]:p-2.5">
+    <aside className="agd-samping grid min-w-0 gap-[9px] max-[950px]:grid-cols-2 max-[680px]:grid-cols-1">
+      <section className="agd-stat rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[13px] shadow-[0_4px_14px_#2445790d] max-[680px]:p-2.5">
         <h2 className="m-0 mb-2.5 font-(--public-heading-font) text-base font-black text-(--public-text)">
           ▥　Statistik Kegiatan
         </h2>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="agd-angka grid grid-cols-2 gap-2">
           <div className="grid grid-cols-[28px_1fr] items-center gap-x-[7px] gap-y-[2px] rounded-[10px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_5%,transparent)] p-2.5">
             <b className="row-span-2 grid h-[27px] w-[27px] place-items-center rounded-lg bg-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] text-[17px] text-(--public-primary)">
               ▦
@@ -36,7 +36,7 @@ export function SampingAgenda({
             </span>
           </div>
           <div className="grid grid-cols-[28px_1fr] items-center gap-x-[7px] gap-y-[2px] rounded-[10px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_5%,transparent)] p-2.5">
-            <b className="row-span-2 grid h-[27px] w-[27px] place-items-center rounded-lg bg-green-100 text-[17px] text-green-600">
+            <b className="row-span-2 grid h-[27px] w-[27px] place-items-center rounded-lg bg-[color-mix(in_srgb,var(--public-secondary)_16%,transparent)] text-[17px] text-(--public-secondary)">
               ✓
             </b>
             <strong className="text-xl leading-none text-(--public-text) max-[680px]:text-lg">
@@ -47,7 +47,7 @@ export function SampingAgenda({
             </span>
           </div>
           <div className="grid grid-cols-[28px_1fr] items-center gap-x-[7px] gap-y-[2px] rounded-[10px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_5%,transparent)] p-2.5">
-            <b className="row-span-2 grid h-[27px] w-[27px] place-items-center rounded-lg bg-amber-100 text-[17px] text-amber-600">
+            <b className="row-span-2 grid h-[27px] w-[27px] place-items-center rounded-lg bg-[color-mix(in_srgb,var(--public-accent)_18%,transparent)] text-[17px] text-(--public-accent)">
               ⌛
             </b>
             <strong className="text-xl leading-none text-(--public-text) max-[680px]:text-lg">
@@ -73,7 +73,7 @@ export function SampingAgenda({
           Statistik untuk {selectedMonth}
         </small>
       </section>
-      <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[13px] shadow-[0_4px_14px_#2445790d] max-[680px]:p-2.5">
+      <section className="agd-mendatang rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[13px] shadow-[0_4px_14px_#2445790d] max-[680px]:p-2.5">
         <h2 className="m-0 mb-2.5 font-(--public-heading-font) text-base font-black text-(--public-text)">
           ▦　Kegiatan Mendatang
         </h2>
@@ -118,7 +118,7 @@ export function SampingAgenda({
           Lihat Semua Kegiatan　→
         </Link>
       </section>
-      <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_30%,transparent)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_14%,transparent),var(--public-surface))] p-[15px] max-[950px]:self-start">
+      <section className="agd-ajak rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_30%,transparent)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_14%,transparent),var(--public-surface))] p-[15px] max-[950px]:self-start">
         <span className="float-left mr-[10px] mb-[6px] grid h-[50px] w-[50px] place-items-center rounded-xl bg-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] text-[30px] text-(--public-primary)">
           ▣
         </span>
@@ -135,7 +135,7 @@ export function SampingAgenda({
           ♧　Masuk untuk informasi warga
         </Link>
       </section>
-      <section className="rounded-[13px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-(--public-surface) p-[13px] max-[950px]:self-start">
+      <section className="agd-unduh rounded-[13px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-(--public-surface) p-[13px] max-[950px]:self-start">
         <h2 className="m-0 mb-[7px] text-sm text-(--public-text)">↓　Unduh Jadwal Kegiatan</h2>
         <p className="m-0 mb-2.5 text-[10px] leading-[1.5] text-[color-mix(in_srgb,var(--public-text)_70%,transparent)]">
           Jadwal kegiatan desa dapat dicetak atau disimpan melalui fitur cetak.

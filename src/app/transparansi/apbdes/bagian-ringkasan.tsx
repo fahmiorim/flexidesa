@@ -23,16 +23,16 @@ export function RingkasanApbdes({
   return (
     <section
       id="apbdes"
-      className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-3"
+      className="apb-ringkasan min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-3"
     >
       <JudulSeksi
         ikon="▥"
         judul={"Ringkasan APBDes Tahun " + laporan.tahun}
         keterangan={"Rencana pendapatan, belanja, dan pembiayaan " + (namaDesa ?? "desa") + "."}
       />
-      <div className="grid grid-cols-3 gap-[9px] max-[720px]:grid-cols-1">
-        <article className="flex min-w-0 items-center gap-[9px] rounded-[11px] bg-green-100 p-[11px] max-[720px]:p-[9px]">
-          <span className="grid h-[37px] w-[37px] flex-none place-items-center rounded-full bg-green-200 text-[27px] font-black text-green-700">
+      <div className="apb-angka grid grid-cols-3 gap-[9px] max-[720px]:grid-cols-1">
+        <article className="flex min-w-0 items-center gap-[9px] rounded-[11px] bg-[color-mix(in_srgb,var(--public-secondary)_12%,var(--public-surface))] p-[11px] max-[720px]:p-[9px]">
+          <span className="grid h-[37px] w-[37px] flex-none place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-secondary)_22%,transparent)] text-[27px] font-black text-(--public-secondary)">
             ↓
           </span>
           <div className="grid min-w-0 gap-1">
@@ -42,8 +42,8 @@ export function RingkasanApbdes({
             </strong>
           </div>
         </article>
-        <article className="flex min-w-0 items-center gap-[9px] rounded-[11px] bg-rose-100 p-[11px] max-[720px]:p-[9px]">
-          <span className="grid h-[37px] w-[37px] flex-none place-items-center rounded-full bg-rose-200 text-[27px] font-black text-rose-600">
+        <article className="flex min-w-0 items-center gap-[9px] rounded-[11px] bg-[color-mix(in_srgb,var(--public-accent)_12%,var(--public-surface))] p-[11px] max-[720px]:p-[9px]">
+          <span className="grid h-[37px] w-[37px] flex-none place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-accent)_22%,transparent)] text-[27px] font-black text-(--public-accent)">
             ↑
           </span>
           <div className="grid min-w-0 gap-1">
@@ -53,8 +53,8 @@ export function RingkasanApbdes({
             </strong>
           </div>
         </article>
-        <article className="flex min-w-0 items-center gap-[9px] rounded-[11px] bg-blue-100 p-[11px] max-[720px]:p-[9px]">
-          <span className="grid h-[37px] w-[37px] flex-none place-items-center rounded-full bg-blue-200 text-[27px] font-black text-blue-600">
+        <article className="flex min-w-0 items-center gap-[9px] rounded-[11px] bg-[color-mix(in_srgb,var(--public-primary)_10%,var(--public-surface))] p-[11px] max-[720px]:p-[9px]">
+          <span className="grid h-[37px] w-[37px] flex-none place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] text-[27px] font-black text-(--public-primary)">
             =
           </span>
           <div className="grid min-w-0 gap-1">
@@ -81,14 +81,14 @@ export function KomposisiBelanja({
   komposisiTotal: number;
 }) {
   return (
-    <section className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-3">
+    <section className="apb-komposisi min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-3">
       <JudulSeksi
         ikon="▱"
         judul="Komposisi Belanja Desa"
         keterangan="Alokasi anggaran berdasarkan bidang belanja."
       />
       {donut.length ? (
-        <div className="grid grid-cols-[minmax(180px,0.72fr)_minmax(0,1.45fr)] items-center gap-[15px] max-[720px]:grid-cols-1 max-[720px]:gap-2">
+        <div className="apb-donat-isi grid grid-cols-[minmax(180px,0.72fr)_minmax(0,1.45fr)] items-center gap-[15px] max-[720px]:grid-cols-1 max-[720px]:gap-2">
           <div className="grid place-items-center p-[5px]">
             <div
               className="relative grid aspect-square w-[min(100%,185px)] place-items-center rounded-full before:absolute before:inset-[20%] before:rounded-full before:bg-(--public-surface) before:content-[''] max-[720px]:w-40"

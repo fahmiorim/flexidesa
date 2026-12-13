@@ -7,6 +7,7 @@ import { listLaporanDokumenApbdesPublik } from "@/features/keuangan-desa/keuanga
 import { getLaporanApbdesPublik } from "@/features/keuangan-desa/keuangan/application/laporan-publik-use-cases";
 import { formatMoney, toMinor } from "@/features/keuangan-desa/keuangan/domain/keuangan";
 import { mediaUrl } from "@/lib/media-url";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
 import { PublicThemeSurface } from "../../public-theme-surface";
@@ -64,7 +65,7 @@ export default async function ApbdesPublikPage({ searchParams }: Props) {
     const start = bobotBidang.slice(0, index).reduce((sum, value) => sum + value, 0);
     return {
       ...row,
-      color: palette[index % palette.length] ?? "#1684f5",
+      color: palette[index % palette.length] ?? "var(--public-primary)",
       start,
       end: start + (bobotBidang[index] ?? 0),
     };
@@ -140,17 +141,20 @@ export default async function ApbdesPublikPage({ searchParams }: Props) {
                 <i className="grid h-[55px] w-[55px] place-items-center rounded-xl bg-[color-mix(in_srgb,var(--public-primary)_12%,white)] text-[35px] text-(--public-primary) not-italic">
                   ▦
                 </i>
-                <strong className="grid h-[42px] w-[42px] place-items-center rounded-full border-[3px] border-amber-400 bg-linear-to-br from-amber-200 to-amber-600 text-[15px] text-amber-900 shadow-[0_5px_10px_rgb(23_45_84/0.25)]">
+                <strong className="grid h-[42px] w-[42px] place-items-center rounded-full border-[3px] border-[color-mix(in_srgb,var(--public-accent)_70%,white)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-accent)_45%,white),var(--public-accent))] text-[15px] text-(--public-text) shadow-[0_5px_10px_rgb(23_45_84/0.25)]">
                   Rp
                 </strong>
-                <strong className="grid h-[42px] w-[42px] place-items-center rounded-full border-[3px] border-amber-400 bg-linear-to-br from-amber-200 to-amber-600 text-[15px] text-amber-900 shadow-[0_5px_10px_rgb(23_45_84/0.25)]">
+                <strong className="grid h-[42px] w-[42px] place-items-center rounded-full border-[3px] border-[color-mix(in_srgb,var(--public-accent)_70%,white)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-accent)_45%,white),var(--public-accent))] text-[15px] text-(--public-text) shadow-[0_5px_10px_rgb(23_45_84/0.25)]">
                   Rp
                 </strong>
               </div>
             </div>
           </div>
         </section>
-        <div className="relative z-[2] mx-auto -mt-2 w-[min(1180px,calc(100%-40px))] pb-9 print:m-0 print:w-full print:p-2 max-[720px]:w-[calc(100%-22px)] max-[720px]:pb-[25px]">
+        <div
+          data-tata={resepTata(tema?.slug).apbdes}
+          className="apb relative z-[2] mx-auto -mt-2 w-[min(1180px,calc(100%-40px))] pb-9 print:m-0 print:w-full print:p-2 max-[720px]:w-[calc(100%-22px)] max-[720px]:pb-[25px]"
+        >
           <nav
             className="mb-[11px] grid grid-cols-4 gap-1.5 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[9px] shadow-[0_5px_16px_rgb(30_67_128/0.08)] print:hidden max-[720px]:grid-cols-2 max-[720px]:p-1.5"
             aria-label="Bagian transparansi anggaran"
@@ -213,8 +217,8 @@ export default async function ApbdesPublikPage({ searchParams }: Props) {
             <PrintApbdesButton />
           </form>
           {hasData ? (
-            <div className="grid grid-cols-[minmax(0,2.1fr)_minmax(270px,0.95fr)] items-start gap-3 print:grid-cols-[2fr_1fr] max-[1000px]:grid-cols-[minmax(0,1.5fr)_minmax(250px,1fr)] max-[720px]:grid-cols-1">
-              <div className="grid min-w-0 gap-[11px] max-[720px]:gap-[9px]">
+            <div className="apb-tubuh grid grid-cols-[minmax(0,2.1fr)_minmax(270px,0.95fr)] items-start gap-3 print:grid-cols-[2fr_1fr] max-[1000px]:grid-cols-[minmax(0,1.5fr)_minmax(250px,1fr)] max-[720px]:grid-cols-1">
+              <div className="apb-utama grid min-w-0 gap-[11px] max-[720px]:gap-[9px]">
                 <RingkasanApbdes
                   laporan={laporan}
                   namaDesa={desa.namaDesa}
@@ -228,7 +232,7 @@ export default async function ApbdesPublikPage({ searchParams }: Props) {
                   totalBelanja={totalBelanja}
                   komposisiTotal={komposisiTotal}
                 />
-                <div className="grid grid-cols-2 gap-2.5 max-[1000px]:grid-cols-1">
+                <div className="apb-rincian grid grid-cols-2 gap-2.5 max-[1000px]:grid-cols-1">
                   <RincianPendapatan
                     pendapatan={laporan.pendapatan}
                     totalPendapatan={totalPendapatan}
@@ -242,7 +246,7 @@ export default async function ApbdesPublikPage({ searchParams }: Props) {
                   sisaBelanjaTampil={sisaBelanjaTampil}
                 />
               </div>
-              <aside className="grid min-w-0 gap-[11px] max-[720px]:gap-[9px]">
+              <aside className="apb-samping grid min-w-0 gap-[11px] max-[720px]:gap-[9px]">
                 <InformasiApbdes tahun={laporan.tahun} jumlahDokumen={dokumen.length} />
                 <DokumenApbdesTerkait dokumen={dokumen} />
                 <GrafikRealisasi bidang={laporan.bidang} maxBar={maxBar} />
@@ -266,7 +270,7 @@ export default async function ApbdesPublikPage({ searchParams }: Props) {
               </Link>
             </section>
           )}
-          <section className="mt-[13px] flex items-center gap-[17px] rounded-[15px] border border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[linear-gradient(110deg,color-mix(in_srgb,var(--public-primary)_14%,transparent),color-mix(in_srgb,var(--public-primary)_4%,transparent)_55%,color-mix(in_srgb,var(--public-primary)_12%,transparent))] px-6 py-5 print:break-inside-avoid max-[720px]:flex-col max-[720px]:items-start max-[720px]:p-4">
+          <section className="apb-komit mt-[13px] flex items-center gap-[17px] rounded-[15px] border border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[linear-gradient(110deg,color-mix(in_srgb,var(--public-primary)_14%,transparent),color-mix(in_srgb,var(--public-primary)_4%,transparent)_55%,color-mix(in_srgb,var(--public-primary)_12%,transparent))] px-6 py-5 print:break-inside-avoid max-[720px]:flex-col max-[720px]:items-start max-[720px]:p-4">
             <div className="grid h-[62px] w-[62px] flex-none place-items-center rounded-[15px] border-4 border-white bg-[linear-gradient(145deg,var(--public-primary),var(--public-secondary))] text-[40px] font-[950] text-white shadow-[0_4px_12px_rgb(69_32_162/0.2)]">
               ✓
             </div>

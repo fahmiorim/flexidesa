@@ -36,7 +36,7 @@ export function KalenderAgenda({
   href: (overrides: Record<string, string | null>) => string;
 }) {
   return (
-    <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-3.5 shadow-[0_4px_14px_#2445790d] max-[680px]:p-2.5">
+    <section className="agd-kalender rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-3.5 shadow-[0_4px_14px_#2445790d] max-[680px]:p-2.5">
       <div className="mb-3 flex items-center justify-between gap-3 max-[680px]:flex-col max-[680px]:items-start">
         <div>
           <h2 className="m-0 font-(--public-heading-font) text-[19px] font-black tracking-[-0.04em] text-(--public-text) max-[680px]:text-base">
@@ -88,8 +88,8 @@ export function KalenderAgenda({
           )}
         </div>
       </div>
-      <div className="grid grid-cols-[minmax(0,1.12fr)_minmax(220px,0.9fr)] gap-2.5 max-[680px]:grid-cols-1">
-        <div className="grid grid-cols-7 gap-1 rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_5%,transparent)] p-[7px] max-[680px]:gap-[3px]">
+      <div className="agd-kal-isi grid grid-cols-[minmax(0,1.12fr)_minmax(220px,0.9fr)] gap-2.5 max-[680px]:grid-cols-1">
+        <div className="agd-sel grid grid-cols-7 gap-1 rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_5%,transparent)] p-[7px] max-[680px]:gap-[3px]">
           {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((d) => (
             <b
               key={d}
@@ -134,7 +134,7 @@ export function KalenderAgenda({
             ),
           )}
         </div>
-        <section className="flex min-w-0 flex-col gap-2 rounded-[11px] bg-[color-mix(in_srgb,var(--public-primary)_8%,transparent)] p-[11px] max-[680px]:min-h-[90px]">
+        <section className="agd-hari flex min-w-0 flex-col gap-2 rounded-[11px] bg-[color-mix(in_srgb,var(--public-primary)_8%,transparent)] p-[11px] max-[680px]:min-h-[90px]">
           <h3 className="m-0 rounded-lg bg-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] p-[9px] text-[11px] font-black text-(--public-text)">
             ▦　Kegiatan pada{" "}
             {selectedDay ? selectedDay + " " + BULAN[month - 1] : "tanggal pilihan"}

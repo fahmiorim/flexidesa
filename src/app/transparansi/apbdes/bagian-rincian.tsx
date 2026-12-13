@@ -12,7 +12,7 @@ export function RincianPendapatan({
   return (
     <section
       id="laporan"
-      className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-3 shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none [ &_h2]:text-sm"
+      className="apb-pendapatan min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-3 shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none [ &_h2]:text-sm"
     >
       <JudulSeksi
         ikon="♧"
@@ -82,7 +82,7 @@ export function RincianBelanja({
   totalBelanja: string;
 }) {
   return (
-    <section className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-3 shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none [ &_h2]:text-sm">
+    <section className="apb-belanja min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-3 shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none [ &_h2]:text-sm">
       <JudulSeksi
         ikon="🛒"
         judul="Rincian Belanja Desa"

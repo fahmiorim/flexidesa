@@ -23877,3 +23877,816 @@ a.beranda-quick-tile:hover {
     font-size: 20px;
   }
 }
+
+/* ==========================================================================
+   Tata letak halaman bawaan per tema — Agenda (`.agd[data-tata]`).
+   ========================================================================== */
+.agd:not([data-tata="kalender"]) .agd-kalender {
+  grid-area: kalender;
+}
+.agd:not([data-tata="kalender"]) .agd-filter {
+  grid-area: filter;
+}
+.agd:not([data-tata="kalender"]) .agd-daftar {
+  grid-area: daftar;
+}
+.agd:not([data-tata="kalender"]) .agd-samping {
+  grid-area: samping;
+}
+.agd[data-tata="papan"] .agd-stat {
+  grid-area: stat;
+}
+.agd[data-tata="papan"] .agd-mendatang {
+  grid-area: mendatang;
+}
+.agd[data-tata="papan"] .agd-ajak {
+  grid-area: ajak;
+}
+.agd[data-tata="papan"] .agd-unduh {
+  grid-area: unduh;
+}
+.agd[data-tata="kartu"] .agd-kalender > div:first-child {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.agd:is([data-tata="jadwal"], [data-tata="papan"], [data-tata="linimasa"], [data-tata="kartu"])
+  .agd-utama {
+  display: contents;
+}
+
+/* jadwal — daftar seperti tabel jadwal resmi, kalender turun ke bawah */
+.agd[data-tata="jadwal"] {
+  grid-template-columns: minmax(0, 1.85fr) minmax(275px, 0.9fr);
+  grid-template-areas: "filter samping" "daftar samping" "kalender samping";
+}
+.agd[data-tata="jadwal"] .agd-gbr {
+  display: none;
+}
+.agd[data-tata="jadwal"] .agd-item {
+  grid-template-columns: 92px minmax(0, 1fr);
+  padding: 12px 6px;
+}
+.agd[data-tata="jadwal"] .agd-item:nth-child(odd) {
+  background: color-mix(in srgb, var(--public-primary) 5%, transparent);
+}
+.agd[data-tata="jadwal"] .agd-tgl {
+  min-height: 0;
+  align-content: start;
+  justify-items: start;
+  padding: 4px 0 0 4px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--public-primary);
+  box-shadow: none;
+  border-right: 2px solid var(--public-primary);
+}
+.agd[data-tata="jadwal"] .agd-tgl b {
+  font-size: 26px;
+}
+.agd[data-tata="jadwal"] .agd-daftar > div:first-child {
+  border-bottom: 2px solid var(--public-text);
+  padding-bottom: 10px;
+}
+
+/* papan — angka kegiatan jadi pita di atas, kalender dan daftar berdampingan */
+.agd[data-tata="papan"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "stat stat" "filter filter" "kalender daftar" "mendatang daftar" "ajak unduh";
+}
+.agd[data-tata="papan"] .agd-samping {
+  display: contents;
+}
+.agd[data-tata="papan"] .agd-angka {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.agd[data-tata="papan"] .agd-angka strong {
+  font-size: 30px;
+}
+.agd[data-tata="papan"] .agd-gbr {
+  display: none;
+}
+.agd[data-tata="papan"] .agd-item {
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid color-mix(in srgb, var(--public-text) 14%, transparent);
+  border-radius: var(--public-radius);
+}
+.agd[data-tata="papan"] .agd-item:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--public-text) 14%, transparent);
+}
+.agd[data-tata="papan"] .agd-tgl {
+  min-height: 64px;
+  border-radius: 6px;
+  box-shadow: none;
+  background: var(--public-primary);
+}
+
+/* linimasa — kalender ringkas melintang, kegiatan tersusun di garis waktu */
+.agd[data-tata="linimasa"] {
+  grid-template-columns: minmax(0, 1.85fr) minmax(275px, 0.9fr);
+  grid-template-areas: "kalender kalender" "filter filter" "daftar samping";
+}
+.agd[data-tata="linimasa"] .agd-sel {
+  gap: 2px;
+}
+.agd[data-tata="linimasa"] .agd-sel > * {
+  min-height: 30px;
+}
+.agd[data-tata="linimasa"] .agd-gbr {
+  display: none;
+}
+.agd[data-tata="linimasa"] .agd-butir {
+  position: relative;
+  gap: 12px;
+  padding-left: 28px;
+}
+.agd[data-tata="linimasa"] .agd-butir::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  bottom: 8px;
+  border-left: 2px solid color-mix(in srgb, var(--public-primary) 30%, transparent);
+}
+.agd[data-tata="linimasa"] .agd-item {
+  position: relative;
+  grid-template-columns: 64px minmax(0, 1fr);
+  border: 1px solid color-mix(in srgb, var(--public-text) 12%, transparent);
+  border-radius: 16px;
+  padding: 12px;
+  background: var(--public-surface);
+}
+.agd[data-tata="linimasa"] .agd-item:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--public-text) 12%, transparent);
+}
+.agd[data-tata="linimasa"] .agd-item::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 28px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--public-surface);
+  border: 3px solid var(--public-primary);
+}
+.agd[data-tata="linimasa"] .agd-tgl {
+  width: 64px;
+  height: 64px;
+  min-height: 0;
+  border-radius: 999px;
+}
+.agd[data-tata="linimasa"] .agd-tgl small {
+  display: none;
+}
+
+/* kartu — kegiatan jadi kartu bergambar dua kolom */
+.agd[data-tata="kartu"] {
+  grid-template-columns: minmax(0, 1.85fr) minmax(275px, 0.9fr);
+  grid-template-areas: "filter kalender" "daftar kalender" "daftar samping";
+}
+.agd[data-tata="kartu"] .agd-filter {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-self: start;
+}
+.agd[data-tata="kartu"] .agd-filter > strong,
+.agd[data-tata="kartu"] .agd-filter > input,
+.agd[data-tata="kartu"] .agd-filter > button {
+  grid-column: auto;
+}
+.agd[data-tata="kartu"] .agd-filter > strong {
+  grid-column: 1 / -1;
+}
+.agd[data-tata="kartu"] .agd-filter > input {
+  grid-column: 1 / 3;
+}
+.agd:is([data-tata="jadwal"], [data-tata="papan"], [data-tata="kartu"]) .agd-kal-isi {
+  grid-template-columns: minmax(0, 1fr);
+}
+.agd:is([data-tata="jadwal"], [data-tata="papan"], [data-tata="kartu"]) .agd-hari {
+  min-height: 0;
+}
+.agd[data-tata="linimasa"] .agd-kal-isi {
+  grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+}
+.agd[data-tata="kartu"] .agd-butir {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.agd[data-tata="kartu"] .agd-item {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid color-mix(in srgb, var(--public-text) 12%, transparent);
+  border-radius: var(--public-radius);
+  padding: 0 0 12px;
+  overflow: hidden;
+}
+.agd[data-tata="kartu"] .agd-item:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--public-text) 12%, transparent);
+}
+.agd[data-tata="kartu"] .agd-gbr {
+  display: grid;
+  min-height: 110px;
+  border-radius: 0;
+  grid-row: 1;
+}
+.agd[data-tata="kartu"] .agd-tgl {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  min-height: 0;
+  padding: 6px 10px;
+  z-index: 1;
+}
+.agd[data-tata="kartu"] .agd-teks {
+  padding: 0 12px;
+}
+
+/* pembeda khusus tema */
+[data-tema="warta"] .agd[data-tata="jadwal"] .agd-daftar > div:first-child {
+  border-bottom: 5px double var(--public-text);
+}
+[data-tema="warta"] .agd[data-tata="jadwal"] .agd-item:nth-child(odd) {
+  background: transparent;
+}
+[data-tema="keraton"] .agd[data-tata="jadwal"] .agd-tgl {
+  border-right-color: var(--public-accent);
+  color: var(--public-accent);
+}
+[data-tema="praja"] .agd[data-tata="jadwal"] .agd-tgl {
+  background: var(--public-primary);
+  color: #fff;
+  border-radius: 8px;
+  justify-items: center;
+  padding: 8px 0;
+}
+[data-tema="gotong"]
+  .agd[data-tata="papan"]
+  :is(.agd-item, .agd-stat, .agd-kalender, .agd-daftar, .agd-mendatang) {
+  border: 3px solid var(--public-text);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--public-text);
+}
+[data-tema="cakrawala"] .agd[data-tata="papan"] .agd-stat {
+  background: var(--public-primary);
+  color: #fff;
+}
+[data-tema="cakrawala"] .agd[data-tata="papan"] .agd-stat :is(h2, strong, span, small) {
+  color: #fff;
+}
+[data-tema="terang"] .agd[data-tata="papan"] .agd-item {
+  font-size: 1.05em;
+}
+[data-tema="terang"] .agd[data-tata="papan"] .agd-tgl {
+  background: var(--public-accent);
+  color: var(--public-text);
+}
+[data-tema="sawah"] .agd[data-tata="linimasa"] .agd-item {
+  border-radius: 4px 24px 4px 24px;
+}
+[data-tema="pesisir"] .agd[data-tata="linimasa"] .agd-butir::before {
+  border-left-style: dashed;
+}
+[data-tema="bening"] .agd[data-tata="linimasa"] .agd-item {
+  background: color-mix(in srgb, var(--public-primary) 5%, var(--public-surface));
+}
+[data-tema="rimba"] .agd[data-tata="kartu"] .agd-item {
+  border-top: 4px solid var(--public-accent);
+}
+[data-tema="senja"] .agd[data-tata="kartu"] .agd-item {
+  border-radius: 20px;
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--public-primary) 12%, transparent);
+}
+[data-tema="kenanga"] .agd[data-tata="kartu"] .agd-item {
+  border-radius: 24px 24px 24px 4px;
+}
+[data-tema="lumbung"] .agd[data-tata="kartu"] .agd-gbr {
+  min-height: 130px;
+}
+[data-tema="wastra"] .agd[data-tata="kalender"] .agd-kalender {
+  border: 1px solid var(--public-accent);
+  outline: 4px double color-mix(in srgb, var(--public-accent) 50%, transparent);
+  outline-offset: -8px;
+}
+
+@media (max-width: 950px) {
+  .agd[data-tata] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agd[data-tata="jadwal"] {
+    grid-template-areas: "filter" "daftar" "kalender" "samping";
+  }
+  .agd[data-tata="papan"] {
+    grid-template-areas: "stat" "filter" "kalender" "daftar" "mendatang" "ajak" "unduh";
+  }
+  .agd[data-tata="linimasa"] {
+    grid-template-areas: "kalender" "filter" "daftar" "samping";
+  }
+  .agd[data-tata="kartu"] {
+    grid-template-areas: "filter" "daftar" "kalender" "samping";
+  }
+}
+@media (max-width: 680px) {
+  .agd[data-tata="papan"] .agd-angka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .agd[data-tata="kartu"] .agd-butir {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agd[data-tata="kartu"] .agd-filter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .agd[data-tata="kartu"] .agd-filter > :is(input, button) {
+    grid-column: 1 / -1;
+  }
+  .agd[data-tata="jadwal"] .agd-item {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Tata letak halaman bawaan per tema — Kontak (`.ktk[data-tata]`).
+   ========================================================================== */
+.ktk[data-tata] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* buku — buku alamat resmi: baris berlabel bergaris, aspirasi turun ke bawah */
+.ktk[data-tata="buku"] .ktk-aspirasi {
+  order: 5;
+  margin: 13px 0 0;
+}
+.ktk[data-tata="buku"] .ktk-tubuh {
+  order: 2;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.75fr);
+}
+.ktk[data-tata="buku"] .ktk-faq {
+  order: 3;
+}
+.ktk[data-tata="buku"] .ktk-saran {
+  order: 6;
+}
+.ktk[data-tata="buku"] .ktk-daftar {
+  gap: 0;
+  border-top: 2px solid var(--public-text);
+}
+.ktk[data-tata="buku"] .ktk-item {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 14px 4px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--public-text) 15%, transparent);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.ktk[data-tata="buku"] .ktk-item > span:first-child {
+  display: none;
+}
+.ktk[data-tata="buku"] .ktk-item > div {
+  display: contents;
+}
+.ktk[data-tata="buku"] .ktk-item b {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--public-text) 65%, transparent);
+}
+.ktk[data-tata="buku"] .ktk-item p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--public-text);
+}
+.ktk[data-tata="buku"] .ktk-saluran > div:first-child > span {
+  display: none;
+}
+
+/* peta — lokasi kantor tampil lebih dulu dan besar, saluran di sebelahnya */
+.ktk[data-tata="peta"] .ktk-tubuh {
+  grid-template-columns: minmax(300px, 0.95fr) minmax(0, 1.1fr);
+}
+.ktk[data-tata="peta"] .ktk-samping {
+  order: -1;
+}
+.ktk[data-tata="peta"] .ktk-peta {
+  min-height: 230px;
+}
+.ktk[data-tata="peta"] .ktk-peta img {
+  height: 210px;
+}
+.ktk[data-tata="peta"] .ktk-peta > span:first-child {
+  width: 72px;
+  height: 72px;
+  font-size: 40px;
+}
+.ktk[data-tata="peta"] .ktk-daftar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ktk[data-tata="peta"] .ktk-item {
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  padding: 14px;
+}
+.ktk[data-tata="peta"] .ktk-item > a {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.ktk[data-tata="peta"] .ktk-item:last-child {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+}
+.ktk[data-tata="peta"] .ktk-aspirasi {
+  order: 4;
+  margin: 13px 0 0;
+}
+.ktk[data-tata="peta"] .ktk-faq {
+  order: 5;
+}
+.ktk[data-tata="peta"] .ktk-saran {
+  order: 6;
+}
+
+/* loket — saluran kontak jadi ubin besar sebaris, info lain berderet di bawah */
+.ktk[data-tata="loket"] .ktk-tubuh {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ktk[data-tata="loket"] .ktk-daftar {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+.ktk[data-tata="loket"] .ktk-item {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 150px;
+  padding: 16px;
+  position: relative;
+}
+.ktk[data-tata="loket"] .ktk-item > span:first-child {
+  width: 54px;
+  height: 54px;
+  font-size: 28px;
+}
+.ktk[data-tata="loket"] .ktk-item b {
+  font-size: 14px;
+}
+.ktk[data-tata="loket"] .ktk-item p {
+  font-size: 12px;
+}
+.ktk[data-tata="loket"] .ktk-item > a {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.ktk[data-tata="loket"] .ktk-samping {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  align-items: start;
+}
+.ktk[data-tata="loket"] .ktk-aspirasi {
+  order: 1;
+}
+.ktk[data-tata="loket"] .ktk-tab {
+  order: 0;
+}
+
+/* pembeda khusus tema */
+[data-tema="warta"] .ktk[data-tata="buku"] .ktk-daftar {
+  border-top: 5px double var(--public-text);
+}
+[data-tema="warta"] .ktk[data-tata="buku"] .ktk-saluran {
+  box-shadow: none;
+  border-radius: 0;
+  border-width: 1px 0;
+}
+[data-tema="keraton"] .ktk[data-tata="buku"] .ktk-daftar {
+  border-top-color: var(--public-accent);
+}
+[data-tema="keraton"] .ktk[data-tata="buku"] .ktk-saluran {
+  outline: 4px double color-mix(in srgb, var(--public-accent) 50%, transparent);
+  outline-offset: -8px;
+}
+[data-tema="praja"] .ktk[data-tata="buku"] .ktk-item b {
+  color: var(--public-primary);
+}
+[data-tema="balai"] .ktk[data-tata="buku"] .ktk-item:nth-child(odd) {
+  background: color-mix(in srgb, var(--public-primary) 5%, transparent);
+}
+[data-tema="gotong"] .ktk[data-tata="loket"] :is(.ktk-item, .ktk-samping > section, .ktk-saluran) {
+  border: 3px solid var(--public-text);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--public-text);
+}
+[data-tema="cakrawala"] .ktk[data-tata="loket"] .ktk-item {
+  background: var(--public-primary);
+  color: #fff;
+  border: 0;
+}
+[data-tema="cakrawala"] .ktk[data-tata="loket"] .ktk-item :is(b, p) {
+  color: #fff;
+}
+[data-tema="cakrawala"] .ktk[data-tata="loket"] .ktk-item > span:first-child {
+  background: rgb(255 255 255 / 0.16);
+}
+[data-tema="terang"] .ktk[data-tata="loket"] .ktk-item {
+  border-radius: 22px;
+  border-width: 2px;
+}
+[data-tema="rimba"] .ktk[data-tata="loket"] .ktk-item {
+  border-top: 4px solid var(--public-accent);
+}
+[data-tema="bening"] .ktk[data-tata="peta"] .ktk-peta {
+  border-radius: 999px 999px 18px 18px;
+}
+[data-tema="pesisir"] .ktk[data-tata="peta"] .ktk-peta {
+  border-radius: 18px 18px 50% 50% / 18px 18px 24px 24px;
+}
+[data-tema="sawah"] .ktk[data-tata="peta"] .ktk-item {
+  border-radius: 4px 22px 4px 22px;
+}
+[data-tema="lumbung"] .ktk[data-tata="peta"] .ktk-lokasi {
+  background: color-mix(in srgb, var(--public-accent) 8%, var(--public-surface));
+}
+[data-tema="kenanga"] .ktk[data-tata="peta"] .ktk-item {
+  border-radius: 22px 22px 22px 4px;
+}
+[data-tema="wastra"] .ktk[data-tata="kartu"] .ktk-saluran {
+  outline: 1px solid var(--public-accent);
+  outline-offset: -7px;
+}
+[data-tema="senja"] .ktk[data-tata="kartu"] .ktk-item {
+  border-radius: 18px;
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--public-primary) 10%, transparent);
+}
+
+@media (max-width: 900px) {
+  .ktk[data-tata] .ktk-tubuh {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ktk[data-tata="peta"] .ktk-samping {
+    order: 0;
+  }
+}
+@media (max-width: 640px) {
+  .ktk[data-tata="buku"] .ktk-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+  }
+  .ktk[data-tata="buku"] .ktk-item b {
+    grid-column: 1 / -1;
+  }
+  .ktk[data-tata="peta"] .ktk-daftar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ktk[data-tata="loket"] .ktk-item {
+    min-height: 0;
+  }
+}
+.ktk[data-tata="loket"] .ktk-item:last-child {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  min-height: 0;
+}
+
+/* ==========================================================================
+   Tata letak halaman bawaan per tema — APBDes (`.apb[data-tata]`).
+   ========================================================================== */
+.apb:is([data-tata="dasbor"], [data-tata="buku"], [data-tata="infografis"])
+  :is(.apb-utama, .apb-samping) {
+  display: contents;
+}
+.apb:not([data-tata="laporan"]) .apb-ringkasan {
+  grid-area: ringkasan;
+}
+.apb:not([data-tata="laporan"]) .apb-komposisi {
+  grid-area: komposisi;
+}
+.apb:not([data-tata="laporan"]) .apb-rincian {
+  grid-area: rincian;
+}
+.apb:not([data-tata="laporan"]) .apb-realisasi {
+  grid-area: realisasi;
+}
+.apb:not([data-tata="laporan"]) .apb-info {
+  grid-area: info;
+}
+.apb:not([data-tata="laporan"]) .apb-dokumen {
+  grid-area: dokumen;
+}
+.apb:not([data-tata="laporan"]) .apb-grafik {
+  grid-area: grafik;
+}
+
+/* dasbor — angka besar melintang, tiga panel grafik sejajar */
+.apb[data-tata="dasbor"] .apb-tubuh {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "ringkasan ringkasan ringkasan"
+    "komposisi komposisi grafik"
+    "realisasi realisasi info"
+    "rincian rincian dokumen";
+}
+.apb[data-tata="dasbor"] .apb-angka strong,
+.apb[data-tata="dasbor"] .apb-angka b {
+  font-size: 1.35em;
+}
+.apb[data-tata="dasbor"] .apb-angka > article {
+  padding: 16px;
+}
+.apb[data-tata="dasbor"] .apb-rincian {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* buku — laporan keuangan resmi satu kolom: tabel di depan, grafik di belakang */
+.apb[data-tata="buku"] .apb-tubuh {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "ringkasan ringkasan"
+    "rincian rincian"
+    "realisasi realisasi"
+    "komposisi grafik"
+    "info dokumen";
+}
+.apb[data-tata="buku"] .apb-rincian {
+  grid-template-columns: minmax(0, 1fr);
+}
+.apb[data-tata="buku"] .apb-angka {
+  gap: 0;
+  border-top: 2px solid var(--public-text);
+  border-bottom: 2px solid var(--public-text);
+}
+.apb[data-tata="buku"] .apb-angka > article {
+  border-radius: 0;
+  background: transparent;
+  border-right: 1px solid color-mix(in srgb, var(--public-text) 15%, transparent);
+}
+.apb[data-tata="buku"] .apb-angka > article:last-child {
+  border-right: 0;
+}
+.apb[data-tata="buku"] .apb-angka > article > span:first-child {
+  display: none;
+}
+.apb[data-tata="buku"] .apb-donat-isi {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+.apb[data-tata="buku"] :is(.apb-pendapatan, .apb-belanja) table {
+  font-size: 12px;
+}
+.apb[data-tata="buku"] :is(.apb-pendapatan, .apb-belanja) :is(th, td) {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* infografis — diagram komposisi besar di depan, angka di sampingnya */
+.apb[data-tata="infografis"] .apb-tubuh {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas:
+    "komposisi ringkasan"
+    "grafik grafik"
+    "realisasi info"
+    "rincian dokumen";
+}
+.apb[data-tata="infografis"] .apb-angka {
+  grid-template-columns: minmax(0, 1fr);
+}
+.apb[data-tata="infografis"] .apb-angka > article {
+  padding: 14px;
+}
+.apb[data-tata="infografis"] .apb-donat-isi {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+.apb[data-tata="infografis"] .apb-donat-isi > :first-child {
+  transform: scale(1.18);
+  margin: 18px 0;
+}
+.apb[data-tata="infografis"] .apb-rincian {
+  grid-template-columns: minmax(0, 1fr);
+}
+.apb[data-tata="infografis"] .apb-grafik > div:last-child {
+  min-height: 240px;
+}
+
+/* pembeda khusus tema */
+[data-tema="warta"] .apb[data-tata="buku"] .apb-angka {
+  border-top: 5px double var(--public-text);
+  border-bottom: 5px double var(--public-text);
+}
+[data-tema="warta"]
+  .apb[data-tata="buku"]
+  :is(.apb-ringkasan, .apb-pendapatan, .apb-belanja, .apb-realisasi) {
+  box-shadow: none;
+  border-radius: 0;
+}
+[data-tema="keraton"] .apb[data-tata="buku"] .apb-angka {
+  border-color: var(--public-accent);
+}
+[data-tema="praja"] .apb[data-tata="buku"] .apb-angka b {
+  color: var(--public-primary);
+}
+[data-tema="balai"] .apb[data-tata="buku"] .apb-ringkasan {
+  border-top: 4px solid var(--public-primary);
+}
+[data-tema="cakrawala"] .apb[data-tata="dasbor"] .apb-ringkasan {
+  background: var(--public-primary);
+  color: #fff;
+}
+[data-tema="cakrawala"] .apb[data-tata="dasbor"] .apb-ringkasan > :first-child :is(h2, p, span) {
+  color: #fff;
+}
+[data-tema="terang"] .apb[data-tata="dasbor"] .apb-angka > article {
+  border: 2px solid color-mix(in srgb, var(--public-text) 15%, transparent);
+  border-radius: 20px;
+}
+[data-tema="rimba"] .apb[data-tata="dasbor"] :is(.apb-komposisi, .apb-grafik, .apb-realisasi) {
+  border-top: 4px solid var(--public-accent);
+}
+[data-tema="gotong"]
+  .apb[data-tata="infografis"]
+  :is(
+    .apb-ringkasan,
+    .apb-komposisi,
+    .apb-grafik,
+    .apb-realisasi,
+    .apb-pendapatan,
+    .apb-belanja,
+    .apb-info,
+    .apb-dokumen
+  ) {
+  border: 3px solid var(--public-text);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--public-text);
+}
+[data-tema="senja"] .apb[data-tata="infografis"] .apb-komposisi {
+  border-radius: 24px;
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--public-primary) 14%, transparent);
+}
+[data-tema="kenanga"] .apb[data-tata="infografis"] .apb-komposisi {
+  border-radius: 28px 28px 28px 6px;
+}
+[data-tema="bening"] .apb[data-tata="infografis"] .apb-komposisi {
+  background: color-mix(in srgb, var(--public-primary) 6%, var(--public-surface));
+}
+[data-tema="pesisir"] .apb[data-tata="infografis"] .apb-grafik {
+  border-bottom: 4px solid var(--public-primary);
+}
+[data-tema="sawah"] .apb[data-tata="laporan"] :is(.apb-ringkasan, .apb-komposisi) {
+  border-radius: 4px 26px 4px 26px;
+}
+[data-tema="lumbung"] .apb[data-tata="laporan"] .apb-ringkasan {
+  background: color-mix(in srgb, var(--public-accent) 8%, var(--public-surface));
+}
+[data-tema="wastra"] .apb[data-tata="laporan"] .apb-ringkasan {
+  outline: 1px solid var(--public-accent);
+  outline-offset: -7px;
+}
+
+@media (max-width: 1000px) {
+  .apb[data-tata="dasbor"] .apb-tubuh {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "ringkasan ringkasan" "komposisi grafik" "realisasi realisasi" "rincian rincian" "info dokumen";
+  }
+  .apb[data-tata="infografis"] .apb-tubuh {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "komposisi ringkasan" "grafik grafik" "realisasi realisasi" "rincian rincian" "info dokumen";
+  }
+}
+@media (max-width: 720px) {
+  .apb[data-tata]:not([data-tata="laporan"]) .apb-tubuh {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .apb[data-tata="dasbor"] .apb-tubuh {
+    grid-template-areas: "ringkasan" "komposisi" "grafik" "realisasi" "rincian" "info" "dokumen";
+  }
+  .apb[data-tata="buku"] .apb-tubuh {
+    grid-template-areas: "ringkasan" "rincian" "realisasi" "komposisi" "grafik" "info" "dokumen";
+  }
+  .apb[data-tata="infografis"] .apb-tubuh {
+    grid-template-areas: "komposisi" "ringkasan" "grafik" "realisasi" "rincian" "info" "dokumen";
+  }
+  .apb[data-tata="dasbor"] .apb-rincian {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .apb[data-tata="buku"] .apb-angka > article {
+    border-right: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--public-text) 15%, transparent);
+  }
+  .apb[data-tata="infografis"] .apb-donat-isi > :first-child {
+    transform: none;
+    margin: 0;
+  }
+}
+@media (max-width: 680px) {
+  .agd[data-tata="linimasa"] .agd-kal-isi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

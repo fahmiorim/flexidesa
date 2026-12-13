@@ -17,7 +17,7 @@ export function InformasiApbdes({
   jumlahDokumen: number;
 }) {
   return (
-    <section className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-3">
+    <section className="apb-info min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-3">
       <div className="mb-[11px] flex items-center gap-[9px]">
         <span className="grid h-[33px] w-[33px] flex-none place-items-center text-[26px] font-black text-(--public-primary)">
           ⓘ
@@ -61,8 +61,8 @@ export function InformasiApbdes({
         <span
           className={
             jumlahDokumen
-              ? "text-center text-[22px] text-green-600"
-              : "text-center text-[22px] text-amber-600"
+              ? "text-center text-[22px] text-(--public-secondary)"
+              : "text-center text-[22px] text-(--public-accent)"
           }
         >
           {jumlahDokumen ? "✓" : "!"}
@@ -84,7 +84,7 @@ export function DokumenApbdesTerkait({ dokumen }: { dokumen: DokumenApbdes[] }) 
   return (
     <section
       id="dokumen"
-      className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-3"
+      className="apb-dokumen min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-3"
     >
       <div className="mb-2 flex items-center gap-[9px]">
         <span className="grid h-[33px] w-[33px] flex-none place-items-center text-[26px] font-black text-(--public-primary)">
@@ -101,7 +101,7 @@ export function DokumenApbdesTerkait({ dokumen }: { dokumen: DokumenApbdes[] }) 
               key={doc.id}
               className="grid grid-cols-[34px_minmax(0,1fr)_28px] items-center gap-2 rounded-[9px] bg-[color-mix(in_srgb,var(--public-primary)_5%,transparent)] p-2"
             >
-              <span className="grid h-9 w-8 place-items-center rounded-md bg-rose-100 text-[9px] font-[950] text-rose-600">
+              <span className="grid h-9 w-8 place-items-center rounded-md bg-[color-mix(in_srgb,var(--public-accent)_16%,transparent)] text-[9px] font-[950] text-(--public-accent)">
                 PDF
               </span>
               <div className="grid min-w-0 gap-[3px]">
@@ -146,7 +146,7 @@ export function GrafikRealisasi({
   maxBar: number;
 }) {
   return (
-    <section className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-3">
+    <section className="apb-grafik min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-3">
       <div className="mb-[11px] flex items-center gap-[9px]">
         <span className="grid h-[33px] w-[33px] flex-none place-items-center text-[26px] font-black text-(--public-primary)">
           ◔

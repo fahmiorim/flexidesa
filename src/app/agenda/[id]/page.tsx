@@ -55,10 +55,10 @@ export default async function DetailAgendaPage({ params }: Props) {
         : "Selesai";
   const statusClass =
     item.status === "rencana"
-      ? "inline-flex rounded-[20px] bg-green-100 px-[9px] py-[5px] text-[10px] font-black text-green-800"
+      ? "inline-flex rounded-[20px] bg-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] px-[9px] py-[5px] text-[10px] font-black text-(--public-primary)"
       : item.status === "berlangsung"
-        ? "inline-flex rounded-[20px] bg-sky-100 px-[9px] py-[5px] text-[10px] font-black text-sky-800"
-        : "inline-flex rounded-[20px] bg-slate-200 px-[9px] py-[5px] text-[10px] font-black text-slate-600";
+        ? "inline-flex rounded-[20px] bg-(--public-accent) px-[9px] py-[5px] text-[10px] font-black text-white"
+        : "inline-flex rounded-[20px] bg-[color-mix(in_srgb,var(--public-text)_10%,transparent)] px-[9px] py-[5px] text-[10px] font-black text-[color-mix(in_srgb,var(--public-text)_70%,transparent)]";
   return (
     <main
       className="site min-h-screen bg-(--public-background) text-(--public-text)"

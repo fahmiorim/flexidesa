@@ -19,7 +19,7 @@ export function DaftarAgenda({
   href: (overrides: Record<string, string | null>) => string;
 }) {
   return (
-    <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-3.5 shadow-[0_4px_14px_#2445790d] max-[680px]:p-2.5">
+    <section className="agd-daftar rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-3.5 shadow-[0_4px_14px_#2445790d] max-[680px]:p-2.5">
       <div className="mb-3 flex items-center justify-between gap-2.5 max-[680px]:items-start">
         <div>
           <h2 className="m-0 font-(--public-heading-font) text-[19px] font-black tracking-[-0.04em] text-(--public-text) max-[680px]:text-base">
@@ -34,29 +34,29 @@ export function DaftarAgenda({
         </span>
       </div>
       {pageItems.length ? (
-        <div className="grid">
+        <div className="agd-butir grid">
           {pageItems.map((item) => {
             const date = dateParts(item.mulai);
             const time = agendaJamLabel(item.jamMulai, item.jamSelesai);
             return (
               <article
                 key={item.id}
-                className="grid grid-cols-[51px_minmax(110px,0.8fr)_minmax(0,1.2fr)] gap-[9px] border-b border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] py-2.5 last:border-b-0 max-[680px]:grid-cols-[43px_minmax(0,1fr)] max-[680px]:gap-2"
+                className="agd-item grid grid-cols-[51px_minmax(110px,0.8fr)_minmax(0,1.2fr)] gap-[9px] border-b border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] py-2.5 last:border-b-0 max-[680px]:grid-cols-[43px_minmax(0,1fr)] max-[680px]:gap-2"
               >
-                <div className="grid min-h-[78px] content-center justify-items-center rounded-[9px] bg-[linear-gradient(145deg,var(--public-primary),var(--public-accent))] text-white shadow-[0_4px_9px_#6825dc35] max-[680px]:row-span-2">
+                <div className="agd-tgl grid min-h-[78px] content-center justify-items-center rounded-[9px] bg-[linear-gradient(145deg,var(--public-primary),var(--public-accent))] text-white shadow-[0_4px_9px_color-mix(in_srgb,var(--public-primary)_25%,transparent)] max-[680px]:row-span-2">
                   <b className="text-[23px] leading-none">{date.day}</b>
                   <span className="text-[10px]">{date.month}</span>
                   <small className="text-[9px]">{date.year}</small>
                 </div>
                 <div
-                  className="grid min-h-[100px] place-items-center overflow-hidden rounded-[9px] bg-[linear-gradient(145deg,color-mix(in_srgb,var(--public-primary)_20%,transparent),color-mix(in_srgb,var(--public-accent)_20%,transparent))] max-[680px]:hidden"
+                  className="agd-gbr grid min-h-[100px] place-items-center overflow-hidden rounded-[9px] bg-[linear-gradient(145deg,color-mix(in_srgb,var(--public-primary)_20%,transparent),color-mix(in_srgb,var(--public-accent)_20%,transparent))] max-[680px]:hidden"
                   aria-hidden="true"
                 >
                   <span className="grid h-12 w-12 place-items-center rounded-[13px] bg-(--public-surface) text-[29px] text-(--public-primary) shadow-[0_5px_13px_#22385b20]">
                     ▦
                   </span>
                 </div>
-                <div className="grid min-w-0 content-start gap-1.5">
+                <div className="agd-teks grid min-w-0 content-start gap-1.5">
                   <div className="flex items-start justify-between gap-[7px]">
                     <h3 className="m-0 text-[13px] leading-[1.3] font-black text-(--public-text) max-[680px]:text-xs">
                       {item.judul}
@@ -64,10 +64,10 @@ export function DaftarAgenda({
                     <span
                       className={
                         item.status === "rencana"
-                          ? "flex-none rounded-[7px] bg-green-100 px-2 py-[5px] text-[9px] font-black text-green-800"
+                          ? "agd-status flex-none rounded-[7px] bg-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] px-2 py-[5px] text-[9px] font-black text-(--public-primary)"
                           : item.status === "berlangsung"
-                            ? "flex-none rounded-[7px] bg-sky-100 px-2 py-[5px] text-[9px] font-black text-sky-800"
-                            : "flex-none rounded-[7px] bg-slate-200 px-2 py-[5px] text-[9px] font-black text-slate-600"
+                            ? "agd-status flex-none rounded-[7px] bg-(--public-accent) px-2 py-[5px] text-[9px] font-black text-white"
+                            : "agd-status flex-none rounded-[7px] bg-[color-mix(in_srgb,var(--public-text)_10%,transparent)] px-2 py-[5px] text-[9px] font-black text-[color-mix(in_srgb,var(--public-text)_70%,transparent)]"
                       }
                     >
                       {item.status === "rencana"

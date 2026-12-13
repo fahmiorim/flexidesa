@@ -4,7 +4,14 @@ import type { getLaporanApbdesPublik } from "@/features/keuangan-desa/keuangan/a
 export type LaporanApbdes = Awaited<ReturnType<typeof getLaporanApbdesPublik>>;
 export type DokumenApbdes = Awaited<ReturnType<typeof listLaporanDokumenApbdesPublik>>[number];
 
-export const palette = ["#1684f5", "#b64bf0", "#16b84b", "#f5a400", "#ed39a8"];
+/** Warna grafik mengikuti token tema agar diagram ikut berganti saat tema diganti. */
+export const palette = [
+  "var(--public-primary)",
+  "var(--public-accent)",
+  "var(--public-secondary)",
+  "color-mix(in srgb, var(--public-primary) 50%, var(--public-surface))",
+  "color-mix(in srgb, var(--public-accent) 55%, var(--public-text))",
+];
 
 export function persen(value: number) {
   return value.toLocaleString("id-ID", { maximumFractionDigits: 2 }) + "%";

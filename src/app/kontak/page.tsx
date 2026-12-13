@@ -9,6 +9,7 @@ import {
 } from "@/features/info-desa/publik/application/konten-publik";
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { mediaUrl } from "@/lib/media-url";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
@@ -135,8 +136,11 @@ export default async function KontakPage() {
             </div>
           </div>
         </section>
-        <div className="mx-auto w-[min(1180px,calc(100%-40px))] pt-[14px] pb-[30px] max-[640px]:w-[calc(100%-24px)]">
-          <nav className="mb-[13px] grid grid-cols-[repeat(4,minmax(0,1fr))] gap-[5px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-2 max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:p-[6px]">
+        <div
+          data-tata={resepTata(tema?.slug).kontak}
+          className="ktk mx-auto w-[min(1180px,calc(100%-40px))] pt-[14px] pb-[30px] max-[640px]:w-[calc(100%-24px)]"
+        >
+          <nav className="ktk-tab mb-[13px] grid grid-cols-[repeat(4,minmax(0,1fr))] gap-[5px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-2 max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:p-[6px]">
             <a
               className="rounded-[9px] bg-[linear-gradient(110deg,var(--public-primary),var(--public-secondary))] px-2 py-3 text-center text-[11px] font-black text-white max-[640px]:px-[5px] max-[640px]:py-[10px] max-[640px]:text-[12px]"
               href="#saluran-kontak"
@@ -162,7 +166,7 @@ export default async function KontakPage() {
               ◷　Pengaduan Publik
             </a>
           </nav>
-          <section className="mb-[13px] flex items-center gap-[15px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-[linear-gradient(110deg,color-mix(in_srgb,var(--public-primary)_10%,var(--public-surface)),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface))_65%,color-mix(in_srgb,var(--public-primary)_14%,var(--public-surface)))] px-[18px] py-[14px] max-[640px]:flex-wrap max-[640px]:items-start max-[640px]:p-3">
+          <section className="ktk-aspirasi mb-[13px] flex items-center gap-[15px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-[linear-gradient(110deg,color-mix(in_srgb,var(--public-primary)_10%,var(--public-surface)),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface))_65%,color-mix(in_srgb,var(--public-primary)_14%,var(--public-surface)))] px-[18px] py-[14px] max-[640px]:flex-wrap max-[640px]:items-start max-[640px]:p-3">
             <div className="grid h-[60px] w-[65px] flex-none place-items-center rounded-[14px] bg-white/50 text-[38px] max-[640px]:h-12 max-[640px]:w-12 max-[640px]:text-[28px]">
               📣
             </div>
@@ -188,9 +192,9 @@ export default async function KontakPage() {
               </li>
             </ul>
           </section>
-          <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(300px,0.8fr)] items-start gap-[13px] max-[900px]:grid-cols-1">
+          <div className="ktk-tubuh grid grid-cols-[minmax(0,1.25fr)_minmax(300px,0.8fr)] items-start gap-[13px] max-[900px]:grid-cols-1">
             <section
-              className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[640px]:p-3"
+              className="ktk-saluran rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[640px]:p-3"
               id="saluran-kontak"
             >
               <div className="mb-3 flex items-center gap-[10px]">
@@ -206,8 +210,8 @@ export default async function KontakPage() {
                   </p>
                 </div>
               </div>
-              <div className="grid gap-2">
-                <article className="flex items-center gap-[11px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[linear-gradient(110deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface)))] p-[11px]">
+              <div className="ktk-daftar grid gap-2">
+                <article className="ktk-item flex items-center gap-[11px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[linear-gradient(110deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface)))] p-[11px]">
                   <span className="grid h-[43px] w-[43px] flex-none place-items-center rounded-[12px] bg-(--public-primary) text-[22px] font-black text-white">
                     ◉
                   </span>
@@ -228,7 +232,7 @@ export default async function KontakPage() {
                     </a>
                   ) : null}
                 </article>
-                <article className="flex items-center gap-[11px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[linear-gradient(110deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface)))] p-[11px]">
+                <article className="ktk-item flex items-center gap-[11px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[linear-gradient(110deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface)))] p-[11px]">
                   <span className="grid h-[43px] w-[43px] flex-none place-items-center rounded-[12px] bg-(--public-secondary) text-[22px] font-black text-white">
                     ☎
                   </span>
@@ -247,7 +251,7 @@ export default async function KontakPage() {
                     </a>
                   ) : null}
                 </article>
-                <article className="flex items-center gap-[11px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[linear-gradient(110deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface)))] p-[11px]">
+                <article className="ktk-item flex items-center gap-[11px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[linear-gradient(110deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface)))] p-[11px]">
                   <span className="grid h-[43px] w-[43px] flex-none place-items-center rounded-[12px] bg-(--public-accent) text-[22px] font-black text-white">
                     ✉
                   </span>
@@ -267,7 +271,7 @@ export default async function KontakPage() {
                   ) : null}
                 </article>
                 {settings.website ? (
-                  <article className="flex items-center gap-[11px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[linear-gradient(110deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface)))] p-[11px]">
+                  <article className="ktk-item flex items-center gap-[11px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[linear-gradient(110deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface)))] p-[11px]">
                     <span className="grid h-[43px] w-[43px] flex-none place-items-center rounded-[12px] bg-[color-mix(in_srgb,var(--public-primary)_70%,var(--public-accent))] text-[22px] font-black text-white">
                       ↗
                     </span>
@@ -287,7 +291,7 @@ export default async function KontakPage() {
                     </a>
                   </article>
                 ) : null}
-                <article className="flex items-center gap-[11px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[linear-gradient(110deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface)))] p-[11px]">
+                <article className="ktk-item flex items-center gap-[11px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[linear-gradient(110deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface)))] p-[11px]">
                   <span className="grid h-[43px] w-[43px] flex-none place-items-center rounded-[12px] bg-[color-mix(in_srgb,var(--public-primary)_70%,var(--public-accent))] text-[22px] font-black text-white">
                     ⌖
                   </span>
@@ -300,7 +304,7 @@ export default async function KontakPage() {
                   </div>
                 </article>
               </div>
-              <div className="mt-[13px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_7%,var(--public-surface))] p-[14px]">
+              <div className="ktk-adu mt-[13px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_7%,var(--public-surface))] p-[14px]">
                 <b className="text-[12px]">Ingin menyampaikan pengaduan?</b>
                 <p className="my-[5px] mb-[10px] text-[10px] leading-[1.5] text-[color-mix(in_srgb,var(--public-text)_70%,transparent)]">
                   Gunakan saluran telepon atau WhatsApp resmi di atas. Anda juga dapat melihat
@@ -326,9 +330,9 @@ export default async function KontakPage() {
                 </div>
               </div>
             </section>
-            <aside className="grid gap-[10px] max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:grid-cols-1">
+            <aside className="ktk-samping grid gap-[10px] max-[900px]:grid-cols-[repeat(2,minmax(0,1fr))] max-[640px]:grid-cols-1">
               <section
-                className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[640px]:p-3"
+                className="ktk-lokasi rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[640px]:p-3"
                 id="lokasi-kantor"
               >
                 <div className="mb-3 flex items-center gap-[10px]">
@@ -344,7 +348,7 @@ export default async function KontakPage() {
                     </p>
                   </div>
                 </div>
-                <div className="grid min-h-[125px] content-center justify-items-center gap-[7px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_10%,var(--public-surface)),color-mix(in_srgb,var(--public-secondary)_8%,var(--public-surface))_48%,color-mix(in_srgb,var(--public-accent)_10%,var(--public-surface)))] p-[15px] text-center">
+                <div className="ktk-peta grid min-h-[125px] content-center justify-items-center gap-[7px] rounded-[11px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_10%,var(--public-surface)),color-mix(in_srgb,var(--public-secondary)_8%,var(--public-surface))_48%,color-mix(in_srgb,var(--public-accent)_10%,var(--public-surface)))] p-[15px] text-center">
                   {officePhotoUrl ? (
                     <Image
                       className="h-[120px] w-full rounded-[8px] object-cover"
@@ -382,7 +386,7 @@ export default async function KontakPage() {
                   </a>
                 ) : null}
               </section>
-              <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[640px]:p-3">
+              <section className="ktk-jam rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[640px]:p-3">
                 <div className="mb-3 flex items-center gap-[10px]">
                   <span className="grid h-[38px] w-[38px] flex-none place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[26px] font-black text-(--public-primary)">
                     ◷
@@ -401,7 +405,7 @@ export default async function KontakPage() {
                 </p>
               </section>
               {socialLinks.length ? (
-                <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[640px]:p-3">
+                <section className="ktk-sosial rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[640px]:p-3">
                   <div className="mb-3 flex items-center gap-[10px]">
                     <span className="grid h-[38px] w-[38px] flex-none place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[26px] font-black text-(--public-primary)">
                       ◎
@@ -434,7 +438,7 @@ export default async function KontakPage() {
                   </div>
                 </section>
               ) : null}
-              <section className="flex items-start gap-[11px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[linear-gradient(120deg,color-mix(in_srgb,var(--public-primary)_10%,var(--public-surface)),color-mix(in_srgb,var(--public-primary)_4%,var(--public-surface)))] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[900px]:col-[1/-1] max-[640px]:col-auto max-[640px]:p-3">
+              <section className="ktk-pengaduan flex items-start gap-[11px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[linear-gradient(120deg,color-mix(in_srgb,var(--public-primary)_10%,var(--public-surface)),color-mix(in_srgb,var(--public-primary)_4%,var(--public-surface)))] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[900px]:col-[1/-1] max-[640px]:col-auto max-[640px]:p-3">
                 <span className="grid h-[42px] w-[42px] flex-none place-items-center rounded-[11px] bg-(--public-primary) text-[23px] text-white">
                   ▣
                 </span>
@@ -451,7 +455,7 @@ export default async function KontakPage() {
             </aside>
           </div>
           <section
-            className="mt-[13px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[640px]:p-3"
+            className="ktk-faq mt-[13px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--public-text)_8%,transparent)] max-[640px]:p-3"
             id="faq"
           >
             <div className="mb-3 flex items-center gap-[10px]">
@@ -469,7 +473,7 @@ export default async function KontakPage() {
             </div>
             <KontakFaq items={faq} />
           </section>
-          <section className="mt-[13px] flex items-center gap-4 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-[linear-gradient(110deg,color-mix(in_srgb,var(--public-primary)_10%,var(--public-surface)),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface))_65%,color-mix(in_srgb,var(--public-primary)_14%,var(--public-surface)))] px-[22px] py-[17px] max-[640px]:flex-col max-[640px]:items-start max-[640px]:p-[14px]">
+          <section className="ktk-saran mt-[13px] flex items-center gap-4 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_20%,transparent)] bg-[linear-gradient(110deg,color-mix(in_srgb,var(--public-primary)_10%,var(--public-surface)),color-mix(in_srgb,var(--public-primary)_5%,var(--public-surface))_65%,color-mix(in_srgb,var(--public-primary)_14%,var(--public-surface)))] px-[22px] py-[17px] max-[640px]:flex-col max-[640px]:items-start max-[640px]:p-[14px]">
             <div className="grid h-[60px] w-[72px] flex-none place-items-center rounded-[12px] bg-white/50 text-[27px] text-(--public-primary) max-[640px]:hidden">
               ✉　✓
             </div>

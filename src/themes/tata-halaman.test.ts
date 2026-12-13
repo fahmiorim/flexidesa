@@ -4,10 +4,23 @@ import { TEMA_REGISTRY } from "./registry";
 import {
   resepTata,
   SLUG_BERESEP,
+  TATA_AGENDA,
+  TATA_APBDES,
+  TATA_KONTAK,
   TATA_LAYANAN,
   TATA_PEMERINTAHAN,
   TATA_PENGUMUMAN,
 } from "./tata-halaman";
+
+const HALAMAN = {
+  pemerintahan: TATA_PEMERINTAHAN,
+  layanan: TATA_LAYANAN,
+  pengumuman: TATA_PENGUMUMAN,
+  agenda: TATA_AGENDA,
+  kontak: TATA_KONTAK,
+  apbdes: TATA_APBDES,
+} as const;
+type Halaman = keyof typeof HALAMAN;
 
 describe("resep tata letak halaman bawaan", () => {
   const slugs = Object.keys(TEMA_REGISTRY);
@@ -19,17 +32,26 @@ describe("resep tata letak halaman bawaan", () => {
   it("tidak ada dua tema dengan kombinasi tata letak yang sama", () => {
     const kombinasi = slugs.map((slug) => {
       const r = resepTata(slug);
-      return `${r.pemerintahan}/${r.layanan}/${r.pengumuman}`;
+      return (Object.keys(HALAMAN) as Halaman[]).map((k) => r[k]).join("/");
     });
     expect(new Set(kombinasi).size).toBe(slugs.length);
   });
 
+  it("Agenda, Kontak, dan APBDes juga tidak seragam antar tema", () => {
+    for (const k of ["agenda", "kontak", "apbdes"] as const) {
+      const pakai = slugs.map((slug) => resepTata(slug)[k]);
+      const terbanyak = Math.max(
+        ...[...new Set(pakai)].map((v) => pakai.filter((p) => p === v).length),
+      );
+      expect(terbanyak, k).toBeLessThanOrEqual(6);
+    }
+  });
+
   it("setiap varian dipakai minimal oleh satu tema", () => {
-    const dipakai = (key: "pemerintahan" | "layanan" | "pengumuman") =>
-      new Set(slugs.map((slug) => resepTata(slug)[key]));
-    expect([...dipakai("pemerintahan")].sort()).toEqual([...TATA_PEMERINTAHAN].sort());
-    expect([...dipakai("layanan")].sort()).toEqual([...TATA_LAYANAN].sort());
-    expect([...dipakai("pengumuman")].sort()).toEqual([...TATA_PENGUMUMAN].sort());
+    for (const [k, varian] of Object.entries(HALAMAN) as [Halaman, readonly string[]][]) {
+      const dipakai = new Set(slugs.map((slug) => resepTata(slug)[k]));
+      expect([...dipakai].sort(), k).toEqual([...varian].sort());
+    }
   });
 
   it("tema tak dikenal memakai resep bawaan", () => {
@@ -37,6 +59,9 @@ describe("resep tata letak halaman bawaan", () => {
       pemerintahan: "samping",
       layanan: "kisi",
       pengumuman: "kartu",
+      agenda: "kalender",
+      kontak: "kartu",
+      apbdes: "laporan",
     });
     expect(resepTata(null).layanan).toBe("kisi");
   });

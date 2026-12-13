@@ -16,7 +16,7 @@ export function RealisasiAnggaran({
   return (
     <section
       id="realisasi"
-      className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-3"
+      className="apb-realisasi min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-3"
     >
       <div className="mb-[11px] flex items-center gap-[9px]">
         <span className="grid h-[33px] w-[33px] flex-none place-items-center text-[26px] font-black text-(--public-primary)">
@@ -46,8 +46,8 @@ export function RealisasiAnggaran({
             </strong>
           </div>
         </article>
-        <article className="flex min-w-0 items-center gap-2 rounded-[10px] bg-green-100 p-[10px]">
-          <span className="grid h-[34px] w-[34px] flex-none place-items-center rounded-full bg-green-200 text-xl font-[950] text-green-700">
+        <article className="flex min-w-0 items-center gap-2 rounded-[10px] bg-[color-mix(in_srgb,var(--public-secondary)_12%,var(--public-surface))] p-[10px]">
+          <span className="grid h-[34px] w-[34px] flex-none place-items-center rounded-full bg-[color-mix(in_srgb,var(--public-secondary)_22%,transparent)] text-xl font-[950] text-(--public-secondary)">
             %
           </span>
           <div className="grid min-w-0 gap-[3px]">
@@ -92,7 +92,7 @@ export function RealisasiAnggaran({
               <span className="text-right whitespace-nowrap text-(--public-text)/70 max-[1000px]:text-[9px] max-[720px]:col-2 max-[720px]:row-3 max-[720px]:text-left max-[720px]:whitespace-normal">
                 {formatRupiah(row.realisasi)} / {formatRupiah(row.anggaran)}
               </span>
-              <b className="text-right text-green-700 max-[720px]:col-3 max-[720px]:row-3">
+              <b className="text-right text-(--public-secondary) max-[720px]:col-3 max-[720px]:row-3">
                 {persen(row.persen)}
               </b>
             </div>

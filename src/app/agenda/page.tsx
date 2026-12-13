@@ -12,6 +12,7 @@ import {
 import { getIdentitasFromRequest } from "@/features/info-desa/desa/application/resolve-village";
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { plainText } from "@/lib/plain-text";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
@@ -204,8 +205,11 @@ export default async function AgendaPage({ searchParams }: Props) {
               ▥　Laporan Kegiatan
             </Link>
           </nav>
-          <div className="mt-2.5 mb-[30px] grid grid-cols-[minmax(0,1.85fr)_minmax(275px,0.9fr)] items-start gap-2.5 max-[950px]:grid-cols-1 max-[680px]:gap-2">
-            <div className="grid min-w-0 gap-2.5">
+          <div
+            data-tata={resepTata(tema?.slug).agenda}
+            className="agd mt-2.5 mb-[30px] grid grid-cols-[minmax(0,1.85fr)_minmax(275px,0.9fr)] items-start gap-2.5 max-[950px]:grid-cols-1 max-[680px]:gap-2"
+          >
+            <div className="agd-utama grid min-w-0 gap-2.5">
               <KalenderAgenda
                 cells={cells}
                 eventDays={eventDays}
@@ -224,7 +228,7 @@ export default async function AgendaPage({ searchParams }: Props) {
                 href={href}
               />
               <form
-                className="grid grid-cols-[auto_minmax(100px,0.9fr)_minmax(95px,0.7fr)_minmax(85px,0.6fr)_minmax(140px,1.2fr)_auto] items-center gap-[7px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-2.5 shadow-[0_4px_14px_#2445790d] max-[680px]:grid-cols-2"
+                className="agd-filter grid grid-cols-[auto_minmax(100px,0.9fr)_minmax(95px,0.7fr)_minmax(85px,0.6fr)_minmax(140px,1.2fr)_auto] items-center gap-[7px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-2.5 shadow-[0_4px_14px_#2445790d] max-[680px]:grid-cols-2"
                 action="/agenda"
                 method="get"
               >
