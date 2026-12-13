@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { LoginForm } from "@/app/(auth)/masuk/login-form";
 import { getIdentitasFromRequest } from "@/features/info-desa/desa/application/resolve-village";
 import { urlMediaDesa } from "@/features/info-desa/publik/application/media-url";
+import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { getCurrentUser } from "@/lib/dal";
 import { safeNextPath } from "@/lib/safe-next-path";
 
@@ -30,12 +31,16 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
     redirect(user.residentId !== null ? "/layanan-mandiri" : nextPath);
   }
 
+  // Tema publik desa ikut mewarnai halaman masuk; bila gagal, tampilan netral.
+  const tema = await muatTemaPublik(desa.id).catch(() => null);
+
   return (
-    <div className={styles.page}>
-      <section className={styles.formPanel} aria-labelledby="login-title">
+    <div className={styles.page} data-login="warga" data-tema={tema?.slug}>
+      <section className={styles.formPanel} data-lg="panel" aria-labelledby="login-title">
         <div className={styles.formInner}>
           <Link
             className={styles.brand}
+            data-lg="merek-panel"
             href="/"
             aria-label={`${namaDesa}, kembali ke beranda desa`}
           >
@@ -60,12 +65,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
             </span>
           </Link>
 
-          <div className={styles.card}>
-            <span className={styles.eyebrow}>
+          <div className={styles.card} data-lg="kartu">
+            <span className={styles.eyebrow} data-lg="label-kartu">
               <i aria-hidden="true" />
               AKSES WARGA
             </span>
-            <h1 id="login-title" className={styles.title}>
+            <h1 id="login-title" className={styles.title} data-lg="judul-kartu">
               Masuk ke akun warga
             </h1>
             <p className={styles.intro}>Masuk untuk mengajukan surat dan memantau permohonan.</p>
@@ -93,11 +98,17 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
         </div>
       </section>
 
-      <aside className={styles.visual} aria-label={`Layanan yang tersedia untuk warga ${namaDesa}`}>
-        <span className={styles.photo} aria-hidden="true" />
+      <aside
+        className={styles.visual}
+        data-lg="visual"
+        aria-label={`Layanan yang tersedia untuk warga ${namaDesa}`}
+      >
+        <span className={styles.photo} data-lg="foto" aria-hidden="true" />
         <div className={styles.visualContent}>
-          <span className={styles.badge}>PORTAL WARGA DESA</span>
-          <h2 className={styles.visualTitle}>
+          <span className={styles.badge} data-lg="label">
+            PORTAL WARGA DESA
+          </span>
+          <h2 className={styles.visualTitle} data-lg="judul">
             Layanan desa,
             <br />
             dalam <em>genggaman</em>.
@@ -107,8 +118,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
           </p>
 
           <ul className={styles.features}>
-            <li className={styles.feature}>
-              <span className={styles.featureIcon} aria-hidden="true">
+            <li className={styles.feature} data-lg="fitur">
+              <span className={styles.featureIcon} data-lg="ikon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
                   <path
                     d="M7 3.5h7l3 3v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z"
@@ -129,8 +140,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
                 <small>Formulir online, tanpa datang ke kantor desa</small>
               </span>
             </li>
-            <li className={styles.feature}>
-              <span className={styles.featureIcon} aria-hidden="true">
+            <li className={styles.feature} data-lg="fitur">
+              <span className={styles.featureIcon} data-lg="ikon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
                   <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.8" />
                   <path
@@ -146,8 +157,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
                 <small>Lihat progres surat kapan pun Anda butuhkan</small>
               </span>
             </li>
-            <li className={styles.feature}>
-              <span className={styles.featureIcon} aria-hidden="true">
+            <li className={styles.feature} data-lg="fitur">
+              <span className={styles.featureIcon} data-lg="ikon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
                   <path
                     d="M4 5.5h16v10H12l-4.5 3.5v-3.5H4v-10Z"
@@ -168,8 +179,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
                 <small>Sampaikan laporan dan pantau tindak lanjutnya</small>
               </span>
             </li>
-            <li className={styles.feature}>
-              <span className={styles.featureIcon} aria-hidden="true">
+            <li className={styles.feature} data-lg="fitur">
+              <span className={styles.featureIcon} data-lg="ikon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
                   <rect
                     x="7"
@@ -196,7 +207,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
           </ul>
         </div>
 
-        <div className={styles.visualFoot}>
+        <div className={styles.visualFoot} data-lg="kaki">
           <span className={styles.stat}>
             <b>24/7</b>
             <small>Layanan terbuka</small>

@@ -5,6 +5,7 @@ import {
   muatMenuPublik,
   muatTemaPublik,
 } from "@/features/info-desa/publik/application/website-admin";
+import { MENU_PUBLIK_TEMPLATE, menuMasihBawaan, menuTema } from "@/themes/menu-tema";
 import { resolveTema } from "@/themes/registry";
 
 import { NavGrup } from "./nav-grup";
@@ -132,8 +133,14 @@ export async function PublicSiteHeader({
     muatMenuPublik(desa.id),
     muatTemaPublik(desa.id),
   ]);
-  const menuItems =
-    configuredMenu.length > 0
+  // Menu yang belum diubah admin (kosong / masih bawaan template) memakai
+  // menu khas tema: nama, kelompok, dan urutan berbeda per tema.
+  const menuKhas = menuMasihBawaan(configuredMenu, MENU_PUBLIK_TEMPLATE)
+    ? menuTema(tema?.slug)
+    : null;
+  const menuItems = menuKhas
+    ? menuKhas
+    : configuredMenu.length > 0
       ? configuredMenu
           .filter((item) => item.parentId === null)
           .map((item) => {
@@ -276,6 +283,7 @@ export async function PublicSiteHeader({
                 <NavGrup
                   key={item.label}
                   label={item.label}
+                  aktif={item.children.some((child) => child.href === activePath)}
                   pemicuKelas={`nav-pemicu ${kelasTautanNav(
                     varian,
                     item.children.some((child) => child.href === activePath),
