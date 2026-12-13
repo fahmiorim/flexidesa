@@ -19,12 +19,25 @@ describe("navbar per tema", () => {
     }
   });
 
-  it("dropdown menu desktop terbuka saat diarahkan kursor atau difokus", () => {
+  it("dropdown desktop: hover hanya di perangkat berkursor, ketuk/klik lewat state", () => {
     const sumber = readFileSync("src/app/public-site-layout.tsx", "utf8");
-    expect(sumber).toContain('className="nav-grup');
-    expect(sumber).toContain('aria-haspopup="true"');
-    expect(css).toMatch(/\.nav-grup:hover > \.nav-panel/);
-    expect(css).toMatch(/\.nav-grup:focus-within > \.nav-panel/);
+    expect(sumber).toContain("<NavGrup");
+    expect(css).toMatch(/\.nav-grup\[data-buka\] > \.nav-panel/);
+    expect(css).toMatch(
+      /@media \(hover: hover\) \{\s*header\[data-navbar\] \.nav-grup:hover > \.nav-panel/,
+    );
+  });
+
+  it("Arunika dan Pesisir punya bentuk bilah sendiri", () => {
+    expect(css).toMatch(/header\[data-navbar="arunika"\] \.nav-isi \{[^}]*border-radius: 20px/);
+    expect(css).toMatch(/header\[data-navbar="pesisir"\] \{\s*position: fixed/);
+    expect(css).toContain("animation-timeline: scroll(root)");
+  });
+
+  it("navbar ponsel tidak memotong tombol Masuk", () => {
+    expect(css).toMatch(
+      /@media \(max-width: 440px\)[\s\S]*?\.nav-masuk > span \{\s*position: absolute/,
+    );
   });
 
   it("header situs menandai slug tema untuk gaya navbar", () => {

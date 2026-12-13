@@ -7,6 +7,7 @@ import {
 } from "@/features/info-desa/publik/application/website-admin";
 import { resolveTema } from "@/themes/registry";
 
+import { NavGrup } from "./nav-grup";
 import { FooterTemaPublik } from "./public-theme-footer";
 
 export type PublicVillageIdentity = {
@@ -26,6 +27,8 @@ type Props = {
   location: string;
   logoUrl: string | null;
   activePath?: string;
+  /** Header berada tepat di atas hero foto beranda (dipakai bilah transparan Pesisir). */
+  diAtasHero?: boolean;
 };
 
 type NavigationLink = { href: string; label: string };
@@ -119,7 +122,12 @@ function kelasMenuPanel(varian: string, atas: string): string {
   return `absolute grid min-w-[185px] gap-[2px] rounded-[12px] border p-2 ${dasar} ${atas}`;
 }
 
-export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Props) {
+export async function PublicSiteHeader({
+  desa,
+  logoUrl,
+  activePath = "/",
+  diAtasHero = false,
+}: Props) {
   const [configuredMenu, tema] = await Promise.all([
     muatMenuPublik(desa.id),
     muatTemaPublik(desa.id),
@@ -220,6 +228,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
         data-gelap={tema?.style === "gelap" ? "ya" : undefined}
         data-varian={tema?.layout ?? "klasik"}
         data-navbar={tema?.slug}
+        data-atas={diAtasHero ? "hero" : undefined}
       >
         <div className={`nav-isi ${headerInnerKelas}`}>
           <Link
@@ -264,41 +273,34 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
                   {item.label}
                 </Link>
               ) : (
-                <div className="nav-grup relative h-full" key={item.label}>
-                  <button
-                    type="button"
-                    aria-haspopup="true"
-                    className={`nav-pemicu ${kelasTautanNav(
-                      varian,
-                      item.children.some((child) => child.href === activePath),
-                      gelap,
-                    )} cursor-pointer border-0 bg-transparent font-[inherit]`}
-                  >
-                    {item.label}
-                    <span aria-hidden="true">⌄</span>
-                  </button>
-                  <div
-                    className={`nav-panel ${kelasMenuPanel(varian, "left-[-14px] top-[calc(100%-4px)]")}`}
-                  >
-                    {item.children.map((child) => {
-                      const aktifAnak = activePath === child.href;
-                      return (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          className={
-                            aktifAnak
-                              ? `${tautanPanelKelas} bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] font-extrabold`
-                              : tautanPanelKelas
-                          }
-                          aria-current={aktifAnak ? "page" : undefined}
-                        >
-                          {child.label}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
+                <NavGrup
+                  key={item.label}
+                  label={item.label}
+                  pemicuKelas={`nav-pemicu ${kelasTautanNav(
+                    varian,
+                    item.children.some((child) => child.href === activePath),
+                    gelap,
+                  )} cursor-pointer border-0 bg-transparent font-[inherit]`}
+                  panelKelas={kelasMenuPanel(varian, "left-[-14px] top-[calc(100%-4px)]")}
+                >
+                  {item.children.map((child) => {
+                    const aktifAnak = activePath === child.href;
+                    return (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        className={
+                          aktifAnak
+                            ? `${tautanPanelKelas} bg-[color-mix(in_srgb,var(--public-accent)_14%,transparent)] font-extrabold`
+                            : tautanPanelKelas
+                        }
+                        aria-current={aktifAnak ? "page" : undefined}
+                      >
+                        {child.label}
+                      </Link>
+                    );
+                  })}
+                </NavGrup>
               ),
             )}
           </nav>

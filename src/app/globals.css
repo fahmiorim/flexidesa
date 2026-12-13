@@ -25932,7 +25932,12 @@ header[data-navbar] .nav-menu > div {
 }
 /* Tombol Menu ponsel pada bilah gelap varian modern. */
 header[data-varian="modern"]:not(
-    :is([data-navbar="kenanga"], [data-navbar="praja"], [data-navbar="gotong"])
+    :is(
+      [data-navbar="kenanga"],
+      [data-navbar="praja"],
+      [data-navbar="gotong"],
+      [data-navbar="arunika"]
+    )
   )
   .nav-aksi
   > details:first-child
@@ -26744,9 +26749,13 @@ header[data-navbar] .nav-grup > .nav-panel {
   display: none;
   z-index: 40;
 }
-header[data-navbar] .nav-grup:hover > .nav-panel,
-header[data-navbar] .nav-grup:focus-within > .nav-panel {
+header[data-navbar] .nav-grup[data-buka] > .nav-panel {
   display: grid;
+}
+@media (hover: hover) {
+  header[data-navbar] .nav-grup:hover > .nav-panel {
+    display: grid;
+  }
 }
 header[data-navbar] .nav-grup > .nav-panel::before {
   content: "";
@@ -26758,8 +26767,13 @@ header[data-navbar] .nav-pemicu > span {
   display: inline-block;
   transition: transform 0.15s;
 }
-header[data-navbar] .nav-grup:is(:hover, :focus-within) > .nav-pemicu > span {
+header[data-navbar] .nav-grup[data-buka] > .nav-pemicu > span {
   transform: rotate(180deg);
+}
+@media (hover: hover) {
+  header[data-navbar] .nav-grup:hover > .nav-pemicu > span {
+    transform: rotate(180deg);
+  }
 }
 
 /* ==========================================================================
@@ -27014,4 +27028,206 @@ header[data-navbar] .nav-grup:is(:hover, :focus-within) > .nav-pemicu > span {
 /* Bilah menu selebar layar (pseudo-elemen 100vmax) tidak boleh memicu gulir samping. */
 header:is([data-navbar="balai"], [data-navbar="praja"], [data-navbar="cakrawala"]) {
   overflow-x: clip;
+}
+
+/* ==========================================================================
+   Arunika — bilah putih melayang: kartu membulat di atas latar halaman,
+   menu di tengah, penanda aktif berupa kapsul terakota.
+   ========================================================================== */
+header[data-navbar="arunika"] {
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+  padding: 12px 0 6px;
+}
+header[data-navbar="arunika"] .nav-isi {
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--public-primary) 12%, transparent);
+  border-radius: 20px;
+  box-shadow:
+    0 14px 34px color-mix(in srgb, var(--public-primary) 16%, transparent),
+    0 2px 6px #1b130d0d;
+  padding: 0 10px 0 12px;
+}
+header[data-navbar="arunika"]
+  :is(
+    .nav-menu,
+    .nav-menu > a,
+    .nav-menu > div > button,
+    .nav-merek strong,
+    .nav-merek b,
+    .nav-merek small
+  ) {
+  color: var(--public-text);
+}
+header[data-navbar="arunika"] .nav-merek strong {
+  color: var(--public-primary);
+}
+header[data-navbar="arunika"] .nav-menu > a:hover,
+header[data-navbar="arunika"] .nav-menu > div > button:hover {
+  color: var(--public-primary);
+  background: color-mix(in srgb, var(--public-primary) 9%, transparent);
+}
+header[data-navbar="arunika"] .nav-menu > a,
+header[data-navbar="arunika"] .nav-menu > div > button {
+  border-radius: 999px;
+}
+header[data-navbar="arunika"] .nav-menu > a[aria-current="page"],
+header[data-navbar="arunika"] .nav-menu > div > button[aria-expanded="true"] {
+  background: var(--public-primary);
+  color: #fff;
+}
+header[data-navbar="arunika"] .nav-logo {
+  background: color-mix(in srgb, var(--public-primary) 12%, white);
+  color: var(--public-primary);
+  border-radius: 14px;
+}
+header[data-navbar="arunika"] .nav-masuk {
+  background: var(--public-primary);
+  color: #fff;
+}
+header[data-navbar="arunika"] .nav-aksi > details:first-child > summary {
+  color: var(--public-primary);
+  border-color: color-mix(in srgb, var(--public-primary) 45%, transparent);
+}
+@media (min-width: 981px) {
+  header[data-navbar="arunika"] .nav-menu {
+    flex: 1;
+    justify-content: center;
+  }
+}
+@media (max-width: 620px) {
+  header[data-navbar="arunika"] {
+    padding: 8px 0 4px;
+  }
+  header[data-navbar="arunika"] .nav-isi {
+    border-radius: 16px;
+    padding: 0 8px;
+  }
+}
+
+/* ==========================================================================
+   Pesisir — bilah transparan di atas foto laut beranda, lalu memadat menjadi
+   biru laut saat halaman digulir. Halaman lain: bilah laut padat yang tetap
+   menempel di atas. Browser tanpa animasi gulir mendapat bilah padat.
+   ========================================================================== */
+@media (min-width: 981px) {
+  header[data-navbar="pesisir"] {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    backdrop-filter: saturate(1.2);
+  }
+  main:has(header[data-navbar="pesisir"]:not([data-atas])) {
+    padding-top: 64px;
+  }
+  header[data-navbar="pesisir"][data-atas] .nav-menu > a,
+  header[data-navbar="pesisir"][data-atas] .nav-menu > div > button {
+    text-shadow: 0 1px 8px #0a3d5566;
+  }
+  @supports (animation-timeline: scroll()) {
+    header[data-navbar="pesisir"][data-atas] {
+      animation: pesisir-memadat linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 220px;
+    }
+    header[data-navbar="pesisir"][data-atas]::after {
+      animation: pesisir-ombak linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 220px;
+    }
+  }
+}
+@keyframes pesisir-memadat {
+  from {
+    background: linear-gradient(180deg, #0a3d5559, transparent);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  to {
+    background: linear-gradient(90deg, var(--public-secondary), var(--public-primary));
+    box-shadow: 0 10px 28px #0a3d5540;
+  }
+}
+@keyframes pesisir-ombak {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+header[data-navbar="pesisir"] .nav-menu > a,
+header[data-navbar="pesisir"] .nav-menu > div > button {
+  border-radius: 999px;
+}
+header[data-navbar="pesisir"] .nav-masuk {
+  background: #fff;
+  color: var(--public-secondary);
+}
+@media (prefers-reduced-motion: reduce) {
+  header[data-navbar="pesisir"][data-atas],
+  header[data-navbar="pesisir"][data-atas]::after {
+    animation: none;
+  }
+}
+
+/* Navbar ponsel: merek boleh menyusut, tombol Menu & Masuk tidak terpotong tepi layar. */
+@media (max-width: 980px) {
+  header[data-navbar] .nav-merek {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  header[data-navbar] .nav-merek > span {
+    min-width: 0;
+  }
+  header[data-navbar] .nav-merek :is(strong, b) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  header[data-navbar] .nav-aksi {
+    flex: none;
+  }
+}
+@media (max-width: 440px) {
+  header[data-navbar] .nav-merek strong {
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
+  header[data-navbar] .nav-merek b {
+    font-size: 14px;
+  }
+  header[data-navbar] .nav-masuk {
+    min-width: 44px;
+    justify-content: center;
+    padding-inline: 13px;
+  }
+  /* Teks "Masuk" disembunyikan secara visual saja; pembaca layar tetap membacanya. */
+  header[data-navbar] .nav-masuk > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Lebar 981–1180px: menu panjang (Terang huruf besar, Rimba kapital) dirapatkan agar tombol Masuk tidak terpotong. */
+@media (min-width: 981px) and (max-width: 1180px) {
+  header:is([data-navbar="terang"], [data-navbar="rimba"]) .nav-menu {
+    gap: 0;
+  }
+  header:is([data-navbar="terang"], [data-navbar="rimba"])
+    :is(.nav-menu > a, .nav-menu > div > button) {
+    padding-inline: 7px;
+    letter-spacing: 0;
+  }
+  header[data-navbar="terang"] :is(.nav-menu > a, .nav-menu > div > button) {
+    font-size: 12px;
+  }
+  header:is([data-navbar="terang"], [data-navbar="rimba"]) .nav-merek {
+    min-width: 0;
+  }
 }

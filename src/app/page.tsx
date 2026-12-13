@@ -282,6 +282,7 @@ export default async function PublicHomePage() {
         location={location}
         logoUrl={mediaUrl(desa.logo, desa.id)}
         activePath="/"
+        diAtasHero={Boolean(heroTema)}
       />
 
       {heroTema ? null : (
