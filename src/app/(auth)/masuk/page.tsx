@@ -37,7 +37,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
   return (
     <div className={styles.page} data-login="warga" data-tema={tema?.slug}>
       <section className={styles.formPanel} data-lg="panel" aria-labelledby="login-title">
-        <div className={styles.formInner}>
+        <div className={styles.formInner} data-lg="isi-panel">
           <Link
             className={styles.brand}
             data-lg="merek-panel"
@@ -73,7 +73,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
             <h1 id="login-title" className={styles.title} data-lg="judul-kartu">
               Masuk ke akun warga
             </h1>
-            <p className={styles.intro}>Masuk untuk mengajukan surat dan memantau permohonan.</p>
+            <p className={styles.intro} data-lg="intro">
+              Masuk untuk mengajukan surat dan memantau permohonan.
+            </p>
 
             <LoginForm nextPath={nextPath} />
 
@@ -92,7 +94,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
             </p>
           </div>
 
-          <p className={styles.foot}>
+          <p className={styles.foot} data-lg="kaki-panel">
             © {new Date().getFullYear()} Pemerintah {namaDesa} · Sistem Informasi Desa
           </p>
         </div>
@@ -104,7 +106,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
         aria-label={`Layanan yang tersedia untuk warga ${namaDesa}`}
       >
         <span className={styles.photo} data-lg="foto" aria-hidden="true" />
-        <div className={styles.visualContent}>
+        <div className={styles.visualContent} data-lg="isi">
           <span className={styles.badge} data-lg="label">
             PORTAL WARGA DESA
           </span>
@@ -113,11 +115,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
             <br />
             dalam <em>genggaman</em>.
           </h2>
-          <p className={styles.visualLead}>
+          <p className={styles.visualLead} data-lg="desk">
             Satu akun untuk seluruh urusan administrasi desa — tanpa antre, tanpa jam kerja.
           </p>
 
-          <ul className={styles.features}>
+          <ul className={styles.features} data-lg="fitur-daftar">
             <li className={styles.feature} data-lg="fitur">
               <span className={styles.featureIcon} data-lg="ikon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">

@@ -26,4 +26,31 @@ describe("halaman masuk mengikuti tema desa", () => {
       /\[data-login\]\[data-tema\] \.login-form-stack \.login-submit \{[^}]*var\(--ed-primary\)/,
     );
   });
+
+  it("login warga punya susunan tata letak sendiri di setiap tema", () => {
+    const awal = css.indexOf("Susunan halaman masuk warga per tema");
+    expect(awal).toBeGreaterThan(-1);
+    const bagian = css.slice(awal);
+    const susunan = new Set<string>();
+    for (const slug of Object.keys(TEMA_REGISTRY)) {
+      const pola = new RegExp(
+        `\\[data-login="warga"\\]\\[data-tema="${slug}"\\][^{]*\\{([^}]*)\\}`,
+        "g",
+      );
+      const aturan = [...bagian.matchAll(pola)].map((m) => m[1]!.replace(/\s+/g, " ").trim());
+      expect(aturan.length, slug).toBeGreaterThan(3);
+      expect(
+        aturan.some((a) => /grid-template-(columns|areas)|grid-area|display: contents/.test(a)),
+        slug,
+      ).toBe(true);
+      susunan.add(aturan.join("|"));
+    }
+    expect(susunan.size).toBe(Object.keys(TEMA_REGISTRY).length);
+  });
+
+  it("halaman login warga memberi penanda bagian untuk susunan tema", () => {
+    for (const kait of ["isi-panel", "isi", "desk", "fitur-daftar", "kaki-panel"]) {
+      expect(warga).toContain(`data-lg="${kait}"`);
+    }
+  });
 });
