@@ -7,6 +7,7 @@ import { resolveTema } from "@/themes/registry";
 import { TemaRenderer } from "@/themes/renderer";
 import type { SurfaceKey } from "@/themes/types";
 
+import { PublicSiteHeader } from "./public-site-layout";
 import { FooterTemaPublik } from "./public-theme-footer";
 
 type PublicNavigationItem = {
@@ -58,6 +59,26 @@ export async function PublicShell({
 }: PublicShellProps) {
   const tema = typeof villageId === "number" ? await muatTemaPublik(villageId) : null;
   const definisiTema = tema ? resolveTema(tema.slug) : null;
+  // Dirender lebih dulu (await) agar shell tetap bisa dirender statis.
+  const navbarUtama =
+    typeof villageId === "number"
+      ? await PublicSiteHeader({
+          desa: {
+            id: villageId,
+            namaDesa: villageName,
+            namaKecamatan: location || null,
+            namaKabupaten: null,
+            namaPropinsi: null,
+            logo: null,
+            alamatKantor: alamat,
+            telepon,
+            emailDesa: email,
+          },
+          location: location,
+          logoUrl: logoUrl,
+          activePath: activePath,
+        })
+      : null;
   return (
     <main
       className="site min-h-screen bg-(--public-background) text-(--public-text)"
@@ -72,47 +93,55 @@ export async function PublicShell({
             : ""
         }`}</style>
       ) : null}
-      <header
-        className="border-b border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface)"
-        data-varian={tema?.layout ?? "klasik"}
-      >
-        <div
-          className={`${WADAH} flex min-h-[82px] items-center justify-between gap-6 max-[700px]:min-h-[70px] max-[700px]:flex-wrap max-[700px]:py-2.5`}
+      {typeof villageId === "number" ? (
+        /*
+         * Halaman bertema memakai navbar utama situs agar menu, dropdown, dan
+         * gaya navbar per tema sama dengan halaman publik lain.
+         */
+        navbarUtama
+      ) : (
+        <header
+          className="border-b border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface)"
+          data-varian={tema?.layout ?? "klasik"}
         >
-          <Link
-            href="/"
-            className="flex items-center gap-[11px] no-underline [&_img]:object-contain [&_span]:grid [&_span]:gap-1 [&_strong]:text-[15px] [&_strong]:font-extrabold [&_small]:text-[10px] [&_small]:text-[color-mix(in_srgb,var(--public-text)_58%,transparent)]"
+          <div
+            className={`${WADAH} flex min-h-[82px] items-center justify-between gap-6 max-[700px]:min-h-[70px] max-[700px]:flex-wrap max-[700px]:py-2.5`}
           >
-            {showMark ? <Image src="/images/logo.png" alt="" width={42} height={42} /> : null}
-            <span>
-              <strong>{tema?.judulHero || villageName}</strong>
-              <small>{brandLabel}</small>
-            </span>
-          </Link>
-          <nav
-            className="flex gap-6 text-[12px] font-bold text-(--public-text) [&_a]:hover:text-(--public-primary) max-[700px]:order-3 max-[700px]:flex max-[700px]:w-full max-[700px]:gap-4 max-[700px]:overflow-x-auto max-[700px]:whitespace-nowrap max-[700px]:pb-2.5 max-[700px]:[scrollbar-width:none] max-[700px]:[&::-webkit-scrollbar]:hidden"
-            aria-label="Navigasi utama"
-          >
-            {navigation.map((item) =>
-              item.eksternal ? (
-                <a key={item.href} href={item.href} target="_blank" rel="noreferrer">
-                  {item.label}
-                </a>
-              ) : (
-                <Link key={item.href} href={item.href}>
-                  {item.label}
-                </Link>
-              ),
-            )}
-          </nav>
-          <Link
-            href="/masuk"
-            className="rounded-[9px] bg-(--public-primary) px-[17px] py-[11px] text-[11px] font-extrabold text-white no-underline"
-          >
-            Masuk ↗
-          </Link>
-        </div>
-      </header>
+            <Link
+              href="/"
+              className="flex items-center gap-[11px] no-underline [&_img]:object-contain [&_span]:grid [&_span]:gap-1 [&_strong]:text-[15px] [&_strong]:font-extrabold [&_small]:text-[10px] [&_small]:text-[color-mix(in_srgb,var(--public-text)_58%,transparent)]"
+            >
+              {showMark ? <Image src="/images/logo.png" alt="" width={42} height={42} /> : null}
+              <span>
+                <strong>{tema?.judulHero || villageName}</strong>
+                <small>{brandLabel}</small>
+              </span>
+            </Link>
+            <nav
+              className="flex gap-6 text-[12px] font-bold text-(--public-text) [&_a]:hover:text-(--public-primary) max-[700px]:order-3 max-[700px]:flex max-[700px]:w-full max-[700px]:gap-4 max-[700px]:overflow-x-auto max-[700px]:whitespace-nowrap max-[700px]:pb-2.5 max-[700px]:[scrollbar-width:none] max-[700px]:[&::-webkit-scrollbar]:hidden"
+              aria-label="Navigasi utama"
+            >
+              {navigation.map((item) =>
+                item.eksternal ? (
+                  <a key={item.href} href={item.href} target="_blank" rel="noreferrer">
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link key={item.href} href={item.href}>
+                    {item.label}
+                  </Link>
+                ),
+              )}
+            </nav>
+            <Link
+              href="/masuk"
+              className="rounded-[9px] bg-(--public-primary) px-[17px] py-[11px] text-[11px] font-extrabold text-white no-underline"
+            >
+              Masuk ↗
+            </Link>
+          </div>
+        </header>
+      )}
 
       {typeof villageId === "number" ? (
         <TemaRenderer

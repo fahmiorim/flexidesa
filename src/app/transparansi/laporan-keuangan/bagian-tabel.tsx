@@ -6,7 +6,7 @@ import { persen, tanggal, type DokumenLaporan, type LaporanKeuangan } from "./ba
 
 export function RealisasiApbdes({ laporan }: { laporan: LaporanKeuangan }) {
   return (
-    <section className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-[11px]">
+    <section className="lkp-realisasi min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-[11px]">
       <div className="mb-3 flex items-center gap-[9px]">
         <span className="grid h-[34px] w-[34px] flex-none place-items-center text-[26px] font-black text-(--public-primary)">
           ▥
@@ -21,7 +21,7 @@ export function RealisasiApbdes({ laporan }: { laporan: LaporanKeuangan }) {
         </div>
       </div>
       <div className="overflow-auto rounded-[9px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)]">
-        <table className="w-full border-collapse text-[10px] max-[720px]:text-xs">
+        <table className="lkp-tabel w-full border-collapse text-[10px] max-[720px]:text-xs">
           <thead>
             <tr>
               <th className="border-b border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] bg-[color-mix(in_srgb,var(--public-primary)_8%,transparent)] px-2 py-[10px] text-left font-black whitespace-normal text-(--public-text) max-[720px]:px-[6px] max-[720px]:py-2">
@@ -48,10 +48,10 @@ export function RealisasiApbdes({ laporan }: { laporan: LaporanKeuangan }) {
                   <span
                     className={
                       index === 1
-                        ? "mr-[7px] inline-block h-2 w-2 rounded-full bg-blue-500"
+                        ? "mr-[7px] inline-block h-2 w-2 rounded-full bg-(--public-primary)"
                         : index === 2
-                          ? "mr-[7px] inline-block h-2 w-2 rounded-full bg-amber-500"
-                          : "mr-[7px] inline-block h-2 w-2 rounded-full bg-green-500"
+                          ? "mr-[7px] inline-block h-2 w-2 rounded-full bg-(--public-accent)"
+                          : "mr-[7px] inline-block h-2 w-2 rounded-full bg-(--public-secondary)"
                     }
                   />
                   {row.uraian}
@@ -95,7 +95,7 @@ export function RealisasiApbdes({ laporan }: { laporan: LaporanKeuangan }) {
 
 export function RincianBidang({ bidang }: { bidang: LaporanKeuangan["bidang"] }) {
   return (
-    <section className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-[11px]">
+    <section className="lkp-bidang min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-[11px]">
       <div className="mb-3 flex items-center gap-[9px]">
         <span className="grid h-[34px] w-[34px] flex-none place-items-center text-[26px] font-black text-(--public-primary)">
           ▤
@@ -143,7 +143,7 @@ export function RincianBidang({ bidang }: { bidang: LaporanKeuangan["bidang"] })
 
 export function DokumenTerkait({ dokumen }: { dokumen: DokumenLaporan[] }) {
   return (
-    <section className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-[11px]">
+    <section className="lkp-dokumen min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-[11px]">
       <div className="mb-3 flex items-center gap-[9px]">
         <span className="grid h-[34px] w-[34px] flex-none place-items-center text-[26px] font-black text-(--public-primary)">
           ▧
@@ -164,7 +164,7 @@ export function DokumenTerkait({ dokumen }: { dokumen: DokumenLaporan[] }) {
               key={doc.id}
               className="flex items-center gap-[10px] border-b border-[color-mix(in_srgb,var(--public-text)_10%,transparent)] p-2 last:border-b-0"
             >
-              <span className="grid h-9 w-[31px] flex-none place-items-center rounded-md bg-red-500 text-[9px] font-[950] text-white">
+              <span className="grid h-9 w-[31px] flex-none place-items-center rounded-md bg-(--public-accent) text-[9px] font-[950] text-white">
                 PDF
               </span>
               <div className="grid min-w-0 flex-1 gap-1">

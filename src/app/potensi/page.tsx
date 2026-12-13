@@ -10,6 +10,7 @@ import {
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { daftarPotensiDesa } from "@/features/program-data-desa/potensi-sarana/application/kontrak";
 import { mediaUrl } from "@/lib/media-url";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
@@ -129,9 +130,12 @@ export default async function PotensiPage({ searchParams }: Props) {
             </div>
           </div>
         </section>
-        <div className="mx-auto w-[min(1200px,calc(100%_-_40px))] pb-7 max-[620px]:w-[calc(100%_-_20px)]">
+        <div
+          data-tata={resepTata(tema?.slug).potensi}
+          className="ptn mx-auto w-[min(1200px,calc(100%_-_40px))] pb-7 max-[620px]:w-[calc(100%_-_20px)]"
+        >
           <nav
-            className="my-2 mb-[6px] grid grid-cols-4 gap-[3px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-2 shadow-[0_5px_12px_#182d6610] max-[620px]:grid-cols-2"
+            className="ptn-nav my-2 mb-[6px] grid grid-cols-4 gap-[3px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-2 shadow-[0_5px_12px_#182d6610] max-[620px]:grid-cols-2"
             aria-label="Navigasi profil desa"
           >
             <Link
@@ -156,7 +160,7 @@ export default async function PotensiPage({ searchParams }: Props) {
               ♧　Potensi Desa
             </span>
           </nav>
-          <section className="my-2 min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_10px_#253b7410] max-[620px]:p-[11px]">
+          <section className="ptn-gambaran my-2 min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_10px_#253b7410] max-[620px]:p-[11px]">
             <div className="mb-[13px] flex items-center gap-3">
               <span className="text-[34px] font-black text-(--public-accent)">♧</span>
               <div>
@@ -169,18 +173,18 @@ export default async function PotensiPage({ searchParams }: Props) {
                 </p>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3 max-[620px]:grid-cols-2 max-[620px]:gap-[7px]">
+            <div className="ptn-kategori grid grid-cols-3 gap-3 max-[620px]:grid-cols-2 max-[620px]:gap-[7px]">
               {categories.map((category) => {
                 const items = potensi.filter((item) => item.kategori === category.id);
                 const cover = items.find((item) => item.gambar);
                 const src = cover ? mediaUrl(cover.gambar, desa.id) : null;
                 return (
                   <Link
-                    className="overflow-hidden rounded-[13px] border border-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] bg-(--public-surface) text-(--public-text) no-underline shadow-[0_3px_8px_#24375d12]"
+                    className="ptn-kartu overflow-hidden rounded-[13px] border border-[color-mix(in_srgb,var(--public-primary)_14%,transparent)] bg-(--public-surface) text-(--public-text) no-underline shadow-[0_3px_8px_#24375d12]"
                     href={"/potensi?kategori=" + category.id}
                     key={category.id}
                   >
-                    <div className="relative grid h-[95px] place-items-center bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_14%,transparent),color-mix(in_srgb,var(--public-accent)_14%,transparent))] text-[35px] text-(--public-accent) max-[620px]:h-20">
+                    <div className="ptn-sampul relative grid h-[95px] place-items-center bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_14%,transparent),color-mix(in_srgb,var(--public-accent)_14%,transparent))] text-[35px] text-(--public-accent) max-[620px]:h-20">
                       {src ? (
                         <Image
                           src={src}
@@ -198,14 +202,14 @@ export default async function PotensiPage({ searchParams }: Props) {
                       <b
                         className={
                           category.color === "green"
-                            ? "grid h-[42px] w-[42px] flex-none place-items-center rounded-[10px] bg-[#e8f9e9] text-[22px] text-[#12a934] max-[620px]:h-8 max-[620px]:w-8 max-[620px]:text-[18px]"
+                            ? "grid h-[42px] w-[42px] flex-none place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_9%,transparent)] text-[22px] text-[var(--public-secondary)] max-[620px]:h-8 max-[620px]:w-8 max-[620px]:text-[18px]"
                             : category.color === "orange"
-                              ? "grid h-[42px] w-[42px] flex-none place-items-center rounded-[10px] bg-[#e8f9e9] text-[22px] text-[#f18a00] max-[620px]:h-8 max-[620px]:w-8 max-[620px]:text-[18px]"
+                              ? "grid h-[42px] w-[42px] flex-none place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_9%,transparent)] text-[22px] text-[var(--public-accent)] max-[620px]:h-8 max-[620px]:w-8 max-[620px]:text-[18px]"
                               : category.color === "blue"
-                                ? "grid h-[42px] w-[42px] flex-none place-items-center rounded-[10px] bg-[#e8f9e9] text-[22px] text-[#087cf0] max-[620px]:h-8 max-[620px]:w-8 max-[620px]:text-[18px]"
+                                ? "grid h-[42px] w-[42px] flex-none place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_9%,transparent)] text-[22px] text-[var(--public-primary)] max-[620px]:h-8 max-[620px]:w-8 max-[620px]:text-[18px]"
                                 : category.color === "pink"
-                                  ? "grid h-[42px] w-[42px] flex-none place-items-center rounded-[10px] bg-[#e8f9e9] text-[22px] text-[#ed1590] max-[620px]:h-8 max-[620px]:w-8 max-[620px]:text-[18px]"
-                                  : "grid h-[42px] w-[42px] flex-none place-items-center rounded-[10px] bg-[#e8f9e9] text-[22px] text-[#7624f3] max-[620px]:h-8 max-[620px]:w-8 max-[620px]:text-[18px]"
+                                  ? "grid h-[42px] w-[42px] flex-none place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_9%,transparent)] text-[22px] text-[color-mix(in_srgb,var(--public-accent)_70%,var(--public-text))] max-[620px]:h-8 max-[620px]:w-8 max-[620px]:text-[18px]"
+                                  : "grid h-[42px] w-[42px] flex-none place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_9%,transparent)] text-[22px] text-[color-mix(in_srgb,var(--public-primary)_65%,var(--public-text))] max-[620px]:h-8 max-[620px]:w-8 max-[620px]:text-[18px]"
                         }
                       >
                         {category.icon}
@@ -227,8 +231,8 @@ export default async function PotensiPage({ searchParams }: Props) {
               })}
             </div>
           </section>
-          <div className="grid grid-cols-[minmax(0,2fr)_minmax(260px,0.86fr)] gap-3 max-[850px]:grid-cols-1">
-            <section className="my-2 min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_10px_#253b7410] max-[620px]:p-[11px]">
+          <div className="ptn-tubuh grid grid-cols-[minmax(0,2fr)_minmax(260px,0.86fr)] gap-3 max-[850px]:grid-cols-1">
+            <section className="ptn-unggulan my-2 min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_10px_#253b7410] max-[620px]:p-[11px]">
               <div className="mb-[13px] flex items-center gap-3">
                 <span className="text-[34px] font-black text-(--public-accent)">▥</span>
                 <div>
@@ -242,7 +246,7 @@ export default async function PotensiPage({ searchParams }: Props) {
                 </div>
               </div>
               <nav
-                className="mb-3 grid grid-cols-6 gap-1 max-[620px]:grid-cols-2"
+                className="ptn-tab mb-3 grid grid-cols-6 gap-1 max-[620px]:grid-cols-2"
                 aria-label="Pilih kategori potensi"
               >
                 {categories.map((category) => (
@@ -266,7 +270,7 @@ export default async function PotensiPage({ searchParams }: Props) {
                     const src = mediaUrl(item.gambar, desa.id);
                     return (
                       <article
-                        className="grid grid-cols-[minmax(180px,0.85fr)_minmax(0,1.15fr)] items-start gap-[14px] max-[620px]:grid-cols-1"
+                        className="ptn-item grid grid-cols-[minmax(180px,0.85fr)_minmax(0,1.15fr)] items-start gap-[14px] max-[620px]:grid-cols-1"
                         key={item.id}
                       >
                         <div className="relative grid min-h-[190px] place-items-center overflow-hidden rounded-[12px] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-primary)_14%,transparent),color-mix(in_srgb,var(--public-accent)_14%,transparent))] font-black text-(--public-accent) max-[620px]:min-h-[180px]">
@@ -336,7 +340,7 @@ export default async function PotensiPage({ searchParams }: Props) {
                 </div>
               )}
             </section>
-            <aside className="my-2 min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_10px_#253b7410] max-[620px]:p-[11px]">
+            <aside className="ptn-data my-2 min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_10px_#253b7410] max-[620px]:p-[11px]">
               <div className="mb-[13px] flex items-center gap-3">
                 <span className="text-[34px] font-black text-(--public-accent)">◷</span>
                 <div>
@@ -361,14 +365,14 @@ export default async function PotensiPage({ searchParams }: Props) {
                       <b
                         className={
                           category.color === "green"
-                            ? "text-[21px] text-[#12a934]"
+                            ? "text-[21px] text-[var(--public-secondary)]"
                             : category.color === "orange"
-                              ? "text-[21px] text-[#f18a00]"
+                              ? "text-[21px] text-[var(--public-accent)]"
                               : category.color === "blue"
-                                ? "text-[21px] text-[#087cf0]"
+                                ? "text-[21px] text-[var(--public-primary)]"
                                 : category.color === "pink"
-                                  ? "text-[21px] text-[#ed1590]"
-                                  : "text-[21px] text-[#7624f3]"
+                                  ? "text-[21px] text-[color-mix(in_srgb,var(--public-accent)_70%,var(--public-text))]"
+                                  : "text-[21px] text-[color-mix(in_srgb,var(--public-primary)_65%,var(--public-text))]"
                         }
                       >
                         {category.icon}
@@ -383,7 +387,7 @@ export default async function PotensiPage({ searchParams }: Props) {
               </div>
             </aside>
           </div>
-          <section className="my-2 min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_10px_#253b7410] max-[620px]:p-[11px]">
+          <section className="ptn-galeri my-2 min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[17px] shadow-[0_4px_10px_#253b7410] max-[620px]:p-[11px]">
             <div className="mb-[13px] flex items-center gap-3">
               <span className="text-[34px] font-black text-(--public-accent)">▧</span>
               <div>
@@ -402,7 +406,7 @@ export default async function PotensiPage({ searchParams }: Props) {
               </Link>
             </div>
             {gallery.length ? (
-              <div className="grid grid-cols-6 gap-2 max-[850px]:grid-cols-3 max-[620px]:grid-cols-2 max-[620px]:gap-[6px]">
+              <div className="ptn-galeri-isi grid grid-cols-6 gap-2 max-[850px]:grid-cols-3 max-[620px]:grid-cols-2 max-[620px]:gap-[6px]">
                 {gallery.map((item) => {
                   const src = mediaUrl(item.gambar, desa.id);
                   return src ? (
@@ -432,7 +436,7 @@ export default async function PotensiPage({ searchParams }: Props) {
               </div>
             )}
           </section>
-          <section className="mt-[14px] mb-6 grid grid-cols-[120px_minmax(0,1fr)_auto] items-center gap-[14px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[linear-gradient(110deg,color-mix(in_srgb,var(--public-primary)_16%,transparent),color-mix(in_srgb,var(--public-primary)_5%,transparent)_55%,color-mix(in_srgb,var(--public-accent)_14%,transparent))] px-[22px] py-[17px] max-[620px]:grid-cols-[50px_minmax(0,1fr)] max-[620px]:gap-2 max-[620px]:p-3">
+          <section className="ptn-ajak mt-[14px] mb-6 grid grid-cols-[120px_minmax(0,1fr)_auto] items-center gap-[14px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[linear-gradient(110deg,color-mix(in_srgb,var(--public-primary)_16%,transparent),color-mix(in_srgb,var(--public-primary)_5%,transparent)_55%,color-mix(in_srgb,var(--public-accent)_14%,transparent))] px-[22px] py-[17px] max-[620px]:grid-cols-[50px_minmax(0,1fr)] max-[620px]:gap-2 max-[620px]:p-3">
             <span className="text-center text-[58px] text-(--public-accent) max-[620px]:text-[34px]">
               ↗
             </span>

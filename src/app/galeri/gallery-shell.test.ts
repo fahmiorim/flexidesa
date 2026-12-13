@@ -8,6 +8,7 @@ import { GalleryShell } from "./gallery-shell";
 
 vi.mock("@/features/info-desa/publik/application/website-admin", () => ({
   muatTemaPublik: vi.fn(),
+  muatMenuPublik: vi.fn().mockResolvedValue([]),
 }));
 vi.mock("@/themes/renderer", () => ({
   TemaRenderer: ({ children }: { children?: unknown }) => children,

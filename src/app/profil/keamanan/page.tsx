@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { TwoFactorSetup } from "@/app/(admin)/(pengaturan)/pengaturan/pengguna/keamanan/two-factor-setup";
 import { getKeamananAkunSaya } from "@/features/pengaturan/pengguna/application/pengguna-use-cases";
 import { requireUser } from "@/lib/dal";
@@ -12,6 +14,13 @@ export default async function KeamananAkunPage() {
   return (
     <main style={{ maxWidth: 760, margin: "32px auto", padding: 20, display: "grid", gap: 16 }}>
       <header>
+        <Link
+          href={user.residentId === null ? "/beranda" : "/layanan-mandiri/beranda"}
+          style={{ display: "inline-block", marginBottom: 8, fontWeight: 700 }}
+        >
+          ← Kembali
+        </Link>
+        <br />
         <small>Profil Saya</small>
         <h1 style={{ fontSize: 26, fontWeight: 800 }}>Keamanan Akun</h1>
         <p>Atur autentikasi dua faktor untuk melindungi akun Anda.</p>

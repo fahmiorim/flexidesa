@@ -7,9 +7,12 @@ import {
   TATA_AGENDA,
   TATA_APBDES,
   TATA_KONTAK,
+  TATA_LAPORAN,
   TATA_LAYANAN,
   TATA_PEMERINTAHAN,
   TATA_PENGUMUMAN,
+  TATA_POTENSI,
+  TATA_SEJARAH,
 } from "./tata-halaman";
 
 const HALAMAN = {
@@ -19,6 +22,9 @@ const HALAMAN = {
   agenda: TATA_AGENDA,
   kontak: TATA_KONTAK,
   apbdes: TATA_APBDES,
+  laporan: TATA_LAPORAN,
+  potensi: TATA_POTENSI,
+  sejarah: TATA_SEJARAH,
 } as const;
 type Halaman = keyof typeof HALAMAN;
 
@@ -62,6 +68,9 @@ describe("resep tata letak halaman bawaan", () => {
       agenda: "kalender",
       kontak: "kartu",
       apbdes: "laporan",
+      laporan: "laporan",
+      potensi: "katalog",
+      sejarah: "naskah",
     });
     expect(resepTata(null).layanan).toBe("kisi");
   });

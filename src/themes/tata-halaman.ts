@@ -33,6 +33,15 @@ export type TataKontak = (typeof TATA_KONTAK)[number];
 export const TATA_APBDES = ["laporan", "dasbor", "buku", "infografis"] as const;
 export type TataApbdes = (typeof TATA_APBDES)[number];
 
+export const TATA_LAPORAN = ["laporan", "neraca", "grafik", "lembar"] as const;
+export type TataLaporan = (typeof TATA_LAPORAN)[number];
+
+export const TATA_POTENSI = ["katalog", "etalase", "mozaik", "daftar"] as const;
+export type TataPotensi = (typeof TATA_POTENSI)[number];
+
+export const TATA_SEJARAH = ["naskah", "linimasa", "album", "kronik", "prasasti"] as const;
+export type TataSejarah = (typeof TATA_SEJARAH)[number];
+
 type ResepTema = {
   pemerintahan: TataPemerintahan;
   layanan: TataLayanan;
@@ -40,6 +49,9 @@ type ResepTema = {
   agenda: TataAgenda;
   kontak: TataKontak;
   apbdes: TataApbdes;
+  laporan: TataLaporan;
+  potensi: TataPotensi;
+  sejarah: TataSejarah;
 };
 
 const RESEP: Record<string, ResepTema> = {
@@ -50,6 +62,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "kalender",
     kontak: "kartu",
     apbdes: "laporan",
+    laporan: "laporan",
+    potensi: "katalog",
+    sejarah: "naskah",
   },
   balai: {
     pemerintahan: "direktori",
@@ -58,6 +73,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "jadwal",
     kontak: "buku",
     apbdes: "buku",
+    laporan: "neraca",
+    potensi: "daftar",
+    sejarah: "kronik",
   },
   bening: {
     pemerintahan: "potret",
@@ -66,6 +84,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "linimasa",
     kontak: "peta",
     apbdes: "infografis",
+    laporan: "grafik",
+    potensi: "katalog",
+    sejarah: "linimasa",
   },
   cakrawala: {
     pemerintahan: "direktori",
@@ -74,6 +95,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "papan",
     kontak: "loket",
     apbdes: "dasbor",
+    laporan: "grafik",
+    potensi: "daftar",
+    sejarah: "linimasa",
   },
   gotong: {
     pemerintahan: "papan",
@@ -82,6 +106,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "papan",
     kontak: "loket",
     apbdes: "infografis",
+    laporan: "lembar",
+    potensi: "mozaik",
+    sejarah: "album",
   },
   kenanga: {
     pemerintahan: "samping",
@@ -90,6 +117,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "kartu",
     kontak: "peta",
     apbdes: "infografis",
+    laporan: "lembar",
+    potensi: "etalase",
+    sejarah: "prasasti",
   },
   keraton: {
     pemerintahan: "koran",
@@ -98,6 +128,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "jadwal",
     kontak: "buku",
     apbdes: "buku",
+    laporan: "neraca",
+    potensi: "etalase",
+    sejarah: "prasasti",
   },
   lumbung: {
     pemerintahan: "bagan",
@@ -106,6 +139,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "kartu",
     kontak: "peta",
     apbdes: "laporan",
+    laporan: "laporan",
+    potensi: "mozaik",
+    sejarah: "album",
   },
   pesisir: {
     pemerintahan: "bagan",
@@ -114,6 +150,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "linimasa",
     kontak: "peta",
     apbdes: "infografis",
+    laporan: "grafik",
+    potensi: "mozaik",
+    sejarah: "album",
   },
   praja: {
     pemerintahan: "direktori",
@@ -122,6 +161,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "jadwal",
     kontak: "buku",
     apbdes: "buku",
+    laporan: "neraca",
+    potensi: "daftar",
+    sejarah: "kronik",
   },
   rimba: {
     pemerintahan: "potret",
@@ -130,6 +172,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "kartu",
     kontak: "loket",
     apbdes: "dasbor",
+    laporan: "grafik",
+    potensi: "etalase",
+    sejarah: "album",
   },
   sawah: {
     pemerintahan: "bagan",
@@ -138,6 +183,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "linimasa",
     kontak: "peta",
     apbdes: "laporan",
+    laporan: "laporan",
+    potensi: "mozaik",
+    sejarah: "linimasa",
   },
   senja: {
     pemerintahan: "potret",
@@ -146,6 +194,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "kartu",
     kontak: "kartu",
     apbdes: "infografis",
+    laporan: "lembar",
+    potensi: "etalase",
+    sejarah: "prasasti",
   },
   terang: {
     pemerintahan: "papan",
@@ -154,6 +205,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "papan",
     kontak: "loket",
     apbdes: "dasbor",
+    laporan: "lembar",
+    potensi: "daftar",
+    sejarah: "linimasa",
   },
   warta: {
     pemerintahan: "koran",
@@ -162,6 +216,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "jadwal",
     kontak: "buku",
     apbdes: "buku",
+    laporan: "neraca",
+    potensi: "daftar",
+    sejarah: "kronik",
   },
   wastra: {
     pemerintahan: "potret",
@@ -170,6 +227,9 @@ const RESEP: Record<string, ResepTema> = {
     agenda: "kalender",
     kontak: "kartu",
     apbdes: "laporan",
+    laporan: "laporan",
+    potensi: "katalog",
+    sejarah: "prasasti",
   },
 };
 
@@ -180,6 +240,9 @@ const BAWAAN: ResepTema = {
   agenda: "kalender",
   kontak: "kartu",
   apbdes: "laporan",
+  laporan: "laporan",
+  potensi: "katalog",
+  sejarah: "naskah",
 };
 
 /** Resep tata letak halaman bawaan untuk tema; tema tak dikenal memakai resep bawaan. */

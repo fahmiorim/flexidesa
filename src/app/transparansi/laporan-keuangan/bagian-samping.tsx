@@ -19,7 +19,7 @@ export function GrafikRealisasi({
   sisaBelanjaTampil: string;
 }) {
   return (
-    <section className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] text-center shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-[11px]">
+    <section className="lkp-donat min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] text-center shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-[11px]">
       <div className="mb-3 flex items-center gap-[9px] text-left">
         <span className="grid h-[34px] w-[34px] flex-none place-items-center text-[26px] font-black text-(--public-primary)">
           ◔
@@ -73,7 +73,7 @@ export function GrafikTriwulan({
   totalBelanja: string;
 }) {
   return (
-    <section className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-[11px]">
+    <section className="lkp-triwulan min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-[11px]">
       <div className="mb-3 flex items-center gap-[9px]">
         <span className="grid h-[34px] w-[34px] flex-none place-items-center text-[26px] font-black text-(--public-primary)">
           ▥
@@ -128,7 +128,7 @@ export function InfoLaporan({
   triwulan: TriwulanKeuangan;
 }) {
   return (
-    <section className="min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-[11px]">
+    <section className="lkp-info min-w-0 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[14px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:p-[11px]">
       <div className="mb-3 flex items-center gap-[9px]">
         <span className="grid h-[34px] w-[34px] flex-none place-items-center text-[26px] font-black text-(--public-primary)">
           ⓘ

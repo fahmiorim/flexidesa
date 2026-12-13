@@ -10,7 +10,7 @@ export function MetaLaporan({
   dokumen: DokumenLaporan[];
 }) {
   return (
-    <section className="mb-[10px] grid grid-cols-[1fr_1.35fr_1fr] gap-[9px] max-[1000px]:grid-cols-2 max-[720px]:grid-cols-1">
+    <section className="lkp-meta mb-[10px] grid grid-cols-[1fr_1.35fr_1fr] gap-[9px] max-[1000px]:grid-cols-2 max-[720px]:grid-cols-1">
       <article className="flex min-w-0 items-center gap-[11px] rounded-xl border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-[linear-gradient(140deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_6%,transparent))] p-[13px] shadow-[0_3px_10px_rgb(30_67_128/0.04)] max-[1000px]:col-[1/-1] max-[720px]:col-auto max-[720px]:p-[10px]">
         <span className="grid h-[52px] w-12 flex-none place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[32px] text-(--public-primary)">
           ▤
@@ -22,8 +22,8 @@ export function MetaLaporan({
           <small
             className={
               dokumen.length
-                ? "inline-block w-max rounded-[20px] bg-green-100 px-2 py-1 text-[10px] leading-[1.45] font-black text-green-700"
-                : "inline-block w-max rounded-[20px] bg-amber-100 px-2 py-1 text-[10px] leading-[1.45] font-[850] text-amber-800"
+                ? "inline-block w-max rounded-[20px] bg-[color-mix(in_srgb,var(--public-secondary)_16%,transparent)] px-2 py-1 text-[10px] leading-[1.45] font-black text-(--public-secondary)"
+                : "inline-block w-max rounded-[20px] bg-[color-mix(in_srgb,var(--public-accent)_16%,transparent)] px-2 py-1 text-[10px] leading-[1.45] font-[850] text-(--public-text)"
             }
           >
             {dokumen.length ? "✓　Dokumen dipublikasikan" : "Belum ada dokumen diserahkan"}
@@ -73,9 +73,9 @@ export function MetrikLaporan({
   serapan: number;
 }) {
   return (
-    <section className="mb-[11px] grid grid-cols-4 gap-[9px] max-[1000px]:grid-cols-2 max-[720px]:grid-cols-2 max-[720px]:gap-[7px]">
-      <article className="flex min-w-0 items-center gap-[10px] rounded-xl bg-linear-to-r from-green-200 to-green-100 p-[13px] text-green-900 shadow-[0_3px_10px_rgb(30_67_128/0.07)] max-[720px]:gap-[7px] max-[720px]:p-[9px]">
-        <span className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-green-500 text-[28px] font-black text-white max-[720px]:h-[37px] max-[720px]:w-[37px] max-[720px]:text-[21px]">
+    <section className="lkp-metrik mb-[11px] grid grid-cols-4 gap-[9px] max-[1000px]:grid-cols-2 max-[720px]:grid-cols-2 max-[720px]:gap-[7px]">
+      <article className="flex min-w-0 items-center gap-[10px] rounded-xl bg-[linear-gradient(90deg,color-mix(in_srgb,var(--public-secondary)_20%,var(--public-surface)),color-mix(in_srgb,var(--public-secondary)_6%,var(--public-surface)))] p-[13px] text-(--public-text) shadow-[0_3px_10px_rgb(30_67_128/0.07)] max-[720px]:gap-[7px] max-[720px]:p-[9px]">
+        <span className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-[var(--public-secondary)] text-[28px] font-black text-white max-[720px]:h-[37px] max-[720px]:w-[37px] max-[720px]:text-[21px]">
           ⇩
         </span>
         <div className="grid min-w-0 gap-1">
@@ -88,8 +88,8 @@ export function MetrikLaporan({
           </em>
         </div>
       </article>
-      <article className="flex min-w-0 items-center gap-[10px] rounded-xl bg-linear-to-r from-sky-200 to-sky-50 p-[13px] text-sky-900 shadow-[0_3px_10px_rgb(30_67_128/0.07)] max-[720px]:gap-[7px] max-[720px]:p-[9px]">
-        <span className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-sky-500 text-[28px] font-black text-white max-[720px]:h-[37px] max-[720px]:w-[37px] max-[720px]:text-[21px]">
+      <article className="flex min-w-0 items-center gap-[10px] rounded-xl bg-[linear-gradient(90deg,color-mix(in_srgb,var(--public-primary)_20%,var(--public-surface)),color-mix(in_srgb,var(--public-primary)_6%,var(--public-surface)))] p-[13px] text-(--public-text) shadow-[0_3px_10px_rgb(30_67_128/0.07)] max-[720px]:gap-[7px] max-[720px]:p-[9px]">
+        <span className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-[var(--public-primary)] text-[28px] font-black text-white max-[720px]:h-[37px] max-[720px]:w-[37px] max-[720px]:text-[21px]">
           ▣
         </span>
         <div className="grid min-w-0 gap-1">
@@ -102,8 +102,8 @@ export function MetrikLaporan({
           </em>
         </div>
       </article>
-      <article className="flex min-w-0 items-center gap-[10px] rounded-xl bg-linear-to-r from-purple-200 to-purple-50 p-[13px] text-purple-900 shadow-[0_3px_10px_rgb(30_67_128/0.07)] max-[720px]:gap-[7px] max-[720px]:p-[9px]">
-        <span className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-purple-500 text-[28px] font-black text-white max-[720px]:h-[37px] max-[720px]:w-[37px] max-[720px]:text-[21px]">
+      <article className="flex min-w-0 items-center gap-[10px] rounded-xl bg-[linear-gradient(90deg,color-mix(in_srgb,color-mix(in_srgb,var(--public-primary)_60%,var(--public-text))_20%,var(--public-surface)),color-mix(in_srgb,color-mix(in_srgb,var(--public-primary)_60%,var(--public-text))_6%,var(--public-surface)))] p-[13px] text-(--public-text) shadow-[0_3px_10px_rgb(30_67_128/0.07)] max-[720px]:gap-[7px] max-[720px]:p-[9px]">
+        <span className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-[color-mix(in_srgb,var(--public-primary)_60%,var(--public-text))] text-[28px] font-black text-white max-[720px]:h-[37px] max-[720px]:w-[37px] max-[720px]:text-[21px]">
           ▥
         </span>
         <div className="grid min-w-0 gap-1">
@@ -116,8 +116,8 @@ export function MetrikLaporan({
           </em>
         </div>
       </article>
-      <article className="flex min-w-0 items-center gap-[10px] rounded-xl bg-linear-to-r from-amber-200 to-amber-50 p-[13px] text-amber-900 shadow-[0_3px_10px_rgb(30_67_128/0.07)] max-[720px]:gap-[7px] max-[720px]:p-[9px]">
-        <span className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-amber-500 text-[28px] font-black text-white max-[720px]:h-[37px] max-[720px]:w-[37px] max-[720px]:text-[21px]">
+      <article className="flex min-w-0 items-center gap-[10px] rounded-xl bg-[linear-gradient(90deg,color-mix(in_srgb,var(--public-accent)_20%,var(--public-surface)),color-mix(in_srgb,var(--public-accent)_6%,var(--public-surface)))] p-[13px] text-(--public-text) shadow-[0_3px_10px_rgb(30_67_128/0.07)] max-[720px]:gap-[7px] max-[720px]:p-[9px]">
+        <span className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-[var(--public-accent)] text-[28px] font-black text-white max-[720px]:h-[37px] max-[720px]:w-[37px] max-[720px]:text-[21px]">
           ⚖
         </span>
         <div className="grid min-w-0 gap-1">

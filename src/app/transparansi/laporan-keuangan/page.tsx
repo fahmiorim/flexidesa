@@ -14,6 +14,7 @@ import {
   toMinor,
 } from "@/features/keuangan-desa/keuangan/domain/keuangan";
 import { mediaUrl } from "@/lib/media-url";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../../public-site-layout";
 import { PublicThemeSurface } from "../../public-theme-surface";
@@ -135,7 +136,7 @@ export default async function LaporanKeuanganPublikPage({ searchParams }: Props)
                 <i className="grid h-[65px] w-[65px] place-items-center rounded-xl bg-[color-mix(in_srgb,var(--public-primary)_12%,white)] text-[38px] text-(--public-primary) not-italic">
                   ▥
                 </i>
-                <strong className="grid h-[54px] w-[54px] place-items-center rounded-full border-[3px] border-amber-400 bg-linear-to-br from-amber-200 to-amber-600 text-base text-amber-900">
+                <strong className="grid h-[54px] w-[54px] place-items-center rounded-full border-[3px] border-[color-mix(in_srgb,var(--public-accent)_70%,white)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--public-accent)_45%,white),var(--public-accent))] text-base text-(--public-text)">
                   Rp
                 </strong>
               </div>
@@ -143,7 +144,10 @@ export default async function LaporanKeuanganPublikPage({ searchParams }: Props)
           </div>
         </section>
 
-        <div className="relative z-[2] mx-auto -mt-2 w-[min(1180px,calc(100%-40px))] pb-[34px] print:m-0 print:w-full print:p-2 max-[720px]:w-[calc(100%-22px)] max-[720px]:pb-[25px]">
+        <div
+          data-tata={resepTata(tema?.slug).laporan}
+          className="lkp relative z-[2] mx-auto -mt-2 w-[min(1180px,calc(100%-40px))] pb-[34px] print:m-0 print:w-full print:p-2 max-[720px]:w-[calc(100%-22px)] max-[720px]:pb-[25px]"
+        >
           <nav
             className="mb-[11px] grid grid-cols-4 gap-1.5 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) p-[9px] shadow-[0_5px_16px_rgb(30_67_128/0.08)] print:hidden max-[720px]:grid-cols-2 max-[720px]:p-1.5"
             aria-label="Navigasi informasi desa"
@@ -174,7 +178,7 @@ export default async function LaporanKeuanganPublikPage({ searchParams }: Props)
             </Link>
           </nav>
 
-          <section className="mb-[10px] flex items-center gap-3 rounded-[14px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) px-4 py-[13px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:flex-wrap max-[720px]:p-[11px]">
+          <section className="lkp-judul mb-[10px] flex items-center gap-3 rounded-[14px] border border-[color-mix(in_srgb,var(--public-text)_12%,transparent)] bg-(--public-surface) px-4 py-[13px] shadow-[0_4px_13px_rgb(30_67_128/0.05)] print:break-inside-avoid print:shadow-none max-[720px]:flex-wrap max-[720px]:p-[11px]">
             <div className="grid h-[52px] w-[52px] flex-none place-items-center rounded-[14px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[35px] text-(--public-primary) max-[720px]:h-[42px] max-[720px]:w-[42px] max-[720px]:text-[28px]">
               ▤
             </div>
@@ -231,14 +235,14 @@ export default async function LaporanKeuanganPublikPage({ searchParams }: Props)
                 serapan={serapan}
               />
 
-              <div className="grid grid-cols-[minmax(0,1.55fr)_minmax(290px,1fr)] items-start gap-[11px] print:grid-cols-[1.5fr_1fr] max-[1000px]:grid-cols-[minmax(0,1.3fr)_minmax(260px,1fr)] max-[720px]:grid-cols-1">
-                <div className="grid min-w-0 gap-[11px]">
+              <div className="lkp-tubuh grid grid-cols-[minmax(0,1.55fr)_minmax(290px,1fr)] items-start gap-[11px] print:grid-cols-[1.5fr_1fr] max-[1000px]:grid-cols-[minmax(0,1.3fr)_minmax(260px,1fr)] max-[720px]:grid-cols-1">
+                <div className="lkp-utama grid min-w-0 gap-[11px]">
                   <RealisasiApbdes laporan={laporan} />
                   <RincianBidang bidang={laporan.bidang} />
                   <DokumenTerkait dokumen={dokumen} />
                 </div>
 
-                <aside className="grid min-w-0 gap-[11px]">
+                <aside className="lkp-samping grid min-w-0 gap-[11px]">
                   <GrafikRealisasi
                     serapan={serapan}
                     realisasiBelanja={realisasiBelanja}
@@ -274,7 +278,7 @@ export default async function LaporanKeuanganPublikPage({ searchParams }: Props)
             </section>
           )}
 
-          <section className="mt-[13px] flex items-center gap-[17px] rounded-[15px] border border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[linear-gradient(110deg,color-mix(in_srgb,var(--public-primary)_14%,transparent),color-mix(in_srgb,var(--public-primary)_4%,transparent)_55%,color-mix(in_srgb,var(--public-primary)_12%,transparent))] px-[22px] py-[19px] print:break-inside-avoid max-[720px]:flex-col max-[720px]:items-start max-[720px]:p-[15px]">
+          <section className="lkp-komit mt-[13px] flex items-center gap-[17px] rounded-[15px] border border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[linear-gradient(110deg,color-mix(in_srgb,var(--public-primary)_14%,transparent),color-mix(in_srgb,var(--public-primary)_4%,transparent)_55%,color-mix(in_srgb,var(--public-primary)_12%,transparent))] px-[22px] py-[19px] print:break-inside-avoid max-[720px]:flex-col max-[720px]:items-start max-[720px]:p-[15px]">
             <span className="grid h-[58px] w-[58px] flex-none place-items-center rounded-[15px] border-4 border-white bg-[linear-gradient(145deg,var(--public-primary),var(--public-secondary))] text-4xl font-[950] text-white shadow-[0_4px_12px_rgb(69_32_162/0.2)]">
               ✓
             </span>

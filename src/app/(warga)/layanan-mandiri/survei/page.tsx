@@ -9,6 +9,9 @@ export default async function Page() {
     <main className="warga-page">
       <header className="page-heading">
         <div>
+          <Link className="warga-kembali" href="/layanan-mandiri/beranda">
+            ← Kembali ke beranda layanan mandiri
+          </Link>
           <span className="eyebrow">Layanan Mandiri</span>
           <h1>Survei Masyarakat</h1>
           <p>Nilai mutu pelayanan desa.</p>

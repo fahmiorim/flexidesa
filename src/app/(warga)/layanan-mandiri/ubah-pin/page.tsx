@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { verifyWargaSession } from "@/lib/dal";
 
@@ -23,6 +24,9 @@ export default async function UbahPinPage() {
     <main className="page-container warga-page">
       <div className="page-heading">
         <div>
+          <Link className="warga-kembali" href="/layanan-mandiri/beranda">
+            ← Kembali ke beranda layanan mandiri
+          </Link>
           <span className="eyebrow">Keamanan akun</span>
           <h1>Ubah PIN</h1>
           <p>Gunakan 6 angka yang tidak mudah ditebak.</p>

@@ -219,11 +219,12 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
         className={headerKelas}
         data-gelap={tema?.style === "gelap" ? "ya" : undefined}
         data-varian={tema?.layout ?? "klasik"}
+        data-navbar={tema?.slug}
       >
-        <div className={headerInnerKelas}>
+        <div className={`nav-isi ${headerInnerKelas}`}>
           <Link
             href="/"
-            className={`flex min-w-[210px] shrink-0 items-center gap-[11px] pr-1.5 text-(--public-text) max-[980px]:min-w-0 ${FOKUS}`}
+            className={`nav-merek flex min-w-[210px] shrink-0 items-center gap-[11px] pr-1.5 text-(--public-text) max-[980px]:min-w-0 ${FOKUS}`}
             aria-label={`Beranda ${desa.namaDesa ?? "desa"}`}
           >
             {logoUrl ? (
@@ -236,7 +237,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
                 unoptimized
               />
             ) : (
-              <span className={logoFallbackKelas} aria-hidden="true">
+              <span className={`nav-logo ${logoFallbackKelas}`} aria-hidden="true">
                 D
               </span>
             )}
@@ -251,7 +252,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
             </span>
           </Link>
 
-          <nav className={navKelas} aria-label="Navigasi utama">
+          <nav className={`nav-menu ${navKelas}`} aria-label="Navigasi utama">
             {menu.map((item) =>
               "href" in item ? (
                 <Link
@@ -294,7 +295,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
             )}
           </nav>
 
-          <div className="flex items-center gap-2.5 max-[620px]:gap-2">
+          <div className="nav-aksi flex items-center gap-2.5 max-[620px]:gap-2">
             <details className="relative hidden max-[980px]:block">
               <summary
                 className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-[7px] whitespace-nowrap rounded-full border border-(--public-primary) px-[14px] text-[12px] font-extrabold text-(--public-primary) [&::-webkit-details-marker]:hidden ${FOKUS}`}
@@ -342,7 +343,7 @@ export async function PublicSiteHeader({ desa, logoUrl, activePath = "/" }: Prop
               </nav>
             </details>
             <details className="relative">
-              <summary className={masukKelas}>
+              <summary className={`nav-masuk ${masukKelas}`}>
                 ♙ <span>Masuk</span>
               </summary>
               <div

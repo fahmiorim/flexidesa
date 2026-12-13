@@ -12,6 +12,7 @@ import {
 import { muatTemaPublik } from "@/features/info-desa/publik/application/website-admin";
 import { mediaUrl } from "@/lib/media-url";
 import { plainText } from "@/lib/plain-text";
+import { resepTata } from "@/themes/tata-halaman";
 
 import { PublicSiteFooter, PublicSiteHeader } from "../public-site-layout";
 import { PublicThemeSurface } from "../public-theme-surface";
@@ -147,9 +148,12 @@ export default async function SejarahPage() {
           </div>
         </section>
 
-        <div className="mx-auto w-[min(1180px,calc(100%_-_48px))] max-[640px]:w-[calc(100%_-_24px)]">
+        <div
+          data-tata={resepTata(tema?.slug).sejarah}
+          className="sjr mx-auto w-[min(1180px,calc(100%_-_48px))] max-[640px]:w-[calc(100%_-_24px)]"
+        >
           <nav
-            className="relative z-[2] -mt-[2px] mb-[15px] grid grid-cols-4 gap-[5px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface)/95 p-[10px] shadow-[0_5px_16px_#183e7914] max-[640px]:mb-[10px] max-[640px]:grid-cols-2 max-[640px]:gap-[5px] max-[640px]:p-[7px]"
+            className="sjr-nav relative z-[2] -mt-[2px] mb-[15px] grid grid-cols-4 gap-[5px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface)/95 p-[10px] shadow-[0_5px_16px_#183e7914] max-[640px]:mb-[10px] max-[640px]:grid-cols-2 max-[640px]:gap-[5px] max-[640px]:p-[7px]"
             aria-label="Navigasi profil desa"
           >
             <Link
@@ -181,17 +185,17 @@ export default async function SejarahPage() {
             </Link>
           </nav>
 
-          <div className="grid grid-cols-[minmax(0,1fr)_286px] items-start gap-[14px] max-[900px]:grid-cols-[minmax(0,1fr)_245px] max-[640px]:grid-cols-1 max-[640px]:gap-[10px]">
-            <div className="grid min-w-0 gap-[13px]">
-              <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[14px] px-[15px] shadow-[0_5px_16px_#1c40760e] max-[640px]:p-[11px]">
+          <div className="sjr-tubuh grid grid-cols-[minmax(0,1fr)_286px] items-start gap-[14px] max-[900px]:grid-cols-[minmax(0,1fr)_245px] max-[640px]:grid-cols-1 max-[640px]:gap-[10px]">
+            <div className="sjr-utama grid min-w-0 gap-[13px]">
+              <section className="sjr-cerita rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[14px] px-[15px] shadow-[0_5px_16px_#1c40760e] max-[640px]:p-[11px]">
                 <h2 className="mb-3 flex items-center gap-3 text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
                   <span className="font-[Arial,sans-serif] text-[29px] leading-none font-medium text-(--public-accent)">
                     ▱
                   </span>{" "}
                   Sejarah Singkat {desa.namaDesa ?? "Desa"}
                 </h2>
-                <div className="grid grid-cols-2 items-start gap-[18px] max-[900px]:gap-3 max-[640px]:grid-cols-1 max-[640px]:gap-[10px]">
-                  <div className="relative min-h-[220px] overflow-hidden rounded-[12px] bg-[linear-gradient(135deg,#e4d8c1,#9d8c70)] max-[640px]:min-h-[165px]">
+                <div className="sjr-cerita-isi grid grid-cols-2 items-start gap-[18px] max-[900px]:gap-3 max-[640px]:grid-cols-1 max-[640px]:gap-[10px]">
+                  <div className="sjr-foto relative min-h-[220px] overflow-hidden rounded-[12px] bg-[linear-gradient(135deg,#e4d8c1,#9d8c70)] max-[640px]:min-h-[165px]">
                     {storyImage ? (
                       <Image
                         src={storyImage}
@@ -227,7 +231,7 @@ export default async function SejarahPage() {
                 </div>
               </section>
 
-              <section className="min-h-[310px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[14px] px-[15px] shadow-[0_5px_16px_#1c40760e] max-[640px]:min-h-[190px] max-[640px]:p-[11px]">
+              <section className="sjr-tonggak min-h-[310px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[14px] px-[15px] shadow-[0_5px_16px_#1c40760e] max-[640px]:min-h-[190px] max-[640px]:p-[11px]">
                 <h2 className="mb-3 flex items-center gap-3 text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
                   <span className="font-[Arial,sans-serif] text-[29px] leading-none font-medium text-(--public-accent)">
                     ⚑
@@ -235,10 +239,10 @@ export default async function SejarahPage() {
                   Tonggak Sejarah Penting
                 </h2>
                 {historyMilestones.length ? (
-                  <ol className="relative m-0 mt-[2px] grid list-none gap-0 pl-[15px] before:absolute before:top-[15px] before:bottom-4 before:left-[23px] before:w-[2px] before:bg-[linear-gradient(var(--public-primary),color-mix(in_srgb,var(--public-accent)_45%,transparent))] before:content-[''] max-[640px]:pl-[7px] max-[640px]:before:left-[15px]">
+                  <ol className="sjr-ol relative m-0 mt-[2px] grid list-none gap-0 pl-[15px] before:absolute before:top-[15px] before:bottom-4 before:left-[23px] before:w-[2px] before:bg-[linear-gradient(var(--public-primary),color-mix(in_srgb,var(--public-accent)_45%,transparent))] before:content-[''] max-[640px]:pl-[7px] max-[640px]:before:left-[15px]">
                     {historyMilestones.map((item, index) => (
                       <li
-                        className="relative grid min-h-[61px] grid-cols-[12px_82px_minmax(0,1fr)_54px] items-center gap-[10px] border-b border-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] py-[5px] pr-[3px] last:border-b-0 max-[640px]:min-h-[58px] max-[640px]:grid-cols-[12px_62px_minmax(0,1fr)] max-[640px]:gap-2"
+                        className="sjr-li relative grid min-h-[61px] grid-cols-[12px_82px_minmax(0,1fr)_54px] items-center gap-[10px] border-b border-[color-mix(in_srgb,var(--public-primary)_10%,transparent)] py-[5px] pr-[3px] last:border-b-0 max-[640px]:min-h-[58px] max-[640px]:grid-cols-[12px_62px_minmax(0,1fr)] max-[640px]:gap-2"
                         key={item.year}
                       >
                         <span
@@ -259,9 +263,9 @@ export default async function SejarahPage() {
                         <span
                           className={
                             (index + 1) % 3 === 2
-                              ? "grid h-[45px] w-12 place-items-center rounded-[11px] bg-[#e0f8e9] text-[27px] font-extrabold text-[#11a64e] max-[640px]:hidden"
+                              ? "grid h-[45px] w-12 place-items-center rounded-[11px] bg-[color-mix(in_srgb,var(--public-secondary)_14%,transparent)] text-[27px] font-extrabold text-(--public-secondary) max-[640px]:hidden"
                               : (index + 1) % 3 === 0
-                                ? "grid h-[45px] w-12 place-items-center rounded-[11px] bg-[#fff0d2] text-[27px] font-extrabold text-[#ed9200] max-[640px]:hidden"
+                                ? "grid h-[45px] w-12 place-items-center rounded-[11px] bg-[color-mix(in_srgb,var(--public-accent)_16%,transparent)] text-[27px] font-extrabold text-(--public-accent) max-[640px]:hidden"
                                 : "grid h-[45px] w-12 place-items-center rounded-[11px] bg-[color-mix(in_srgb,var(--public-primary)_12%,transparent)] text-[27px] font-extrabold text-(--public-accent) max-[640px]:hidden"
                           }
                           aria-hidden="true"
@@ -289,8 +293,8 @@ export default async function SejarahPage() {
               </section>
             </div>
 
-            <aside className="grid min-w-0 gap-[13px] max-[640px]:row-start-1">
-              <section className="rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[14px] px-[15px] shadow-[0_5px_16px_#1c40760e] max-[640px]:hidden">
+            <aside className="sjr-samping grid min-w-0 gap-[13px] max-[640px]:row-start-1">
+              <section className="sjr-menu rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[14px] px-[15px] shadow-[0_5px_16px_#1c40760e] max-[640px]:hidden">
                 <h2 className="mb-3 flex items-center gap-3 text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
                   <span className="text-[29px] leading-none text-(--public-accent)">♙</span> Profil
                   Desa
@@ -352,7 +356,7 @@ export default async function SejarahPage() {
                   Demografi<b className="ml-auto text-[20px] font-medium">›</b>
                 </Link>
               </section>
-              <section className="relative flex min-h-[245px] flex-col items-center justify-start overflow-hidden rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) bg-[linear-gradient(160deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_8%,transparent))] p-[17px] px-[15px] text-center shadow-[0_5px_16px_#1c40760e] max-[640px]:min-h-[125px] max-[640px]:p-3">
+              <section className="sjr-kutip relative flex min-h-[245px] flex-col items-center justify-start overflow-hidden rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) bg-[linear-gradient(160deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_8%,transparent))] p-[17px] px-[15px] text-center shadow-[0_5px_16px_#1c40760e] max-[640px]:min-h-[125px] max-[640px]:p-3">
                 <span className="self-start font-[Georgia,serif] text-[54px] leading-[0.75] font-black text-(--public-accent) max-[640px]:text-[40px]">
                   “
                 </span>
@@ -361,18 +365,18 @@ export default async function SejarahPage() {
                   identitas dan kebanggaan bersama.
                 </p>
                 <div
-                  className="absolute inset-x-0 bottom-0 h-[76px] overflow-hidden bg-[linear-gradient(180deg,#e7eaff,#c5cafa)] before:absolute before:-right-[10%] before:bottom-5 before:-left-[10%] before:h-[70px] before:rounded-[50%_50%_0_0] before:bg-[#b9c3ef] before:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:h-8 after:bg-[#aab7e7] after:[clip-path:polygon(0_80%,14%_40%,24%_75%,39%_20%,53%_76%,70%_35%,84%_80%,100%_40%,100%_100%,0_100%)] after:content-[''] max-[640px]:h-[45px]"
+                  className="absolute inset-x-0 bottom-0 h-[76px] overflow-hidden bg-[linear-gradient(180deg,color-mix(in_srgb,var(--public-primary)_8%,var(--public-surface)),color-mix(in_srgb,var(--public-primary)_22%,var(--public-surface)))] before:absolute before:-right-[10%] before:bottom-5 before:-left-[10%] before:h-[70px] before:rounded-[50%_50%_0_0] before:bg-[color-mix(in_srgb,var(--public-primary)_28%,var(--public-surface))] before:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:h-8 after:bg-[color-mix(in_srgb,var(--public-primary)_36%,var(--public-surface))] after:[clip-path:polygon(0_80%,14%_40%,24%_75%,39%_20%,53%_76%,70%_35%,84%_80%,100%_40%,100%_100%,0_100%)] after:content-[''] max-[640px]:h-[45px]"
                   aria-hidden="true"
                 >
-                  <i className="absolute bottom-[10px] left-[20%] h-[42px] w-[2px] bg-[#899bd6] before:absolute before:-top-[5px] before:-left-[17px] before:h-6 before:w-[35px] before:rotate-[15deg] before:rounded-[100%_0_100%_0] before:bg-[#899bd6] before:content-['']" />
-                  <i className="absolute bottom-[10px] left-[74%] h-[53px] w-[2px] bg-[#899bd6] before:absolute before:-top-[5px] before:-left-[17px] before:h-6 before:w-[35px] before:rotate-[15deg] before:rounded-[100%_0_100%_0] before:bg-[#899bd6] before:content-['']" />
-                  <i className="absolute bottom-[10px] left-[88%] h-[36px] w-[2px] bg-[#899bd6] before:absolute before:-top-[5px] before:-left-[17px] before:h-6 before:w-[35px] before:rotate-[15deg] before:rounded-[100%_0_100%_0] before:bg-[#899bd6] before:content-['']" />
+                  <i className="absolute bottom-[10px] left-[20%] h-[42px] w-[2px] bg-[color-mix(in_srgb,var(--public-primary)_50%,var(--public-surface))] before:absolute before:-top-[5px] before:-left-[17px] before:h-6 before:w-[35px] before:rotate-[15deg] before:rounded-[100%_0_100%_0] before:bg-[color-mix(in_srgb,var(--public-primary)_50%,var(--public-surface))] before:content-['']" />
+                  <i className="absolute bottom-[10px] left-[74%] h-[53px] w-[2px] bg-[color-mix(in_srgb,var(--public-primary)_50%,var(--public-surface))] before:absolute before:-top-[5px] before:-left-[17px] before:h-6 before:w-[35px] before:rotate-[15deg] before:rounded-[100%_0_100%_0] before:bg-[color-mix(in_srgb,var(--public-primary)_50%,var(--public-surface))] before:content-['']" />
+                  <i className="absolute bottom-[10px] left-[88%] h-[36px] w-[2px] bg-[color-mix(in_srgb,var(--public-primary)_50%,var(--public-surface))] before:absolute before:-top-[5px] before:-left-[17px] before:h-6 before:w-[35px] before:rotate-[15deg] before:rounded-[100%_0_100%_0] before:bg-[color-mix(in_srgb,var(--public-primary)_50%,var(--public-surface))] before:content-['']" />
                 </div>
               </section>
             </aside>
           </div>
 
-          <section className="mt-[14px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[14px] px-[15px] shadow-[0_5px_16px_#1c40760e] max-[640px]:p-[11px]">
+          <section className="sjr-dok mt-[14px] rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_18%,transparent)] bg-(--public-surface) p-[14px] px-[15px] shadow-[0_5px_16px_#1c40760e] max-[640px]:p-[11px]">
             <div className="mb-3 flex items-center justify-between gap-[10px] max-[640px]:items-start">
               <h2 className="flex items-center gap-3 text-[19px] font-black tracking-[-0.035em] max-[640px]:text-[16px]">
                 <span className="font-[Arial,sans-serif] text-[29px] leading-none font-medium text-(--public-accent)">
@@ -416,7 +420,7 @@ export default async function SejarahPage() {
             )}
           </section>
 
-          <section className="my-[14px] mb-[26px] grid grid-cols-[130px_minmax(0,1fr)_auto] items-center gap-4 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[linear-gradient(105deg,color-mix(in_srgb,var(--public-primary)_16%,transparent),color-mix(in_srgb,var(--public-primary)_5%,transparent)_54%,color-mix(in_srgb,var(--public-accent)_14%,transparent))] px-[18px] py-[15px] shadow-[0_5px_14px_#3e2a8510] max-[900px]:grid-cols-[90px_1fr] max-[640px]:my-[10px] max-[640px]:mb-[18px] max-[640px]:grid-cols-[55px_1fr] max-[640px]:gap-[10px] max-[640px]:p-[11px]">
+          <section className="sjr-ajak my-[14px] mb-[26px] grid grid-cols-[130px_minmax(0,1fr)_auto] items-center gap-4 rounded-(--public-radius) border border-[color-mix(in_srgb,var(--public-primary)_25%,transparent)] bg-[linear-gradient(105deg,color-mix(in_srgb,var(--public-primary)_16%,transparent),color-mix(in_srgb,var(--public-primary)_5%,transparent)_54%,color-mix(in_srgb,var(--public-accent)_14%,transparent))] px-[18px] py-[15px] shadow-[0_5px_14px_#3e2a8510] max-[900px]:grid-cols-[90px_1fr] max-[640px]:my-[10px] max-[640px]:mb-[18px] max-[640px]:grid-cols-[55px_1fr] max-[640px]:gap-[10px] max-[640px]:p-[11px]">
             <div
               className="relative grid h-[76px] w-[100px] rotate-[-7deg] place-items-center rounded-[15px] bg-[linear-gradient(145deg,var(--public-surface),color-mix(in_srgb,var(--public-primary)_16%,transparent))] text-[50px] text-(--public-accent) shadow-[0_4px_12px_#4e39a322] max-[640px]:h-12 max-[640px]:w-[50px] max-[640px]:text-[30px]"
               aria-hidden="true"
