@@ -75,8 +75,14 @@ function terakhirDiperiksa(dns: DataDns, ssl: DataSsl): string {
   return waktu > 0 ? formatTanggal(new Date(waktu)) : "—";
 }
 
-export default async function SuperAdminDomainPage() {
+export default async function SuperAdminDomainPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ desa?: string | string[] }>;
+} = {}) {
   await pastikanSuperAdmin();
+  const parameter = (await searchParams) ?? {};
+  const desaDiminta = Number(Array.isArray(parameter.desa) ? parameter.desa[0] : parameter.desa);
 
   const [domain, desa, pemeriksaan] = await Promise.all([
     daftarSemuaDomain(),
@@ -85,6 +91,9 @@ export default async function SuperAdminDomainPage() {
   ]);
 
   const desaById = new Map(desa.map((item) => [item.id, item]));
+  // Tautan "Hubungkan domain" dari daftar desa / form tambah desa membawa `?desa=ID`
+  // agar dialog langsung terbuka dengan desa yang benar terpilih.
+  const desaAwal = Number.isInteger(desaDiminta) ? desaById.get(desaDiminta) : undefined;
   const dnsById = new Map(pemeriksaan.dns.map((item) => [item.domainId, item]));
   const sslById = new Map(pemeriksaan.ssl.map((item) => [item.domainId, item]));
 
@@ -137,12 +146,18 @@ export default async function SuperAdminDomainPage() {
           <FormDialog
             aksi={tambahDomainAction}
             deskripsi="Domain pertama sebuah desa otomatis menjadi domain utama."
-            judul="Tambah domain"
+            bukaAwal={Boolean(desaAwal)}
+            judul={
+              desaAwal
+                ? `Tambah domain untuk ${desaAwal.name ?? `Desa #${desaAwal.id}`}`
+                : "Tambah domain"
+            }
             label="Tambah domain"
             labelSimpan="Tambah domain"
+            tutupHref={desaAwal ? "/super-admin/domain" : undefined}
           >
             <FormField
-              defaultValue=""
+              defaultValue={desaAwal ? String(desaAwal.id) : ""}
               kind="select"
               label="Desa"
               name="villageId"

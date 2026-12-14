@@ -30069,3 +30069,35 @@ header[data-navbar="gotong"] .nav-menu > a[aria-current="page"] {
     display: none;
   }
 }
+
+/* ── Konsol Super Admin ─────────────────────────────────────────── */
+.sa-sidebar {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgb(59 130 246 / 0.22), transparent 60%),
+    radial-gradient(90% 50% at 100% 100%, rgb(16 185 129 / 0.12), transparent 60%), #0b1220;
+  border-right: 1px solid rgb(255 255 255 / 0.06);
+}
+.sa-hero {
+  background:
+    radial-gradient(70% 120% at 100% 0%, rgb(99 102 241 / 0.55), transparent 60%),
+    radial-gradient(60% 120% at 0% 100%, rgb(16 185 129 / 0.35), transparent 60%),
+    linear-gradient(135deg, #0f172a, #1e3a8a);
+}
+.sa-hero-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(90deg, transparent, black 60%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sa-main > * {
+    animation: sa-masuk 0.35s ease-out both;
+  }
+}
+@keyframes sa-masuk {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

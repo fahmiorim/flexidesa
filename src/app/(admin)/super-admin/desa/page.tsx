@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -171,8 +172,15 @@ export default async function SuperAdminDesaPage({
                           >
                             {item.domain}
                           </a>
-                        ) : (
+                        ) : retensi === "sudah-purge" ? (
                           "—"
+                        ) : (
+                          <Link
+                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-dashed border-blue-300 bg-blue-50/60 px-2.5 py-1 text-xs font-semibold text-blue-700 hover:border-blue-500 hover:bg-blue-100"
+                            href={`/super-admin/domain?desa=${item.id}`}
+                          >
+                            + Hubungkan domain
+                          </Link>
                         )}
                       </Cell>
                       <Cell>
@@ -199,7 +207,20 @@ export default async function SuperAdminDesaPage({
                         ) : null}
                       </Cell>
                       <Cell numeric>{formatNumber(item.pengguna)}</Cell>
-                      <Cell>{item.temaNama ?? "—"}</Cell>
+                      <Cell>
+                        {item.temaNama ? (
+                          item.temaNama
+                        ) : retensi === "sudah-purge" ? (
+                          "—"
+                        ) : (
+                          <Link
+                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-dashed border-blue-300 bg-blue-50/60 px-2.5 py-1 text-xs font-semibold text-blue-700 hover:border-blue-500 hover:bg-blue-100"
+                            href={`/super-admin/tema?desa=${item.id}`}
+                          >
+                            + Pilih tema
+                          </Link>
+                        )}
+                      </Cell>
                       <Cell>{paketPerDesa.get(item.id) ?? "—"}</Cell>
                       <Cell>
                         <div className="flex flex-wrap items-center gap-2">

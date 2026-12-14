@@ -22,9 +22,14 @@ export default async function SuperAdminTambahDesaPage() {
       <PlatformPageHeader
         backHref="/super-admin/desa"
         backLabel="Desa"
+        deskripsi="Buat tenant desa beserta akun administrator pertamanya dalam satu langkah."
+        judul="Tambah desa"
         path="/super-admin/desa/tambah"
       />
-      <PlatformCard title="Data desa baru">
+      <PlatformCard
+        description="Kolom bertanda wajib harus diisi. Domain dan kuota boleh dikosongkan."
+        title="Data desa baru"
+      >
         {pilihan.length === 0 ? (
           <p
             className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"

@@ -145,6 +145,22 @@ describe("SuperAdminDomainPage", () => {
     expect(state.daftarPemeriksaanDomain).not.toHaveBeenCalled();
   });
 
+  it("membuka dialog tambah domain dengan desa terpilih dari alur Lengkapi", async () => {
+    state.daftarDesaSuperAdmin.mockResolvedValue([
+      desaSukamaju,
+      { ...desaSukamaju, id: 2, name: "Desa Cibadak", slug: "cibadak" },
+    ]);
+    state.daftarSemuaDomain.mockResolvedValue([domainUtama]);
+    state.daftarPemeriksaanDomain.mockResolvedValue({ ssl: [], dns: [] });
+
+    const markup = renderToStaticMarkup(
+      await SuperAdminDomainPage({ searchParams: Promise.resolve({ desa: "2" }) }),
+    );
+
+    expect(markup).toContain("Tambah domain untuk Desa Cibadak");
+    expect(markup).toMatch(/<option value="2"[^>]*selected=""[^>]*>Desa Cibadak/);
+  });
+
   it("menampilkan tabel domain dengan status DNS/SSL dan aksi per baris", async () => {
     state.daftarDesaSuperAdmin.mockResolvedValue([
       desaSukamaju,

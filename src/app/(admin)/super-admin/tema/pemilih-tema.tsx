@@ -21,10 +21,13 @@ type AksiTema = (
 export function PemilihTema({
   aksi,
   desa,
+  desaAwal,
   tema,
 }: {
   aksi: AksiTema;
   desa: DesaTemaRow[];
+  /** ID desa dari tautan `?desa=` (mis. setelah tambah desa) agar langsung terpilih. */
+  desaAwal?: string;
   tema: TemaPlatform[];
 }) {
   const router = useRouter();
@@ -32,7 +35,10 @@ export function PemilihTema({
     aksi,
     createIdleActionState<{ villageId: number }>(),
   );
-  const [desaId, setDesaId] = useState(desa[0] ? String(desa[0].id) : "");
+  const [desaId, setDesaId] = useState(() => {
+    if (desaAwal && desa.some((item) => String(item.id) === desaAwal)) return desaAwal;
+    return desa[0] ? String(desa[0].id) : "";
+  });
   const desaTerpilih = desa.find((item) => String(item.id) === desaId) ?? null;
   const [slug, setSlug] = useState(desaTerpilih?.temaSlug ?? tema[0]?.slug ?? "");
 

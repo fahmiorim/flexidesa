@@ -15,15 +15,21 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function SuperAdminTemaPage() {
+export default async function SuperAdminTemaPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ desa?: string | string[] }>;
+} = {}) {
   await pastikanSuperAdmin();
+  const parameter = (await searchParams) ?? {};
+  const desaAwal = Array.isArray(parameter.desa) ? parameter.desa[0] : parameter.desa;
 
   const [tema, desa] = await Promise.all([daftarTemaPlatform(), daftarDesaUntukTema()]);
 
   return (
     <>
       <PlatformPageHeader path="/super-admin/tema" />
-      <PemilihTema aksi={terapkanTemaAction} desa={desa} tema={tema} />
+      <PemilihTema aksi={terapkanTemaAction} desa={desa} desaAwal={desaAwal} tema={tema} />
     </>
   );
 }
