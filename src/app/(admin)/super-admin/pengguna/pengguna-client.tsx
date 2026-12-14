@@ -1,16 +1,21 @@
 "use client";
 
+import { Clock3, KeyRound, LogOut, Monitor, Power } from "lucide-react";
+import Link from "next/link";
 import { useActionState } from "react";
 
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FormDialog } from "@/components/ui/form-dialog";
 import { FormField } from "@/components/ui/form-field";
-import { SecondaryText } from "@/components/ui/secondary-text";
-import { StatusBadge } from "@/components/ui/status-badge";
 import type { HasilResetSandiDesa } from "@/features/multi-desa/application/pengguna-desa-use-cases";
 import type { HasilResetSandiPlatform } from "@/features/multi-desa/application/pengguna-platform-use-cases";
-import { Cell, Row } from "@/features/multi-desa/presentation/platform-table";
+import {
+  SaInisial,
+  saPanel,
+  SaStatusTitik,
+  waktuRelatif,
+} from "@/features/multi-desa/presentation/platform-blocks";
 import { createIdleActionState, successState, type ActionState } from "@/lib/action-state";
 import { formatTanggal } from "@/lib/format-tanggal";
 
@@ -63,8 +68,24 @@ function Pesan({ state }: { state: ActionState<unknown> }) {
 }
 
 function LoginTerakhir({ nilai }: { nilai: Date | null }) {
-  if (!nilai) return <SecondaryText>Belum pernah</SecondaryText>;
-  return <>{formatTanggal(nilai)}</>;
+  return (
+    <span
+      className="inline-flex items-center gap-1"
+      title={nilai ? formatTanggal(nilai) : undefined}
+    >
+      <Clock3 aria-hidden="true" className="h-3.5 w-3.5 text-slate-400" />
+      {nilai ? `Login ${waktuRelatif(nilai)}` : "Belum pernah login"}
+    </span>
+  );
+}
+
+function Sesi({ jumlah }: { jumlah: number }) {
+  return (
+    <span className={`inline-flex items-center gap-1 ${jumlah > 0 ? "text-blue-700" : ""}`}>
+      <Monitor aria-hidden="true" className="h-3.5 w-3.5 text-slate-400" />
+      {jumlah > 0 ? `${jumlah} sesi aktif` : "Tidak ada sesi"}
+    </span>
+  );
 }
 
 function AksiBaris({
@@ -79,6 +100,7 @@ function AksiBaris({
   cabutAction,
   cabutPending,
   labelNonaktif,
+  rataKanan,
 }: {
   pengguna: { id: string; active: boolean; sesiAktif: number };
   statusState: ActionState<{ active: boolean }>;
@@ -91,10 +113,11 @@ function AksiBaris({
   cabutAction: (formData: FormData) => void;
   cabutPending: boolean;
   labelNonaktif?: { disabled: boolean; title?: string };
+  rataKanan?: boolean;
 }) {
   return (
-    <div className="flex min-w-60 flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-col gap-2">
+      <div className={`flex flex-wrap items-center gap-2 ${rataKanan ? "lg:justify-end" : ""}`}>
         <form
           action={statusAction}
           onSubmit={(event) => {
@@ -115,8 +138,9 @@ function AksiBaris({
             size="sm"
             title={labelNonaktif?.title}
             type="submit"
-            variant={pengguna.active ? "danger" : "secondary"}
+            variant={pengguna.active ? "danger-ghost" : "secondary"}
           >
+            <Power aria-hidden="true" className="h-3.5 w-3.5" />
             {statusPending ? "Menyimpan..." : pengguna.active ? "Nonaktifkan" : "Aktifkan"}
           </Button>
         </form>
@@ -134,6 +158,7 @@ function AksiBaris({
         >
           <input name="id" type="hidden" value={pengguna.id} />
           <Button disabled={resetPending} size="sm" type="submit" variant="secondary">
+            <KeyRound aria-hidden="true" className="h-3.5 w-3.5" />
             {resetPending ? "Mereset..." : "Reset sandi"}
           </Button>
         </form>
@@ -156,6 +181,7 @@ function AksiBaris({
             type="submit"
             variant="secondary"
           >
+            <LogOut aria-hidden="true" className="h-3.5 w-3.5" />
             {cabutPending ? "Mencabut..." : "Cabut sesi"}
           </Button>
         </form>
@@ -176,7 +202,7 @@ function AksiBaris({
   );
 }
 
-export function BarisPenggunaPlatform({
+export function KartuPenggunaPlatform({
   pengguna,
   idSaya,
 }: {
@@ -199,26 +225,47 @@ export function BarisPenggunaPlatform({
   const diriSendiri = pengguna.id === idSaya;
 
   return (
-    <Row>
-      <Cell>
-        <strong>{pengguna.name}</strong>
-        <SecondaryText>{pengguna.email}</SecondaryText>
-      </Cell>
-      <Cell>
-        {pengguna.username ?? <SecondaryText>—</SecondaryText>}
-        {diriSendiri ? <SecondaryText>Akun Anda</SecondaryText> : null}
-      </Cell>
-      <Cell>{pengguna.roleName ?? <SecondaryText>Tanpa role</SecondaryText>}</Cell>
-      <Cell>
-        <StatusBadge tone={pengguna.active ? "success" : "warning"}>
-          {pengguna.active ? "Aktif" : "Nonaktif"}
-        </StatusBadge>
-      </Cell>
-      <Cell numeric>{pengguna.sesiAktif}</Cell>
-      <Cell>
-        <LoginTerakhir nilai={pengguna.lastLoginAt} />
-      </Cell>
-      <Cell className="align-top">
+    <li
+      className={`${saPanel} flex flex-col p-5 ${diriSendiri ? "border-blue-200 ring-1 ring-blue-100" : ""} ${pengguna.active ? "" : "bg-slate-50/70"}`}
+    >
+      <div className="flex items-start gap-3">
+        <SaInisial nama={pengguna.name} redup={!pengguna.active} />
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <strong className="truncate text-slate-900">{pengguna.name}</strong>
+            {diriSendiri ? (
+              <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700">
+                Akun Anda
+              </span>
+            ) : null}
+          </div>
+          <p className="truncate text-sm text-slate-500">{pengguna.email}</p>
+        </div>
+        <SaStatusTitik aktif={pengguna.active} />
+      </div>
+      <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl bg-slate-50 px-3.5 py-3 text-xs text-slate-600">
+        <div>
+          <dt className="sr-only">Username</dt>
+          <dd className="truncate font-medium text-slate-800">@{pengguna.username ?? "—"}</dd>
+        </div>
+        <div>
+          <dt className="sr-only">Role</dt>
+          <dd className="truncate">{pengguna.roleName ?? "Tanpa role"}</dd>
+        </div>
+        <div>
+          <dt className="sr-only">Sesi</dt>
+          <dd>
+            <Sesi jumlah={pengguna.sesiAktif} />
+          </dd>
+        </div>
+        <div>
+          <dt className="sr-only">Login terakhir</dt>
+          <dd>
+            <LoginTerakhir nilai={pengguna.lastLoginAt} />
+          </dd>
+        </div>
+      </dl>
+      <div className="mt-4 border-t border-slate-100 pt-4">
         <AksiBaris
           cabutAction={cabutAction}
           cabutPending={cabutPending}
@@ -239,8 +286,8 @@ export function BarisPenggunaPlatform({
           statusPending={statusPending}
           statusState={statusState}
         />
-      </Cell>
-    </Row>
+      </div>
+    </li>
   );
 }
 
@@ -259,41 +306,51 @@ export function BarisPenggunaDesa({ pengguna }: { pengguna: PenggunaDesaTampil }
   );
 
   return (
-    <Row>
-      <Cell>
-        <strong>{pengguna.name}</strong>
-        <SecondaryText>{pengguna.email}</SecondaryText>
-      </Cell>
-      <Cell>{pengguna.username ?? <SecondaryText>—</SecondaryText>}</Cell>
-      <Cell>
-        {pengguna.villageName ?? <SecondaryText>Tanpa nama</SecondaryText>}
-        <SecondaryText>#{pengguna.villageId}</SecondaryText>
-      </Cell>
-      <Cell>{pengguna.roleName ?? <SecondaryText>Tanpa role</SecondaryText>}</Cell>
-      <Cell>
-        <StatusBadge tone={pengguna.active ? "success" : "warning"}>
-          {pengguna.active ? "Aktif" : "Nonaktif"}
-        </StatusBadge>
-      </Cell>
-      <Cell numeric>{pengguna.sesiAktif}</Cell>
-      <Cell>
+    <li
+      className={`grid gap-3 px-5 py-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_23.5rem] lg:items-center ${pengguna.active ? "" : "bg-slate-50/70"}`}
+    >
+      <div className="flex min-w-0 items-center gap-3">
+        <SaInisial nama={pengguna.name} redup={!pengguna.active} />
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <strong className="truncate text-sm text-slate-900">{pengguna.name}</strong>
+            <SaStatusTitik aktif={pengguna.active} />
+          </div>
+          <p className="truncate text-xs text-slate-500">
+            {pengguna.username ? `@${pengguna.username} · ` : ""}
+            {pengguna.email}
+          </p>
+        </div>
+      </div>
+      <div className="min-w-0 text-sm">
+        <Link
+          className="font-medium text-slate-800 hover:text-blue-700 hover:underline"
+          href={`/super-admin/pengguna?tab=desa&desa=${pengguna.villageId}`}
+          title="Tampilkan semua pengguna desa ini"
+        >
+          {pengguna.villageName ?? "Tanpa nama"}
+        </Link>
+        <span className="ml-1 text-xs text-slate-400">#{pengguna.villageId}</span>
+        <p className="truncate text-xs text-slate-500">{pengguna.roleName ?? "Tanpa role"}</p>
+      </div>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 lg:flex-col">
+        <Sesi jumlah={pengguna.sesiAktif} />
         <LoginTerakhir nilai={pengguna.lastLoginAt} />
-      </Cell>
-      <Cell className="align-top">
-        <AksiBaris
-          cabutAction={cabutAction}
-          cabutPending={cabutPending}
-          cabutState={cabutState}
-          pengguna={pengguna}
-          resetAction={resetAction}
-          resetPending={resetPending}
-          resetState={resetState}
-          statusAction={statusAction}
-          statusPending={statusPending}
-          statusState={statusState}
-        />
-      </Cell>
-    </Row>
+      </div>
+      <AksiBaris
+        cabutAction={cabutAction}
+        cabutPending={cabutPending}
+        cabutState={cabutState}
+        pengguna={pengguna}
+        rataKanan
+        resetAction={resetAction}
+        resetPending={resetPending}
+        resetState={resetState}
+        statusAction={statusAction}
+        statusPending={statusPending}
+        statusState={statusState}
+      />
+    </li>
   );
 }
 
