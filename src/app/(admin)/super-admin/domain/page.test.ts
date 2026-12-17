@@ -221,6 +221,31 @@ describe("SuperAdminDomainPage", () => {
     expect(markup).toContain("Hapus domain?");
   });
 
+  it("menyaring domain bermasalah dan menawarkan pintasan untuk desa tanpa domain", async () => {
+    state.daftarDesaSuperAdmin.mockResolvedValue([
+      desaSukamaju,
+      { ...desaSukamaju, id: 2, name: "Desa Cibadak", slug: "cibadak" },
+    ]);
+    state.daftarSemuaDomain.mockResolvedValue([domainUtama, domainAlias]);
+    state.daftarPemeriksaanDomain.mockResolvedValue({
+      ssl: [sslAktif, { ...sslAktif, domainId: 2 }],
+      dns: [
+        dnsNormal,
+        { ...dnsNormal, domainId: 2, status: "bermasalah" as const, error: "DNS salah." },
+      ],
+    });
+
+    const markup = renderToStaticMarkup(
+      await SuperAdminDomainPage({ searchParams: Promise.resolve({ status: "bermasalah" }) }),
+    );
+
+    expect(markup).toContain("sukamaju.desa.id");
+    expect(markup).not.toContain('href="https://sukamaju.go.id"');
+    expect(markup).toContain("1 desa belum punya domain");
+    expect(markup).toContain('href="/super-admin/domain?desa=2"');
+    expect(markup).toContain('href="/super-admin/domain?status=bermasalah"');
+  });
+
   it("menampilkan status belum diperiksa dan tanda pisah saat belum ada hasil", async () => {
     state.daftarSemuaDomain.mockResolvedValue([domainUtama]);
 
@@ -228,7 +253,7 @@ describe("SuperAdminDomainPage", () => {
 
     expect(markup).toContain("1 domain terdaftar");
     expect(markup).toContain("Belum diperiksa");
-    expect(markup).toMatch(/<td[^>]*>—<\/td>/);
+    expect(markup).toContain("Belum pernah diperiksa");
   });
 
   it("menampilkan keadaan kosong saat belum ada domain", async () => {

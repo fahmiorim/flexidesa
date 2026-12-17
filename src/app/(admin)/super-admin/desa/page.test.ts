@@ -6,6 +6,7 @@ import Page from "./page";
 const state = vi.hoisted(() => ({
   requireSuperAdmin: vi.fn(),
   ambilDesaSuperAdmin: vi.fn(),
+  daftarDesaSuperAdmin: vi.fn(),
   daftarPenetapanPaketPlatform: vi.fn(),
   daftarTemaPlatform: vi.fn(),
   purgeAction: vi.fn(),
@@ -14,6 +15,7 @@ const state = vi.hoisted(() => ({
 vi.mock("@/features/multi-desa/application/provisioning-use-cases", () => ({
   requireSuperAdmin: state.requireSuperAdmin,
   ambilDesaSuperAdmin: state.ambilDesaSuperAdmin,
+  daftarDesaSuperAdmin: state.daftarDesaSuperAdmin,
 }));
 
 vi.mock("@/features/multi-desa/application/paket-langganan-use-cases", () => ({
@@ -101,6 +103,7 @@ describe("SuperAdminDesaPage", () => {
     state.daftarPenetapanPaketPlatform.mockResolvedValue([
       { villageId: 1, planSlug: "dasar", planName: "Paket Dasar", planVersion: 1 },
     ]);
+    state.daftarDesaSuperAdmin.mockResolvedValue([desaAktif, desaMasaTenggang, desaSiapPurge]);
   });
 
   it("menampilkan daftar desa beserta domain, status, tema, dan paket", async () => {
@@ -192,5 +195,44 @@ describe("SuperAdminDesaPage", () => {
     });
     expect(html).toContain("Tidak ada hasil");
     expect(html).toContain("Bersihkan pencarian");
+  });
+
+  it("menampilkan ringkasan dan filter cepat dari seluruh desa", async () => {
+    state.ambilDesaSuperAdmin.mockResolvedValue({
+      rows: [desaAktif, desaMasaTenggang, desaSiapPurge],
+      total: 3,
+      page: 1,
+      pageSize: 20,
+      pageCount: 1,
+    });
+    const html = renderToStaticMarkup(await Page({ searchParams: Promise.resolve({}) }));
+
+    expect(html).toContain("Desa terdaftar");
+    expect(html).toContain("Siap tayang");
+    expect(html).toContain("1/3");
+    expect(html).toContain('href="/super-admin/desa?status=tanpa-tema"');
+    expect(html).toContain('href="/super-admin/desa?status=siap-purge"');
+    expect(html).toContain('href="/super-admin/tema?desa=2"');
+  });
+
+  it("menyaring desa berdasarkan status tanpa kueri basis data berhalaman", async () => {
+    const html = renderToStaticMarkup(
+      await Page({ searchParams: Promise.resolve({ status: "siap-purge" }) }),
+    );
+
+    expect(state.ambilDesaSuperAdmin).not.toHaveBeenCalled();
+    expect(html).toContain("Desa Sukapergi");
+    expect(html).not.toContain("Desa Sukamundur");
+    expect(html).toContain('aria-current="true"');
+  });
+
+  it("menampilkan keadaan tanpa hasil untuk filter status yang kosong", async () => {
+    state.daftarDesaSuperAdmin.mockResolvedValue([desaAktif]);
+    const html = renderToStaticMarkup(
+      await Page({ searchParams: Promise.resolve({ status: "nonaktif" }) }),
+    );
+
+    expect(html).toContain("Tidak ada hasil");
+    expect(html).toContain("Nonaktif");
   });
 });
